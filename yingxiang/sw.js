@@ -3,6 +3,7 @@
    本脚本拦截 assets/ 请求，流式解码还原为原始二进制返回，
    并支持 Range 请求（视频/音频拖动与 iOS 播放）。 */
 var CACHE = "yx-assets-v1";
+var SHELL = "yx-shell-v2";
 var TYPES = {
   webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png",
   mp4: "video/mp4", mp3: "audio/mpeg", glb: "model/gltf-binary", svg: "image/svg+xml"
@@ -13,7 +14,7 @@ self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== SHELL; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -21,7 +22,7 @@ self.addEventListener("activate", function (e) {
 
 function loadManifest() {
   if (!manifestPromise) {
-    manifestPromise = fetch("assets-manifest.json").then(function (r) {
+    manifestPromise = fetch("assets-manifest.json", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("manifest " + r.status);
       return r.json();
     });
@@ -112,13 +113,41 @@ function rangeDecode(entry, start, end) {
   });
 }
 
+
+/* 外壳与数据分片：缓存优先 + 后台更新，二次打开秒开，弱网也能先看已缓存内容 */
+function shellFetch(req) {
+  return caches.open(SHELL).then(function (cache) {
+    return cache.match(req, { ignoreSearch: req.mode === "navigate" }).then(function (hit) {
+      var network = fetch(req).then(function (resp) {
+        if (resp && resp.ok) cache.put(req, resp.clone()).catch(function () {});
+        return resp;
+      }).catch(function (err) {
+        if (hit) return hit;
+        throw err;
+      });
+      return hit || network;
+    });
+  });
+}
+
 self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
   var marker = "/assets/";
   var at = url.pathname.indexOf(marker);
-  if (at < 0) return;
+  if (at < 0) {
+    if (req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname)) {
+      event.respondWith(shellFetch(req));
+    }
+    return;
+  }
+  var rel = decodeURIComponent(url.pathname.slice(at + marker.length));
+  if (/^(app\.js|data\/[\w-]+\.js|3d\.js)$/.test(rel)) {
+    event.respondWith(shellFetch(req));
+    return;
+  }
   var key = decodeURIComponent(url.pathname.slice(at + marker.length));
   if (/\.(b64|js|json)$/.test(key) || /\.b64\.\d+$/.test(key)) return;
 
@@ -161,7 +190,7 @@ self.addEventListener("fetch", function (event) {
             "Cache-Control": "public, max-age=86400"
           }
         });
-        if (entry.size <= 3 * 1024 * 1024) {
+        if (entry.size <= 8 * 1024 * 1024) {
           cache.put(req.url, resp.clone()).catch(function () {});
         }
         return resp;
