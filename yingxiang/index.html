@@ -6,6 +6,26 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="影像智学链接版：影像断层、人体解剖、报告模板、疾病库全身总览、真实影像、图文课程、医学英语与习题，打开链接即可学习。">
 <link rel="icon" href="data:,">
+<script>
+/* GitHub Pages 独立站：注册资源解码 Service Worker（仅 github.io 域名生效） */
+(function () {
+  if (!("serviceWorker" in navigator) || !/\.github\.io$/.test(location.hostname)) return;
+  if (navigator.serviceWorker.controller) { navigator.serviceWorker.register("sw.js").catch(function () {}); return; }
+  document.documentElement.style.visibility = "hidden";
+  setTimeout(function () { document.documentElement.style.visibility = ""; }, 4000);
+  navigator.serviceWorker.register("sw.js")
+    .then(function () { return navigator.serviceWorker.ready; })
+    .then(function () {
+      try {
+        if (sessionStorage.getItem("yx-sw-ready")) { document.documentElement.style.visibility = ""; return; }
+        sessionStorage.setItem("yx-sw-ready", "1");
+      } catch (e) {}
+      location.reload();
+    })
+    .catch(function () { document.documentElement.style.visibility = ""; });
+})();
+</script>
+
 <title>影像智学</title>
 <style>:root{color-scheme:light dark;--bg:#fff5f5;--surface:#fff;--surface-alt:#ffeef0;--text:#2b1518;--dim:#8a6d72;--border:#f3d9dc;--accent:#c8102e;--accent-deep:#8f0f1d;--on-accent:#fff;--shadow:0 2px 14px rgba(143,15,29,.07)}
 @media (prefers-color-scheme:dark){:root{--bg:#1d0d10;--surface:#2a1519;--surface-alt:#3a1b21;--text:#f7e8ea;--dim:#c4a3a9;--border:#4a262d;--accent:#e8324c;--accent-deep:#5c0a14;--shadow:0 2px 14px rgba(0,0,0,.35)}}
