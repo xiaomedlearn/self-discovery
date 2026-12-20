@@ -1,0 +1,2178 @@
+"use strict";
+/* 影像智学链接版：公开学习内容静态复刻。收藏/笔记/计划等仅在本次打开期间保存在内存，关闭页面即清除，不带任何个人数据。 */
+const D = Object.assign({catalog:[],diseases:[],templates:[],atlas:[],atlasEntries:[],courses:[],wordBooks:[],quiz:[],nav:[],regionPreviews:{},enManifest:{},enSprites:{}}, window.__BOOT__ || {});
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const DISCLAIMER = "本工具仅用于医学知识学习，不用于疾病诊断、治疗决策或其他临床医疗用途。";
+const stem = (p) => p.split("/").pop().replace(/\.[^.]+$/, "");
+/* 图片单张文件：缩略图 assets/thumb/、全图 assets/full/，看到哪张下哪张 */
+const CONN = navigator.connection || {};
+const SLOW = !!(CONN.saveData || /^(slow-)?2g$|^3g$/.test(CONN.effectiveType || "") || (CONN.downlink && CONN.downlink < 1.2));
+const IMG_SLOW = !!(CONN.saveData || /^(slow-)?2g$/.test(CONN.effectiveType || ""));
+const POSTER_KEEP = {"aortic-echo":1,"aortic-flap":1,"aortic-tee":1,"bronchoscopy":1,"carotid-doppler":1,"carotid-duplex":1,"course-abdomen":1,"course-cardio":1,"course-chest":1,"course-head":1,"course-lower":1,"course-spine":1,"course-upper":1,"fetal-us":1,"gallbladder-us":1,"gyne-scan":1,"hcm-echo":1,"pneumothorax-us":1,"teaching-overview":1,"thyroid-elasto":1};
+function imgUrl(p) {
+  const st = stem(p);
+  return POSTER_KEEP[st] ? "assets/img/" + st + ".webp" : "assets/full/" + st + ".webp";
+}
+function thumbUrl(p) { return "assets/thumb/" + stem(p) + ".webp"; }
+function atlBox(p, kind, fit, alt, wrapStyle, eager) {
+  const src = kind === "f" && !IMG_SLOW ? imgUrl(p) : thumbUrl(p);
+  const img = eager
+    ? '<img class="atlimg" src="' + src + '" alt="' + esc(alt) + '" loading="eager" fetchpriority="high" decoding="async" style="object-fit:' + (fit || "cover") + '">'
+    : '<img class="atlimg" data-src="' + src + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" style="object-fit:' + (fit || "cover") + '">';
+  return wrapStyle ? '<span class="atl" style="' + wrapStyle + '">' + img + "</span>" : img;
+}
+function atlMain(p, alt, cap, extra) {
+  const src = IMG_SLOW ? thumbUrl(p) : imgUrl(p);
+  const style = cap ? ' style="max-width:min(' + cap + 'px,100%)"' : "";
+  return '<img class="main" src="' + src + '" alt="' + esc(alt) + '" decoding="async"' + style + (extra ? " " + extra : "") + ">";
+}
+function atlZoom(p, alt, scale) {
+  const style = scale > 1
+    ? ' style="width:' + Math.round(scale * 100) + '%;max-width:none;height:auto"'
+    : ' style="max-width:100%;max-height:100%;object-fit:contain"';
+  return '<img src="' + imgUrl(p) + '" alt="' + esc(alt) + '" decoding="async"' + style + ">";
+}
+/* 懒图：滚到附近才真正下载，避免列表一次拉几十张 */
+let lazyIO = null;
+function observeLazyImgs(root) {
+  const imgs = $$("img[data-src]", root || document);
+  if (!imgs.length) return;
+  if (!("IntersectionObserver" in window)) { imgs.forEach((im) => { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute("data-src"); }); return; }
+  if (!lazyIO) lazyIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const im = en.target;
+      lazyIO.unobserve(im);
+      if (im.dataset.src) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute("data-src"); }
+    });
+  }, { rootMargin: "240px 0px" });
+  imgs.forEach((im) => lazyIO.observe(im));
+}
+/* 弱网图片失败自动重试两次 */
+document.addEventListener("error", (e) => {
+  const im = e.target;
+  if (!im || im.tagName !== "IMG" || !im.src) return;
+  const n = Number(im.dataset.retry || 0);
+  if (n >= 2) return;
+  im.dataset.retry = String(n + 1);
+  const src = im.src.split("?")[0];
+  setTimeout(() => { im.src = src + "?r=" + (n + 1); }, 1200 * (n + 1));
+}, true);
+const VIDSEG = {"course-head":[1,0,17.958],"course-chest":[1,17.958,17.958],"course-cardio":[1,35.917,17.958],"course-abdomen":[1,53.875,17.958],"course-spine":[1,71.833,17.958],"course-upper":[2,0,17.958],"course-lower":[2,17.958,17.958],"teaching-overview":[2,35.917,32.266],"carotid-duplex":[2,68.183,21.205],"gallbladder-us":[3,0,12.166],"gyne-scan":[3,12.166,17.605],"pneumothorax-us":[3,29.771,10.77],"aortic-echo":[4,0,21.2],"aortic-flap":[4,21.2,16.517],"aortic-tee":[4,37.717,18.09],"bronchoscopy":[4,55.807,21.121],"carotid-doppler":[5,0,13.48],"fetal-us":[5,13.48,15.8],"hcm-echo-hd":[5,29.28,12.145],"thyroid-elasto":[5,41.426,14.307]}; const vidSeg = (p) => VIDSEG[stem(p)] || [1, 0, 0]; const vidUrl = (p) => "assets/vid/pack-" + vidSeg(p)[0] + ".mp4";
+const byId = (arr, id) => arr.find((x) => x.id === id);
+let ALL_WORDS = [];
+
+/* ---------- 本次会话状态（不保存） ---------- */
+const S = {
+  tab: "home", catTab: "imaging", modality: "CT", anaTab: "3d", tplMod: "CT",
+  stack: [], favorites: new Set(), learned: new Set(), notes: [], plans: [],
+  wordList: [], wordLevel: {}, wordDue: {}, quizWrong: [], quizStats: {},
+  courseProgress: {}, recentDiseases: [], recentTemplates: [], studyActions: 0,
+  diseaseTopic: null, diseaseSub: null, musculoAxis: "type",
+  tplDrafts: {}, studyTab: "today", englishSub: "books",
+};
+let toastTimer = 0;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function logStudy() { S.studyActions++; }
+
+/* ---------- 朗读：英文用预生成读音，中文用设备语音 ---------- */
+let speakToken = 0, sharedAudio = null, segmentTimer = 0;
+function cleanSpeakText(t) { return t.replace(/\s*\([a-z]+\)\s*/gi, " ").trim(); }
+function speakHash(lang, text) {
+  let h = 0xcbf29ce484222325n;
+  for (const b of new TextEncoder().encode(lang + "|" + text)) { h ^= BigInt(b); h = (h * 0x100000001b3n) & 0xffffffffffffffffn; }
+  return h.toString(16).padStart(16, "0");
+}
+function stopSpeak() {
+  speakToken++; clearInterval(segmentTimer);
+  try { if (sharedAudio) sharedAudio.pause(); } catch (e) {}
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+}
+function speakFallback(text, lang, slow, onDone, rateScale) {
+  try {
+    const synth = window.speechSynthesis;
+    if (!synth) throw new Error("no-tts");
+    const token = speakToken;
+    synth.cancel();
+    const chunks = text.split(/(?<=[。！？；.!?;])\s*/).filter((c) => c.trim());
+    const parts = chunks.length ? chunks : [text];
+    const voices = synth.getVoices();
+    const voice = voices.find((v) => v.lang.toLowerCase() === (lang === "en" ? "en-us" : "zh-cn")) || voices.find((v) => v.lang.toLowerCase().startsWith(lang));
+    let started = false;
+    parts.forEach((part, i) => {
+      const u = new SpeechSynthesisUtterance(part);
+      u.lang = lang === "en" ? "en-US" : "zh-CN";
+      u.rate = (slow ? 0.72 : lang === "en" ? 0.9 : 0.96) * (rateScale || 1);
+      if (voice) u.voice = voice;
+      u.onstart = () => { started = true; };
+      if (i === parts.length - 1) {
+        u.onend = () => { if (token === speakToken && onDone) onDone(); };
+        u.onerror = () => {
+          if (token !== speakToken) return;
+          if (!started) toast("这条内容暂无预生成读音，设备语音也不可用");
+          if (onDone) onDone();
+        };
+      }
+      synth.speak(u);
+    });
+    setTimeout(() => { if (token === speakToken && !started && !synth.speaking) toast("设备语音未启动，请检查系统语音设置"); }, 1800);
+    return true;
+  } catch (e) { toast("这条内容暂无预生成读音，设备语音也不可用"); if (onDone) onDone(); return false; }
+}
+function speak(text, lang, slow, onDone, rateScale) {
+  lang = lang || "en";
+  if (lang === "en" && !loadedChunks.words) loadChunk("words").catch(() => {});
+  const clean = cleanSpeakText(text);
+  const entry = lang === "en" ? D.enManifest[speakHash(lang, clean)] : null;
+  stopSpeak();
+  const token = speakToken;
+  if (!entry) return speakFallback(clean, lang, slow, onDone, rateScale);
+  const src = D.enSprites[entry[0]];
+  if (!src) return speakFallback(clean, lang, slow, onDone, rateScale);
+  if (!sharedAudio) { sharedAudio = new Audio(); sharedAudio.preload = "auto"; }
+  const el = sharedAudio, startAt = entry[1], duration = entry[2];
+  const rate = (slow ? 0.72 : 1) * (rateScale || 1);
+  el.onerror = () => { if (token === speakToken) { clearInterval(segmentTimer); speakFallback(clean, lang, slow, onDone, rateScale); } };
+  el.playbackRate = rate;
+  try { el.preservesPitch = true; } catch (e) {}
+  let began = false;
+  const begin = () => {
+    if (token !== speakToken || began) return;
+    began = true;
+    try { el.currentTime = startAt; } catch (e) {}
+    el.playbackRate = rate;
+    el.play().catch(() => { if (token === speakToken) speakFallback(clean, lang, slow, onDone, rateScale); });
+    clearInterval(segmentTimer);
+    segmentTimer = setInterval(() => {
+      if (token !== speakToken) { clearInterval(segmentTimer); return; }
+      if (el.currentTime >= startAt + duration - 0.03 || el.ended) { clearInterval(segmentTimer); el.pause(); if (onDone) onDone(); }
+    }, 60);
+  };
+  if (!el.src.endsWith(src)) {
+    el.src = src; el.load();
+    const onReady = () => { el.removeEventListener("canplay", onReady); begin(); };
+    el.addEventListener("canplay", onReady);
+    setTimeout(() => { if (token === speakToken && !began && el.paused) begin(); }, 2500);
+  } else begin();
+  return true;
+}
+function speakBtn(text, lang, slow, label) {
+  lang = lang || "en";
+  const txt = slow ? "慢速" : lang === "zh" ? "朗读" : "读音";
+  return '<button type="button" class="speakbtn" data-speak="' + esc(text) + '" data-lang="' + lang + '"' + (slow ? ' data-slow="1"' : "") +
+    ' aria-label="' + esc(label || ("朗读 " + text)) + '"><span aria-hidden="true">🔊</span>' + txt + "</button>";
+}
+
+/* ---------- 导航 ---------- */
+const scrollStack = [];
+
+/* ---------- 数据分片懒加载：首屏只下外壳，点到哪部分下哪部分 ---------- */
+const CHUNKS = {
+  catalog: "assets/data/catalog.js", diseases: "assets/data/diseases.js",
+  templates: "assets/data/templates.js", atlas: "assets/data/atlas.js",
+  courses: "assets/data/courses.js", words: "assets/data/words.js", quiz: "assets/data/quiz.js",
+};
+const loadedChunks = {}, chunkPromises = {};
+function loadChunk(name) {
+  if (loadedChunks[name]) return Promise.resolve();
+  if (chunkPromises[name]) return chunkPromises[name];
+  chunkPromises[name] = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = CHUNKS[name] + "?v=20261220c";
+    s.async = true;
+    try { s.fetchPriority = "low"; } catch (e) {}
+    const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
+    function cleanup() { clearTimeout(timer); delete chunkPromises[name]; s.remove(); }
+    s.onload = () => {
+      clearTimeout(timer);
+      const payload = (window.__YXD || {})[name];
+      if (!payload) { cleanup(); reject(new Error("empty")); return; }
+      Object.assign(D, payload);
+      if (name === "words") ALL_WORDS = D.wordBooks.flatMap((b) => b.words);
+      loadedChunks[name] = true;
+      resolve();
+    };
+    s.onerror = () => { cleanup(); reject(new Error("load")); };
+    document.head.appendChild(s);
+  });
+  return chunkPromises[name];
+}
+function ensureChunks(names) { return Promise.all(names.map(loadChunk)); }
+function neededChunks() {
+  const detail = S.stack[S.stack.length - 1];
+  if (detail) {
+    if (detail.kind === "catalog" || detail.kind === "disease") return ["catalog", "diseases", "templates", "words"];
+    if (detail.kind === "template") return ["templates"];
+    if (detail.kind === "atlas") return ["atlas"];
+    if (detail.kind === "course") return ["courses"];
+    if (detail.kind === "wordbook") return ["words"];
+    if (detail.kind === "topic") return ["diseases"];
+    const page = detail.id || "";
+    if (page.startsWith("atlas-region:")) return ["atlas"];
+    if (page === "learn:basics") return ["words"];
+    if (page.startsWith("learn:")) return ["diseases"];
+    if (page === "favorites") return ["catalog", "diseases", "templates", "atlas", "courses"];
+    if (page === "window") return ["catalog"];
+    if (page === "english" || page.startsWith("english:")) return ["words"];
+    if (page.startsWith("quiz")) return ["quiz"];
+    return [];
+  }
+  if (S.tab === "home") return dailyDisease() ? [] : ["diseases"];
+  if (S.tab === "category") {
+    if (S.catTab === "imaging") return ["catalog"];
+    if (S.catTab === "templates") return ["templates"];
+    if (S.catTab === "diseases") return ["diseases"];
+    if (S.catTab === "anatomy") return S.anaTab === "atlas" ? ["atlas"] : S.anaTab === "courses" ? ["courses"] : [];
+    return [];
+  }
+  if (S.tab === "study") return S.studyTab === "english" ? ["words"] : S.studyTab === "quiz" ? ["quiz"] : [];
+  return [];
+}
+function viewKey() {
+  const d = S.stack[S.stack.length - 1];
+  return [S.tab, S.catTab, S.anaTab, S.studyTab, d ? d.kind + ":" + d.id : ""].join("|");
+}
+function loadingView(failed) {
+  return '<main><div class="wrap"><section class="card" style="margin-top:24px" role="status">' +
+    '<p style="margin:0;font-size:17px;font-weight:800">' + (failed ? "这一部分没加载出来" : "正在加载这一部分内容…") + "</p>" +
+    '<p class="small dim" style="line-height:1.7;margin:8px 0 0">' +
+    (failed ? "网络太慢或中断了。已打开过的内容不受影响，点重试即可，不用刷新整页。"
+            : "首屏只下载了外壳，这一部分点开才下载；弱网下稍等几秒，加载后本页内切换不再重复下载。") + "</p>" +
+    (failed ? '<button type="button" class="btn block" style="margin-top:16px" data-retryload>重试加载</button>'
+            : '<div class="loadbars" aria-hidden="true"><span></span><span></span><span></span></div>') +
+    "</section></div></main>";
+}
+/* 好网空闲时后台预取其余分片，之后切换秒开；弱网/省流量不预取 */
+function schedulePrefetch() {
+  if (SLOW) return;
+  const order = ["catalog", "diseases", "templates", "atlas", "courses", "words", "quiz"];
+  let i = 0;
+  const step = () => {
+    if (i >= order.length) return;
+    if (document.visibilityState !== "visible") { setTimeout(step, 4000); return; }
+    const name = order[i++];
+    loadChunk(name).catch(() => {}).then(() => setTimeout(step, 350));
+  };
+  if ("requestIdleCallback" in window) requestIdleCallback(() => setTimeout(step, 1500), { timeout: 6000 });
+  else setTimeout(step, 3000);
+}
+function render() {
+  stopSpeak();
+  const missing = neededChunks().filter((n) => !loadedChunks[n]);
+  if (missing.length) {
+    const key = viewKey();
+    $("#app").innerHTML = loadingView(false);
+    $$("#tabbar button[data-tab]").forEach((b) => b.classList.toggle("on", !S.stack.length && b.dataset.tab === S.tab));
+    ensureChunks(missing).then(() => { if (viewKey() === key) render(); }).catch(() => {
+      if (viewKey() !== key) return;
+      $("#app").innerHTML = loadingView(true);
+      const rb = $("[data-retryload]");
+      if (rb) rb.addEventListener("click", () => render());
+    });
+    return;
+  }
+  const detail = S.stack[S.stack.length - 1];
+  const app = $("#app");
+  if (detail) app.innerHTML = detailView(detail);
+  else if (S.tab === "home") app.innerHTML = homeView();
+  else if (S.tab === "category") app.innerHTML = categoryView();
+  else if (S.tab === "study") app.innerHTML = studyView();
+  else app.innerHTML = mineView();
+  $$("#tabbar button[data-tab]").forEach((b) => b.classList.toggle("on", !detail && b.dataset.tab === S.tab));
+  bindView();
+  const y = render._pendingScroll;
+  if (y != null) { render._pendingScroll = null; requestAnimationFrame(() => window.scrollTo(0, y)); }
+}
+function open(detail) { scrollStack.push(window.scrollY); S.stack.push(detail); render._pendingScroll = 0; render(); }
+function back() {
+  S.stack.pop();
+  render._pendingScroll = scrollStack.pop() || 0;
+  render();
+}
+function goTab(tab) { S.tab = tab; S.stack = []; scrollStack.length = 0; render._pendingScroll = 0; render(); }
+function goCategory(cat, modality) {
+  S.tab = "category"; S.catTab = cat; if (modality) S.modality = modality;
+  S.stack = []; scrollStack.length = 0; render._pendingScroll = 0; render();
+}
+function toggleFav(id) {
+  if (S.favorites.has(id)) { S.favorites.delete(id); toast("已取消收藏（本次打开期间有效）"); }
+  else { S.favorites.add(id); toast("已收藏（本次打开期间有效，关闭不保存）"); }
+  render._pendingScroll = window.scrollY; render();
+}
+function toggleLearned(id) {
+  if (S.learned.has(id)) S.learned.delete(id); else { S.learned.add(id); logStudy(); }
+  render._pendingScroll = window.scrollY; render();
+}
+function favLearnBtns(id, compact) {
+  const fav = S.favorites.has(id), learned = S.learned.has(id);
+  return '<span class="favlearn"><button type="button" data-fav="' + esc(id) + '" aria-label="' + (fav ? "取消收藏" : "收藏") + '" aria-pressed="' + fav + '" class="' + (fav ? "on" : "") + '">' + (fav ? "★ 已收藏" : "☆ 收藏") + "</button>" +
+    (compact ? "" : '<button type="button" data-learned="' + esc(id) + '" aria-label="' + (learned ? "取消已学" : "标记已学") + '" aria-pressed="' + learned + '" class="' + (learned ? "learned" : "") + '">' + (learned ? "已学 ✓" : "标记已学") + "</button>") + "</span>";
+}
+
+/* ---------- 通用组件 ---------- */
+function previewHtml(pv, contain, eager) {
+  if (!pv) return '<span style="display:flex;height:100%;align-items:center;justify-content:center;background:#2b1518;color:rgba(255,255,255,.85);font-size:12px;text-align:center;padding:0 8px">暂无合规真实预览图</span>';
+  return atlBox(pv.src, "t", contain ? "contain" : "cover", pv.caption, "", eager) +
+    (pv.video ? '<span class="playbadge" aria-hidden="true">▶</span>' : "");
+}
+function chip(label, action, on) {
+  return '<button type="button" class="chip' + (on ? " on" : "") + '" data-act="' + esc(action) + '">' + esc(label) + "</button>";
+}
+function infoBlock(title, bodyHtml, speakText) {
+  return '<section class="infoblock"><div class="blockhead"><h2>' + esc(title) + "</h2>" +
+    (speakText ? speakBtn(speakText, "zh", false, "朗读" + title) : "") +
+    '</div><div class="body">' + bodyHtml + "</div></section>";
+}
+let recallSeq = 0;
+function recallBlock(title, text) {
+  const id = "recall" + (++recallSeq);
+  return '<section class="infoblock"><div class="blockhead"><h2>' + esc(title) + '</h2><span style="display:flex;gap:6px;flex-wrap:wrap">' +
+    '<button type="button" class="speakbtn" data-recall="' + id + '" aria-pressed="false">遮挡回想</button>' +
+    speakBtn(text, "zh", false, "朗读" + title) + speakBtn(text, "zh", true, "慢速朗读" + title) +
+    '</span></div><div class="body" id="' + id + '">' + esc(text) + "</div></section>";
+}
+function mediaCaption(m, kind, role, idx, total, point) {
+  return "<figcaption>" +
+    (role ? '<span class="role">' + (total ? (idx + 1) + "/" + total + " · " : "") + esc(role) + "</span>" : '<span class="role">' + (kind === "video" ? "真实视频" : "真实影像") + "</span>") +
+    '<span class="cap">' + esc(m.caption) + "</span>" +
+    (point ? '<span style="display:block;margin-top:4px"><b>结构标注 · 读图要点：</b>' + esc(point) + "</span>" : "") +
+    (m.maxW && m.maxW < 640 ? '<span class="src">原图分辨率有限（宽约 ' + m.maxW + 'px），已按接近原始尺寸显示，不拉伸造假。</span>' : "") +
+    '<span class="src">来源：' + esc(m.source || "Wikimedia Commons") + (m.artist ? " · 作者 " + esc(m.artist) : "") + " · 许可 " + esc(m.license) +
+    ' · <a href="' + esc(m.page) + '" target="_blank" rel="noreferrer">出处页面 ↗</a></span></figcaption>';
+}
+function videoHtml(m, label) {
+  const seg = vidSeg(m.src);
+  return '<div class="vwrap" data-video data-start="' + seg[1] + '" data-dur="' + seg[2] + '"><div style="position:relative"><video src="' + vidUrl(m.src) + '"' + (m.poster ? ' poster="' + imgUrl(m.poster) + '"' : "") +
+    ' playsinline preload="none" aria-label="' + esc(label || m.caption) + '"></video>' +
+    '<button type="button" class="vplay" data-vtoggle aria-label="点击播放"><span aria-hidden="true">▶</span></button>' +
+    '<span class="vbuf" data-vbuf hidden>缓冲中…</span></div>' +
+    '<div class="vbar"><input type="range" data-vseek aria-label="视频进度" min="0" max="0" step="0.1" value="0" disabled>' +
+    '<button type="button" class="vmain" data-vtoggle aria-label="播放视频">▶</button>' +
+    '<button type="button" class="vbtn" data-vskip="-10" aria-label="后退10秒">↺10</button>' +
+    '<span class="vt" data-vtime>0:00 / 0:00</span>' +
+    '<button type="button" class="vbtn" data-vskip="10" aria-label="前进10秒">10↻</button>' +
+    '<button type="button" class="vbtn" data-vrate aria-label="切换播放速度">1×</button>' +
+    '<button type="button" class="vbtn" data-venlarge aria-label="放大播放">⛶ 放大</button></div></div>';
+}
+function fmtTime(s) {
+  if (!isFinite(s) || s < 0) return "0:00";
+  return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+}
+function bindVideos(root) {
+  $$("[data-video]", root).forEach((wrap) => {
+    const v = $("video", wrap), playBtn = $(".vplay", wrap), mainBtn = $(".vmain", wrap),
+      seek = $("[data-vseek]", wrap), time = $("[data-vtime]", wrap), buf = $("[data-vbuf]", wrap);
+    const segStart = Number(wrap.dataset.start) || 0, segDur = Number(wrap.dataset.dur) || 0, segEnd = segStart + segDur;
+    if (SLOW) v.preload = "none";
+    seek.max = segDur; seek.disabled = !segDur;
+    time.textContent = "0:00 / " + fmtTime(segDur);
+    const toggle = () => {
+      if (v.paused || v.ended) {
+        if (v.ended || v.currentTime < segStart || v.currentTime >= segEnd - 0.05) v.currentTime = segStart;
+        v.play().catch(() => toast("播放被浏览器拦截，请再点一次播放按钮"));
+      } else v.pause();
+    };
+    $$("[data-vtoggle]", wrap).forEach((b) => b.addEventListener("click", toggle));
+    v.addEventListener("click", toggle);
+    v.addEventListener("play", () => {
+      playBtn.style.display = "none"; mainBtn.textContent = "⏸"; mainBtn.setAttribute("aria-label", "暂停视频"); buf.hidden = true;
+      $$("video").forEach((o) => { if (o !== v) o.pause(); });
+    });
+    v.addEventListener("pause", () => { playBtn.style.display = "flex"; mainBtn.textContent = "▶"; mainBtn.setAttribute("aria-label", "播放视频"); buf.hidden = true; });
+    v.addEventListener("waiting", () => { buf.hidden = false; });
+    v.addEventListener("canplay", () => { buf.hidden = true; });
+    v.addEventListener("loadedmetadata", () => { if (v.currentTime < segStart) v.currentTime = segStart; });
+    v.addEventListener("timeupdate", () => {
+      if (segDur && v.currentTime >= segEnd - 0.05 && !v.paused) { v.pause(); v.currentTime = segEnd; }
+      const rel = Math.min(segDur, Math.max(0, v.currentTime - segStart));
+      seek.value = rel; time.textContent = fmtTime(rel) + " / " + fmtTime(segDur);
+    });
+    v.addEventListener("error", () => { buf.hidden = true; toast("视频加载失败，请检查网络后重试"); });
+    seek.addEventListener("input", () => { v.currentTime = segStart + Number(seek.value); });
+    $$("[data-vskip]", wrap).forEach((b) => b.addEventListener("click", () => {
+      v.currentTime = Math.min(segEnd, Math.max(segStart, v.currentTime + Number(b.dataset.vskip)));
+    }));
+    const rateBtn = $("[data-vrate]", wrap);
+    rateBtn.addEventListener("click", () => {
+      const next = v.playbackRate === 1 ? 1.5 : v.playbackRate === 1.5 ? 0.75 : 1;
+      v.playbackRate = next; rateBtn.textContent = next + "×";
+    });
+    $("[data-venlarge]", wrap).addEventListener("click", () => enlargeVideo(wrap));
+  });
+}
+function enlargeVideo(wrap) {
+  const ov = document.createElement("div");
+  ov.className = "overlay"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "视频放大播放");
+  ov.innerHTML = '<div class="ohead"><span style="flex:1;font-weight:700">放大播放</span><button type="button" class="obtn acc" data-close>✕ 退出放大</button></div><div class="obody" style="align-items:stretch"></div>';
+  const holder = $(".obody", ov);
+  const parent = wrap.parentNode, next = wrap.nextSibling;
+  holder.appendChild(wrap);
+  wrap.style.width = "100%";
+  const v = $("video", wrap); v.style.maxHeight = "calc(100vh - 190px)"; v.style.height = "100%";
+  document.body.appendChild(ov);
+  document.body.style.overflow = "hidden";
+  const close = () => {
+    v.style.maxHeight = ""; v.style.height = ""; wrap.style.width = "";
+    parent.insertBefore(wrap, next);
+    ov.remove(); document.body.style.overflow = "";
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  $("[data-close]", ov).addEventListener("click", close);
+}
+
+/* ---------- 多图画廊 ---------- */
+let gallerySeq = 0;
+function galleryHtml(items, gapLabel) {
+  if (!items.length) return gapLabel ? '<p class="empty" style="text-align:left;margin-bottom:12px">' + esc(gapLabel) + "</p>" : "";
+  const gid = "gal" + (++gallerySeq);
+  const imgCount = items.filter((g) => g.kind === "image").length;
+  const vidCount = items.length - imgCount;
+  let h = '<section aria-label="多图学习画廊" data-gallery="' + gid + '" style="margin-bottom:12px">';
+  h += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px">' +
+    '<span class="gal-badge">本条目真实影像 ' + items.length + " 项（图 " + imgCount + (vidCount ? " · 视频 " + vidCount : "") + "）</span>" +
+    '<span class="tiny dim">本条目图 · 点图放大 · 左右滑动切换</span>' +
+    (items.length === 1 && !items[0].role.includes("多面板") ? '<span class="gal-note">单图条目：多层面/多序列图仍缺合规来源</span>' : "") +
+    (items.length === 1 && items[0].role.includes("多面板") ? '<span class="gal-note">主图为多面板拼图，逐面板读图注</span>' : "") +
+    (gapLabel ? '<span class="gal-note">' + esc(gapLabel) + "</span>" : "") + "</div>";
+  h += '<div data-galstage></div>';
+  if (items.length > 1) {
+    h += '<div class="galbar"><button type="button" class="chip" data-galplay aria-pressed="false">连续播放</button>' +
+      '<input type="range" data-galslider aria-label="连续层面浏览滑杆" min="0" max="' + (items.length - 1) + '" step="1" value="0">' +
+      '<span class="tiny dim" data-galpos></span>' +
+      '<button type="button" class="chip" data-galpoint aria-pressed="true">标注开</button></div>';
+    h += '<div class="galnav"><button type="button" class="navbtn" data-galprev aria-label="上一张图">‹ 上一张</button>' +
+      '<div class="thumbstrip" aria-label="画廊缩略图">' +
+      items.map((g, i) => '<button type="button" data-galthumb="' + i + '" aria-label="第 ' + (i + 1) + " 张：" + esc(g.role) + '">' +
+        (g.kind === "image"
+          ? atlBox(g.media.src, "t", "cover", "")
+          : g.media.poster
+            ? atlBox(g.media.poster, "t", "cover", "") + '<span class="playbadge" aria-hidden="true">▶</span>'
+            : '<span style="display:flex;height:100%;align-items:center;justify-content:center;background:#000;color:#fff;font-size:12px;font-weight:700">视频</span>') +
+        "</button>").join("") +
+      '</div><button type="button" class="navbtn" data-galnext aria-label="下一张图">下一张 ›</button></div>';
+  }
+  h += "</section>";
+  galleryData[gid] = items;
+  galleryData[gid + ":key"] = items.map((g) => g.media.src).join("|");
+  return h;
+}
+const galleryData = {};
+const galleryIndex = {};
+function bindGalleries(root) {
+  $$("[data-gallery]", root).forEach((sec) => {
+    const items = galleryData[sec.dataset.gallery];
+    if (!items) return;
+    const gkey = galleryData[sec.dataset.gallery + ":key"];
+    let idx = Math.min(galleryIndex[gkey] || 0, items.length - 1), playing = false, showPoint = true, timer = 0;
+    const stage = $("[data-galstage]", sec);
+    const slider = $("[data-galslider]", sec), pos = $("[data-galpos]", sec);
+    const playBtn = $("[data-galplay]", sec), pointBtn = $("[data-galpoint]", sec);
+    const prevBtn = $("[data-galprev]", sec), nextBtn = $("[data-galnext]", sec);
+    function draw() {
+      galleryIndex[gkey] = idx;
+      const cur = items[idx];
+      const cap = cur.media.maxW ? Math.min(cur.media.maxW, 760) : 760;
+      stage.innerHTML = '<figure class="media">' +
+        (cur.kind === "image"
+          ? '<button type="button" class="stage" data-galzoom aria-label="放大查看：' + esc(cur.media.caption) + '">' + atlMain(cur.media.src, cur.media.caption, cap) + '</button>'
+          : videoHtml(cur.media)) +
+        mediaCaption(cur.media, cur.kind, cur.role, idx, items.length, showPoint ? cur.point : "") + "</figure>";
+      bindVideos(stage);
+      observeLazyImgs(stage);
+      const zb = $("[data-galzoom]", stage);
+      if (zb) zb.addEventListener("click", () => zoomImage(items, idx, showPoint, (n) => { idx = n; draw(); }));
+      if (slider) slider.value = idx;
+      if (pos) pos.textContent = (cur.kind === "video" ? "视频 " : "层面 ") + (idx + 1) + "/" + items.length + " · " + cur.role;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx >= items.length - 1;
+      $$("[data-galthumb]", sec).forEach((b, i) => b.classList.toggle("on", i === idx));
+      const strip = $(".thumbstrip", sec), th = $$("[data-galthumb]", sec)[idx];
+      if (strip && th) strip.scrollTo({ left: th.offsetLeft - (strip.clientWidth - th.clientWidth) / 2, behavior: "smooth" });
+      const nxt = items[idx + 1];
+      if (!SLOW && nxt && nxt.kind === "image") { const im = new Image(); im.src = imgUrl(nxt.media.src); }
+    }
+    function setPlaying(p) {
+      playing = p;
+      clearInterval(timer);
+      if (playBtn) { playBtn.textContent = p ? "暂停" : "连续播放"; playBtn.setAttribute("aria-pressed", String(p)); }
+      if (p) timer = setInterval(() => {
+        if (items[idx].kind === "video") { setPlaying(false); return; }
+        idx = (idx + 1) % items.length; draw();
+      }, 1800);
+    }
+    if (playBtn) playBtn.addEventListener("click", () => setPlaying(!playing));
+    if (pointBtn) pointBtn.addEventListener("click", () => {
+      showPoint = !showPoint;
+      pointBtn.textContent = "标注" + (showPoint ? "开" : "关");
+      pointBtn.setAttribute("aria-pressed", String(showPoint));
+      draw();
+    });
+    if (slider) slider.addEventListener("input", () => { setPlaying(false); idx = Number(slider.value); draw(); });
+    if (prevBtn) prevBtn.addEventListener("click", () => { setPlaying(false); idx = Math.max(0, idx - 1); draw(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { setPlaying(false); idx = Math.min(items.length - 1, idx + 1); draw(); });
+    $$("[data-galthumb]", sec).forEach((b) => b.addEventListener("click", () => { setPlaying(false); idx = Number(b.dataset.galthumb); draw(); }));
+    let touchX = null;
+    stage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (touchX == null) return;
+      const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if (Math.abs(dx) < 48) return;
+      setPlaying(false);
+      idx = dx < 0 ? Math.min(items.length - 1, idx + 1) : Math.max(0, idx - 1);
+      draw();
+    }, { passive: true });
+    draw();
+  });
+}
+function zoomImage(items, startIdx, showPoint, onChange) {
+  let idx = startIdx, scale = 1;
+  const ov = document.createElement("div");
+  ov.className = "overlay"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "图片放大查看");
+  document.body.appendChild(ov);
+  document.body.style.overflow = "hidden";
+  function draw() {
+    const cur = items[idx];
+    ov.innerHTML =
+      '<div class="ohead"><span style="flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (idx + 1) + "/" + items.length + " · " + esc(cur.role) + "</span>" +
+      '<button type="button" class="obtn" data-zout aria-label="缩小图片"' + (scale <= 1 ? " disabled" : "") + ">－</button>" +
+      '<span class="tiny" style="font-weight:700">' + Math.round(scale * 100) + "%</span>" +
+      '<button type="button" class="obtn" data-zin aria-label="放大图片"' + (scale >= 3 ? " disabled" : "") + ">＋</button>" +
+      '<button type="button" class="obtn" data-zreset>复位</button>' +
+      '<button type="button" class="obtn acc" data-close>关闭</button></div>' +
+      '<div class="obody">' + atlZoom(cur.media.src, cur.media.caption, scale) + "</div>" +
+      '<div class="ofoot"><button type="button" class="obtn" data-zprev aria-label="放大层上一张"' + (idx === 0 ? " disabled" : "") + ">‹ 上一张</button>" +
+      '<p style="flex:1;min-width:0;margin:0">' + esc(cur.media.caption) + (showPoint ? " 结构标注：" + esc(cur.point) : "") + "（＋放大 · 拖动平移 · 双击切换）</p>" +
+      '<button type="button" class="obtn" data-znext aria-label="放大层下一张"' + (idx >= items.length - 1 ? " disabled" : "") + ">下一张 ›</button></div>";
+    $("[data-close]", ov).addEventListener("click", close);
+    $("[data-zin]", ov).addEventListener("click", () => { scale = Math.min(3, Math.round((scale + 0.5) * 10) / 10); draw(); });
+    $("[data-zout]", ov).addEventListener("click", () => { scale = Math.max(1, Math.round((scale - 0.5) * 10) / 10); draw(); });
+    $("[data-zreset]", ov).addEventListener("click", () => { scale = 1; draw(); });
+    $("img", ov).addEventListener("dblclick", () => { scale = scale > 1 ? 1 : 2; draw(); });
+    const pv = $("[data-zprev]", ov), nx = $("[data-znext]", ov);
+    if (pv) pv.addEventListener("click", () => { idx--; scale = 1; if (items[idx].kind === "video") { close(); onChange(idx); } else draw(); });
+    if (nx) nx.addEventListener("click", () => { idx++; scale = 1; if (items[idx].kind === "video") { close(); onChange(idx); } else draw(); });
+  }
+  function close() {
+    ov.remove(); document.body.style.overflow = "";
+    document.removeEventListener("keydown", onKey);
+    onChange(idx);
+  }
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  draw();
+}
+
+/* ---------- 首页 ---------- */
+function dailyDisease() {
+  const d = new Date();
+  const ord = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  if (D.diseases.length) return D.diseases[ord % D.diseases.length];
+  const it = (D.daily || [])[ord - (D.dailyStart || 0)];
+  if (!it) return null;
+  return { id: it[0], name: it[1], keySign: it[2], differential: it[3],
+    preview: it[4] ? { src: it[4], caption: it[5], video: !!it[6] } : null };
+}
+function homeView() {
+  const daily = dailyDisease();
+  const quick = [
+    ["学习笔记", "✎", "page:notes"], ["我的收藏", "☆", "page:favorites"], ["学习计划", "▦", "page:plans"],
+    ["习题练习", "☑", "page:quiz:today"], ["影像工具", "⧉", "page:tools"],
+  ];
+  const path = [
+    ["1 基础概念", "page:learn:basics"], ["2 正常解剖", "cat:anatomy"], ["3 检查方法", "cat:imaging:CT"],
+    ["4 异常征象", "page:learn:signs"], ["5 疾病专题", "cat:diseases"], ["6 鉴别诊断", "page:learn:differential"],
+    ["7 报告模板", "cat:templates"], ["8 习题背诵", "page:quiz:today"],
+  ];
+  return '<main><div class="hero"><div class="wrap">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between"><span class="pill">影像智学</span>' +
+    '<button type="button" class="iconbtn" data-act="search" aria-label="全局搜索">⌕</button></div>' +
+    '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
+    '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
+    '</div></div><div class="wrap">' +
+    '<section class="card daily" aria-label="每日影像"><p style="margin:0;font-size:14px;font-weight:700;color:var(--accent)">每日影像 · 今日推荐</p>' +
+    '<div class="daily-flex"><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:24px;font-weight:800">' + esc(daily.name) + "</h2>" +
+    '<p class="small dim" style="line-height:1.7;margin:8px 0 0"><b style="color:var(--text)">典型征象：</b>' + esc(daily.keySign.split("；")[0]) + "。</p>" +
+    '<p class="small dim" style="line-height:1.7;margin:4px 0 0"><b style="color:var(--text)">鉴别要点：</b>' + esc(daily.differential.split("；")[0]) + "。</p></div>" +
+    '<div class="ph">' + previewHtml(daily.preview, false, true) + "</div></div>" +
+    '<button type="button" class="btn block" style="margin-top:16px" data-open="disease:' + esc(daily.id) + '">开始学习 →</button></section>' +
+    '<section class="card" style="margin-top:24px" aria-label="学习路径"><h2 style="margin:0;font-size:18px;font-weight:800">按顺序学，不跳步</h2>' +
+    '<p class="small dim" style="margin:4px 0 0">基础概念 → 正常解剖 → 检查方法 → 异常征象 → 疾病 → 鉴别 → 报告 → 习题背诵</p>' +
+    '<div class="pathgrid">' + path.map(([label, act]) => '<button type="button" data-act="' + act + '">' + label + "</button>").join("") + "</div></section>" +
+    '<div class="quick">' + quick.map(([label, icon, act]) =>
+      '<button type="button" data-act="' + act + '" aria-label="' + label + '"><span class="ic" aria-hidden="true">' + icon + "</span>" + label + "</button>").join("") + "</div>" +
+    '<div class="home2"><div class="card" style="padding:0;overflow:hidden">' +
+    '<button type="button" class="entryrow" data-act="cat:diseases" aria-label="疾病影像"><span><span style="display:block;font-size:18px;font-weight:700">疾病影像</span>' +
+    '<span class="small dim">疾病库全身总览 · 10 专题 · ' + D.counts.diseases + ' 条</span></span>' +
+    '<span class="ph">' + atlBox(D.homePreviews["疾病影像"].src, "t", "cover", D.homePreviews["疾病影像"].caption, "", true) + '</span></button>' +
+    '<div class="divider"></div>' +
+    '<button type="button" class="entryrow" data-act="cat:anatomy" aria-label="人体解剖"><span><span style="display:block;font-size:18px;font-weight:700">人体解剖</span>' +
+    '<span class="small dim">真实3D骨骼肌肉解剖（骨骼/软骨/深层与浅层肌肉）· ' + D.counts.atlas + ' 个解剖条目</span></span>' +
+    '<span class="ph">' + atlBox(D.homePreviews["人体解剖"].src, "t", "cover", D.homePreviews["人体解剖"].caption, "", true) + '</span></button></div>' +
+    '<div class="card"><p style="margin:0;font-size:18px;font-weight:700">医学英语 <span class="small dim" style="font-weight:400">选词书</span></p>' +
+    '<button type="button" data-act="search" aria-label="中英查词" style="margin-top:12px;width:100%;display:flex;justify-content:space-between;background:var(--surface-alt);border-radius:999px;padding:12px 20px;font-size:14px;color:var(--dim)">中英查词 <span style="color:var(--accent);font-size:18px" aria-hidden="true">⌕</span></button>' +
+    '<button type="button" data-act="page:english" aria-label="待选词书" style="margin-top:12px;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--surface-alt);border-radius:24px;padding:16px 20px;text-align:left">' +
+    '<span><span style="display:block;font-weight:700">待选词书</span><span class="small dim">' + (D.wordBookCount || D.wordBooks.length) + " 本 · 共 " + D.counts.words + ' 词</span></span><span style="font-size:20px;color:var(--accent)" aria-hidden="true">→</span></button></div></div>' +
+    '<h2 class="sec">按模态浏览</h2><div class="chips">' +
+    ["CT", "X线", "磁共振", "DSA", "超声"].map((m) => chip(m + " · " + ((D.modalityCounts || {})[m] || D.catalog.filter((c) => c.modality === m).length), "cat:imaging:" + m)).join("") +
+    chip("报告模板 · " + D.counts.templates, "cat:templates") + chip("影像工具箱", "page:tools") + "</div>" +
+    '<p class="disclaimer">' + DISCLAIMER + "<br>链接版：收藏、笔记、计划仅在本次打开期间有效，关闭页面不保存。</p>" +
+    '<p class="tiny dim" style="text-align:center;margin-top:4px">本次已收藏 ' + S.favorites.size + " · 已学 " + S.learned.size + " · 笔记 " + S.notes.length + "</p>" +
+    "</div></main>";
+}
+
+/* ---------- 分类 ---------- */
+function categoryView() {
+  const tabs = [["imaging", "影像断层"], ["anatomy", "人体解剖"], ["templates", "报告模板"], ["diseases", "疾病库"]];
+  let body = "";
+  if (S.catTab === "imaging") body = imagingView();
+  else if (S.catTab === "anatomy") body = anatomyView();
+  else if (S.catTab === "templates") body = templatesView();
+  else body = diseasesView();
+  return '<main><div class="topbar"><div class="wrap"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px">' +
+    '<nav class="catnav" aria-label="分类">' + tabs.map(([t, label]) =>
+      '<button type="button" data-cattab="' + t + '" aria-current="' + (S.catTab === t ? "page" : "false") + '" class="' + (S.catTab === t ? "on" : "") + '">' + label + "</button>").join("") + "</nav>" +
+    '<button type="button" class="iconbtn" style="width:40px;height:40px;font-size:18px" data-act="search" aria-label="全局搜索">⌕</button>' +
+    "</div></div></div>" + '<div class="wrap">' + body + "</div></main>";
+}
+function catalogCard(item) {
+  const fav = S.favorites.has(item.id);
+  return '<div style="position:relative"><button type="button" class="entrycard" data-open="catalog:' + esc(item.id) + '" aria-label="' + esc(item.title) + '">' +
+    '<span class="ph">' + previewHtml(item.preview) + "</span>" +
+    '<span class="t">' + esc(item.title) + "</span>" +
+    '<span class="s">' + esc(item.kind) + (S.learned.has(item.id) ? " · 已学 ✓" : "") + (item.hasReal ? " · 真实影像预览" : " · 暂无对题真实预览图") + "</span></button>" +
+    '<button type="button" class="favbtn' + (fav ? " on" : "") + '" data-fav="' + esc(item.id) + '" aria-label="' + (fav ? "取消收藏" : "收藏") + " " + esc(item.title) + '" aria-pressed="' + fav + '">' + (fav ? "★" : "☆") + "</button></div>";
+}
+function imagingView() {
+  const mods = ["CT", "X线", "磁共振", "DSA", "超声"];
+  return '<div class="tabs" role="tablist" aria-label="影像模态">' + mods.map((m) =>
+    '<button type="button" role="tab" aria-selected="' + (S.modality === m) + '" data-modality="' + m + '" class="' + (S.modality === m ? "on" : "") + '">' + m + "</button>").join("") + "</div>" +
+    '<input class="input" id="catQuery" aria-label="搜索本模态目录" placeholder="搜索' + S.modality + '目录…" value="' + esc(S._catQuery || "") + '">' +
+    '<div id="catList">' + catalogListHtml() + "</div>";
+}
+function catalogListHtml() {
+  const q = (S._catQuery || "").trim();
+  const items = D.catalog.filter((c) => c.modality === S.modality && c.title.includes(q));
+  if (!items.length) return '<div style="margin-top:16px"><div class="empty">没有匹配的条目，换个关键词试试。</div></div>';
+  const groups = [...new Set(items.map((i) => i.group))];
+  return groups.map((g) => '<h2 class="sec">' + esc(g) + '</h2><div class="grid2">' +
+    items.filter((i) => i.group === g).map(catalogCard).join("") + "</div>").join("");
+}
+function anatomyView() {
+  const tabs = [["3d", "真实3D解剖"], ["atlas", "解剖图谱"], ["courses", "笔记视频"]];
+  let body = "";
+  if (S.anaTab === "3d") {
+    body = '<div id="model3d" aria-label="真实三维骨骼肌肉模型"><div class="modelstatus" data-modelstatus>正在加载真实三维网格模型…</div></div>' +
+      '<div id="modelPanel"></div>' +
+      '<p class="small dim" style="line-height:1.7;margin-top:12px">真实 GLB 网格：634 个命名结构（骨骼 198、软骨/椎间盘 42、牙齿 28、眼 4、深层肌肉 159、浅层肌肉 203）。本模型为骨骼肌肉模型，不含内脏、血管、神经与皮肤层，内脏定位请结合断层影像与解剖图谱。拖动旋转 · 双指缩放/平移 · 点选结构看名称。</p>';
+  } else if (S.anaTab === "atlas") {
+    const total = D.counts.catalog + D.counts.diseases;
+    body = '<p class="small dim" style="margin-top:12px;line-height:1.7">解剖结构共 ' + D.counts.atlas + " 个命名条目，按部位学习正常结构与影像对应关系；平面图仅作辅助，真实空间关系请看真实3D解剖。</p>" +
+      '<p class="small dim" style="line-height:1.7">图片覆盖如实统计（目录+疾病 ' + total + " 条）：每条均配本条目真实影像多图（2–9 项），不借其他条目图片凑数；单图/多面板条目在详情页明确标注。</p>" +
+      '<div class="grid2" style="margin-top:12px">' + D.atlas.map((r, i) => {
+        const pv = D.regionPreviews[r.name];
+        return '<button type="button" class="regioncard" data-open="page:atlas-region:' + esc(r.name) + '" aria-label="' + esc(r.name) + '解剖图谱">' +
+          '<span class="tiny dim" style="letter-spacing:.15em">' + String(i + 1).padStart(2, "0") + " / ANATOMY</span>" +
+          '<span class="ph">' + (pv ? atlBox(pv.src, "t", "contain", pv.caption) : "") + "</span>" +
+          '<span style="display:block;font-size:18px;font-weight:800">' + esc(r.name) + "</span>" +
+          '<span class="small dim">' + r.chapters + " 章 · " + r.structures.length + " 个结构</span>" +
+          (pv ? '<span class="tiny dim" style="display:block;line-height:1.6;margin-top:4px">预览：' + esc(pv.caption) + "（" + esc(pv.artist) + "，" + esc(pv.license) + "）</span>" : "") +
+          '<span class="tiny" style="display:block;color:var(--accent);margin-top:4px">翻开目录 →</span></button>';
+      }).join("") + "</div>";
+  } else {
+    body = '<p class="small dim" style="margin-top:12px;line-height:1.7">图文课程 ' + D.counts.courses + " 节 · 真实影像 " + D.mediaCount.images + " 张 · 真实视频 " + (D.mediaCount.videos + 8) + " 支，出处许可见图注；分步播放自动朗读（中文为设备语音）。</p>" +
+      overviewVideoHtml() +
+      [...new Set(D.courses.map((c) => c.group))].map((g) =>
+        '<h2 class="sec">' + esc(g) + '</h2><div class="stack">' +
+        D.courses.filter((c) => c.group === g).map((c) =>
+          '<button type="button" class="row" data-open="course:' + esc(c.id) + '" aria-label="' + esc(c.title) + '">' +
+          '<span class="ph" style="width:80px;height:64px">' + (c.preview ? atlBox(c.preview.src, "t", "cover", c.preview.caption) : "") + "</span>" +
+          '<span class="main"><span class="t">' + esc(c.title) + '</span><span class="s">预览：' + esc(c.preview && c.preview.look ? c.preview.look : "本课真实影像") + " · 进度 " + (S.courseProgress[c.id] || 0) + "%</span></span>" +
+          '<span class="arrow" aria-hidden="true">→</span></button>').join("") + "</div>").join("");
+  }
+  return '<div class="tabs" role="tablist" aria-label="解剖子页签">' + tabs.map(([t, label]) =>
+    '<button type="button" role="tab" aria-selected="' + (S.anaTab === t) + '" data-anatab="' + t + '" class="' + (S.anaTab === t ? "on" : "") + '">' + label + "</button>").join("") + "</div>" + body;
+}
+const OVERVIEW_CHAPTERS = [["颅脑", 0], ["颌面耳颞", 3.6], ["脑血管", 7.2], ["颈部", 10.8], ["胸部", 14.4], ["上腹", 18], ["盆腔", 21.6], ["脊柱膝", 25.2], ["关节", 28.8]];
+function overviewVideoHtml() {
+  return '<figure class="media" style="margin-top:12px">' +
+    videoHtml({ src: "assets/teaching-overview.mp4", poster: "assets/posters/teaching-overview.jpg", caption: "影像部位总览教学视频" }) +
+    '<figcaption><span class="cap">真实影像总览（32 秒）</span>九个部位真实影像巡览，字幕标注每处要认的结构。影像来源 Wikimedia Commons 开放许可，逐项出处见对应疾病/目录详情。点章节直接跳到对应部位。' +
+    '<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' +
+    OVERVIEW_CHAPTERS.map(([label, t]) => '<button type="button" class="chip" data-ovchapter="' + t + '" aria-label="跳到' + label + '章节">' + label + "</button>").join("") +
+    '</span><span style="display:flex;align-items:center;gap:6px;margin-top:8px"><span class="tiny dim">倍速</span>' +
+    [0.75, 1, 1.5].map((r) => '<button type="button" class="chip" data-ovrate="' + r + '" aria-label="总览视频 ' + r + ' 倍速">' + r + "×</button>").join("") +
+    "</span></figcaption></figure>";
+}
+function templatesView() {
+  const mods = ["CT", "X线", "磁共振", "DSA", "超声"];
+  return '<div class="tabs" role="tablist" aria-label="模板模态">' + mods.map((m) =>
+    '<button type="button" role="tab" aria-selected="' + (S.tplMod === m) + '" data-tplmod="' + m + '" aria-label="' + m + '模板" class="' + (S.tplMod === m ? "on" : "") + '">' + m + "</button>").join("") + "</div>" +
+    '<input class="input" id="tplQuery" aria-label="搜索报告模板" placeholder="搜索模板…" value="' + esc(S._tplQuery || "") + '">' +
+    '<div id="tplList">' + templateListHtml() + "</div>" +
+    '<p class="tiny dim" style="margin-top:24px;line-height:1.7">模板为学习草稿，使用时必须结合实际影像与临床资料逐项核对占位符。</p>';
+}
+function templateListHtml() {
+  const q = (S._tplQuery || "").trim();
+  let h = "";
+  if (S.recentTemplates.length && !q) {
+    h += '<h2 class="sec">最近使用</h2><div class="chips">' + S.recentTemplates.slice(0, 6).map((id) => {
+      const t = byId(D.templates, id);
+      return t ? '<button type="button" class="chip" data-open="template:' + esc(id) + '">' + esc(t.title) + "</button>" : "";
+    }).join("") + "</div>";
+  }
+  const groups = [...new Set(D.templates.filter((t) => t.modality === S.tplMod).map((t) => t.group))];
+  let any = false;
+  for (const g of groups) {
+    const items = D.templates.filter((t) => t.modality === S.tplMod && t.group === g && t.title.includes(q));
+    if (!items.length) continue;
+    any = true;
+    h += '<h2 class="sec">' + esc(g) + ' <span class="more">' + items.length + ' 个</span></h2><div class="grid2">' +
+      items.map((t) => {
+        const fav = S.favorites.has(t.id);
+        return '<div style="position:relative"><button type="button" class="entrycard" style="min-height:118px" data-open="template:' + esc(t.id) + '" aria-label="' + esc(t.title) + '">' +
+          '<span class="tiny" style="font-weight:700;color:var(--accent)">' + esc(t.modality) + "</span>" +
+          '<span class="t" style="padding-right:28px">' + esc(t.title) + "</span>" +
+          '<span class="s">检查方法 · 影像所见 · 诊断印象</span></button>' +
+          '<button type="button" class="favbtn' + (fav ? " on" : "") + '" data-fav="' + esc(t.id) + '" aria-label="' + (fav ? "取消收藏" : "收藏") + " " + esc(t.title) + '" aria-pressed="' + fav + '">' + (fav ? "★" : "☆") + "</button></div>";
+      }).join("") + "</div>";
+  }
+  if (q && !any) h += '<div style="margin-top:16px"><div class="empty">「' + esc(q) + "」在本模态模板中无匹配，换个关键词或切换模态试试。</div></div>";
+  return h;
+}
+/* 疾病库全身总览 */
+const ORGAN_RENDER = {
+  "颅脑影像专题": ["organ-brain", "大脑半球与小脑、脑干三维模型渲染", "BodyParts3D/Z-Anatomy，CC BY-SA 4.0"],
+  "颌面影像专题": ["organ-skull", "颅骨与面颅骨三维模型渲染", "Z-Anatomy/BodyParts3D，CC BY-SA 4.0"],
+  "耳颞部影像专题": ["organ-ear", "半透明颞骨与内耳（耳蜗、前庭）三维模型渲染", "Z-Anatomy/BodyParts3D，CC BY-SA 4.0"],
+  "口腔影像专题": ["organ-oral", "上下颌骨与牙列三维模型渲染", "Z-Anatomy/BodyParts3D，CC BY-SA 4.0"],
+  "颈部影像专题": ["organ-neck", "喉与气管三维模型渲染", "HuBMAP Human Reference Atlas，CC BY 4.0"],
+  "胸部影像专题": ["organ-chest", "双肺、气管与心脏三维模型渲染", "HuBMAP Human Reference Atlas，CC BY 4.0"],
+  "心血管影像专题": ["organ-heart", "心脏三维模型渲染", "HuBMAP Human Reference Atlas，CC BY 4.0"],
+  "腹部影像专题": ["organ-abdomen", "肝、胃、肠管与肾脏三维模型渲染", "HuBMAP Human Reference Atlas，CC BY 4.0"],
+  "盆腔影像专题": ["organ-pelvis", "骨盆、子宫与膀胱三维模型渲染", "HuBMAP Human Reference Atlas，CC BY 4.0"],
+  "骨肌影像专题": ["organ-musculo", "全身红色肌肉人体三维模型渲染（完整入框）", "Z-Anatomy/BodyParts3D，CC BY-SA 4.0"],
+};
+function diseaseRow(d) {
+  return '<button type="button" class="row" data-open="disease:' + esc(d.id) + '" aria-label="' + esc(d.name) + '">' +
+    '<span class="ph">' + previewHtml(d.preview) + "</span>" +
+    '<span class="main"><span class="t">' + esc(d.name) + (S.learned.has(d.id) ? " · 已学 ✓" : "") + (S.favorites.has(d.id) ? " · ★" : "") + "</span>" +
+    '<span class="s">' + esc(d.modalities) + " · " + esc(d.keySign) + "</span></span>" +
+    '<span class="arrow" aria-hidden="true">→</span></button>';
+}
+function diseasesView() {
+  const nav = D.nav.find((n) => n.topic === S.diseaseTopic) || null;
+  const activeSubs = nav ? (nav.regionSubs && S.musculoAxis === "region" ? nav.regionSubs : nav.subs) : [];
+  const subNav = nav ? [...nav.subs, ...(nav.regionSubs || [])].find((s) => s.name === S.diseaseSub) || null : null;
+  let h = "";
+  if (nav && subNav) {
+    const items = subNav.diseases.map((n) => D.diseases.find((d) => d.name === n)).filter(Boolean);
+    h = '<div style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:8px">' +
+      '<button type="button" class="navbtn" data-dsub-back aria-label="返回' + esc(nav.topic) + '">‹ ' + esc(nav.short) + "专题</button>" +
+      '<button type="button" class="navbtn" data-act="search" aria-label="搜索疾病">⌕</button></div>' +
+      '<p class="tiny dim" style="margin:12px 0 0">疾病库 · 全身总览 · ' + esc(nav.topic) + " · " + esc(subNav.name) + "</p>" +
+      '<h2 style="margin:4px 0 0;font-size:24px;font-weight:800">' + esc(subNav.name) + ' <span class="small dim" style="font-weight:400">' + items.length + " 条</span></h2>" +
+      '<div class="stack stack2" style="margin-top:12px">' + items.map(diseaseRow).join("") + "</div></div>";
+  } else if (nav) {
+    const organ = ORGAN_RENDER[nav.topic];
+    const all = D.diseases.filter((d) => d.topic === nav.topic);
+    h = '<div style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:8px">' +
+      '<button type="button" class="navbtn" data-dtopic-back aria-label="返回全身总览">‹ 全身总览</button>' +
+      '<button type="button" class="navbtn" data-act="search" aria-label="搜索疾病">⌕</button></div>' +
+      (organ ? '<figure class="organfig' + (nav.topic === "骨肌影像专题" || nav.topic === "颈部影像专题" ? " tall" : "") + '">' +
+        '<img data-src="assets/' + organ[0] + '.webp" data-srcset="assets/' + organ[0] + '-sm.webp 720w, assets/' + organ[0] + '.webp 1440w" sizes="(min-width:1024px) 520px, 92vw" alt="' + esc(organ[1]) + '" loading="lazy" decoding="async">' +
+        "<figcaption>" + esc(organ[1]) + "（" + esc(organ[2]) + "；三维模型渲染，非真实影像）</figcaption></figure>" : "") +
+      '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div>' +
+      '<p class="tiny dim" style="margin:0">疾病库 · 全身总览</p><h2 style="margin:2px 0 0;font-size:24px;font-weight:800">' + esc(nav.topic) + "</h2>" +
+      '<p class="small dim" style="margin:4px 0 0">共 ' + all.length + " 条 · " +
+      (nav.regionSubs ? (S.musculoAxis === "region" ? "按解剖部位分 " + activeSubs.length + " 个子分类" : "按疾病类型分 " + activeSubs.length + " 个子分类") : "分 " + activeSubs.length + " 个子分类") +
+      "，点子分类看疾病列表</p></div>" +
+      '<button type="button" data-dtopic-back aria-label="关闭专题面板返回全身总览" style="width:40px;height:40px;border-radius:50%;background:var(--surface-alt);font-size:18px;flex-shrink:0">×</button></div>' +
+      (nav.regionSubs ? '<div class="tabs" style="background:var(--surface-alt)" role="tablist" aria-label="骨肌子分类方式">' +
+        [["type", "按疾病类型"], ["region", "按解剖部位"]].map(([axis, label]) =>
+          '<button type="button" role="tab" aria-selected="' + (S.musculoAxis === axis) + '" data-musculo="' + axis + '" class="' + (S.musculoAxis === axis ? "on" : "") + '" style="' + (S.musculoAxis === axis ? "background:var(--surface)" : "") + '">' + label + "</button>").join("") + "</div>" : "") +
+      '<div class="subgrid">' + activeSubs.map((s) => {
+        const first = D.diseases.find((d) => d.name === s.diseases[0]);
+        return '<button type="button" data-dsub="' + esc(s.name) + '" aria-label="' + esc(s.name) + "，" + s.diseases.length + '条疾病">' +
+          '<span class="ph">' + (first ? previewHtml(first.preview) : "") + "</span>" +
+          '<span class="n">' + esc(s.name) + '</span><span class="c">' + s.diseases.length + " 条</span></button>";
+      }).join("") + "</div>" +
+      '<h3 style="margin:20px 0 0;font-size:16px;font-weight:800">全部疾病 <span class="small dim" style="font-weight:400">' + all.length + " 条</span></h3>" +
+      '<div class="stack stack2" style="margin-top:8px">' + all.map(diseaseRow).join("") + "</div></div></div>";
+  } else {
+    h = '<div style="margin-top:16px"><p class="small dim" style="margin:0">点部位标签进入专题 · 共 ' + D.counts.diseases + " 条 · 10 专题</p>" +
+      '<div class="bodynav" role="navigation" aria-label="疾病库全身总览">' +
+      '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+      D.nav.map((n) => '<line x1="' + (n.side === "left" ? 25 : 75) + '" y1="' + (n.labelY + 3) + '" x2="' + (50 + (n.anchor.x - 50) * 0.54) + '" y2="' + n.anchor.y + '" stroke="#c8102e" stroke-width="0.22" opacity="0.55"/>').join("") + "</svg>" +
+      '<img data-src="assets/body-overview.webp" data-srcset="assets/body-overview-sm.webp 539w, assets/body-overview.webp 1078w" sizes="(min-width:640px) 270px, 54vw" alt="全身红色肌肉人体总览（三维模型高清渲染）" loading="lazy" decoding="async">' +
+      D.nav.map((n) => '<span class="dot" aria-hidden="true" style="left:' + (50 + (n.anchor.x - 50) * 0.54) + "%;top:" + n.anchor.y + '%"></span>').join("") +
+      D.nav.map((n) => '<button type="button" class="tag ' + (n.side === "left" ? "l" : "r") + '" style="top:' + n.labelY + '%" data-dtopic="' + esc(n.topic) +
+        '" aria-label="' + esc(n.topic) + "，" + D.diseases.filter((d) => d.topic === n.topic).length + '条疾病">' + esc(n.short) + "专题</button>").join("") +
+      '<button type="button" data-act="search" aria-label="搜索疾病" style="position:absolute;bottom:4px;right:0;width:48px;height:48px;border-radius:50%;background:var(--surface);font-size:20px;box-shadow:0 6px 20px rgba(0,0,0,.18)">⌕</button></div>' +
+      '<p class="tiny dim" style="text-align:center;line-height:1.7;margin:8px 0 0">人体图：红色肌肉人体三维模型高清渲染（Z-Anatomy/BodyParts3D，CC BY-SA 4.0）</p>';
+    if (S.recentDiseases.length) {
+      h += '<h2 class="sec">最近学习</h2><div class="chips">' + S.recentDiseases.slice(0, 8).map((id) => {
+        const d = byId(D.diseases, id);
+        return d ? '<button type="button" class="chip" data-open="disease:' + esc(id) + '">' + esc(d.name) + "</button>" : "";
+      }).join("") + "</div>";
+    }
+    const favD = D.diseases.filter((d) => S.favorites.has(d.id));
+    if (favD.length) {
+      h += '<h2 class="sec">收藏的疾病</h2><div class="chips">' + favD.slice(0, 8).map((d) =>
+        '<button type="button" class="chip" data-open="disease:' + esc(d.id) + '">' + esc(d.name) + "</button>").join("") + "</div>";
+    }
+    h += "</div>";
+  }
+  return h + '<p class="disclaimer">' + DISCLAIMER + "</p>";
+}
+
+/* ---------- 学习库 ---------- */
+function studyView() {
+  const tabs = [["today", "今日学习"], ["mine", "我的资料"], ["english", "医学英语"], ["quiz", "习题中心"]];
+  let body = "";
+  if (S.studyTab === "today") {
+    const due = S.wordList.filter((id) => (S.wordDue[id] || 0) <= Date.now());
+    const weak = Object.entries(S.quizStats).filter(([, v]) => v.total >= 3)
+      .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total);
+    const openPlans = S.plans.filter((p) => !p.done);
+    const favUnlearned = [...S.favorites].filter((id) => !S.learned.has(id));
+    const card = (act, title, sub) => '<button type="button" class="card" style="width:100%;text-align:left" data-act="' + act + '" aria-label="' + title + '">' +
+      '<span style="display:block;font-weight:700">' + title + '</span><span class="small dim">' + sub + "</span></button>";
+    body = '<div class="stack" style="margin-top:16px;gap:12px">' +
+      '<p class="small dim" style="margin:0">根据本次的到期复习、错题、收藏与未完成计划生成今日推荐（关闭页面不保存）。</p>' +
+      card("study:english", "到期单词复习", due.length + " 个词待复习 · 清单共 " + S.wordList.length + " 词") +
+      card("page:quiz:wrong", "错题复习", S.quizWrong.length + " 道错题" + (weak[0] ? " · 薄弱专题：" + weak[0][0] : "")) +
+      card("page:favorites", "收藏待学", favUnlearned.length + " 条收藏尚未标记已学") +
+      card("page:plans", "未完成计划", openPlans.length ? openPlans.slice(0, 3).map((p) => esc(p.title)).join("、") : "暂无计划，去添加一个吧") +
+      '<button type="button" class="btn block" data-act="page:quiz:today">开始今日练习（10 题）</button></div>';
+  } else if (S.studyTab === "mine") {
+    const openPlans = S.plans.filter((p) => !p.done);
+    const rows = [["学习笔记", "page:notes", S.notes.length + " 条"], ["我的收藏", "page:favorites", S.favorites.size + " 条"],
+      ["学习计划", "page:plans", openPlans.length + " 项待完成"], ["影像工具箱", "page:tools", "DICOM 查看 · 窗宽窗位 · 速查"],
+      ["影像文件", "page:dicom", "图片 / DICOM（本机打开，不上传）"]];
+    body = '<div class="stack" style="margin-top:16px;gap:12px">' + rows.map(([label, act, sub]) =>
+      '<button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left" data-act="' + act + '" aria-label="' + label + '">' +
+      '<span><span style="display:block;font-weight:700">' + label + '</span><span class="small dim">' + sub + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") + "</div>";
+  } else if (S.studyTab === "english") {
+    body = englishHtml("");
+  } else {
+    const topics = [...new Set(D.quiz.map((q) => q.topic))];
+    body = '<div class="stack" style="margin-top:16px;gap:12px">' +
+      '<p class="small dim" style="margin:0">共 ' + D.counts.quiz + " 道原创题，覆盖影像目录、解剖、疾病、报告规范与医学英语。</p>" +
+      '<button type="button" class="card" style="width:100%;text-align:left" data-act="page:quiz:today" aria-label="今日练习"><span style="display:block;font-weight:700">今日练习</span><span class="small dim">随机 10 题，即时解析</span></button>' +
+      topics.map((t) => {
+        const st = S.quizStats[t];
+        return '<button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left" data-act="page:quiz:' + esc(t) + '" aria-label="' + esc(t) + '专题练习">' +
+          '<span><span style="display:block;font-weight:700">' + esc(t) + '专题</span><span class="small dim">' + D.quiz.filter((q) => q.topic === t).length + " 题" +
+          (st ? " · 已答 " + st.total + " · 正确率 " + Math.round(st.correct / Math.max(1, st.total) * 100) + "%" : "") +
+          '</span></span><span class="arrow" aria-hidden="true">→</span></button>';
+      }).join("") +
+      '<button type="button" class="card" style="width:100%;text-align:left" data-act="page:quiz:wrong" aria-label="错题复习"><span style="display:block;font-weight:700">错题复习</span><span class="small dim">' + S.quizWrong.length + " 道待巩固（本次）</span></button></div>";
+  }
+  return '<main><div class="topbar"><div class="wrap"><h1 style="margin:0;font-size:22px;font-weight:800">学习库</h1></div></div>' +
+    '<div class="wrap"><div class="tabs" role="tablist" aria-label="学习库分类">' + tabs.map(([t, label]) =>
+      '<button type="button" role="tab" aria-selected="' + (S.studyTab === t) + '" data-studytab="' + t + '" class="' + (S.studyTab === t ? "on" : "") + '">' + label + "</button>").join("") +
+    "</div>" + body + "</div></main>";
+}
+/* 医学英语 */
+function wordRow(w, highlight) {
+  const inList = S.wordList.includes(w.id);
+  return '<div class="wordrow' + (highlight ? " hl" : "") + '" data-wordrow="' + esc(w.id) + '"><div style="flex:1;min-width:0">' +
+    '<p class="font-term" style="margin:0;font-weight:700">' + esc(w.en) + (w.abbr ? ' <span style="color:var(--accent)">(' + esc(w.abbr) + ")</span>" : "") +
+    (w.ipa ? '<span class="small dim" style="margin-left:8px;font-weight:400">/' + esc(w.ipa) + "/</span>" : "") + "</p>" +
+    '<p class="small dim" style="margin:2px 0 0">' + esc(w.zh) + " · 《" + esc(w.book) + "》" + (w.root ? " · " + esc(w.root) : "") + "</p>" +
+    (w.example ? '<p class="tiny dim" style="margin:3px 0 0;line-height:1.6">' + esc(w.example) + "</p>" : "") + "</div>" +
+    speakBtn(w.en, "en", false, "朗读 " + w.en) +
+    '<button type="button" data-wordtoggle="' + esc(w.id) + '" aria-label="' + (inList ? "移出清单 " : "加入清单 ") + esc(w.en) + '" style="flex-shrink:0;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600;' +
+    (inList ? "background:var(--surface-alt);color:var(--dim)" : "background:var(--accent);color:#fff") + '">' + (inList ? "移出" : "加入") + "</button></div>";
+}
+function englishHtml(initialQuery) {
+  const subs = [["today", "今日"], ["books", "词书"], ["list", "清单"], ["record", "记录"]];
+  return '<div style="margin-top:16px" data-english>' +
+    '<div class="tabs" style="margin-top:0" role="tablist" aria-label="医学英语子页签">' + subs.map(([t, label]) =>
+      '<button type="button" role="tab" aria-selected="' + (S.englishSub === t) + '" data-engsub="' + t + '" class="' + (S.englishSub === t ? "on" : "") + '">' + label + "</button>").join("") + "</div>" +
+    '<input class="input" data-engquery aria-label="搜索中文、英文或缩写" placeholder="搜索中文 / 英文 / 缩写（如 CT、结节、nodule）" value="' + esc(initialQuery || "") + '">' +
+    '<div data-engbody></div></div>';
+}
+function bindEnglish(root) {
+  const host = $("[data-english]", root);
+  if (!host) return;
+  const body = $("[data-engbody]", host), queryInput = $("[data-engquery]", host);
+  let reviewIdx = 0, flipped = false, mode = "read", spellResult = "";
+  const INTERVALS = [10 * 60000, 86400000, 3 * 86400000, 7 * 86400000, 14 * 86400000, 30 * 86400000];
+  function dueWords() {
+    return S.wordList.map((id) => ALL_WORDS.find((w) => w.id === id)).filter(Boolean)
+      .filter((w) => (S.wordDue[w.id] || 0) <= Date.now());
+  }
+  function draw() {
+    const q = queryInput.value.trim();
+    if (q) {
+      const all = ALL_WORDS.filter((w) => w.en.toLowerCase().includes(q.toLowerCase()) || w.zh.includes(q) || w.abbr.toLowerCase() === q.toLowerCase());
+      const results = all.slice(0, 30);
+      body.innerHTML = '<p class="small dim" style="margin:12px 0 0" role="status">' +
+        (all.length === 0 ? "未找到「" + esc(q) + "」相关单词，换个中文、英文或缩写试试。"
+          : "找到 " + all.length + " 个相关单词" + (all.length > results.length ? "，先显示前 " + results.length + " 个，缩小关键词可更精确" : "") + "：") + "</p>" +
+        (results.length ? '<div class="stack" style="margin-top:12px">' + results.map((w) => wordRow(w)).join("") + "</div>" : "");
+      bindWordRows(body, draw);
+      return;
+    }
+    if (S.englishSub === "books") {
+      body.innerHTML = '<div class="stack" style="margin-top:16px;gap:12px">' + D.wordBooks.map((b) => {
+        const inList = b.words.filter((w) => S.wordList.includes(w.id)).length;
+        return '<div class="card" style="display:flex;gap:12px;padding:16px"><div class="bookcover"><p class="tiny dim" style="margin:0;letter-spacing:.12em">MEDICAL ENGLISH</p>' +
+          '<p class="font-term" style="margin:4px 0 0;font-size:14px;font-weight:700;line-height:1.3;word-break:break-word">' + esc(b.words[0] ? b.words[0].en : "") + "</p></div>" +
+          '<div style="flex:1;min-width:0"><p style="margin:0;font-weight:700">' + esc(b.title) + ' <span class="small dim" style="font-weight:400">' + b.words.length + " 词</span></p>" +
+          '<p class="small dim" style="margin:2px 0 0;line-height:1.55">' + esc(b.desc) + "</p>" +
+          '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">' +
+          '<button type="button" class="chip" data-open="wordbook:' + esc(b.id) + '" aria-label="查看' + esc(b.title) + '词表">查看词表</button>' +
+          '<button type="button" class="chip' + (inList === b.words.length ? "" : " on") + '" data-bookadd="' + esc(b.id) + '" ' + (inList === b.words.length ? "disabled" : "") +
+          ' aria-label="整本加入' + esc(b.title) + '">' + (inList === b.words.length ? "已加入" : "整本加入") + "</button></div></div></div>";
+      }).join("") + "</div>";
+      $$("[data-bookadd]", body).forEach((btn) => btn.addEventListener("click", () => {
+        const b = byId(D.wordBooks, btn.dataset.bookadd);
+        S.wordList = [...new Set([...S.wordList, ...b.words.map((w) => w.id)])];
+        toast("《" + b.title + "》已加入清单（本次有效）");
+        draw();
+      }));
+    } else if (S.englishSub === "list") {
+      const words = S.wordList.map((id) => ALL_WORDS.find((w) => w.id === id)).filter(Boolean);
+      body.innerHTML = '<div class="stack" style="margin-top:16px">' +
+        (words.length ? words.map((w) => wordRow(w)).join("") : '<div class="empty">清单为空，去词书整本加入或搜索单词添加。</div>') + "</div>";
+      bindWordRows(body, draw);
+    } else if (S.englishSub === "record") {
+      const due = dueWords();
+      const learnedCount = S.wordList.filter((id) => (S.wordLevel[id] || 0) >= 2).length;
+      body.innerHTML = '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;text-align:center">' +
+        [["清单词数", S.wordList.length], ["已掌握", learnedCount], ["待复习", due.length]].map(([label, n]) =>
+          '<div class="card-sm"><p style="margin:0;font-size:24px;font-weight:800;color:var(--accent)">' + n + '</p><p class="small dim" style="margin:2px 0 0">' + label + "</p></div>").join("") +
+        '<div class="card-sm" style="grid-column:span 3;text-align:left;font-size:14px;line-height:1.8">本次学习动作 ' + S.studyActions +
+        " 次。认识的词按 1→3→7→14→30 天递增间隔，模糊缩短间隔，不认识 10 分钟后重现。链接版不保存记录，关闭页面后重新开始。</div></div>";
+    } else {
+      const due = dueWords();
+      const current = due[reviewIdx % Math.max(1, due.length)];
+      if (!current) {
+        body.innerHTML = '<div style="margin-top:16px"><div class="empty">' +
+          (S.wordList.length ? "今日到期单词已复习完，去词书再加一本吧。" : "清单还是空的，先去词书整本加入，再回来复习。") + "</div></div>";
+        return;
+      }
+      let inner = '<div style="display:flex;justify-content:center;gap:8px" role="tablist" aria-label="背诵模式">' +
+        [["read", "认读"], ["listen", "听音辨义"], ["spell", "拼写默写"]].map(([m, label]) =>
+          '<button type="button" role="tab" aria-selected="' + (mode === m) + '" data-engmode="' + m + '" class="chip' + (mode === m ? " on" : "") + '">' + label + "</button>").join("") + "</div>" +
+        '<p class="small dim" style="margin:12px 0 0">待复习 ' + due.length + " 词 · 《" + esc(current.book) + "》 · 熟练度 " + ((S.wordLevel[current.id] || 0) + 1) + " 级</p>";
+      if (mode === "read") {
+        inner += '<p class="font-term" style="margin:16px 0 0;font-size:30px;font-weight:700">' + esc(current.en) + (current.abbr ? " (" + esc(current.abbr) + ")" : "") + "</p>" +
+          (current.ipa ? '<p class="dim" style="margin:4px 0 0">/' + esc(current.ipa) + "/</p>" : "");
+      } else if (mode === "listen") {
+        inner += '<p style="margin:16px 0 0;font-size:18px;font-weight:700">听读音，想中文意思</p>' +
+          '<div style="display:flex;justify-content:center;gap:8px;margin-top:12px">' +
+          speakBtn(current.en, "en", false, "播放读音") + speakBtn(current.en, "en", true, "慢速播放读音") + "</div>";
+      } else {
+        inner += '<p style="margin:16px 0 0;font-size:20px;font-weight:700">' + esc(current.zh) + "</p>" +
+          (current.ipa ? '<p class="dim" style="margin:4px 0 0">音标提示 /' + esc(current.ipa) + "/</p>" : "") +
+          '<div style="display:flex;justify-content:center;margin-top:8px">' + speakBtn(current.en, "en", false, "听读音拼写") + "</div>" +
+          '<input class="input font-term" data-spell aria-label="拼写英文单词" placeholder="输入英文拼写…" autocapitalize="off" autocorrect="off" style="text-align:center;font-size:18px;background:var(--bg)">' +
+          (spellResult ? '<p style="margin:8px 0 0;font-weight:700;color:' + (spellResult === "right" ? "#059669" : "var(--accent)") + '">' +
+            (spellResult === "right" ? "拼写正确 ✓" : "正确拼写：" + esc(current.en)) + "</p>" : "") +
+          (!flipped ? '<button type="button" class="btn block" style="margin-top:12px" data-spellcheck aria-label="检查拼写">检查拼写</button>' : "");
+      }
+      if (flipped) {
+        inner += (mode !== "read" ? '<p class="font-term" style="margin:16px 0 0;font-size:24px;font-weight:700">' + esc(current.en) +
+          (current.ipa ? '<span class="small dim" style="margin-left:8px;font-weight:400">/' + esc(current.ipa) + "/</span>" : "") + "</p>" : "") +
+          '<p style="margin:12px 0 0;font-size:20px;font-weight:700;color:var(--accent)">' + esc(current.zh) + "</p>" +
+          (current.root ? '<p class="small dim" style="margin:4px 0 0">词根提示：' + esc(current.root) + "</p>" : "") +
+          '<p class="small dim" style="margin:8px 0 0;line-height:1.7">' + esc(current.example) + "</p>" +
+          '<div style="display:flex;justify-content:center;gap:8px;margin-top:12px">' + speakBtn(current.en) + speakBtn(current.en, "en", true) + "</div>" +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px">' +
+          '<button type="button" class="btn plain" data-judge="again" aria-label="不认识，10分钟后重现">不认识</button>' +
+          '<button type="button" class="btn ghost" data-judge="hard" aria-label="模糊，缩短间隔复习">模糊</button>' +
+          '<button type="button" class="btn" data-judge="good" aria-label="认识，延长间隔复习">认识</button></div>' +
+          '<p class="tiny dim" style="margin:8px 0 0">间隔：不认识 10 分钟 · 模糊约半程 · 认识按 1→3→7→14→30 天递增</p>';
+      } else if (mode !== "spell") {
+        inner += '<button type="button" class="btn block" style="margin-top:24px" data-flip aria-label="查看释义">查看释义</button>';
+      }
+      if (due.length > 1) inner += '<button type="button" data-skipword aria-label="跳过当前单词，先复习下一个" style="margin-top:12px;padding:8px 16px;font-size:14px;font-weight:700;color:var(--dim)">跳过，先看下一个 →</button>';
+      body.innerHTML = '<div class="card" style="margin-top:16px;text-align:center;padding:24px">' + inner + "</div>";
+      $$("[data-engmode]", body).forEach((b) => b.addEventListener("click", () => { mode = b.dataset.engmode; flipped = false; spellResult = ""; draw(); }));
+      const flip = $("[data-flip]", body);
+      if (flip) flip.addEventListener("click", () => { flipped = true; draw(); });
+      const skip = $("[data-skipword]", body);
+      if (skip) skip.addEventListener("click", () => { reviewIdx++; flipped = false; spellResult = ""; draw(); });
+      const check = $("[data-spellcheck]", body);
+      if (check) check.addEventListener("click", () => {
+        const val = $("[data-spell]", body).value;
+        const ok = val.trim().toLowerCase() === current.en.toLowerCase().replace(/\s*\([a-z]+\)/g, "").trim();
+        spellResult = ok ? "right" : "wrong"; flipped = true; draw();
+      });
+      $$("[data-judge]", body).forEach((b) => b.addEventListener("click", () => {
+        const grade = b.dataset.judge;
+        const level = S.wordLevel[current.id] || 0;
+        const nextLevel = grade === "good" ? Math.min(level + 1, INTERVALS.length - 1) : grade === "hard" ? level : 0;
+        const wait = grade === "again" ? INTERVALS[0] : grade === "hard" ? Math.max(3600000, INTERVALS[nextLevel] / 2) : INTERVALS[nextLevel];
+        S.wordLevel[current.id] = nextLevel;
+        S.wordDue[current.id] = Date.now() + wait;
+        logStudy(); flipped = false; spellResult = "";
+        draw();
+      }));
+    }
+    bindSpeakButtons(body);
+    bindOpenButtons(body);
+  }
+  queryInput.addEventListener("input", draw);
+  draw();
+}
+function bindWordRows(root, redraw) {
+  $$("[data-wordtoggle]", root).forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.wordtoggle;
+    if (S.wordList.includes(id)) { S.wordList = S.wordList.filter((x) => x !== id); toast("已移出清单"); }
+    else { S.wordList.push(id); toast("已加入清单（本次有效）"); }
+    if (redraw) redraw();
+  }));
+  bindSpeakButtons(root);
+}
+
+/* ---------- 我的（本次） ---------- */
+function mineView() {
+  const openPlans = S.plans.filter((p) => !p.done);
+  const rows = [["学习笔记", "page:notes", S.notes.length + " 条"], ["我的收藏", "page:favorites", S.favorites.size + " 条"],
+    ["学习计划", "page:plans", openPlans.length + " 项待完成"], ["影像工具箱", "page:tools", "DICOM 查看 · 窗宽窗位 · 征象速查"],
+    ["影像文件", "page:dicom", "图片 / DICOM（本机打开，不上传）"], ["关于链接版", "page:about", "内容范围与保存说明"]];
+  return '<main><div class="topbar"><div class="wrap"><h1 style="margin:0;font-size:22px;font-weight:800">我的</h1>' +
+    '<p style="margin:6px 0 0;color:rgba(255,255,255,.85);font-size:14px">链接版不保存个人数据：收藏、笔记、计划仅在本次打开期间有效。</p></div></div>' +
+    '<div class="wrap"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;text-align:center">' +
+    [["本次收藏", S.favorites.size], ["本次已学", S.learned.size], ["学习动作", S.studyActions]].map(([label, n]) =>
+      '<div class="card-sm"><p style="margin:0;font-size:24px;font-weight:800;color:var(--accent)">' + n + '</p><p class="small dim" style="margin:2px 0 0">' + label + "</p></div>").join("") +
+    '</div><div class="stack" style="margin-top:16px;gap:12px">' + rows.map(([label, act, sub]) =>
+      '<button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left" data-act="' + act + '" aria-label="' + label + '">' +
+      '<span><span style="display:block;font-weight:700">' + label + '</span><span class="small dim">' + sub + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") +
+    '</div><p class="disclaimer">' + DISCLAIMER + "</p></div></main>";
+}
+
+/* ---------- 全局搜索 ---------- */
+function prepareSearch() {
+  const all = Object.keys(CHUNKS);
+  if (all.every((n) => loadedChunks[n])) return openSearch();
+  toast("正在准备搜索内容，弱网请稍等…");
+  ensureChunks(all).then(() => openSearch()).catch(() => toast("搜索内容加载失败，请检查网络后重试"));
+}
+function openSearch() {
+  const ov = document.createElement("div");
+  ov.className = "searchov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "全局搜索");
+  ov.innerHTML = '<div class="head"><div class="wrap"><div style="display:flex;gap:10px;align-items:center">' +
+    '<input data-searchinput aria-label="搜索影像目录、解剖、模板、疾病、医学英语" placeholder="搜索影像目录、解剖、模板、疾病、医学英语…">' +
+    '<button type="button" class="obtn" data-searchclose aria-label="关闭搜索">关闭</button></div></div></div>' +
+    '<div class="wrap"><div data-searchbody></div></div>';
+  document.body.appendChild(ov);
+  document.body.style.overflow = "hidden";
+  const input = $("[data-searchinput]", ov), body = $("[data-searchbody]", ov);
+  const close = () => { ov.remove(); document.body.style.overflow = ""; };
+  $("[data-searchclose]", ov).addEventListener("click", close);
+  function draw() {
+    const q = input.value.trim().toLowerCase();
+    if (!q) {
+      body.innerHTML = '<div style="margin-top:20px"><div class="empty">输入关键词，跨影像目录、解剖、报告模板、疾病和医学英语搜索。</div></div>';
+      return;
+    }
+    const hits = [];
+    D.catalog.filter((c) => (c.title + c.group + c.modality).toLowerCase().includes(q)).slice(0, 12)
+      .forEach((c) => hits.push({ label: c.title, sub: "影像目录 · " + c.modality + " · " + c.group, open: "catalog:" + c.id, pv: c.preview }));
+    D.diseases.filter((d) => (d.name + d.topic + (d.en || "")).toLowerCase().includes(q)).slice(0, 12)
+      .forEach((d) => hits.push({ label: d.name, sub: "疾病库 · " + d.topic + (d.en ? " · " + d.en : ""), open: "disease:" + d.id, pv: d.preview }));
+    D.templates.filter((t) => (t.title + t.group).toLowerCase().includes(q)).slice(0, 8)
+      .forEach((t) => hits.push({ label: t.title, sub: "报告模板 · " + t.modality + " · " + t.group, open: "template:" + t.id }));
+    D.atlasEntries.filter((a) => a.title.toLowerCase().includes(q)).slice(0, 8)
+      .forEach((a) => hits.push({ label: a.title, sub: "解剖图谱 · " + a.region, open: "atlas:" + a.id, pv: a.media && a.media.kind === "image" ? { src: a.media.media.src, caption: a.media.media.caption } : null }));
+    D.courses.filter((c) => c.title.toLowerCase().includes(q)).slice(0, 6)
+      .forEach((c) => hits.push({ label: c.title, sub: "图文课程 · " + c.group, open: "course:" + c.id, pv: c.preview }));
+    ALL_WORDS.filter((w) => w.en.toLowerCase().includes(q) || w.zh.includes(input.value.trim()) || w.abbr.toLowerCase() === q).slice(0, 8)
+      .forEach((w) => hits.push({ label: w.en + " " + w.zh, sub: "医学英语 · 《" + w.book + "》", open: "wordbook:" + (D.wordBooks.find((b) => b.title === w.book) || {}).id + ":" + w.id }));
+    body.innerHTML = hits.length
+      ? '<p class="small dim" style="margin:16px 0 0" role="status">找到 ' + hits.length + ' 条结果</p><div class="stack" style="margin-top:10px">' +
+        hits.map((h) => '<button type="button" class="row" data-searchopen="' + esc(h.open) + '" aria-label="' + esc(h.label) + '">' +
+          (h.pv ? '<span class="ph" style="width:64px;height:56px">' + previewHtml(h.pv) + "</span>" : "") +
+          '<span class="main"><span class="t">' + esc(h.label) + '</span><span class="s">' + esc(h.sub) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") + "</div>"
+      : '<div style="margin-top:20px"><div class="empty">没有找到「' + esc(input.value.trim()) + '」相关内容，换个关键词试试。</div></div>';
+    $$("[data-searchopen]", body).forEach((b) => b.addEventListener("click", () => { close(); openDetailString(b.dataset.searchopen); }));
+    observeLazyImgs(body);
+  }
+  input.addEventListener("input", draw);
+  draw();
+  setTimeout(() => input.focus(), 50);
+}
+function openDetailString(s) {
+  const i = s.indexOf(":");
+  const kind = s.slice(0, i), rest = s.slice(i + 1);
+  if (kind === "wordbook" && rest.includes(":")) {
+    const j = rest.indexOf(":");
+    open({ kind, id: rest.slice(0, j), focus: rest.slice(j + 1) });
+  } else open({ kind, id: rest });
+}
+
+/* ---------- 详情页 ---------- */
+function detailShell(title, bodyHtml, actionsHtml) {
+  return '<main><div class="topbar sticky"><div class="wrap"><div style="display:flex;align-items:center;gap:12px">' +
+    '<button type="button" class="backbtn" data-back aria-label="返回">‹</button>' +
+    '<h1 class="detailtitle" style="margin:0">' + esc(title) + "</h1>" + (actionsHtml || "") +
+    '</div></div></div><div class="wrap" style="padding-top:16px">' + bodyHtml + "</div></main>";
+}
+const REGION_KEYS = [
+  [/颅|脑|头颈|鼻|眼眶|耳|颞|颌|口腔|牙|舌|咽|喉|甲状腺|颈/, ["颅", "脑", "头颈", "鼻", "眼眶", "耳", "颞", "颌", "口腔", "牙", "舌", "咽", "喉", "甲状腺", "颈"]],
+  [/胸|肺|心|冠|纵隔|乳腺|肋/, ["胸", "肺", "心", "冠", "纵隔", "乳腺", "肋"]],
+  [/腹|肝|胆|胰|脾|肾|胃|肠|阑尾/, ["腹", "肝", "胆", "胰", "脾", "肾", "胃", "肠", "阑尾"]],
+  [/盆|膀胱|子宫|卵巢|前列腺|直肠|宫颈|阴囊|睾丸|妇科|产科/, ["盆", "膀胱", "子宫", "卵巢", "前列腺", "直肠", "宫颈", "阴囊", "睾丸", "妇科", "产科"]],
+  [/椎|脊柱|骶|骨|关节|肩|肘|腕|手|髋|膝|踝|足|股|胫|腓|跟骨|韧带|半月板/, ["椎", "脊柱", "骶", "骨", "关节", "肩", "肘", "腕", "手", "髋", "膝", "踝", "足", "股", "胫", "腓", "跟骨", "韧带", "半月板"]],
+  [/动脉|静脉|血管|CTA|MRA|MRV|DSA|造影/, ["动脉", "静脉", "血管", "CTA", "MRA", "MRV", "DSA", "造影"]],
+];
+function regionScore(a, b) {
+  let score = 0;
+  for (const [re, keys] of REGION_KEYS) if (re.test(a)) score += keys.filter((k) => b.includes(k)).length * 3;
+  for (const ch of a) if (/[\u4e00-\u9fa5]/.test(ch) && b.includes(ch)) score += 0.2;
+  return score;
+}
+function atlasRegionFor(name) {
+  if (/椎|脊柱|骶/.test(name)) return "脊柱";
+  if (/胸|肺|心|冠|乳腺|肋|纵隔/.test(name)) return "胸部";
+  if (/腹|肝|胆|胰|脾|肾|胃|肠|阑尾/.test(name)) return "腹部";
+  if (/盆|膀胱|子宫|卵巢|前列腺|直肠|宫颈|阴囊|睾丸|妇科/.test(name)) return "盆腔";
+  if (/肩|肘|腕|手|锁骨|肱骨|前臂|指/.test(name)) return "上肢";
+  if (/髋|膝|踝|足|股|胫|腓|跟骨|骨盆/.test(name)) return "下肢";
+  return "头颈";
+}
+const REGION_3D = { "头颈": "头颈", "脊柱": "脊柱", "胸部": "胸", "腹部": "腹", "盆腔": "盆", "上肢": "手和肘", "下肢": "膝和足" };
+function loopBar(name, quizTopic) {
+  const region = atlasRegionFor(name);
+  const region3d = REGION_3D[region] || "全身";
+  return infoBlock("学习闭环",
+    '<div class="chips">' +
+    '<button type="button" class="chip" data-open="page:anatomy3d:' + esc(region3d) + '">影像 ↔ 3D 对照（' + esc(region3d) + "）</button>" +
+    '<button type="button" class="chip" data-open="page:atlas-region:' + esc(region) + '">' + esc(region) + "解剖图谱</button>" +
+    '<button type="button" class="chip" data-open="page:quiz:' + esc(quizTopic) + '">做' + esc(quizTopic) + "习题</button>" +
+    '<button type="button" class="chip" data-addplan="' + esc(name) + '">加入今日计划</button>' +
+    '<button type="button" class="chip" data-open="page:english:' + esc(name) + '">医学英语随查</button>' +
+    '<button type="button" class="chip" data-open="page:notes">我的笔记</button></div>' +
+    '<p class="tiny dim" style="margin:8px 0 0;line-height:1.7">顺序建议：先逐层看本条目真实影像并默述结构标注，再到 3D 旋转定位同一结构，最后做习题、写笔记、排入计划复习。</p>');
+}
+function noteQuickAdd(link) {
+  return infoBlock("写学习笔记",
+    '<textarea class="input" style="margin-top:0" rows="3" data-noteinput aria-label="笔记内容" placeholder="记录对「' + esc(link) + '」的理解、易错点…"></textarea>' +
+    '<button type="button" class="btn" style="margin-top:8px" data-notesave="' + esc(link) + '" aria-label="保存笔记">保存笔记（本次有效）</button>');
+}
+function detailView(detail) {
+  if (detail.kind === "catalog") return catalogDetailView(detail.id);
+  if (detail.kind === "disease") return diseaseDetailView(detail.id);
+  if (detail.kind === "template") return templateDetailView(detail.id);
+  if (detail.kind === "atlas") return atlasDetailView(detail.id);
+  if (detail.kind === "course") return courseDetailView(detail.id);
+  if (detail.kind === "wordbook") return wordbookView(detail);
+  if (detail.kind === "topic") {
+    const items = D.diseases.filter((d) => d.topic === detail.id);
+    return detailShell(detail.id, '<div class="stack stack2">' + items.map(diseaseRow).join("") + "</div>" +
+      '<p class="disclaimer">' + DISCLAIMER + "</p>");
+  }
+  return pageView(detail.id);
+}
+function catalogDetailView(id) {
+  const item = byId(D.catalog, id);
+  if (!item) return detailShell("条目不存在", '<div class="empty">该条目不存在。</div>');
+  const d = item.detail;
+  const relatedDiseases = D.diseases.map((x) => ({ x, score: regionScore(item.title + item.group, x.name + x.topic) + (x.modalities.includes(item.modality === "磁共振" ? "MRI" : item.modality) ? 2 : 0) }))
+    .filter((r) => r.score >= 3).sort((a, b) => b.score - a.score).slice(0, 4).map((r) => r.x);
+  const relatedTemplates = D.templates.filter((t) => item.title.includes(t.title.replace(/(CT|MRI|MR|X线|CTA|MRA|MRV|平扫|增强).*$/, "")) && t.title.length > 3).slice(0, 4);
+  const relatedWords = ALL_WORDS.filter((w) => item.title.includes(w.zh.slice(0, 2))).slice(0, 4);
+  const body = '<div class="detailgrid"><div class="sticky">' +
+    galleryHtml(item.gallery, item.hasReal ? "" : "本条目暂无合规真实影像，宁缺毋滥，不以其他条目图片冒充；下方关联学习可点开相近条目") +
+    '<p class="small dim" style="margin-top:12px">' + esc(item.modality) + " · " + esc(item.group) + " · " + esc(item.kind) + "</p></div><div>" +
+    infoBlock("本条目读图焦点", esc(d.focus), d.focus) +
+    infoBlock("适用场景", esc(d.scene)) +
+    infoBlock("观察顺序", esc(d.order), d.order) +
+    infoBlock("关键解剖标志", esc(d.landmarks), d.landmarks) +
+    infoBlock("常见征象", esc(d.signs)) +
+    infoBlock("鉴别思路", esc(d.differential)) +
+    (d.standard ? infoBlock("参考标准与证据边界", esc(d.standard)) : "") +
+    infoBlock("易错点", esc(d.pitfalls)) +
+    recallBlock("背诵口诀", d.mnemonic) +
+    infoBlock("阅读清单", "<ol>" + d.checklist.map((c) => "<li>" + esc(c) + "</li>").join("") + "</ol>") +
+    infoBlock("关联学习", '<div class="chips">' +
+      relatedDiseases.map((x) => '<button type="button" class="chip" data-open="disease:' + esc(x.id) + '">疾病：' + esc(x.name) + "</button>").join("") +
+      relatedTemplates.map((t) => '<button type="button" class="chip" data-open="template:' + esc(t.id) + '">模板：' + esc(t.title) + "</button>").join("") +
+      relatedWords.map((w) => '<button type="button" class="chip" data-open="wordbook:' + esc((D.wordBooks.find((b) => b.title === w.book) || {}).id) + ":" + esc(w.id) + '">' + esc(w.en) + " " + esc(w.zh) + "</button>").join("") +
+      "</div>") +
+    loopBar(item.title, "影像目录") +
+    noteQuickAdd(item.title) +
+    '<p class="tiny dim" style="margin-top:16px;line-height:1.7">' + DISCLAIMER + "</p></div></div>";
+  return detailShell(item.title, body, favLearnBtns(item.id));
+}
+function diseaseDetailView(id) {
+  const disease = byId(D.diseases, id);
+  if (!disease) return detailShell("条目不存在", '<div class="empty">该疾病条目不存在。</div>');
+  if (S.recentDiseases[0] !== id) S.recentDiseases = [id, ...S.recentDiseases.filter((x) => x !== id)].slice(0, 10);
+  const relatedCatalog = D.catalog.map((c) => ({ c, score: regionScore(disease.name + disease.topic, c.title + c.group) + (disease.modalities.toLowerCase().includes(c.modality === "磁共振" ? "mr" : c.modality.toLowerCase()) ? 2 : 0) }))
+    .filter((r) => r.score >= 3).sort((a, b) => b.score - a.score).slice(0, 4).map((r) => r.c);
+  const relatedTemplates = D.templates.map((t) => ({ t, score: regionScore(disease.name + disease.topic, t.title + t.group) }))
+    .filter((r) => r.score >= 6).sort((a, b) => b.score - a.score).slice(0, 3).map((r) => r.t);
+  const relatedWords = ALL_WORDS.filter((w) => disease.name.includes(w.zh.slice(0, 2)) ||
+    (disease.en && w.en.toLowerCase().includes((disease.en.toLowerCase().split(" ")[0] || "")))).slice(0, 4);
+  const caseBlock = infoBlock("典型案例 · 案例结构（教学示例）",
+    '<div class="casegrid">' +
+    '<div class="kv"><b>检查选择</b><span>首选/常用模态：' + esc(disease.modalities) + "。先确认检查范围与序列/期相完整，再逐层定位。</span></div>" +
+    '<div class="kv"><b>影像所见</b><span>' + esc(disease.keySign) + "。</span></div>" +
+    '<div class="kv"><b>诊断思路</b><span>定位病灶部位与范围 → 核对关键征象 → 与对侧及相邻层面对比 → 结合临床与实验室资料综合判断，不单凭单张影像下结论。</span></div>' +
+    '<div class="kv"><b>鉴别诊断</b><span>' + esc(disease.differential) + "。</span></div>" +
+    '<div class="kv"><b>报告要点</b><span>写明部位（侧别/节段/区带）、大小、密度或信号、强化或血流特点、周围结构受累与对侧对比，并注明所用检查方法与序列/期相。</span></div>' +
+    '<div class="kv"><b>复盘</b><span>合上图注默述关键征象与鉴别点，再逐张对照本条目画廊定位病灶；把易混点写进笔记，并完成习题中心「疾病影像」专题复盘。</span></div></div>');
+  const body = '<div class="detailgrid"><div class="sticky">' +
+    galleryHtml(disease.gallery, disease.hasReal ? "" : "该疾病暂无合规真实影像，不以其他条目图片冒充") +
+    '<p class="small dim" style="margin-top:12px">' + esc(disease.topic) + " · 适用模态：" + esc(disease.modalities) + "</p></div><div>" +
+    (disease.en ? '<p style="margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="font-term" style="font-size:18px;font-weight:700">' +
+      esc(disease.en) + "</span>" + speakBtn(disease.en) + speakBtn(disease.en, "en", true) + "</p>" : "") +
+    caseBlock +
+    recallBlock("关键征象（背诵）", "主要模态：" + disease.modalities + "。" + disease.keySign + "。") +
+    recallBlock("鉴别诊断（背诵）", disease.differential + "。") +
+    (disease.standard ? infoBlock("参考标准与证据边界", esc(disease.standard)) : "") +
+    infoBlock("关联目录", '<div class="chips">' +
+      relatedCatalog.map((c) => '<button type="button" class="chip" data-open="catalog:' + esc(c.id) + '">' + esc(c.title) + "</button>").join("") +
+      relatedTemplates.map((t) => '<button type="button" class="chip" data-open="template:' + esc(t.id) + '">模板：' + esc(t.title) + "</button>").join("") +
+      relatedWords.map((w) => '<button type="button" class="chip" data-open="wordbook:' + esc((D.wordBooks.find((b) => b.title === w.book) || {}).id) + ":" + esc(w.id) + '">' + esc(w.en) + " " + esc(w.zh) + "</button>").join("") +
+      '<button type="button" class="chip" data-open="page:quiz:疾病影像">做疾病影像习题</button></div>') +
+    loopBar(disease.name, "疾病影像") +
+    noteQuickAdd(disease.name) +
+    '<p class="tiny dim" style="margin-top:16px;line-height:1.7">' + DISCLAIMER + "</p></div></div>";
+  return detailShell(disease.name, body, favLearnBtns(disease.id));
+}
+function atlasDetailView(id) {
+  const entry = byId(D.atlasEntries, id);
+  if (!entry) return detailShell("条目不存在", '<div class="empty">该图解不存在。</div>');
+  const m = entry.media;
+  const left = (m ? '<p class="small" style="margin:0 0 8px;font-weight:700;color:var(--accent)">预览对应：' + esc(m.look) + "</p>" +
+    '<figure class="media">' + (m.kind === "image"
+      ? '<button type="button" class="stage" data-atlaszoom aria-label="放大查看：' + esc(m.media.caption) + '">' + atlMain(m.media.src, m.media.caption, 0) + '</button>'
+      : videoHtml(m.media)) + mediaCaption(m.media, m.kind, "", 0, 0, "") + "</figure>" : "") +
+    '<p class="small dim" style="margin-top:12px">' + esc(entry.region) + "解剖图谱 · 第 " + entry.chapter + " 章 · 第 " + entry.index + " 张图解" +
+    (m ? "（真实影像）" : "（暂无合规真实影像）") + "</p>";
+  const body = '<div class="detailgrid"><div class="sticky">' + left + "</div><div>" +
+    recallBlock("结构要点（背诵）", entry.points) +
+    infoBlock("影像对应关系", esc(entry.imaging), entry.imaging) +
+    loopBar(entry.title, "人体解剖") +
+    noteQuickAdd(entry.title) + "</div></div>";
+  return detailShell(entry.title, body, favLearnBtns(entry.id));
+}
+const GROUP_VIDEOS = {
+  "头颈与脑血管": "course-head", "胸部与肺血管": "course-chest", "心脏与主动脉": "course-cardio",
+  "腹部": "course-abdomen", "脊柱": "course-spine", "上肢": "course-upper", "下肢": "course-lower",
+};
+function courseDetailView(id) {
+  const course = byId(D.courses, id);
+  if (!course) return detailShell("课程不存在", '<div class="empty">该课程不存在。</div>');
+  const gv = GROUP_VIDEOS[course.group];
+  let body = "";
+  if (course.video) {
+    body += '<figure class="media" style="margin-bottom:12px">' + videoHtml(course.video) +
+      mediaCaption(course.video, "video", "", 0, 0, "") + "</figure>";
+  }
+  if (gv) {
+    body += '<figure class="media" style="margin-bottom:12px">' +
+      videoHtml({ src: "assets/" + gv + ".mp4", poster: "assets/posters/" + gv + ".jpg", caption: course.group + "讲解视频" }) +
+      '<figcaption>' + esc(course.group) + "真实影像巡览（18 秒，逐段标注认结构与看征象；影像来源 Wikimedia Commons 开放许可）</figcaption></figure>";
+  }
+  body += '<div data-courseplayer="' + esc(course.id) + '"></div>' +
+    '<p class="small dim" style="margin-top:12px;line-height:1.7">' + esc(course.group) + " · 图文分步讲解共 " + course.outline.length +
+    " 步，每步配与该步对应的真实影像（节内不重复，图注标注来源与许可），可播放、暂停、调速并朗读每一步（中文为设备语音）；本课要点与背诵口诀在下方专区。</p>";
+  if (course.terms.length) {
+    body += infoBlock("本课英文术语（读音）", '<div class="stack">' + course.terms.map(([en, zh]) =>
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="font-term" style="font-weight:700">' + esc(en) + '</span><span class="dim">' + esc(zh) + "</span>" +
+      speakBtn(en, "en", false, "朗读 " + en) + speakBtn(en, "en", true, "慢速朗读 " + en) + "</div>").join("") + "</div>");
+  }
+  if (course.points.length) {
+    body += infoBlock("本课要点", "<ul>" + course.points.map((pt) => "<li>" + esc(pt) + "</li>").join("") + "</ul>");
+  }
+  if (course.mnemonic) body += recallBlock("背诵口诀", course.mnemonic);
+  body += infoBlock("学习进度",
+    '<div class="sliderrow"><span>进度 <span data-courseprogval>' + (S.courseProgress[course.id] || 0) + '%</span></span>' +
+    '<input type="range" min="0" max="100" step="10" value="' + (S.courseProgress[course.id] || 0) + '" data-courseprog="' + esc(course.id) + '" aria-label="课程进度"></div>');
+  body += loopBar(course.title, "影像目录") + noteQuickAdd(course.title);
+  return detailShell(course.title, body, favLearnBtns(course.id, true));
+}
+function bindCoursePlayer(root) {
+  const host = $("[data-courseplayer]", root);
+  if (!host) return;
+  const course = byId(D.courses, host.dataset.courseplayer);
+  if (!course) return;
+  const steps = course.outline;
+  const totalImages = course.steps.reduce((n, s) => n + s.length, 0);
+  let step = 0, playing = false, voiceOn = true, speed = 1, timer = 0;
+  function draw() {
+    const curImages = course.steps[Math.min(step, steps.length - 1)] || [];
+    const last = step >= steps.length - 1;
+    host.innerHTML = '<div style="border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)">' +
+      '<div class="course-stage"><span class="stepbadge">真实影像分步讲解 · 第 ' + (Math.min(step, steps.length - 1) + 1) + " / " + steps.length + " 步 · 本节 " + totalImages + " 张图</span>" +
+      '<div class="imgs' + (curImages.length > 1 ? " two" : "") + '">' +
+      curImages.map(({ media, look }) => "<figure>" + atlBox(media.src, "f", "contain", media.caption, "height:256px;background:#000") +
+        "<figcaption><b style=\"color:var(--text)\">这一步看什么：</b>" + esc(look) + "<br>" + esc(media.caption) +
+        " · 来源 " + esc(media.source || "Wikimedia Commons") + " · " + esc(media.artist) + " · 许可 " + esc(media.license) +
+        ' · <a href="' + esc(media.page) + '" target="_blank" rel="noreferrer">出处 ↗</a></figcaption></figure>').join("") +
+      '</div></div><div style="padding:16px">' +
+      '<p style="margin:0;min-height:56px;font-size:16px;font-weight:500;line-height:1.8">' + esc(steps[Math.min(step, steps.length - 1)] || "") + "</p>" +
+      '<div class="stepdots" role="tablist" aria-label="讲解步骤">' +
+      steps.map((_, i) => '<button type="button" role="tab" aria-selected="' + (i === step) + '" data-cstep="' + i + '" aria-label="跳到第 ' + (i + 1) + ' 步" class="' + (i <= step ? "done" : "") + '"></button>').join("") + "</div>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' +
+      '<button type="button" class="btn" data-cplay aria-label="' + (playing ? "暂停讲解" : "播放讲解") + '">' + (playing ? "⏸ 暂停" : last && step > 0 ? "↻ 重新播放" : "▶ 播放讲解") + "</button>" +
+      '<button type="button" class="btn ghost" data-cprev ' + (step <= 0 ? "disabled" : "") + ' aria-label="上一步">‹ 上一步</button>' +
+      '<button type="button" class="btn ghost" data-cnext ' + (last ? "disabled" : "") + ' aria-label="下一步">下一步 ›</button>' +
+      speakBtn(steps[Math.min(step, steps.length - 1)] || "", "zh", false, "朗读本步讲解") +
+      '<button type="button" class="chip' + (voiceOn ? " on" : "") + '" data-cvoice aria-pressed="' + voiceOn + '" aria-label="' + (voiceOn ? "关闭播放时自动朗读" : "开启播放时自动朗读") + '">自动朗读' + (voiceOn ? "开" : "关") + "</button>" +
+      [0.8, 1, 1.3].map((r) => '<button type="button" class="chip' + (speed === r ? " on" : "") + '" data-cspeed="' + r + '" aria-pressed="' + (speed === r) + '" aria-label="讲解速度 ' + r + ' 倍">' + r + "×</button>").join("") +
+      "</div></div></div>";
+    bindSpeakButtons(host);
+    $$("[data-cstep]", host).forEach((b) => b.addEventListener("click", () => { stopSpeak(); clearTimeout(timer); step = Number(b.dataset.cstep); if (playing) schedule(); draw(); }));
+    $("[data-cplay]", host).addEventListener("click", () => {
+      if (playing) { playing = false; stopSpeak(); clearTimeout(timer); draw(); return; }
+      if (step >= steps.length - 1) step = 0;
+      playing = true; draw(); schedule();
+    });
+    const pv = $("[data-cprev]", host), nx = $("[data-cnext]", host);
+    if (pv) pv.addEventListener("click", () => { stopSpeak(); clearTimeout(timer); step = Math.max(0, step - 1); draw(); if (playing) schedule(); });
+    if (nx) nx.addEventListener("click", () => { stopSpeak(); clearTimeout(timer); step = Math.min(steps.length - 1, step + 1); draw(); if (playing) schedule(); });
+    $("[data-cvoice]", host).addEventListener("click", () => { voiceOn = !voiceOn; if (!voiceOn) stopSpeak(); draw(); if (playing) schedule(); });
+    $$("[data-cspeed]", host).forEach((b) => b.addEventListener("click", () => { speed = Number(b.dataset.cspeed); draw(); if (playing) schedule(); }));
+    const nxtImgs = course.steps[step + 1] || [];
+    if (!SLOW) nxtImgs.forEach(({ media }) => { const im = new Image(); im.src = imgUrl(media.src); });
+  }
+  function schedule() {
+    clearTimeout(timer);
+    const current = steps[Math.min(step, steps.length - 1)] || "";
+    const last = step >= steps.length - 1;
+    let advanced = false;
+    const advance = () => {
+      if (advanced || !playing) return;
+      advanced = true;
+      timer = setTimeout(() => {
+        if (last) { playing = false; draw(); }
+        else { step++; draw(); schedule(); }
+      }, 650);
+    };
+    if (voiceOn && current) {
+      speak(current, "zh", false, advance, speed);
+      timer = setTimeout(advance, Math.max(6000, current.length * 320 / speed));
+    } else {
+      timer = setTimeout(advance, Math.max(3600, current.length * 260 / speed));
+    }
+  }
+  draw();
+}
+function wordbookView(detail) {
+  const wb = byId(D.wordBooks, detail.id);
+  if (!wb) return detailShell("词书不存在", '<div class="empty">该词书不存在。</div>');
+  const focusWord = detail.focus ? wb.words.find((w) => w.id === detail.focus) : null;
+  const body = '<p class="small dim" style="margin:0">' + esc(wb.desc) + "</p>" +
+    '<button type="button" class="btn block" style="margin-top:12px" data-bookaddall="' + esc(wb.id) + '" aria-label="整本加入' + esc(wb.title) + '">整本加入清单（本次有效）</button>' +
+    (focusWord ? '<p role="status" style="margin:12px 0 0;background:var(--surface-alt);border-radius:16px;padding:10px 16px;font-size:14px;font-weight:700;color:var(--accent)">已定位到随查单词：' + esc(focusWord.en) + "（下方红框行）</p>" : "") +
+    '<div class="stack stack2" style="margin-top:16px">' + wb.words.map((w) => wordRow(w, detail.focus === w.id)).join("") + "</div>";
+  return detailShell(wb.title + "（" + wb.words.length + " 词）", body);
+}
+function templateDetailView(id) {
+  const tpl = byId(D.templates, id);
+  if (!tpl || !tpl.body) return detailShell("模板不存在", '<div class="empty">该模板不存在。</div>');
+  if (S.recentTemplates[0] !== id) S.recentTemplates = [id, ...S.recentTemplates.filter((x) => x !== id)].slice(0, 10);
+  const draft = S.tplDrafts[id] || tpl.body;
+  const field = (label, key, rows) => infoBlock(label,
+    '<textarea class="input" style="margin-top:0" rows="' + rows + '" data-tplfield="' + key + '" aria-label="' + label + '">' + esc(draft[key]) + "</textarea>");
+  const body = '<p class="small dim" style="margin:0">' + esc(tpl.modality) + " · " + esc(tpl.group) +
+    "。学习草稿：结合实际影像逐项核对占位符后使用；编辑仅在本次打开期间保留。</p>" +
+    '<p class="small" role="status" data-tplph style="margin:8px 0 0;font-weight:700"></p>' +
+    '<div style="display:grid;grid-template-columns:1fr;gap:0" class="tplgrid"><div>' +
+    field("检查方法", "method", 3) + field("影像所见", "findings", 6) + "</div><div>" +
+    infoBlock("常见异常短语（点击插入所见）", '<div class="stack">' + tpl.body.abnormal.map((phrase) =>
+      '<button type="button" data-tplphrase="' + esc(phrase) + '" aria-label="插入短语：' + esc(phrase) + '" style="display:block;width:100%;text-align:left;background:var(--surface-alt);border-radius:16px;padding:10px 16px;line-height:1.6">＋ ' + esc(phrase) + "</button>").join("") + "</div>") +
+    field("印象/结论", "impression", 3) + "</div></div>" +
+    '<button type="button" class="btn plain block" style="margin-top:16px" data-tplreset aria-label="恢复模板原文">恢复模板原文</button>' +
+    '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px">' +
+    '<button type="button" class="btn" data-tplcopy aria-label="复制报告">复制</button>' +
+    '<button type="button" class="btn plain" data-tpldownload aria-label="下载报告">下载</button></div>';
+  return detailShell(tpl.title, body, favLearnBtns(tpl.id, true));
+}
+function bindTemplate(root) {
+  const fields = $$("[data-tplfield]", root);
+  if (!fields.length) return;
+  const detail = S.stack[S.stack.length - 1];
+  const tpl = byId(D.templates, detail.id);
+  const ph = $("[data-tplph]", root);
+  const get = (k) => fields.find((f) => f.dataset.tplfield === k).value;
+  const full = () => tpl.title + "报告（学习草稿）\n\n检查方法：\n" + get("method") + "\n\n影像所见：\n" + get("findings") + "\n\n诊断印象：\n" + get("impression");
+  const updatePh = () => {
+    const n = (full().match(/「[^」]*」/g) || []).length;
+    ph.textContent = n > 0 ? "仍有 " + n + " 处「」占位未填写，复制/下载前请逐项核对。" : "占位符已全部填写，仍须结合实际影像逐项核对。";
+    S.tplDrafts[tpl.id] = { method: get("method"), findings: get("findings"), impression: get("impression"), abnormal: tpl.body.abnormal };
+  };
+  fields.forEach((f) => f.addEventListener("input", updatePh));
+  updatePh();
+  $$("[data-tplphrase]", root).forEach((b) => b.addEventListener("click", () => {
+    const ta = fields.find((f) => f.dataset.tplfield === "findings");
+    if (!ta.value.includes(b.dataset.tplphrase)) ta.value = ta.value + "\n" + b.dataset.tplphrase;
+    updatePh();
+  }));
+  $("[data-tplreset]", root).addEventListener("click", () => {
+    fields.forEach((f) => { f.value = tpl.body[f.dataset.tplfield]; });
+    delete S.tplDrafts[tpl.id];
+    updatePh(); toast("已恢复模板原文");
+  });
+  $("[data-tplcopy]", root).addEventListener("click", async () => {
+    const n = (full().match(/「[^」]*」/g) || []).length;
+    toast(await copyText(full()) ? (n > 0 ? "已复制（仍有 " + n + " 处占位未填）" : "已复制到剪贴板") : "复制失败，请长按文本手动复制");
+    logStudy();
+  });
+  $("[data-tpldownload]", root).addEventListener("click", () => downloadText(tpl.title + "-报告草稿.txt", full()));
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    ta.remove(); return ok;
+  }
+}
+function downloadText(filename, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+/* ---------- 页面 ---------- */
+function pageView(page) {
+  if (page === "anatomy3d" || page.startsWith("anatomy3d:")) {
+    const region = page.startsWith("anatomy3d:") ? page.slice(10) : "全身";
+    return detailShell("影像 ↔ 3D 对照（" + region + ")",
+      '<p class="small dim" style="margin:0;line-height:1.8">已定位到「' + esc(region) + "」区域：在真实三维网格上旋转、缩放、点选结构，与刚才的断层影像逐层对照定位。本模型为骨骼肌肉模型，不含内脏、血管与神经，内脏定位请结合断层影像与解剖图谱。</p>" +
+      '<div id="model3d" data-region="' + esc(region) + '" aria-label="真实三维骨骼肌肉模型"><div class="modelstatus" data-modelstatus>正在加载真实三维网格模型…</div></div><div id="modelPanel"></div>');
+  }
+  if (page.startsWith("atlas-region:")) {
+    const region = page.slice(13);
+    const entries = D.atlasEntries.filter((a) => a.region === region);
+    const meta = D.atlas.find((r) => r.name === region);
+    return detailShell(region + "解剖图谱",
+      '<p class="small dim" style="margin:0">' + (meta ? meta.chapters : "") + " 章 · " + entries.length + ' 张图解，全部可打开。</p><div class="grid2" style="margin-top:12px">' +
+      entries.map((a) => '<button type="button" class="entrycard" data-open="atlas:' + esc(a.id) + '" aria-label="' + esc(a.title) + '">' +
+        '<span class="ph" style="height:96px">' + (a.media
+          ? atlBox(a.media.kind === "video" ? a.media.media.poster : a.media.media.src, "t", "contain", a.media.media.caption) +
+            (a.media.kind === "video" ? '<span class="playbadge" aria-hidden="true">▶</span>' : "")
+          : '<span style="display:flex;height:100%;align-items:center;justify-content:center;background:#2b1518;color:rgba(255,255,255,.85);font-size:12px">暂无合规真实预览图</span>') + "</span>" +
+        '<span class="t" style="font-size:14px">' + esc(a.title) + "</span>" +
+        '<span class="s">' + (a.media ? "预览：" + esc(a.media.look) : "预览：暂无合规真实图") + "</span>" +
+        '<span class="s">第 ' + a.chapter + " 章 · 图 " + a.index + "</span></button>").join("") + "</div>");
+  }
+  if (page.startsWith("learn:")) {
+    const mode = page.slice(6);
+    if (mode === "basics") {
+      const books = ["physics", "position", "describe", "intro"].map((id) => byId(D.wordBooks, id)).filter(Boolean);
+      return detailShell("1 基础概念",
+        '<p class="small dim" style="margin:0;line-height:1.8">先懂成像原理、方位切面和征象描述，再进入正常解剖。顺序：影像技术与物理 → 解剖方位 → 影像描述 → 入门必备词。</p>' +
+        '<div class="stack" style="margin-top:16px">' + books.map((b) =>
+          '<button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:16px" data-open="wordbook:' + esc(b.id) + '" aria-label="' + esc(b.title) + '">' +
+          '<span><span style="display:block;font-weight:700">' + esc(b.title) + "（" + b.words.length + ' 词）</span><span class="small dim">' + esc(b.desc) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") + "</div>" +
+        infoBlock("下一步", "学完基础概念，进入正常解剖：先真实3D看骨骼肌肉空间关系，再按部位学解剖结构和图文课程。"));
+    }
+    const field = mode === "signs" ? "keySign" : "differential";
+    const topics = [...new Set(D.diseases.map((d) => d.topic))];
+    return detailShell(mode === "signs" ? "4 异常征象" : "6 鉴别诊断",
+      '<p class="small dim" style="margin:0;line-height:1.8">' +
+      (mode === "signs" ? "按专题背诵每种疾病的关键征象，先遮挡回想，再点开条目看真实影像定位。" : "按专题对照相似疾病的鉴别点，先说出区别，再点开条目核对真实影像。") + "</p>" +
+      topics.map((topic) => '<section aria-label="' + esc(topic) + '"><h3 style="margin:20px 0 8px;font-weight:800">' + esc(topic) + '</h3><div class="stack">' +
+        D.diseases.filter((d) => d.topic === topic).map((d) =>
+          '<button type="button" class="card" style="width:100%;text-align:left;padding:16px" data-open="disease:' + esc(d.id) + '" aria-label="' + esc(d.name) + (mode === "signs" ? "关键征象" : "鉴别诊断") + '">' +
+          '<span style="display:block;font-weight:700">' + esc(d.name) + " · " + esc(d.modalities) + '</span><span class="small dim" style="display:block;line-height:1.7;margin-top:4px">' + esc(d[field]) + "</span></button>").join("") +
+        "</div></section>").join(""));
+  }
+  if (page === "notes") return notesView();
+  if (page === "favorites") return favoritesView();
+  if (page === "plans") return plansView();
+  if (page === "tools") return toolsView();
+  if (page === "window") return windowView();
+  if (page === "dicom") return dicomView();
+  if (page === "about") return aboutView();
+  if (page === "english" || page.startsWith("english:")) {
+    const q = page.startsWith("english:") ? page.slice(8) : "";
+    return detailShell("医学英语",
+      (q ? '<p class="small dim" role="status" style="margin:0 0 8px">随查「' + esc(q) + "」相关单词，结果在下方；可改关键词继续查。</p>" : "") +
+      englishHtml(q));
+  }
+  if (page.startsWith("quiz")) {
+    const mode = page.slice(5) || "today";
+    return quizView(mode);
+  }
+  return detailShell("页面", '<div class="empty">该页面不存在。</div>');
+}
+function notesView() {
+  return detailShell("学习笔记",
+    '<p class="small dim" style="margin:0;line-height:1.7">链接版笔记仅在本次打开期间保留，关闭页面即清除；需要长期保存请点「导出全部笔记」下载文本。</p>' +
+    infoBlock("新建笔记",
+      '<input class="input" style="margin-top:0;background:var(--bg)" data-newnotetitle aria-label="笔记标题" placeholder="标题（如：肺结节鉴别）">' +
+      '<textarea class="input" rows="3" data-newnotebody aria-label="笔记内容" placeholder="记录理解、易错点…"></textarea>' +
+      '<button type="button" class="btn" style="margin-top:8px" data-newnotesave aria-label="保存笔记">保存笔记（本次有效）</button>') +
+    (S.notes.length ? '<button type="button" class="btn plain block" style="margin-top:12px" data-notesexport aria-label="导出全部笔记">导出全部笔记（下载文本）</button>' : "") +
+    '<div class="stack" style="margin-top:16px;gap:12px">' +
+    (S.notes.length ? S.notes.map((n, i) =>
+      '<div class="card" style="padding:16px"><p style="margin:0;font-weight:700">' + esc(n.title) + '</p>' +
+      '<p class="small" style="margin:6px 0 0;line-height:1.8;white-space:pre-wrap">' + esc(n.body) + "</p>" +
+      '<p class="tiny dim" style="margin:6px 0 0">' + new Date(n.createdAt).toLocaleString("zh-CN") + (n.link ? " · 关联：" + esc(n.link) : "") + "</p>" +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="chip" data-notecopy="' + i + '">复制</button>' +
+      '<button type="button" class="chip" data-notedel="' + i + '" style="color:var(--accent)">删除</button></div></div>').join("")
+      : '<div class="empty">还没有笔记。在条目详情下方「写学习笔记」或上方新建。</div>') + "</div>");
+}
+function favoritesView() {
+  const favCatalog = D.catalog.filter((c) => S.favorites.has(c.id));
+  const favDiseases = D.diseases.filter((d) => S.favorites.has(d.id));
+  const favTemplates = D.templates.filter((t) => S.favorites.has(t.id));
+  const favAtlas = D.atlasEntries.filter((a) => S.favorites.has(a.id));
+  const favCourses = D.courses.filter((c) => S.favorites.has(c.id));
+  const total = favCatalog.length + favDiseases.length + favTemplates.length + favAtlas.length + favCourses.length;
+  const row = (label, sub, openStr, id) =>
+    '<button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:16px" data-open="' + esc(openStr) + '" aria-label="' + esc(label) + '">' +
+    '<span><span style="display:block;font-weight:700">' + esc(label) + (S.learned.has(id) ? " · 已学 ✓" : "") + '</span><span class="small dim">' + esc(sub) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>';
+  return detailShell("我的收藏",
+    '<p class="small dim" style="margin:0 0 12px">收藏仅在本次打开期间有效，关闭页面不保存。</p>' +
+    (total === 0 ? '<div class="empty">还没有收藏。在目录、疾病、模板等条目上点 ☆ 即可收藏。</div>' : "") +
+    '<div class="stack">' +
+    favCatalog.map((c) => row(c.title, "影像目录 · " + c.modality, "catalog:" + c.id, c.id)).join("") +
+    favDiseases.map((d) => row(d.name, "疾病库 · " + d.topic, "disease:" + d.id, d.id)).join("") +
+    favTemplates.map((t) => row(t.title, "报告模板 · " + t.modality, "template:" + t.id, t.id)).join("") +
+    favAtlas.map((a) => row(a.title, "解剖图谱 · " + a.region, "atlas:" + a.id, a.id)).join("") +
+    favCourses.map((c) => row(c.title, "图文课程 · " + c.group, "course:" + c.id, c.id)).join("") +
+    "</div>");
+}
+function plansView() {
+  const today = new Date();
+  const todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  return detailShell("学习计划",
+    '<p class="small dim" style="margin:0;line-height:1.7">计划仅在本次打开期间保留。建议顺序：影像 → 3D 对照 → 图谱 → 习题 → 笔记 → 计划复习。</p>' +
+    infoBlock("新建计划",
+      '<input class="input" style="margin-top:0;background:var(--bg)" data-newplantitle aria-label="计划标题" placeholder="计划（如：复习肺结节鉴别）">' +
+      '<input class="input" style="background:var(--bg)" type="date" data-newplandate aria-label="计划日期" value="' + todayStr + '">' +
+      '<button type="button" class="btn" style="margin-top:8px" data-newplansave aria-label="添加计划">添加计划（本次有效）</button>') +
+    '<div class="stack" style="margin-top:16px;gap:12px">' +
+    (S.plans.length ? S.plans.map((p, i) =>
+      '<div class="card" style="padding:16px;display:flex;align-items:center;gap:12px">' +
+      '<button type="button" data-plantoggle="' + i + '" aria-label="' + (p.done ? "标记未完成" : "标记完成") + " " + esc(p.title) + '" aria-pressed="' + p.done + '" style="width:38px;height:38px;border-radius:50%;flex-shrink:0;font-weight:800;' +
+      (p.done ? "background:#059669;color:#fff" : "background:var(--surface-alt);color:var(--accent)") + '">' + (p.done ? "✓" : "○") + "</button>" +
+      '<span style="flex:1;min-width:0"><span style="display:block;font-weight:700;' + (p.done ? "text-decoration:line-through;color:var(--dim)" : "") + '">' + esc(p.title) + '</span>' +
+      '<span class="small dim">' + esc(p.date) + "</span></span>" +
+      '<button type="button" class="chip" data-plandel="' + i + '" style="color:var(--accent)">删除</button></div>').join("")
+      : '<div class="empty">暂无计划。在条目详情「学习闭环」里点「加入今日计划」，或上方新建。</div>') + "</div>");
+}
+function toolsView() {
+  const tools = [
+    ["⧉", "DICOM / 图片查看器", "本机打开 .dcm、JPG、PNG：缩放、拖动、反相、调窗、标注与测量，不上传服务器", "page:dicom"],
+    ["◐", "窗宽窗位模拟", "用真实 CT 影像练脑窗、肺窗、纵隔窗、骨窗的显示效果", "page:window"],
+    ["▦", "报告模板速查", D.counts.templates + " 个模板：检查方法 · 影像所见 · 诊断印象，可编辑复制下载", "cat:templates"],
+    ["◎", "真实3D解剖", "634 个命名结构：旋转、缩放、图层、区域定位、结构搜索", "page:anatomy3d"],
+    ["☑", "习题中心", D.counts.quiz + " 道原创题，按专题练习与错题复习", "page:quiz:today"],
+    ["Aa", "医学英语随查", D.counts.words + " 词 · " + D.wordBooks.length + " 本词书，英文预生成读音", "page:english"],
+    ["✦", "异常征象速查", "按专题背诵 100 种疾病的关键征象", "page:learn:signs"],
+    ["⇄", "鉴别诊断速查", "按专题对照相似疾病的鉴别点", "page:learn:differential"],
+    ["✎", "学习笔记", "本次打开期间记录，可导出下载", "page:notes"],
+  ];
+  return detailShell("影像工具箱",
+    '<p class="small dim" style="margin:0;line-height:1.8">知影式学习闭环工具：看影像 → 3D 对照 → 查模板 → 做习题 → 记笔记 → 排计划。所有工具均在本机运行，不上传文件。</p>' +
+    '<div class="toolgrid">' + tools.map(([icon, title, sub, act]) =>
+      '<button type="button" class="toolcard" data-act="' + act + '" aria-label="' + title + '"><span class="ic" aria-hidden="true">' + icon + '</span>' +
+      '<span class="t">' + title + '</span><span class="s">' + sub + "</span></button>").join("") + "</div>");
+}
+function aboutView() {
+  return detailShell("关于链接版",
+    infoBlock("内容范围",
+      "影像断层目录 " + D.counts.catalog + " 条（CT / X线 / 磁共振 / DSA / 超声）、疾病库 " + D.counts.diseases +
+      " 条（全身总览 10 专题）、报告模板 " + D.counts.templates + " 个、解剖图谱 " + D.counts.atlas + " 个结构、图文课程 " +
+      D.counts.courses + " 节、医学英语 " + D.counts.words + " 词、习题 " + D.counts.quiz + " 道、真实影像 " + D.mediaCount.images +
+      " 张、真实视频 " + (D.mediaCount.videos + 8) + " 支、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
+    infoBlock("保存说明",
+      "这是可分享链接的静态版：任何人打开链接即可学习。收藏、已学、笔记、计划、错题与单词清单仅在本次打开期间保存在内存，关闭页面即清除，不带任何个人数据；笔记与报告草稿可下载保存。英文单词为预生成读音，中文朗读使用设备语音。") +
+    infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
+}
+/* 窗宽窗位模拟 */
+function windowView() {
+  const ct = D.catalog.find((c) => c.title.includes("颅脑CT")) || D.catalog[0];
+  return detailShell("窗宽窗位模拟",
+    '<p class="small dim" style="margin:0;line-height:1.8">以真实影像（' + esc(ct.title) + "）模拟不同窗宽窗位的显示效果：窗宽决定对比度范围，窗位决定显示中心。预设为常用 CT 窗，滑杆微调亮度与对比度。</p>" +
+    '<figure class="media" style="margin-top:12px">' + atlMain(ct.preview.src, ct.preview.caption, 0, "data-winimg") +
+    "<figcaption>" + esc(ct.preview.caption) + "</figcaption></figure>" +
+    '<div class="chips" style="margin-top:12px">' +
+    [["脑窗 WW80 WL40", 100, 130], ["肺窗 WW1500 WL-600", 115, 55], ["纵隔窗 WW400 WL40", 100, 100], ["骨窗 WW2000 WL400", 92, 70], ["复位", 100, 100]]
+      .map(([label, b, c]) => '<button type="button" class="chip" data-winpreset="' + b + "," + c + '" aria-label="' + label + '">' + label + "</button>").join("") + "</div>" +
+    '<div class="card" style="margin-top:12px;padding:16px">' +
+    '<div class="sliderrow"><span style="min-width:64px">窗位（亮度）</span><input type="range" min="40" max="180" value="100" data-winbright aria-label="窗位亮度"><span data-winbrightval>100%</span></div>' +
+    '<div class="sliderrow"><span style="min-width:64px">窗宽（对比）</span><input type="range" min="30" max="220" value="100" data-wincontrast aria-label="窗宽对比度"><span data-wincontrastval>100%</span></div>' +
+    '<p class="tiny dim" style="margin:10px 0 0;line-height:1.7">说明：此处为显示效果模拟（亮度/对比度映射），真实调窗应在原始 DICOM 数据上按 HU 值进行，可在 DICOM 查看器中打开自己的文件练习。</p></div>');
+}
+/* DICOM 查看器（本机文件，不上传） */
+function dicomView() {
+  return detailShell("DICOM 加载",
+    '<div class="card"><p style="margin:0;font-weight:700">打开影像文件学习（本机，不上传）</p>' +
+    '<p class="small dim" style="margin:6px 0 0;line-height:1.8">支持 DICOM（.dcm）及 JPG/PNG，可多选；多文件按序列号/实例号排序切换。未压缩 DICOM 可直接预览像素，压缩格式会保留元数据并说明原因。' +
+    '<b style="color:var(--accent)">打开前请去除患者姓名、身份证号等标识信息。</b>文件只在本机浏览器内解析，不上传、不保存。</p>' +
+    '<label class="btn block" style="margin-top:12px;cursor:pointer">选择 DICOM / 图片文件' +
+    '<input type="file" multiple accept=".dcm,application/dicom,image/jpeg,image/png" hidden data-dicominput aria-label="选择DICOM或图片文件"></label></div>' +
+    '<div data-dicomarea style="margin-top:16px"><div class="empty">还没有打开文件。打开后可缩放、拖动、反相、调窗、标注与测量。</div></div>');
+}
+
+/* ---------- 习题 ---------- */
+function quizQuestions(mode) {
+  if (mode === "wrong") return D.quiz.filter((q) => S.quizWrong.includes(q.id));
+  if (mode === "today") {
+    const d = new Date();
+    const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    return Array.from({ length: 10 }, (_, i) => D.quiz[(day * 7 + i * 13) % D.quiz.length])
+      .filter((q, i, arr) => q && arr.indexOf(q) === i);
+  }
+  return D.quiz.filter((q) => q.topic === mode);
+}
+function quizView(mode) {
+  const title = mode === "today" ? "今日练习" : mode === "wrong" ? "错题复习" : mode + "专题练习";
+  return detailShell(title, '<div data-quiz="' + esc(mode) + '"></div>');
+}
+function bindQuiz(root) {
+  const host = $("[data-quiz]", root);
+  if (!host) return;
+  const mode = host.dataset.quiz;
+  const questions = quizQuestions(mode);
+  let idx = 0, selected = null, score = 0, finished = false;
+  function draw() {
+    if (!questions.length) {
+      host.innerHTML = '<div class="empty">' + (mode === "wrong" ? "暂无错题，先去做一组练习吧。" : "该专题暂无题目。") + "</div>";
+      return;
+    }
+    if (finished || !questions[idx]) {
+      host.innerHTML = '<div class="card" style="text-align:center;padding:24px">' +
+        '<p style="margin:0;font-size:36px;font-weight:800;color:var(--accent)">' + score + " / " + questions.length + "</p>" +
+        '<p class="small dim" style="margin:8px 0 0">得分已记录（本次），错题已加入错题复习队列。</p>' +
+        '<button type="button" class="btn block" style="margin-top:20px" data-back aria-label="返回">完成</button></div>';
+      bindBackButtons(host);
+      return;
+    }
+    const q = questions[idx];
+    host.innerHTML =
+      '<p class="small dim" style="margin:0">第 ' + (idx + 1) + " / " + questions.length + " 题 · " + esc(q.topic) + " · 当前得分 " + score + "</p>" +
+      '<div class="progress"><i style="width:' + ((idx + (selected !== null ? 1 : 0)) / questions.length * 100) + '%"></i></div>' +
+      '<div class="card" style="margin-top:16px"><p style="margin:0;font-size:18px;font-weight:700;line-height:1.8">' + esc(q.stem) + "</p>" +
+      q.options.map((opt, i) => {
+        const isAnswer = i === q.answer, isPicked = i === selected;
+        const cls = selected === null ? "" : isAnswer ? " right" : isPicked ? " wrong" : " dimopt";
+        return '<button type="button" class="opt' + cls + '" data-quizopt="' + i + '" aria-label="选项' + "ABCD"[i] + "：" + esc(opt) + '">' +
+          "ABCD"[i] + ". " + esc(opt) + (selected !== null && isAnswer ? " ✓" : selected !== null && isPicked ? " ✗" : "") + "</button>";
+      }).join("") +
+      (selected !== null
+        ? '<p style="margin:16px 0 0;background:var(--surface-alt);border-radius:16px;padding:16px;font-size:14px;line-height:1.8">' +
+          (selected === q.answer ? "回答正确。" : "回答错误，已加入错题队列。") + "解析：" + esc(q.explain) + "</p>" +
+          '<button type="button" class="btn block" style="margin-top:16px" data-quiznext aria-label="' + (idx + 1 >= questions.length ? "查看得分" : "下一题") + '">' +
+          (idx + 1 >= questions.length ? "查看得分" : "下一题") + "</button>"
+        : "") + "</div>";
+    $$("[data-quizopt]", host).forEach((b) => b.addEventListener("click", () => {
+      if (selected !== null) return;
+      selected = Number(b.dataset.quizopt);
+      const correct = selected === q.answer;
+      if (correct) score++;
+      const st = S.quizStats[q.topic] || { correct: 0, total: 0 };
+      S.quizStats[q.topic] = { correct: st.correct + (correct ? 1 : 0), total: st.total + 1 };
+      if (correct) S.quizWrong = S.quizWrong.filter((x) => x !== q.id);
+      else if (!S.quizWrong.includes(q.id)) S.quizWrong.push(q.id);
+      logStudy();
+      draw();
+    }));
+    const nx = $("[data-quiznext]", host);
+    if (nx) nx.addEventListener("click", () => {
+      if (idx + 1 >= questions.length) { finished = true; toast("练习完成"); }
+      else { idx++; selected = null; }
+      draw();
+    });
+  }
+  draw();
+}
+
+/* ---------- DICOM 解析（轻量，未压缩像素预览） ---------- */
+const TS_NAMES = {
+  "1.2.840.10008.1.2": "Implicit VR Little Endian（未压缩）",
+  "1.2.840.10008.1.2.1": "Explicit VR Little Endian（未压缩）",
+  "1.2.840.10008.1.2.2": "Explicit VR Big Endian（未压缩）",
+  "1.2.840.10008.1.2.4.50": "JPEG Baseline（压缩）",
+  "1.2.840.10008.1.2.4.51": "JPEG Extended（压缩）",
+  "1.2.840.10008.1.2.4.57": "JPEG Lossless（压缩）",
+  "1.2.840.10008.1.2.4.70": "JPEG Lossless SV1（压缩）",
+  "1.2.840.10008.1.2.4.80": "JPEG-LS（压缩）",
+  "1.2.840.10008.1.2.4.90": "JPEG 2000（压缩）",
+  "1.2.840.10008.1.2.4.91": "JPEG 2000 Lossless（压缩）",
+  "1.2.840.10008.1.2.5": "RLE Lossless（压缩）",
+};
+const LONG_VRS = new Set(["OB", "OW", "OF", "SQ", "UC", "UR", "UT", "UN"]);
+function parseDicom(buffer) {
+  const bytes = new Uint8Array(buffer), view = new DataView(buffer), meta = {};
+  const isDicom = bytes.length > 132 && bytes[128] === 68 && bytes[129] === 73 && bytes[130] === 67 && bytes[131] === 77;
+  if (!isDicom) return { meta, pixels: null, note: "未检测到 DICM 文件头，可能不是标准 DICOM 文件。" };
+  let offset = 132, explicit = true, littleEndian = true, pixelOffset = -1, encapsulated = false;
+  let samplesPerPixel = 1, bitsStored = 0, pixelRepresentation = 0, rescaleSlope = 1, rescaleIntercept = 0;
+  const readStr = (start, len) => new TextDecoder("ascii").decode(bytes.slice(start, start + len)).replace(/\0+$/, "").trim();
+  let guard = 0;
+  while (offset + 8 <= bytes.length && guard++ < 20000) {
+    const group = view.getUint16(offset, true), elem = view.getUint16(offset + 2, true);
+    if (group !== 0x0002) break;
+    const vr = readStr(offset + 4, 2);
+    let len, headerLen;
+    if (LONG_VRS.has(vr)) { len = view.getUint32(offset + 8, true); headerLen = 12; }
+    else { len = view.getUint16(offset + 6, true); headerLen = 8; }
+    if (elem === 0x0010) {
+      const ts = readStr(offset + headerLen, len);
+      meta.transferSyntax = TS_NAMES[ts] || ts;
+      if (ts === "1.2.840.10008.1.2") explicit = false;
+      if (ts === "1.2.840.10008.1.2.2") littleEndian = false;
+      if (ts.startsWith("1.2.840.10008.1.2.4") || ts === "1.2.840.10008.1.2.5") encapsulated = true;
+    }
+    offset += headerLen + len;
+  }
+  guard = 0;
+  while (offset + 8 <= bytes.length && guard++ < 60000) {
+    const group = view.getUint16(offset, littleEndian), elem = view.getUint16(offset + 2, littleEndian);
+    let len, headerLen;
+    if (explicit) {
+      const vr = readStr(offset + 4, 2);
+      if (LONG_VRS.has(vr)) { len = view.getUint32(offset + 8, littleEndian); headerLen = 12; }
+      else { len = view.getUint16(offset + 6, littleEndian); headerLen = 8; }
+    } else { len = view.getUint32(offset + 4, littleEndian); headerLen = 8; }
+    const valueStart = offset + headerLen;
+    if (len === 0xffffffff) {
+      if (group === 0x7fe0 && elem === 0x0010) { encapsulated = true; pixelOffset = valueStart; }
+      break;
+    }
+    if (valueStart + len > bytes.length) break;
+    const tag = (group << 16) | elem;
+    const asStr = () => readStr(valueStart, len);
+    const asNum = () => (len >= 2 ? view.getUint16(valueStart, littleEndian) : 0);
+    switch (tag) {
+      case 0x00080060: meta.modality = asStr(); break;
+      case 0x00080020: meta.studyDate = asStr(); break;
+      case 0x00081030: meta.studyDescription = asStr(); break;
+      case 0x0008103e: meta.seriesDescription = asStr(); break;
+      case 0x00200011: meta.seriesNumber = asStr(); break;
+      case 0x00200013: meta.instanceNumber = asStr(); break;
+      case 0x00280010: meta.rows = asNum(); break;
+      case 0x00280011: meta.columns = asNum(); break;
+      case 0x00280100: meta.bitsAllocated = asNum(); break;
+      case 0x00280101: bitsStored = asNum(); break;
+      case 0x00280002: samplesPerPixel = asNum(); break;
+      case 0x00280103: pixelRepresentation = asNum(); break;
+      case 0x00280004: meta.photometric = asStr(); break;
+      case 0x00281050: meta.windowCenter = parseFloat(asStr().split("\\")[0] || ""); break;
+      case 0x00281051: meta.windowWidth = parseFloat(asStr().split("\\")[0] || ""); break;
+      case 0x00281053: rescaleSlope = parseFloat(asStr()) || 1; break;
+      case 0x00281052: rescaleIntercept = parseFloat(asStr()) || 0; break;
+      case 0x7fe00010: pixelOffset = valueStart; break;
+    }
+    if (tag === 0x7fe00010) break;
+    offset = valueStart + len;
+  }
+  if (encapsulated) return { meta, pixels: null, note: "该文件为压缩传输语法（" + (meta.transferSyntax || "未知") + "），当前查看器无法解码像素；已保留元数据，可用专业 DICOM 软件打开。" };
+  const rows = meta.rows, columns = meta.columns, bitsAllocated = meta.bitsAllocated;
+  if (!rows || !columns || !bitsAllocated || pixelOffset < 0)
+    return { meta, pixels: null, note: "未找到可预览的像素数据（可能缺少行列/位深信息）；已保留元数据。" };
+  const count = rows * columns, values = new Float32Array(count);
+  if (bitsAllocated === 16) {
+    for (let i = 0; i < count; i++) {
+      const p = pixelOffset + i * samplesPerPixel * 2;
+      if (p + 2 > bytes.length) break;
+      let v = pixelRepresentation === 1 ? view.getInt16(p, littleEndian) : view.getUint16(p, littleEndian);
+      if (bitsStored > 0 && bitsStored < 16 && pixelRepresentation === 0) v &= (1 << bitsStored) - 1;
+      values[i] = v * rescaleSlope + rescaleIntercept;
+    }
+  } else if (bitsAllocated === 8) {
+    for (let i = 0; i < count; i++) {
+      const p = pixelOffset + i * samplesPerPixel;
+      if (p >= bytes.length) break;
+      values[i] = (bytes[p] || 0) * rescaleSlope + rescaleIntercept;
+    }
+  } else return { meta, pixels: null, note: "位深 " + bitsAllocated + " bit 暂不支持预览；已保留元数据。" };
+  let min = Infinity, max = -Infinity;
+  for (const v of values) { if (v < min) min = v; if (v > max) max = v; }
+  let center = meta.windowCenter, width = meta.windowWidth;
+  if (!center || !width || !isFinite(center) || !isFinite(width) || width <= 0) {
+    center = (min + max) / 2; width = Math.max(1, max - min);
+    meta.windowCenter = center; meta.windowWidth = width;
+  }
+  const gray = new Uint8ClampedArray(count), lo = center - width / 2;
+  const invert = (meta.photometric || "").includes("MONOCHROME1");
+  for (let i = 0; i < count; i++) {
+    let t = ((values[i] || 0) - lo) / width;
+    t = Math.min(1, Math.max(0, t));
+    gray[i] = Math.round((invert ? 1 - t : t) * 255);
+  }
+  return { meta, pixels: { width: columns, height: rows, gray }, note: "" };
+}
+function bindDicom(root) {
+  const input = $("[data-dicominput]", root), area = $("[data-dicomarea]", root);
+  if (!input || !area) return;
+  let files = [], current = 0;
+  input.addEventListener("change", async () => {
+    const list = Array.from(input.files || []);
+    input.value = "";
+    if (!list.length) return;
+    const loaded = [];
+    for (const file of list) {
+      if (file.size === 0) { toast(file.name + " 为空文件"); continue; }
+      if (file.size > 25000000) { toast(file.name + " 超过 25 MB 上限"); continue; }
+      const buf = await file.arrayBuffer();
+      const head = new Uint8Array(buf.slice(128, 132));
+      const isDicom = (head[0] === 68 && head[1] === 73 && head[2] === 67 && head[3] === 77) || /\.dcm$/i.test(file.name) || file.type === "application/dicom";
+      if (isDicom) {
+        const parsed = parseDicom(buf);
+        loaded.push({ name: file.name, kind: "dicom", size: file.size, parsed });
+      } else if (["image/jpeg", "image/png"].includes(file.type)) {
+        loaded.push({ name: file.name, kind: "image", size: file.size, url: URL.createObjectURL(file) });
+      } else toast(file.name + " 不是 DICOM/JPG/PNG");
+    }
+    loaded.sort((a, b) => {
+      const sa = Number((a.parsed && a.parsed.meta.seriesNumber) || 0), sb = Number((b.parsed && b.parsed.meta.seriesNumber) || 0);
+      if (sa !== sb) return sa - sb;
+      return Number((a.parsed && a.parsed.meta.instanceNumber) || 0) - Number((b.parsed && b.parsed.meta.instanceNumber) || 0);
+    });
+    files = loaded; current = 0;
+    if (files.length) toast("已打开 " + files.length + " 个文件（本机解析，未上传）");
+    draw();
+  });
+  function draw() {
+    if (!files.length) {
+      area.innerHTML = '<div class="empty">还没有打开文件。打开后可缩放、拖动、反相、调窗、标注与测量。</div>';
+      return;
+    }
+    const f = files[Math.min(current, files.length - 1)];
+    const meta = f.parsed ? f.parsed.meta : {};
+    const metaRows = [["模态", meta.modality], ["检查日期", meta.studyDate], ["检查描述", meta.studyDescription],
+      ["序列描述", meta.seriesDescription], ["序列号", meta.seriesNumber], ["实例号", meta.instanceNumber],
+      ["图像尺寸", meta.rows && meta.columns ? meta.columns + "×" + meta.rows : ""], ["传输语法", meta.transferSyntax],
+      ["窗位/窗宽", meta.windowCenter != null && meta.windowWidth != null ? Math.round(meta.windowCenter) + " / " + Math.round(meta.windowWidth) : ""]]
+      .filter(([, v]) => v);
+    area.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">' +
+      '<button type="button" class="navbtn" data-dprev ' + (current <= 0 ? "disabled" : "") + ' aria-label="上一张">‹ 上一张</button>' +
+      '<span class="small dim">' + (current + 1) + " / " + files.length + "</span>" +
+      '<button type="button" class="navbtn" data-dnext ' + (current >= files.length - 1 ? "disabled" : "") + ' aria-label="下一张">下一张 ›</button></div>' +
+      '<div class="viewstage" data-viewstage><div class="inner" data-viewinner>' +
+      (f.kind === "image"
+        ? '<img src="' + f.url + '" alt="' + esc(f.name) + '" draggable="false">'
+        : f.parsed && f.parsed.pixels
+          ? '<canvas data-dicomcanvas aria-label="' + esc(f.name) + ' DICOM 预览"></canvas>'
+          : '<div style="min-height:220px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:14px;color:rgba(255,255,255,.85)">' + esc(f.parsed ? f.parsed.note : "正在解析 DICOM…") + "</div>") +
+      '<span data-viewmarks></span></div></div>' +
+      '<div class="card" style="margin-top:12px;padding:16px">' +
+      '<p style="margin:0;font-weight:700;word-break:break-all">' + esc(f.name) + ' <span class="small dim" style="font-weight:400">' + (f.kind === "dicom" ? "DICOM" : "图片") + " · " + (f.size / 1024).toFixed(1) + " KB</span></p>" +
+      (metaRows.length ? '<div style="margin-top:8px">' + metaRows.map(([k, v]) => '<div class="kv"><b>' + k + "</b><span>" + esc(v) + "</span></div>").join("") + "</div>" : "") +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' +
+      [["pan", "拖动"], ["mark", "标注"], ["measure", "测量"]].map(([m, label]) =>
+        '<button type="button" class="chip" data-viewmode="' + m + '" aria-pressed="' + (m === "pan") + '">' + label + "</button>").join("") +
+      '<button type="button" class="chip" data-viewzoomin aria-label="放大">＋ 放大</button>' +
+      '<button type="button" class="chip" data-viewzoomout aria-label="缩小">－ 缩小</button>' +
+      '<button type="button" class="chip" data-viewinvert aria-pressed="false">反相</button>' +
+      '<button type="button" class="chip" data-viewreset>复位</button>' +
+      '<button type="button" class="chip" data-viewclear>清除标注</button></div>' +
+      '<div class="sliderrow"><span style="min-width:52px">窗位</span><input type="range" min="40" max="180" value="100" data-viewbright aria-label="窗位亮度"><span data-viewbrightval>100%</span></div>' +
+      '<div class="sliderrow"><span style="min-width:52px">窗宽</span><input type="range" min="30" max="220" value="100" data-viewcontrast aria-label="窗宽对比度"><span data-viewcontrastval>100%</span></div>' +
+      '<p class="small dim" data-viewdist style="margin:8px 0 0"></p></div>' +
+      '<div class="stack" style="margin-top:12px">' + files.map((x, i) =>
+        '<button type="button" class="row" data-dfile="' + i + '" aria-label="查看 ' + esc(x.name) + '"><span class="main"><span class="t" style="word-break:break-all">' + esc(x.name) + '</span>' +
+        '<span class="s">' + (x.kind === "dicom" ? "DICOM" : "图片") + " · " + (x.size / 1024).toFixed(1) + " KB</span></span>" +
+        (i === current ? '<span class="arrow">当前</span>' : "") + "</button>").join("") + "</div>";
+    const canvas = $("[data-dicomcanvas]", area);
+    if (canvas && f.parsed && f.parsed.pixels) {
+      const { width, height, gray } = f.parsed.pixels;
+      canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      const img = ctx.createImageData(width, height);
+      for (let i = 0; i < gray.length; i++) {
+        const v = gray[i] || 0;
+        img.data[i * 4] = v; img.data[i * 4 + 1] = v; img.data[i * 4 + 2] = v; img.data[i * 4 + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    let zoom = 1, pan = { x: 0, y: 0 }, invert = false, bright = 100, contrast = 100, mode = "pan";
+    let marks = [], measure = [], drag = null;
+    const stage = $("[data-viewstage]", area), inner = $("[data-viewinner]", area), marksHost = $("[data-viewmarks]", area);
+    const distEl = $("[data-viewdist]", area);
+    function apply() {
+      inner.style.transform = "translate(" + pan.x + "px," + pan.y + "px) scale(" + zoom + ")";
+      inner.style.filter = (invert ? "invert(1) " : "") + "brightness(" + bright + "%) contrast(" + contrast + "%)";
+      marksHost.innerHTML = marks.map((m, i) => '<span class="markpin" style="left:' + m.x + "%;top:" + m.y + '%">' + (i + 1) + "</span>").join("") +
+        measure.map((m) => '<span class="markpin" style="left:' + m.x + "%;top:" + m.y + '%;background:#059669">·</span>').join("");
+      if (measure.length === 2) {
+        const rect = stage.getBoundingClientRect();
+        const aspect = rect.width ? rect.height / rect.width : 1;
+        const dist = Math.hypot(measure[0].x - measure[1].x, (measure[0].y - measure[1].y) * aspect).toFixed(1);
+        distEl.textContent = "测量距离约占画面宽度 " + dist + "%（相对值，真实尺寸需结合 DICOM 像素间距校准）";
+      } else distEl.textContent = mode === "measure" ? "测量模式：依次点两个位置" : mode === "mark" ? "标注模式：点画面添加编号标注" : "";
+    }
+    stage.addEventListener("pointerdown", (e) => {
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      if (mode === "pan") { drag = { sx: e.clientX, sy: e.clientY, px: pan.x, py: pan.y }; return; }
+      const rect = stage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+      const x = ((cx + (e.clientX - cx - pan.x) / zoom) - rect.left) / rect.width * 100;
+      const y = ((cy + (e.clientY - cy - pan.y) / zoom) - rect.top) / rect.height * 100;
+      if (mode === "mark") marks.push({ x, y });
+      if (mode === "measure") measure = measure.length >= 2 ? [{ x, y }] : [...measure, { x, y }];
+      apply();
+    });
+    stage.addEventListener("pointermove", (e) => { if (drag) { pan = { x: drag.px + e.clientX - drag.sx, y: drag.py + e.clientY - drag.sy }; apply(); } });
+    stage.addEventListener("pointerup", () => { drag = null; });
+    stage.addEventListener("pointercancel", () => { drag = null; });
+    $$("[data-viewmode]", area).forEach((b) => b.addEventListener("click", () => {
+      mode = b.dataset.viewmode;
+      $$("[data-viewmode]", area).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+      apply();
+    }));
+    $("[data-viewmode='pan']", area).classList.add("on");
+    $("[data-viewzoomin]", area).addEventListener("click", () => { zoom = Math.min(4, zoom * 1.25); apply(); });
+    $("[data-viewzoomout]", area).addEventListener("click", () => { zoom = Math.max(0.5, zoom / 1.25); apply(); });
+    const invBtn = $("[data-viewinvert]", area);
+    invBtn.addEventListener("click", () => { invert = !invert; invBtn.classList.toggle("on", invert); invBtn.setAttribute("aria-pressed", String(invert)); apply(); });
+    $("[data-viewreset]", area).addEventListener("click", () => { zoom = 1; pan = { x: 0, y: 0 }; invert = false; bright = 100; contrast = 100; draw(); });
+    $("[data-viewclear]", area).addEventListener("click", () => { marks = []; measure = []; apply(); });
+    const br = $("[data-viewbright]", area), ct2 = $("[data-viewcontrast]", area);
+    br.addEventListener("input", () => { bright = Number(br.value); $("[data-viewbrightval]", area).textContent = bright + "%"; apply(); });
+    ct2.addEventListener("input", () => { contrast = Number(ct2.value); $("[data-viewcontrastval]", area).textContent = contrast + "%"; apply(); });
+    const pv = $("[data-dprev]", area), nx = $("[data-dnext]", area);
+    if (pv) pv.addEventListener("click", () => { current = Math.max(0, current - 1); draw(); });
+    if (nx) nx.addEventListener("click", () => { current = Math.min(files.length - 1, current + 1); draw(); });
+    $$("[data-dfile]", area).forEach((b) => b.addEventListener("click", () => { current = Number(b.dataset.dfile); draw(); }));
+    apply();
+  }
+}
+
+/* ---------- 事件绑定 ---------- */
+function bindSpeakButtons(root) {
+  $$("[data-speak]", root).forEach((b) => {
+    if (b._speakBound) return;
+    b._speakBound = true;
+    b.addEventListener("click", (e) => { e.stopPropagation(); speak(b.dataset.speak, b.dataset.lang, b.dataset.slow === "1"); });
+  });
+}
+function bindOpenButtons(root) {
+  $$("[data-open]", root).forEach((b) => {
+    if (b._openBound) return;
+    b._openBound = true;
+    b.addEventListener("click", () => openDetailString(b.dataset.open));
+  });
+}
+function bindBackButtons(root) {
+  $$("[data-back]", root).forEach((b) => {
+    if (b._backBound) return;
+    b._backBound = true;
+    b.addEventListener("click", back);
+  });
+}
+function handleAct(act) {
+  if (act === "search") return prepareSearch();
+  if (act.startsWith("cat:")) {
+    const parts = act.split(":");
+    return goCategory(parts[1], parts[2]);
+  }
+  if (act.startsWith("page:")) return open({ kind: "page", id: act.slice(5) });
+  if (act.startsWith("study:")) { S.studyTab = act.slice(6); S.tab = "study"; S.stack = []; scrollStack.length = 0; render._pendingScroll = 0; return render(); }
+}
+function bindView() {
+  const root = $("#app");
+  observeLazyImgs(root);
+  bindBackButtons(root);
+  bindOpenButtons(root);
+  bindSpeakButtons(root);
+  bindVideos(root);
+  bindGalleries(root);
+  bindEnglish(root);
+  bindCoursePlayer(root);
+  bindTemplate(root);
+  bindQuiz(root);
+  bindDicom(root);
+  $$("[data-act]", root).forEach((b) => b.addEventListener("click", () => handleAct(b.dataset.act)));
+  $$("[data-fav]", root).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(b.dataset.fav); }));
+  $$("[data-learned]", root).forEach((b) => b.addEventListener("click", () => toggleLearned(b.dataset.learned)));
+  $$("[data-cattab]", root).forEach((b) => b.addEventListener("click", () => { S.catTab = b.dataset.cattab; render._pendingScroll = 0; render(); }));
+  $$("[data-modality]", root).forEach((b) => b.addEventListener("click", () => { S.modality = b.dataset.modality; S._catQuery = ""; render._pendingScroll = window.scrollY; render(); }));
+  $$("[data-anatab]", root).forEach((b) => b.addEventListener("click", () => { S.anaTab = b.dataset.anatab; render._pendingScroll = 0; render(); }));
+  $$("[data-tplmod]", root).forEach((b) => b.addEventListener("click", () => { S.tplMod = b.dataset.tplmod; S._tplQuery = ""; render._pendingScroll = window.scrollY; render(); }));
+  $$("[data-studytab]", root).forEach((b) => b.addEventListener("click", () => { S.studyTab = b.dataset.studytab; render._pendingScroll = 0; render(); }));
+  $$("[data-engsub]", root).forEach((b) => b.addEventListener("click", () => { S.englishSub = b.dataset.engsub; render._pendingScroll = window.scrollY; render(); }));
+  const catQuery = $("#catQuery", root);
+  if (catQuery) catQuery.addEventListener("input", () => {
+    S._catQuery = catQuery.value;
+    $("#catList", root).innerHTML = catalogListHtml();
+    bindOpenButtons(root);
+    $$("[data-fav]", root).forEach((b) => { if (!b._favBound) { b._favBound = true; b.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(b.dataset.fav); }); } });
+  });
+  const tplQuery = $("#tplQuery", root);
+  if (tplQuery) tplQuery.addEventListener("input", () => {
+    S._tplQuery = tplQuery.value;
+    $("#tplList", root).innerHTML = templateListHtml();
+    bindOpenButtons(root);
+    $$("[data-fav]", root).forEach((b) => { if (!b._favBound) { b._favBound = true; b.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(b.dataset.fav); }); } });
+  });
+  /* 疾病导航 */
+  $$("[data-dtopic]", root).forEach((b) => b.addEventListener("click", () => { S.diseaseTopic = b.dataset.dtopic; S.diseaseSub = null; render._pendingScroll = 0; render(); }));
+  $$("[data-dtopic-back]", root).forEach((b) => b.addEventListener("click", () => { S.diseaseTopic = null; S.diseaseSub = null; render._pendingScroll = 0; render(); }));
+  $$("[data-dsub]", root).forEach((b) => b.addEventListener("click", () => { S.diseaseSub = b.dataset.dsub; render._pendingScroll = 0; render(); }));
+  $$("[data-dsub-back]", root).forEach((b) => b.addEventListener("click", () => { S.diseaseSub = null; render._pendingScroll = 0; render(); }));
+  $$("[data-musculo]", root).forEach((b) => b.addEventListener("click", () => { S.musculoAxis = b.dataset.musculo; S.diseaseSub = null; render._pendingScroll = window.scrollY; render(); }));
+  /* 背诵遮挡 */
+  $$("[data-recall]", root).forEach((b) => b.addEventListener("click", () => {
+    const el = document.getElementById(b.dataset.recall);
+    if (!el) return;
+    if (el.dataset.hidden === "1") {
+      el.innerHTML = esc(el.dataset.text);
+      el.dataset.hidden = "";
+      b.textContent = "遮挡回想"; b.setAttribute("aria-pressed", "false");
+    } else {
+      el.dataset.text = el.textContent;
+      el.dataset.hidden = "1";
+      el.innerHTML = '<button type="button" class="recall-hidden" style="margin-top:0">先在心里默述一遍，再点这里核对</button>';
+      b.textContent = "显示核对"; b.setAttribute("aria-pressed", "true");
+      $(".recall-hidden", el).addEventListener("click", () => b.click());
+    }
+  }));
+  /* 学习闭环 / 笔记 */
+  $$("[data-addplan]", root).forEach((b) => b.addEventListener("click", () => {
+    const title = "复习：" + b.dataset.addplan;
+    const d = new Date();
+    const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    if (!S.plans.some((p) => p.title === title && !p.done)) S.plans.unshift({ title, date: today, done: false });
+    toast("已加入今日计划：" + title + "（本次有效）");
+  }));
+  $$("[data-notesave]", root).forEach((b) => b.addEventListener("click", () => {
+    const ta = $("[data-noteinput]", root);
+    const body = ta ? ta.value.trim() : "";
+    if (!body) { toast("先写一点内容再保存"); return; }
+    S.notes.unshift({ title: b.dataset.notesave, body, link: b.dataset.notesave, createdAt: Date.now() });
+    if (ta) ta.value = "";
+    toast("笔记已保存（本次打开期间有效）");
+  }));
+  const newNoteSave = $("[data-newnotesave]", root);
+  if (newNoteSave) newNoteSave.addEventListener("click", () => {
+    const title = $("[data-newnotetitle]", root).value.trim();
+    const body = $("[data-newnotebody]", root).value.trim();
+    if (!body) { toast("先写一点内容再保存"); return; }
+    S.notes.unshift({ title: title || "未命名笔记", body, link: "", createdAt: Date.now() });
+    render._pendingScroll = window.scrollY; render();
+    toast("笔记已保存（本次有效）");
+  });
+  const notesExport = $("[data-notesexport]", root);
+  if (notesExport) notesExport.addEventListener("click", () => {
+    downloadText("影像智学-学习笔记.txt", S.notes.map((n) => n.title + "\n" + new Date(n.createdAt).toLocaleString("zh-CN") + "\n" + n.body).join("\n\n---\n\n"));
+  });
+  $$("[data-notecopy]", root).forEach((b) => b.addEventListener("click", async () => {
+    const n = S.notes[Number(b.dataset.notecopy)];
+    toast(await copyText(n.title + "\n" + n.body) ? "已复制" : "复制失败");
+  }));
+  $$("[data-notedel]", root).forEach((b) => b.addEventListener("click", () => {
+    S.notes.splice(Number(b.dataset.notedel), 1);
+    render._pendingScroll = window.scrollY; render();
+  }));
+  const newPlanSave = $("[data-newplansave]", root);
+  if (newPlanSave) newPlanSave.addEventListener("click", () => {
+    const title = $("[data-newplantitle]", root).value.trim();
+    const date = $("[data-newplandate]", root).value;
+    if (!title) { toast("先填写计划标题"); return; }
+    S.plans.unshift({ title, date: date || "", done: false });
+    render._pendingScroll = window.scrollY; render();
+    toast("计划已添加（本次有效）");
+  });
+  $$("[data-plantoggle]", root).forEach((b) => b.addEventListener("click", () => {
+    const p = S.plans[Number(b.dataset.plantoggle)];
+    p.done = !p.done;
+    render._pendingScroll = window.scrollY; render();
+  }));
+  $$("[data-plandel]", root).forEach((b) => b.addEventListener("click", () => {
+    S.plans.splice(Number(b.dataset.plandel), 1);
+    render._pendingScroll = window.scrollY; render();
+  }));
+  /* 词书 */
+  $$("[data-bookaddall]", root).forEach((b) => b.addEventListener("click", () => {
+    const wb = byId(D.wordBooks, b.dataset.bookaddall);
+    S.wordList = [...new Set([...S.wordList, ...wb.words.map((w) => w.id)])];
+    toast("已整本加入清单（本次有效）");
+  }));
+  bindWordRows(root, () => { render._pendingScroll = window.scrollY; render(); });
+  /* 课程进度 */
+  const prog = $("[data-courseprog]", root);
+  if (prog) prog.addEventListener("input", () => {
+    S.courseProgress[prog.dataset.courseprog] = Number(prog.value);
+    const val = $("[data-courseprogval]", root);
+    if (val) val.textContent = prog.value + "%";
+    logStudy();
+  });
+  /* 图谱放大 */
+  const atlasZoom = $("[data-atlaszoom]", root);
+  if (atlasZoom) atlasZoom.addEventListener("click", () => {
+    const detail = S.stack[S.stack.length - 1];
+    const entry = byId(D.atlasEntries, detail.id);
+    if (entry && entry.media) zoomImage([{ media: entry.media.media, kind: "image", role: entry.title, point: entry.media.look }], 0, true, () => {});
+  });
+  /* 总览视频章节/倍速 */
+  const ovVideo = (() => {
+    const chapters = $$("[data-ovchapter]", root);
+    if (!chapters.length) return null;
+    const fig = chapters[0].closest("figure");
+    return fig ? $("video", fig) : null;
+  })();
+  if (ovVideo) {
+    $$("[data-ovchapter]", root).forEach((b) => b.addEventListener("click", () => {
+      ovVideo.currentTime = (Number(ovVideo.closest("[data-video]").dataset.start) || 0) + Number(b.dataset.ovchapter);
+      ovVideo.play().catch(() => {});
+    }));
+    $$("[data-ovrate]", root).forEach((b) => b.addEventListener("click", () => {
+      ovVideo.playbackRate = Number(b.dataset.ovrate);
+      $$("[data-ovrate]", root).forEach((x) => x.classList.toggle("on", x === b));
+    }));
+  }
+  /* 窗宽窗位 */
+  const winImg = $("[data-winimg]", root);
+  if (winImg) {
+    const br = $("[data-winbright]", root), ct = $("[data-wincontrast]", root);
+    const applyWin = () => {
+      winImg.style.filter = "brightness(" + br.value + "%) contrast(" + ct.value + "%)";
+      $("[data-winbrightval]", root).textContent = br.value + "%";
+      $("[data-wincontrastval]", root).textContent = ct.value + "%";
+    };
+    br.addEventListener("input", applyWin);
+    ct.addEventListener("input", applyWin);
+    $$("[data-winpreset]", root).forEach((b) => b.addEventListener("click", () => {
+      const [bv, cv] = b.dataset.winpreset.split(",");
+      br.value = bv; ct.value = cv; applyWin();
+      $$("[data-winpreset]", root).forEach((x) => x.classList.toggle("on", x === b));
+    }));
+  }
+  /* 3D 模型懒加载 */
+  const modelHost = $("#model3d", root);
+  if (modelHost) loadModel3d(modelHost);
+}
+let modelScriptPromise = null;
+function loadModel3d(host) {
+  const region = host.dataset.region || "全身";
+  if (SLOW) { const st0 = $("[data-modelstatus]", host); if (st0) st0.textContent = "弱网下三维模型（约 6MB）加载较慢，可先看解剖图谱，模型会在后台继续加载…"; }
+  const start = () => {
+    if (window.__initAnatomy3d) window.__initAnatomy3d(host, $("#modelPanel"), region);
+  };
+  if (window.__initAnatomy3d) { start(); return; }
+  if (!modelScriptPromise) {
+    modelScriptPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "assets/3d.js";
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  modelScriptPromise.then(start).catch(() => {
+    const st = $("[data-modelstatus]", host);
+    if (st) st.textContent = "三维模型组件加载失败，请检查网络后刷新重试。";
+  });
+}
+/* 初始化 */
+$$("#tabbar button[data-tab]").forEach((b) => b.addEventListener("click", () => goTab(b.dataset.tab)));
+render();
+schedulePrefetch();
