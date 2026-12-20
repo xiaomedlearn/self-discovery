@@ -47,7 +47,7 @@ function observeLazyImgs(root) {
       lazyIO.unobserve(im);
       if (im.dataset.src) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute("data-src"); }
     });
-  }, { rootMargin: "240px 0px" });
+  }, { rootMargin: "420px 0px" });
   imgs.forEach((im) => lazyIO.observe(im));
 }
 /* 弱网图片失败自动重试两次 */
@@ -55,12 +55,26 @@ document.addEventListener("error", (e) => {
   const im = e.target;
   if (!im || im.tagName !== "IMG" || !im.src) return;
   const n = Number(im.dataset.retry || 0);
-  if (n >= 2) return;
-  im.dataset.retry = String(n + 1);
   const src = im.src.split("?")[0];
-  setTimeout(() => { im.src = src + "?r=" + (n + 1); }, 1200 * (n + 1));
+  if (n >= 3) {
+    im.classList.add("imgfail");
+    im.title = "图片加载失败，点按重试";
+    if (!im.dataset.tapretry) {
+      im.dataset.tapretry = "1";
+      im.addEventListener("click", (ev) => {
+        if (!im.classList.contains("imgfail")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        im.classList.remove("imgfail");
+        im.dataset.retry = "0";
+        im.src = src + "?r=" + Date.now();
+      });
+    }
+    return;
+  }
+  im.dataset.retry = String(n + 1);
+  setTimeout(() => { im.src = src + "?r=" + (n + 1); }, 1000 * (n + 1));
 }, true);
-const VIDSEG = {"course-head":[1,0,17.958],"course-chest":[1,17.958,17.958],"course-cardio":[1,35.917,17.958],"course-abdomen":[1,53.875,17.958],"course-spine":[1,71.833,17.958],"course-upper":[2,0,17.958],"course-lower":[2,17.958,17.958],"teaching-overview":[2,35.917,32.266],"carotid-duplex":[2,68.183,21.205],"gallbladder-us":[3,0,12.166],"gyne-scan":[3,12.166,17.605],"pneumothorax-us":[3,29.771,10.77],"aortic-echo":[4,0,21.2],"aortic-flap":[4,21.2,16.517],"aortic-tee":[4,37.717,18.09],"bronchoscopy":[4,55.807,21.121],"carotid-doppler":[5,0,13.48],"fetal-us":[5,13.48,15.8],"hcm-echo-hd":[5,29.28,12.145],"thyroid-elasto":[5,41.426,14.307]}; const vidSeg = (p) => VIDSEG[stem(p)] || [1, 0, 0]; const vidUrl = (p) => "assets/vid/pack-" + vidSeg(p)[0] + ".mp4";
+const VIDSEG = {"course-head":[1,0,17.958],"course-chest":[1,17.958,17.958],"course-cardio":[1,35.917,17.958],"course-abdomen":[1,53.875,17.958],"course-spine":[1,71.833,17.958],"course-upper":[2,0,17.958],"course-lower":[2,17.958,17.958],"teaching-overview":[2,35.917,32.266],"carotid-duplex":[2,68.183,21.205],"gallbladder-us":[3,0,12.166],"gyne-scan":[3,12.166,17.605],"pneumothorax-us":[3,29.771,10.77],"aortic-echo":[4,0,21.2],"aortic-flap":[4,21.2,16.517],"aortic-tee":[4,37.717,18.09],"bronchoscopy":[4,55.807,21.121],"carotid-doppler":[5,0,13.48],"fetal-us":[5,13.48,15.8],"hcm-echo-hd":[5,29.28,12.145],"thyroid-elasto":[5,41.426,14.307]}; const vidSeg = (p) => [0, 0, (VIDSEG[stem(p)] || [0, 0, 0])[2]]; const vidUrl = (p) => "assets/vid/" + stem(p) + ".mp4";
 const byId = (arr, id) => arr.find((x) => x.id === id);
 let ALL_WORDS = [];
 
@@ -183,7 +197,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261220c";
+    s.src = CHUNKS[name] + "?v=20261220d";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
