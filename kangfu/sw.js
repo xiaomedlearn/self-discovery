@@ -28,6 +28,26 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== self.location.origin) return;
 
   var isMedia = /\.b64\.txt$/.test(url.pathname);
+  if (/\/assets\/scales\.json$/.test(url.pathname)) {
+    /* 量表数据：网络优先保证最新，失败/超时回退缓存（弱网也能算分） */
+    e.respondWith(
+      caches.open(CACHE).then(function (cache) {
+        var network = fetch(req).then(function (res) {
+          if (res.ok) cache.put(req, res.clone());
+          return res;
+        });
+        var timeout = new Promise(function (resolve) {
+          setTimeout(function () {
+            cache.match(req).then(function (hit) { if (hit) resolve(hit); });
+          }, 4000);
+        });
+        return Promise.race([network, timeout]).catch(function () {
+          return cache.match(req);
+        });
+      })
+    );
+    return;
+  }
   if (isMedia) {
     /* 媒体：缓存优先，未命中才走网络并写入缓存 */
     e.respondWith(
