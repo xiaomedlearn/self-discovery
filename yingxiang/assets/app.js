@@ -187,40 +187,65 @@ function speakHash(lang, text) {
   return h.toString(16).padStart(16, "0");
 }
 function stopSpeak() {
-  speakToken++; clearInterval(segmentTimer);
+  speakToken++; clearInterval(segmentTimer); liveUtterances = [];
   try { if (sharedAudio) sharedAudio.pause(); } catch (e) {}
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
 }
+let liveUtterances = [];
 function speakFallback(text, lang, slow, onDone, rateScale) {
-  try {
-    const synth = window.speechSynthesis;
-    if (!synth) throw new Error("no-tts");
-    const token = speakToken;
-    synth.cancel();
-    const chunks = text.split(/(?<=[。！？；.!?;])\s*/).filter((c) => c.trim());
-    const parts = chunks.length ? chunks : [text];
-    const voices = synth.getVoices();
-    const voice = voices.find((v) => v.lang.toLowerCase() === (lang === "en" ? "en-us" : "zh-cn")) || voices.find((v) => v.lang.toLowerCase().startsWith(lang));
-    let started = false;
-    parts.forEach((part, i) => {
-      const u = new SpeechSynthesisUtterance(part);
-      u.lang = lang === "en" ? "en-US" : "zh-CN";
-      u.rate = (slow ? 0.72 : lang === "en" ? 0.9 : 0.96) * (rateScale || 1);
-      if (voice) u.voice = voice;
-      u.onstart = () => { started = true; };
-      if (i === parts.length - 1) {
-        u.onend = () => { if (token === speakToken && onDone) onDone(); };
-        u.onerror = () => {
-          if (token !== speakToken) return;
-          if (!started) toast("这条内容暂无预生成读音，设备语音也不可用");
-          if (onDone) onDone();
-        };
-      }
-      synth.speak(u);
-    });
-    setTimeout(() => { if (token === speakToken && !started && !synth.speaking) toast("设备语音未启动，请检查系统语音设置"); }, 1800);
-    return true;
-  } catch (e) { toast("这条内容暂无预生成读音，设备语音也不可用"); if (onDone) onDone(); return false; }
+  const synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === "undefined") {
+    toast("这台设备没有可用的语音朗读，请看文字讲解");
+    if (onDone) onDone();
+    return false;
+  }
+  const token = speakToken;
+  const parts = text.split(/(?<=[。！？；.!?;])\s*/).filter((c) => c.trim());
+  const chunks = parts.length ? parts : [text];
+  let idx = 0, started = false, finished = false;
+  const finish = () => { if (!finished && token === speakToken) { finished = true; liveUtterances = []; if (onDone) onDone(); } };
+  const pickVoice = () => {
+    const voices = synth.getVoices() || [];
+    return voices.find((v) => v.lang.toLowerCase() === (lang === "en" ? "en-us" : "zh-cn"))
+      || voices.find((v) => v.lang.toLowerCase().startsWith(lang === "en" ? "en" : "zh"));
+  };
+  const speakNext = () => {
+    if (token !== speakToken) return;
+    if (idx >= chunks.length) { finish(); return; }
+    const u = new SpeechSynthesisUtterance(chunks[idx++]);
+    u.lang = lang === "en" ? "en-US" : "zh-CN";
+    u.rate = (slow ? 0.72 : lang === "en" ? 0.9 : 0.96) * (rateScale || 1);
+    u.pitch = 1; u.volume = 1;
+    const voice = pickVoice();
+    if (voice) u.voice = voice;
+    u.onstart = () => { started = true; };
+    u.onend = () => speakNext();
+    u.onerror = (e) => {
+      if (token !== speakToken) return;
+      if (e && (e.error === "canceled" || e.error === "interrupted")) return;
+      speakNext();
+    };
+    liveUtterances = [u]; /* 保引用，防安卓 Chrome 回收导致无声/不回调 */
+    try { synth.resume(); } catch (e) {}
+    synth.speak(u);
+  };
+  try { synth.cancel(); } catch (e) {}
+  /* 安卓上 cancel 后立即 speak 会被吞：等语音列表就绪并稍延迟再开口 */
+  const begin = () => { if (token === speakToken) setTimeout(speakNext, 80); };
+  if ((synth.getVoices() || []).length) begin();
+  else {
+    let waited = false;
+    const onVoices = () => { if (!waited) { waited = true; synth.removeEventListener("voiceschanged", onVoices); begin(); } };
+    synth.addEventListener("voiceschanged", onVoices);
+    setTimeout(onVoices, 900);
+  }
+  setTimeout(() => {
+    if (token === speakToken && !started && !synth.speaking && !synth.pending) {
+      toast("设备语音未启动：请检查系统文字转语音（TTS）是否已安装中文语音包");
+      finish();
+    }
+  }, 3500);
+  return true;
 }
 function speak(text, lang, slow, onDone, rateScale) {
   lang = lang || "en";
@@ -281,7 +306,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261220h";
+    s.src = CHUNKS[name] + "?v=20261220i";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1467,8 +1492,14 @@ function bindCoursePlayer(root) {
       }, 650);
     };
     if (voiceOn && current) {
+      /* 语音读完才切图：onDone 是唯一推进信号，看门狗只在语音真停了才兜底 */
       speak(current, "zh", false, advance, speed);
-      timer = setTimeout(advance, Math.max(6000, current.length * 320 / speed));
+      const watchdog = () => {
+        const synth = window.speechSynthesis;
+        if (synth && (synth.speaking || synth.pending)) { timer = setTimeout(watchdog, 3000); return; }
+        advance();
+      };
+      timer = setTimeout(watchdog, Math.max(15000, current.length * 700 / speed + 8000));
     } else {
       timer = setTimeout(advance, Math.max(3600, current.length * 260 / speed));
     }
@@ -1733,7 +1764,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261220h";
+      sc.src = "assets/calculators.js?v=20261220i";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
