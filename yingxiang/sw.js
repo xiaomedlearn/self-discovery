@@ -3,7 +3,7 @@
    本脚本拦截 assets/ 请求，流式解码还原为原始二进制返回，
    并支持 Range 请求（视频/音频拖动与 iOS 播放）。 */
 var CACHE = "yx-assets-v1";
-var SHELL = "yx-shell-v3";
+var SHELL = "yx-shell-v4";
 var TYPES = {
   webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png",
   mp4: "video/mp4", mp3: "audio/mpeg", glb: "model/gltf-binary", svg: "image/svg+xml"
@@ -144,7 +144,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
   var rel = decodeURIComponent(url.pathname.slice(at + marker.length));
-  if (/^(app\.js|data\/[\w-]+\.js|3d\.js)$/.test(rel)) {
+  if (/^(app\.js|calculators\.js|data\/[\w-]+\.js|3d\.js)$/.test(rel)) {
     event.respondWith(shellFetch(req));
     return;
   }

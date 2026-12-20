@@ -150,7 +150,7 @@ function doCheckin() {
   toast("今日打卡成功 ✓ 已连续 " + checkinStreak() + " 天，保存在这台手机里");
   render._pendingScroll = window.scrollY; render();
 }
-function checkinCard() {
+function checkinCard(withButton) {
   const today = dayStr(), done = S.checkins.includes(today), set = new Set(S.checkins);
   const days = [];
   for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
@@ -159,7 +159,8 @@ function checkinCard() {
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
     '<div><p style="margin:0;font-size:17px;font-weight:800">每日打卡</p>' +
     '<p class="small dim" style="margin:4px 0 0">连续 <b style="color:var(--accent)">' + checkinStreak() + ' 天</b> · 累计 ' + S.checkins.length + ' 天 · 保存在这台手机，关掉重开还在</p></div>' +
-    (done
+    (withButton === false ? ""
+      : done
       ? '<span class="btn ghost" aria-label="今日已打卡">今日已打卡 ✓</span>'
       : '<button type="button" class="btn" data-checkin aria-label="今日打卡">今日打卡</button>') +
     '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;text-align:center">' +
@@ -280,7 +281,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261220d";
+    s.src = CHUNKS[name] + "?v=20261220h";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -681,7 +682,8 @@ function homeView() {
   const daily = dailyDisease();
   const quick = [
     ["学习笔记", "✎", "page:notes"], ["我的收藏", "☆", "page:favorites"], ["学习计划", "▦", "page:plans"],
-    ["习题练习", "☑", "page:quiz:today"], ["影像工具", "⧉", "page:tools"],
+    ["习题练习", "☑", "page:quiz:today"], ["知识卡", "☰", "page:cards"],
+    ["DICOM加载", "⧉", "page:dicom"], ["影像计算器", "∑", "page:calculators"],
   ];
   const path = [
     ["1 基础概念", "page:learn:basics"], ["2 正常解剖", "cat:anatomy"], ["3 检查方法", "cat:imaging:CT"],
@@ -943,7 +945,7 @@ function studyView() {
     const favUnlearned = [...S.favorites].filter((id) => !S.learned.has(id));
     const card = (act, title, sub) => '<button type="button" class="card" style="width:100%;text-align:left" data-act="' + act + '" aria-label="' + title + '">' +
       '<span style="display:block;font-weight:700">' + title + '</span><span class="small dim">' + sub + "</span></button>";
-    body = checkinCard() + '<div class="stack" style="margin-top:16px;gap:12px">' +
+    body = '<div class="stack" style="margin-top:16px;gap:12px">' +
       '<p class="small dim" style="margin:0">根据你的到期复习、错题、收藏与未完成计划生成今日推荐，记录保存在这台手机里。</p>' +
       card("study:english", "到期单词复习", due.length + " 个词待复习 · 清单共 " + S.wordList.length + " 词") +
       card("page:quiz:wrong", "错题复习", S.quizWrong.length + " 道错题" + (weak[0] ? " · 薄弱专题：" + weak[0][0] : "")) +
@@ -1144,7 +1146,7 @@ function mineView() {
     ["影像文件", "page:dicom", "图片 / DICOM（本机打开，不上传）"], ["关于链接版", "page:about", "内容范围与保存说明"]];
   return '<main><div class="topbar"><div class="wrap"><h1 style="margin:0;font-size:22px;font-weight:800">我的</h1>' +
     '<p style="margin:6px 0 0;color:rgba(255,255,255,.85);font-size:14px">打卡、收藏、笔记、计划、进度、错题都保存在这台手机里，关掉重开还在。</p></div></div>' +
-    '<div class="wrap">' + checkinCard() +
+    '<div class="wrap">' + checkinCard(false) +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;text-align:center">' +
     [["我的收藏", S.favorites.size], ["已学条目", S.learned.size], ["错题待巩固", S.quizWrong.length]].map(([label, n]) =>
       '<div class="card-sm"><p style="margin:0;font-size:24px;font-weight:800;color:var(--accent)">' + n + '</p><p class="small dim" style="margin:2px 0 0">' + label + "</p></div>").join("") +
@@ -1597,10 +1599,12 @@ function pageView(page) {
           '<span style="display:block;font-weight:700">' + esc(d.name) + " · " + esc(d.modalities) + '</span><span class="small dim" style="display:block;line-height:1.7;margin-top:4px">' + esc(d[field]) + "</span></button>").join("") +
         "</div></section>").join(""));
   }
+  if (page === "cards") return cardsView();
   if (page === "notes") return notesView();
   if (page === "favorites") return favoritesView();
   if (page === "plans") return plansView();
   if (page === "tools") return toolsView();
+  if (page === "calculators") return calculatorsView();
   if (page === "window") return windowView();
   if (page === "dicom") return dicomView();
   if (page === "about") return aboutView();
@@ -1615,6 +1619,29 @@ function pageView(page) {
     return quizView(mode);
   }
   return detailShell("页面", '<div class="empty">该页面不存在。</div>');
+}
+/* ---------- 知识卡：疾病征象翻卡背诵 ---------- */
+function cardsView() {
+  const list = D.diseases;
+  if (!list.length) return detailShell("知识卡", '<div class="empty">暂无知识卡。</div>');
+  if (S._cardIdx == null || S._cardIdx >= list.length) S._cardIdx = Math.floor(Math.random() * list.length);
+  const d = list[S._cardIdx], flip = !!S._cardFlip;
+  return detailShell("知识卡",
+    '<p class="small dim" style="margin:0;line-height:1.8">先看病名在心里默述典型征象与鉴别要点，再翻卡核对。共 ' + list.length + ' 张，内容与疾病库同步。</p>' +
+    '<section class="card" style="margin-top:16px;padding:24px" aria-label="知识卡">' +
+    '<p class="small dim" style="margin:0">' + esc(d.topic) + " · " + esc(d.modalities) + " · 第 " + (S._cardIdx + 1) + " / " + list.length + " 张</p>" +
+    '<h2 style="margin:10px 0 0;font-size:26px;font-weight:800">' + esc(d.name) + "</h2>" +
+    (flip
+      ? '<p style="margin:16px 0 0;line-height:1.8"><b style="color:var(--accent)">典型征象：</b>' + esc(d.keySign) + "</p>" +
+        '<p style="margin:10px 0 0;line-height:1.8"><b style="color:var(--accent)">鉴别要点：</b>' + esc(d.differential) + "</p>" +
+        '<button type="button" class="btn ghost" style="margin-top:16px" data-open="disease:' + esc(d.id) + '" aria-label="打开' + esc(d.name) + '详情看真实影像">看真实影像与详情 →</button>'
+      : '<p class="dim" style="margin:16px 0 0;line-height:1.8">默述：典型征象是什么？和哪些疾病鉴别？想好再翻卡。</p>') +
+    "</section>" +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">' +
+    '<button type="button" class="btn" data-card="flip" aria-label="' + (flip ? "盖回卡面" : "翻卡核对") + '">' + (flip ? "盖回" : "翻卡核对") + "</button>" +
+    '<button type="button" class="btn ghost" data-card="prev" aria-label="上一张知识卡">上一张</button>' +
+    '<button type="button" class="btn ghost" data-card="next" aria-label="下一张知识卡">下一张</button>' +
+    '<button type="button" class="btn ghost" data-card="shuffle" aria-label="随机抽一张知识卡">随机一张</button></div>');
 }
 function notesView() {
   return detailShell("学习笔记",
@@ -1675,13 +1702,14 @@ function plansView() {
 }
 function toolsView() {
   const tools = [
+    ["∑", "影像计算器", "71 项测量与分级计分：ABC/2、ASPECTS、NASCET、TI-RADS、Bosniak 等，填入即算可复制", "page:calculators"],
     ["⧉", "DICOM / 图片查看器", "本机打开 .dcm、JPG、PNG：缩放、拖动、反相、调窗、标注与测量，不上传服务器", "page:dicom"],
     ["◐", "窗宽窗位模拟", "用真实 CT 影像练脑窗、肺窗、纵隔窗、骨窗的显示效果", "page:window"],
     ["▦", "报告模板速查", D.counts.templates + " 个模板：检查方法 · 影像所见 · 诊断印象，可编辑复制下载", "cat:templates"],
     ["◎", "真实3D解剖", "634 个命名结构：旋转、缩放、图层、区域定位、结构搜索", "page:anatomy3d"],
     ["☑", "习题中心", D.counts.quiz + " 道原创题，按专题练习与错题复习", "page:quiz:today"],
     ["Aa", "医学英语随查", D.counts.words + " 词 · " + D.wordBooks.length + " 本词书，英文预生成读音", "page:english"],
-    ["✦", "异常征象速查", "按专题背诵 100 种疾病的关键征象", "page:learn:signs"],
+    ["✦", "异常征象速查", "按专题背诵 " + D.counts.diseases + " 种疾病的关键征象", "page:learn:signs"],
     ["⇄", "鉴别诊断速查", "按专题对照相似疾病的鉴别点", "page:learn:differential"],
     ["✎", "学习笔记", "保存在本机，可导出下载", "page:notes"],
   ];
@@ -1691,13 +1719,37 @@ function toolsView() {
       '<button type="button" class="toolcard" data-act="' + act + '" aria-label="' + title + '"><span class="ic" aria-hidden="true">' + icon + '</span>' +
       '<span class="t">' + title + '</span><span class="s">' + sub + "</span></button>").join("") + "</div>");
 }
+/* 影像计算器：与原版同一套 71 项，懒加载独立模块 */
+function calculatorsView() {
+  return detailShell("影像计算器",
+    '<div class="calcwrap" id="calcHost"><div class="empty">正在加载计算器…</div></div>');
+}
+let calcScriptPromise = null;
+function bindCalculators(root) {
+  const host = $("#calcHost", root);
+  if (!host) return;
+  const start = () => { if (window.__mountCalculators) window.__mountCalculators(host); };
+  if (window.__mountCalculators) { start(); return; }
+  if (!calcScriptPromise) {
+    calcScriptPromise = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = "assets/calculators.js?v=20261220h";
+      sc.onload = resolve;
+      sc.onerror = reject;
+      document.head.appendChild(sc);
+    });
+  }
+  calcScriptPromise.then(start).catch(() => {
+    host.innerHTML = '<div class="empty">计算器组件加载失败，请检查网络后刷新重试。</div>';
+  });
+}
 function aboutView() {
   return detailShell("关于链接版",
     infoBlock("内容范围",
       "影像断层目录 " + D.counts.catalog + " 条（CT / X线 / 磁共振 / DSA / 超声）、疾病库 " + D.counts.diseases +
       " 条（全身总览 10 专题）、报告模板 " + D.counts.templates + " 个、解剖图谱 " + D.counts.atlas + " 个结构、图文课程 " +
       D.counts.courses + " 节、医学英语 " + D.counts.words + " 词、习题 " + D.counts.quiz + " 道、真实影像 " + D.mediaCount.images +
-      " 张、真实视频 " + (D.mediaCount.videos + 8) + " 支、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
+      " 张、真实视频 " + (D.mediaCount.videos + 8) + " 支、影像计算器 71 项、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
     infoBlock("保存说明",
       "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，不上传服务器；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入。报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
     infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
@@ -2099,8 +2151,17 @@ function bindView() {
   bindTemplate(root);
   bindQuiz(root);
   bindDicom(root);
+  bindCalculators(root);
   $$("[data-act]", root).forEach((b) => b.addEventListener("click", () => handleAct(b.dataset.act)));
   $$("[data-checkin]", root).forEach((b) => b.addEventListener("click", doCheckin));
+  $$("[data-card]", root).forEach((b) => b.addEventListener("click", () => {
+    const n = D.diseases.length; if (!n) return;
+    if (b.dataset.card === "flip") S._cardFlip = !S._cardFlip;
+    else if (b.dataset.card === "next") { S._cardIdx = ((S._cardIdx || 0) + 1) % n; S._cardFlip = false; }
+    else if (b.dataset.card === "prev") { S._cardIdx = ((S._cardIdx || 0) - 1 + n) % n; S._cardFlip = false; }
+    else if (b.dataset.card === "shuffle") { S._cardIdx = Math.floor(Math.random() * n); S._cardFlip = false; }
+    render._pendingScroll = window.scrollY; render();
+  }));
   const expBtn = $("[data-exportrecords]", root);
   if (expBtn) expBtn.addEventListener("click", () => {
     downloadText("影像智学-学习记录备份-" + dayStr() + ".json", JSON.stringify(savedSnapshot(), null, 1));
