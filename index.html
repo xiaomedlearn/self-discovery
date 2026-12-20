@@ -4,46 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="影像智学与循证康复：医学影像学习与循证康复评估两个工具的入口。">
 <link rel="icon" href="data:,">
-<title>影像智学 · 循证康复</title>
+<title>医学学习工具</title>
 <style>
-:root{color-scheme:light dark;--bg:#f4f6f8;--surface:#fff;--text:#18222b;--dim:#5d6b77;--border:#dde4ea;--red:#c8102e;--teal:#0b7285;--shadow:0 2px 14px rgba(24,34,43,.08)}
-@media (prefers-color-scheme:dark){:root{--bg:#10161c;--surface:#1a232d;--text:#edf2f6;--dim:#9fb0be;--border:#2b3844;--red:#e8324c;--teal:#2fb3c9;--shadow:0 2px 14px rgba(0,0,0,.4)}}
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17242e;--sub:#5b6b76;--line:#dde4ea;--accent:#0e7c86}
+@media(prefers-color-scheme:dark){:root{--bg:#10161b;--card:#18222a;--ink:#e8eef2;--sub:#9db0bc;--line:#26333d;--accent:#3fb6c2}}
 *{box-sizing:border-box}
-html,body{overflow-x:clip;max-width:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:880px;margin:0 auto;padding:48px 20px calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-h1{font-size:28px;margin:0 0 8px;letter-spacing:.02em}
-.sub{color:var(--dim);margin:0 0 32px;line-height:1.7}
-.grid{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
-.card h2{margin:0 0 8px;font-size:22px}
-.card p{margin:0;color:var(--dim);line-height:1.7;font-size:15px}
-.card .go{display:inline-block;margin-top:16px;font-weight:600;font-size:15px}
-.card.yx h2,.card.yx .go{color:var(--red)}
-.card.xz h2,.card.xz .go{color:var(--teal)}
-footer{margin-top:32px;color:var(--dim);font-size:13px;line-height:1.7}
+html,body{margin:0;padding:0;overflow-x:clip;max-width:100%}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+h1{font-size:26px;margin:0 0 8px;font-weight:650}
+p.lead{margin:0 0 28px;color:var(--sub);font-size:15px}
+.entries{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%;max-width:720px}
+a.entry{flex:1 1 260px;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+padding:28px 24px;text-decoration:none;color:var(--ink)}
+a.entry h2{margin:0 0 8px;font-size:21px;font-weight:650}
+a.entry p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
+a.entry .go{display:inline-block;margin-top:16px;color:var(--accent);font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>影像智学 · 循证康复</h1>
-<p class="sub">两个医学学习工具，打开即可学习，无需登录。</p>
-<div class="grid">
-<a class="card yx" href="yingxiang/">
-<h2>影像智学</h2>
-<p>影像断层、人体解剖、报告模板、疾病库、真实影像、图文课程、医学英语与习题。</p>
-<span class="go">进入影像智学 →</span>
-</a>
-<a class="card xz" href="xunzheng/">
+<h1>医学学习工具</h1>
+<p class="lead">选择要打开的工具</p>
+<div class="entries">
+<a class="entry" href="kangfu/">
 <h2>循证康复</h2>
-<p>康复评估量表、SOAP 记录与循证康复知识，面向康复治疗师与医生。</p>
-<span class="go">进入循证康复 →</span>
+<p>康复知识与量表：资料库、量表评定与临床参考。</p>
+<span class="go">打开 →</span>
 </a>
-</div>
-<footer>内容用于学习参考，不替代临床判断与正式诊疗。</footer>
+<a class="entry" href="yingxiang/">
+<h2>影像智学</h2>
+<p>医学影像学习：分类图谱、疾病库与报告模板。</p>
+<span class="go">打开 →</span>
+</a>
 </div>
 </body>
 </html>

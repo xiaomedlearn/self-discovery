@@ -1,24 +1,14 @@
-# 影像智学 · 循证康复
+# 医学学习工具（GitHub Pages 独立网站）
 
-两个医学学习工具的静态网站，部署在 GitHub Pages：
+- 循证康复：`kangfu/` → https://haihuong1424-cyber.github.io/muse/kangfu/
+- 影像智学：`yingxiang/` → https://haihuong1424-cyber.github.io/muse/yingxiang/
+- 根目录 `index.html` 为双入口页。
 
-- 首页（双入口）：https://haihuong1424-cyber.github.io/muse/
-- 影像智学：https://haihuong1424-cyber.github.io/muse/yingxiang/
-- 循证康复：https://haihuong1424-cyber.github.io/muse/xunzheng/
+## 开启 Pages
 
-## 结构
+仓库已包含 `.github/workflows/pages.yml`，推送到 `main` 后会自动部署并尝试自动开启 Pages。
+若自动开启失败，手动开启一次即可：仓库 **Settings → Pages → Build and deployment → Source 选 “GitHub Actions”**，然后到 **Actions** 页运行 “Deploy GitHub Pages”。
 
-- `index.html` — 根目录双入口首页
-- `yingxiang/` — 影像智学（`index.html` + `assets/`）
-- `xunzheng/` — 循证康复（`index.html` + `assets/`）
-- `.github/workflows/pages.yml` — GitHub Pages 自动部署
+## 说明
 
-图片、视频、音频、3D 模型等二进制资源以 `*.b64`（base64 文本）形式存放在仓库中，
-部署时由 GitHub Actions 解码还原为原始文件后发布，页面运行时加载的是正常二进制文件。
-
-## 开启 GitHub Pages（首次需确认）
-
-仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
-工作流已配置自动启用（`enablement: true`）；若首次部署提示 Pages 未开启，
-按上述步骤手动开启后，在 Actions 页重新运行 “Deploy GitHub Pages” 即可。
-之后每次推送到 `main` 分支都会自动重新部署。
+媒体文件（图片/视频）以 base64 文本（`*.b64.txt`）存放，页面加载器按需解码显示；内容与原静态站一致。
