@@ -66,7 +66,7 @@ function fixVideo(v){
  var p=v.getAttribute("poster");
  if(p&&p.indexOf("assets/")===0&&v.dataset.b64poster!==p){
   v.dataset.b64poster=p;v.removeAttribute("poster");
-  load(p,0).then(function(u){v.poster=u}).catch(function(){});
+  load(p,1).then(function(u){v.poster=u}).catch(function(){});
  }
  var s=v.getAttribute("src");
  if(s&&s.indexOf("assets/")===0&&v.dataset.b64!==s){
@@ -74,13 +74,25 @@ function fixVideo(v){
  }
 }
 document.addEventListener("pointerdown",function(e){
- var v=e.target&&e.target.closest?e.target.closest("video[data-b64]"):null;
+ var wrap=e.target&&e.target.closest?e.target.closest(".vidwrap"):null;
+ var v=wrap?wrap.querySelector("video[data-b64]"):(e.target&&e.target.closest?e.target.closest("video[data-b64]"):null);
  if(v&&!v.getAttribute("src")&&!v.dataset.b64loading){
-  v.dataset.b64loading="1";v.style.opacity="0.55";
+  v.dataset.b64loading="1";
+  var btn=wrap?wrap.querySelector(".vidplay"):null;
+  var label=btn?btn.querySelector(".vidplay-t"):null;
+  if(label)label.textContent="正在加载视频…";
   load(v.dataset.b64,2).then(function(u){
-   v.src=u;v.style.opacity="";
-   var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});
-  }).catch(function(){delete v.dataset.b64loading;v.style.opacity=""});
+   v.src=u;
+   if(btn)v.addEventListener("playing",function(){btn.hidden=true},{once:true});
+   var pr=v.play&&v.play();
+   if(pr&&pr.catch)pr.catch(function(){
+    /* 浏览器拦截自动播放：保留覆盖层，用户再点一次即可播放（此时已有 src，不再等待加载） */
+    if(btn){btn.hidden=false;if(label)label.textContent="加载完成，点击播放"}
+   });
+  }).catch(function(){
+   delete v.dataset.b64loading;
+   if(label)label.textContent="加载失败，点击重试";
+  });
  }
 },true);
 window.addEventListener("online",function(){
@@ -242,6 +254,11 @@ figcaption a{font-weight:600}
 .fullbtn{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;padding:6px 14px;border-radius:999px;background:var(--surface-alt);color:var(--accent);font-size:13px;font-weight:600}
 figure.media img.thumbfirst{width:min(320px,100%);height:auto}
 .netnote{font-size:12px;color:var(--dim);margin:6px 0 0}
+figure.media video{background:var(--surface-alt)}
+.vidwrap{position:relative}
+.vidplay{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--accent);font-size:14px;font-weight:700;background:transparent}
+.vidplay[hidden]{display:none}
+.vidplay .ic2{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:var(--accent);color:var(--on-accent)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skl .bar{animation:none}}
 </style>
 </head>
@@ -372,7 +389,7 @@ function mediaHTML(e){
  m.keys.forEach(function(k){var md=MEDIA[k];if(!md)return;
    var wh=md.size.split("×");var w=wh[0],hh=wh[1];
    h+='<figure class="media">';
-   if(md.kind==="video")h+='<video src="assets/'+md.src+'" poster="assets/'+(NET.slow?"thumbs/"+k+".jpg":md.poster)+'" width="'+w+'" height="'+hh+'" controls playsinline preload="none" aria-label="'+esc(md.caption)+'"></video>'+(NET.slow?'<p class="netnote">弱网模式：视频点击播放后才开始加载。</p>':"");
+   if(md.kind==="video")h+='<div class="vidwrap"><video src="assets/'+md.src+'" poster="assets/'+(NET.slow?"thumbs/"+k+".jpg":md.poster)+'" width="'+w+'" height="'+hh+'" controls playsinline preload="none" aria-label="'+esc(md.caption)+'"></video><button type="button" class="vidplay" aria-label="播放视频：'+esc(md.caption)+'"><span class="ic2">'+icon("play",30)+'</span><span class="vidplay-t">点击播放</span></button></div>'+(NET.slow?'<p class="netnote">弱网模式：视频点击播放后才开始加载。</p>':"");
    else if(NET.slow)h+='<img class="thumbfirst" src="assets/thumbs/'+k+'.jpg" data-full="assets/'+md.src+'" alt="'+esc(md.caption)+'" width="192" height="192" loading="lazy" decoding="async"><button type="button" class="fullbtn" data-fullbtn>弱网模式 · 查看原图</button>';
    else h+='<img src="assets/'+md.src+'" alt="'+esc(md.caption)+'" width="'+w+'" height="'+hh+'" loading="lazy" decoding="async">';
    h+='<figcaption>'+(md.kind==="video"?"真人视频：":"真实照片：")+esc(md.caption)+'（'+esc(md.size)+'）。作者 '+esc(md.credit)+'，许可 '+esc(md.license)+'，<a href="'+esc(md.page)+'" target="_blank" rel="noopener noreferrer">'+esc(md.source||"Wikimedia Commons 出处")+'</a></figcaption></figure>';
@@ -398,6 +415,18 @@ function articleHTML(e){
  return h;
 }
 function bindArticle(e){
+ document.querySelectorAll(".vidwrap").forEach(function(wrap){
+  var v=wrap.querySelector("video"),btn=wrap.querySelector(".vidplay");
+  if(!v||!btn)return;
+  v.addEventListener("playing",function(){btn.hidden=true});
+  btn.addEventListener("click",function(){
+   if(v.getAttribute("src")){
+    var pr=v.play&&v.play();
+    if(pr&&pr.catch)pr.catch(function(){btn.hidden=false});
+   }
+   /* 无 src 时由部署加载器在 pointerdown 阶段接管加载与播放 */
+  });
+ });
  document.querySelectorAll("[data-fullbtn]").forEach(function(btn){btn.addEventListener("click",function(){
    var img=btn.parentNode.querySelector("img[data-full]");
    if(img){img.src=img.getAttribute("data-full");img.classList.remove("thumbfirst");img.removeAttribute("data-full")}
