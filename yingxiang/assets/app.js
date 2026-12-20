@@ -1,5 +1,5 @@
 "use strict";
-/* 影像智学链接版：公开学习内容静态复刻。收藏/笔记/计划等仅在本次打开期间保存在内存，关闭页面即清除，不带任何个人数据。 */
+/* 影像智学链接版：公开学习内容静态复刻。打卡/收藏/笔记/计划/进度/错题保存在使用者自己手机浏览器的 localStorage，关掉重开还在；不上传服务器，换手机或清浏览器数据会丢失。报告草稿与 DICOM 文件不落盘。 */
 const D = Object.assign({catalog:[],diseases:[],templates:[],atlas:[],atlasEntries:[],courses:[],wordBooks:[],quiz:[],nav:[],regionPreviews:{},enManifest:{},enSprites:{}}, window.__BOOT__ || {});
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -78,21 +78,104 @@ const VIDSEG = {"course-head":[1,0,17.958],"course-chest":[1,17.958,17.958],"cou
 const byId = (arr, id) => arr.find((x) => x.id === id);
 let ALL_WORDS = [];
 
-/* ---------- 本次会话状态（不保存） ---------- */
+/* ---------- 学习状态：保存在本机浏览器（localStorage），每人存自己的 ---------- */
 const S = {
   tab: "home", catTab: "imaging", modality: "CT", anaTab: "3d", tplMod: "CT",
   stack: [], favorites: new Set(), learned: new Set(), notes: [], plans: [],
   wordList: [], wordLevel: {}, wordDue: {}, quizWrong: [], quizStats: {},
   courseProgress: {}, recentDiseases: [], recentTemplates: [], studyActions: 0,
-  diseaseTopic: null, diseaseSub: null, musculoAxis: "type",
+  checkins: [], diseaseTopic: null, diseaseSub: null, musculoAxis: "type",
   tplDrafts: {}, studyTab: "today", englishSub: "books",
 };
+const STORE_KEY = "yingxiang-zhixue-v1";
+let storeOk = true, storeWarned = false;
+const asArr = (v) => (Array.isArray(v) ? v : []);
+const asObj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+const asStrArr = (v) => asArr(v).filter((x) => typeof x === "string");
+function applySaved(d) {
+  if (!d || typeof d !== "object") return;
+  S.favorites = new Set(asStrArr(d.favorites));
+  S.learned = new Set(asStrArr(d.learned));
+  S.notes = asArr(d.notes).filter((n) => n && typeof n.body === "string")
+    .map((n) => ({ title: String(n.title || "未命名笔记"), body: n.body, link: String(n.link || ""), createdAt: Number(n.createdAt) || Date.now() }));
+  S.plans = asArr(d.plans).filter((x) => x && typeof x.title === "string")
+    .map((x) => ({ title: x.title, date: String(x.date || ""), done: !!x.done }));
+  S.wordList = asStrArr(d.wordList);
+  S.wordLevel = asObj(d.wordLevel); S.wordDue = asObj(d.wordDue);
+  S.quizWrong = asStrArr(d.quizWrong); S.quizStats = asObj(d.quizStats);
+  S.courseProgress = asObj(d.courseProgress);
+  S.recentDiseases = asStrArr(d.recentDiseases).slice(0, 10);
+  S.recentTemplates = asStrArr(d.recentTemplates).slice(0, 10);
+  S.studyActions = Math.max(0, Number(d.studyActions) || 0);
+  S.checkins = [...new Set(asStrArr(d.checkins).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)))].sort();
+}
+function savedSnapshot() {
+  return { v: 1, favorites: [...S.favorites], learned: [...S.learned], notes: S.notes, plans: S.plans,
+    wordList: S.wordList, wordLevel: S.wordLevel, wordDue: S.wordDue, quizWrong: S.quizWrong,
+    quizStats: S.quizStats, courseProgress: S.courseProgress, recentDiseases: S.recentDiseases,
+    recentTemplates: S.recentTemplates, studyActions: S.studyActions, checkins: S.checkins };
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(savedSnapshot())); storeOk = true; }
+  catch (e) {
+    storeOk = false;
+    if (!storeWarned) { storeWarned = true; setTimeout(() => toast("本机保存失败：浏览器可能禁用了存储或空间已满，本次记录关掉会丢"), 300); }
+  }
+}
+try { applySaved(JSON.parse(localStorage.getItem(STORE_KEY) || "null")); }
+catch (e) { storeOk = false; }
+/* 兜底：切后台/关页面前再存一次，任何漏掉的改动都不丢 */
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveState(); });
+window.addEventListener("pagehide", saveState);
+/* 同一手机开两个标签页时互相同步 */
+window.addEventListener("storage", (e) => {
+  if (e.key !== STORE_KEY || !e.newValue) return;
+  try { applySaved(JSON.parse(e.newValue)); render._pendingScroll = window.scrollY; render(); } catch (err) {}
+});
+/* ---------- 每日打卡 ---------- */
+function dayStr(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function checkinStreak() {
+  const set = new Set(S.checkins); let n = 0; const d = new Date();
+  if (!set.has(dayStr(d))) d.setDate(d.getDate() - 1); /* 今天还没打，连续天数先算到昨天 */
+  while (set.has(dayStr(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function doCheckin() {
+  const today = dayStr();
+  if (!S.checkins.includes(today)) { S.checkins.push(today); S.checkins.sort(); }
+  saveState();
+  toast("今日打卡成功 ✓ 已连续 " + checkinStreak() + " 天，保存在这台手机里");
+  render._pendingScroll = window.scrollY; render();
+}
+function checkinCard() {
+  const today = dayStr(), done = S.checkins.includes(today), set = new Set(S.checkins);
+  const days = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  const wk = ["日", "一", "二", "三", "四", "五", "六"];
+  return '<section class="card" style="margin-top:16px" aria-label="每日打卡">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+    '<div><p style="margin:0;font-size:17px;font-weight:800">每日打卡</p>' +
+    '<p class="small dim" style="margin:4px 0 0">连续 <b style="color:var(--accent)">' + checkinStreak() + ' 天</b> · 累计 ' + S.checkins.length + ' 天 · 保存在这台手机，关掉重开还在</p></div>' +
+    (done
+      ? '<span class="btn ghost" aria-label="今日已打卡">今日已打卡 ✓</span>'
+      : '<button type="button" class="btn" data-checkin aria-label="今日打卡">今日打卡</button>') +
+    '</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;text-align:center">' +
+    days.map((d) => { const on = set.has(dayStr(d)), isToday = dayStr(d) === today;
+      return '<div><div aria-hidden="true" style="width:34px;height:34px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;' +
+        (on ? "background:var(--accent);color:#fff" : "background:var(--surface-alt);color:var(--dim)") +
+        (isToday ? ";outline:2px solid var(--accent);outline-offset:2px" : "") + '">' + (on ? "✓" : d.getDate()) + '</div>' +
+        '<p class="tiny dim" style="margin:4px 0 0">周' + wk[d.getDay()] + (isToday ? "·今" : "") + "</p></div>"; }).join("") +
+    "</div></section>";
+}
 let toastTimer = 0;
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
-function logStudy() { S.studyActions++; }
+function logStudy() { S.studyActions++; saveState(); }
 
 /* ---------- 朗读：英文用预生成读音，中文用设备语音 ---------- */
 let speakToken = 0, sharedAudio = null, segmentTimer = 0;
@@ -314,12 +397,13 @@ function goCategory(cat, modality) {
   S.stack = []; scrollStack.length = 0; render._pendingScroll = 0; render();
 }
 function toggleFav(id) {
-  if (S.favorites.has(id)) { S.favorites.delete(id); toast("已取消收藏（本次打开期间有效）"); }
-  else { S.favorites.add(id); toast("已收藏（本次打开期间有效，关闭不保存）"); }
+  if (S.favorites.has(id)) { S.favorites.delete(id); toast("已取消收藏"); }
+  else { S.favorites.add(id); toast("已收藏，保存在这台手机里"); }
+  saveState();
   render._pendingScroll = window.scrollY; render();
 }
 function toggleLearned(id) {
-  if (S.learned.has(id)) S.learned.delete(id); else { S.learned.add(id); logStudy(); }
+  if (S.learned.has(id)) { S.learned.delete(id); saveState(); } else { S.learned.add(id); logStudy(); }
   render._pendingScroll = window.scrollY; render();
 }
 function favLearnBtns(id, compact) {
@@ -616,6 +700,7 @@ function homeView() {
     '<p class="small dim" style="line-height:1.7;margin:4px 0 0"><b style="color:var(--text)">鉴别要点：</b>' + esc(daily.differential.split("；")[0]) + "。</p></div>" +
     '<div class="ph">' + previewHtml(daily.preview, false, true) + "</div></div>" +
     '<button type="button" class="btn block" style="margin-top:16px" data-open="disease:' + esc(daily.id) + '">开始学习 →</button></section>' +
+    checkinCard() +
     '<section class="card" style="margin-top:24px" aria-label="学习路径"><h2 style="margin:0;font-size:18px;font-weight:800">按顺序学，不跳步</h2>' +
     '<p class="small dim" style="margin:4px 0 0">基础概念 → 正常解剖 → 检查方法 → 异常征象 → 疾病 → 鉴别 → 报告 → 习题背诵</p>' +
     '<div class="pathgrid">' + path.map(([label, act]) => '<button type="button" data-act="' + act + '">' + label + "</button>").join("") + "</div></section>" +
@@ -636,8 +721,8 @@ function homeView() {
     '<h2 class="sec">按模态浏览</h2><div class="chips">' +
     ["CT", "X线", "磁共振", "DSA", "超声"].map((m) => chip(m + " · " + ((D.modalityCounts || {})[m] || D.catalog.filter((c) => c.modality === m).length), "cat:imaging:" + m)).join("") +
     chip("报告模板 · " + D.counts.templates, "cat:templates") + chip("影像工具箱", "page:tools") + "</div>" +
-    '<p class="disclaimer">' + DISCLAIMER + "<br>链接版：收藏、笔记、计划仅在本次打开期间有效，关闭页面不保存。</p>" +
-    '<p class="tiny dim" style="text-align:center;margin-top:4px">本次已收藏 ' + S.favorites.size + " · 已学 " + S.learned.size + " · 笔记 " + S.notes.length + "</p>" +
+    '<p class="disclaimer">' + DISCLAIMER + "<br>打卡、收藏、笔记、计划、进度与错题保存在你这台手机的浏览器里，关掉重开还在；换手机或清浏览器数据会丢失，可在「我的」导出备份。</p>" +
+    '<p class="tiny dim" style="text-align:center;margin-top:4px">已收藏 ' + S.favorites.size + " · 已学 " + S.learned.size + " · 笔记 " + S.notes.length + " · 连续打卡 " + checkinStreak() + " 天</p>" +
     "</div></main>";
 }
 
@@ -858,8 +943,8 @@ function studyView() {
     const favUnlearned = [...S.favorites].filter((id) => !S.learned.has(id));
     const card = (act, title, sub) => '<button type="button" class="card" style="width:100%;text-align:left" data-act="' + act + '" aria-label="' + title + '">' +
       '<span style="display:block;font-weight:700">' + title + '</span><span class="small dim">' + sub + "</span></button>";
-    body = '<div class="stack" style="margin-top:16px;gap:12px">' +
-      '<p class="small dim" style="margin:0">根据本次的到期复习、错题、收藏与未完成计划生成今日推荐（关闭页面不保存）。</p>' +
+    body = checkinCard() + '<div class="stack" style="margin-top:16px;gap:12px">' +
+      '<p class="small dim" style="margin:0">根据你的到期复习、错题、收藏与未完成计划生成今日推荐，记录保存在这台手机里。</p>' +
       card("study:english", "到期单词复习", due.length + " 个词待复习 · 清单共 " + S.wordList.length + " 词") +
       card("page:quiz:wrong", "错题复习", S.quizWrong.length + " 道错题" + (weak[0] ? " · 薄弱专题：" + weak[0][0] : "")) +
       card("page:favorites", "收藏待学", favUnlearned.length + " 条收藏尚未标记已学") +
@@ -887,7 +972,7 @@ function studyView() {
           (st ? " · 已答 " + st.total + " · 正确率 " + Math.round(st.correct / Math.max(1, st.total) * 100) + "%" : "") +
           '</span></span><span class="arrow" aria-hidden="true">→</span></button>';
       }).join("") +
-      '<button type="button" class="card" style="width:100%;text-align:left" data-act="page:quiz:wrong" aria-label="错题复习"><span style="display:block;font-weight:700">错题复习</span><span class="small dim">' + S.quizWrong.length + " 道待巩固（本次）</span></button></div>";
+      '<button type="button" class="card" style="width:100%;text-align:left" data-act="page:quiz:wrong" aria-label="错题复习"><span style="display:block;font-weight:700">错题复习</span><span class="small dim">' + S.quizWrong.length + " 道待巩固，已保存在本机</span></button></div>";
   }
   return '<main><div class="topbar"><div class="wrap"><h1 style="margin:0;font-size:22px;font-weight:800">学习库</h1></div></div>' +
     '<div class="wrap"><div class="tabs" role="tablist" aria-label="学习库分类">' + tabs.map(([t, label]) =>
@@ -951,7 +1036,7 @@ function bindEnglish(root) {
       $$("[data-bookadd]", body).forEach((btn) => btn.addEventListener("click", () => {
         const b = byId(D.wordBooks, btn.dataset.bookadd);
         S.wordList = [...new Set([...S.wordList, ...b.words.map((w) => w.id)])];
-        toast("《" + b.title + "》已加入清单（本次有效）");
+        saveState(); toast("《" + b.title + "》已加入清单，保存在本机");
         draw();
       }));
     } else if (S.englishSub === "list") {
@@ -965,8 +1050,8 @@ function bindEnglish(root) {
       body.innerHTML = '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;text-align:center">' +
         [["清单词数", S.wordList.length], ["已掌握", learnedCount], ["待复习", due.length]].map(([label, n]) =>
           '<div class="card-sm"><p style="margin:0;font-size:24px;font-weight:800;color:var(--accent)">' + n + '</p><p class="small dim" style="margin:2px 0 0">' + label + "</p></div>").join("") +
-        '<div class="card-sm" style="grid-column:span 3;text-align:left;font-size:14px;line-height:1.8">本次学习动作 ' + S.studyActions +
-        " 次。认识的词按 1→3→7→14→30 天递增间隔，模糊缩短间隔，不认识 10 分钟后重现。链接版不保存记录，关闭页面后重新开始。</div></div>";
+        '<div class="card-sm" style="grid-column:span 3;text-align:left;font-size:14px;line-height:1.8">累计学习动作 ' + S.studyActions +
+        " 次。认识的词按 1→3→7→14→30 天递增间隔，模糊缩短间隔，不认识 10 分钟后重现。清单与复习进度保存在这台手机里，关掉重开接着背。</div></div>";
     } else {
       const due = dueWords();
       const current = due[reviewIdx % Math.max(1, due.length)];
@@ -1044,27 +1129,37 @@ function bindWordRows(root, redraw) {
   $$("[data-wordtoggle]", root).forEach((b) => b.addEventListener("click", () => {
     const id = b.dataset.wordtoggle;
     if (S.wordList.includes(id)) { S.wordList = S.wordList.filter((x) => x !== id); toast("已移出清单"); }
-    else { S.wordList.push(id); toast("已加入清单（本次有效）"); }
+    else { S.wordList.push(id); toast("已加入清单，保存在本机"); }
+    saveState();
     if (redraw) redraw();
   }));
   bindSpeakButtons(root);
 }
 
-/* ---------- 我的（本次） ---------- */
+/* ---------- 我的（本机保存） ---------- */
 function mineView() {
   const openPlans = S.plans.filter((p) => !p.done);
   const rows = [["学习笔记", "page:notes", S.notes.length + " 条"], ["我的收藏", "page:favorites", S.favorites.size + " 条"],
     ["学习计划", "page:plans", openPlans.length + " 项待完成"], ["影像工具箱", "page:tools", "DICOM 查看 · 窗宽窗位 · 征象速查"],
     ["影像文件", "page:dicom", "图片 / DICOM（本机打开，不上传）"], ["关于链接版", "page:about", "内容范围与保存说明"]];
   return '<main><div class="topbar"><div class="wrap"><h1 style="margin:0;font-size:22px;font-weight:800">我的</h1>' +
-    '<p style="margin:6px 0 0;color:rgba(255,255,255,.85);font-size:14px">链接版不保存个人数据：收藏、笔记、计划仅在本次打开期间有效。</p></div></div>' +
-    '<div class="wrap"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;text-align:center">' +
-    [["本次收藏", S.favorites.size], ["本次已学", S.learned.size], ["学习动作", S.studyActions]].map(([label, n]) =>
+    '<p style="margin:6px 0 0;color:rgba(255,255,255,.85);font-size:14px">打卡、收藏、笔记、计划、进度、错题都保存在这台手机里，关掉重开还在。</p></div></div>' +
+    '<div class="wrap">' + checkinCard() +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;text-align:center">' +
+    [["我的收藏", S.favorites.size], ["已学条目", S.learned.size], ["错题待巩固", S.quizWrong.length]].map(([label, n]) =>
       '<div class="card-sm"><p style="margin:0;font-size:24px;font-weight:800;color:var(--accent)">' + n + '</p><p class="small dim" style="margin:2px 0 0">' + label + "</p></div>").join("") +
     '</div><div class="stack" style="margin-top:16px;gap:12px">' + rows.map(([label, act, sub]) =>
       '<button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left" data-act="' + act + '" aria-label="' + label + '">' +
       '<span><span style="display:block;font-weight:700">' + label + '</span><span class="small dim">' + sub + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") +
-    '</div><p class="disclaimer">' + DISCLAIMER + "</p></div></main>";
+    '</div>' +
+    '<section class="card" style="margin-top:16px" aria-label="本机记录备份"><p style="margin:0;font-weight:800">本机记录备份</p>' +
+    '<p class="small dim" style="margin:6px 0 0;line-height:1.7">记录只存在这台手机的浏览器里，不上传。换手机、换浏览器或清浏览器数据（清缓存/网站数据）后会丢失；先导出备份文件，换机后导入即可恢复。' +
+    (storeOk ? "" : '<b style="color:var(--accent)">当前浏览器保存失败，记录关掉会丢，请勿用无痕模式，并尽快导出。</b>') + '</p>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+    '<button type="button" class="btn ghost" data-exportrecords aria-label="导出学习记录备份">导出备份</button>' +
+    '<label class="btn ghost" style="cursor:pointer">导入备份<input type="file" accept=".json,application/json" hidden data-importrecords aria-label="导入学习记录备份"></label>' +
+    '<button type="button" class="chip" data-clearrecords style="color:var(--accent)" aria-label="清除本机学习记录">清除本机记录</button></div></section>' +
+    '<p class="disclaimer">' + DISCLAIMER + "</p></div></main>";
 }
 
 /* ---------- 全局搜索 ---------- */
@@ -1174,7 +1269,7 @@ function loopBar(name, quizTopic) {
 function noteQuickAdd(link) {
   return infoBlock("写学习笔记",
     '<textarea class="input" style="margin-top:0" rows="3" data-noteinput aria-label="笔记内容" placeholder="记录对「' + esc(link) + '」的理解、易错点…"></textarea>' +
-    '<button type="button" class="btn" style="margin-top:8px" data-notesave="' + esc(link) + '" aria-label="保存笔记">保存笔记（本次有效）</button>');
+    '<button type="button" class="btn" style="margin-top:8px" data-notesave="' + esc(link) + '" aria-label="保存笔记">保存笔记到本机</button>');
 }
 function detailView(detail) {
   if (detail.kind === "catalog") return catalogDetailView(detail.id);
@@ -1383,7 +1478,7 @@ function wordbookView(detail) {
   if (!wb) return detailShell("词书不存在", '<div class="empty">该词书不存在。</div>');
   const focusWord = detail.focus ? wb.words.find((w) => w.id === detail.focus) : null;
   const body = '<p class="small dim" style="margin:0">' + esc(wb.desc) + "</p>" +
-    '<button type="button" class="btn block" style="margin-top:12px" data-bookaddall="' + esc(wb.id) + '" aria-label="整本加入' + esc(wb.title) + '">整本加入清单（本次有效）</button>' +
+    '<button type="button" class="btn block" style="margin-top:12px" data-bookaddall="' + esc(wb.id) + '" aria-label="整本加入' + esc(wb.title) + '">整本加入清单并保存</button>' +
     (focusWord ? '<p role="status" style="margin:12px 0 0;background:var(--surface-alt);border-radius:16px;padding:10px 16px;font-size:14px;font-weight:700;color:var(--accent)">已定位到随查单词：' + esc(focusWord.en) + "（下方红框行）</p>" : "") +
     '<div class="stack stack2" style="margin-top:16px">' + wb.words.map((w) => wordRow(w, detail.focus === w.id)).join("") + "</div>";
   return detailShell(wb.title + "（" + wb.words.length + " 词）", body);
@@ -1396,7 +1491,7 @@ function templateDetailView(id) {
   const field = (label, key, rows) => infoBlock(label,
     '<textarea class="input" style="margin-top:0" rows="' + rows + '" data-tplfield="' + key + '" aria-label="' + label + '">' + esc(draft[key]) + "</textarea>");
   const body = '<p class="small dim" style="margin:0">' + esc(tpl.modality) + " · " + esc(tpl.group) +
-    "。学习草稿：结合实际影像逐项核对占位符后使用；编辑仅在本次打开期间保留。</p>" +
+    "。学习草稿：结合实际影像逐项核对占位符后使用；草稿仅在本次打开期间保留，不保存在手机里（避免患者信息落盘），需要留存请复制或下载。</p>" +
     '<p class="small" role="status" data-tplph style="margin:8px 0 0;font-weight:700"></p>' +
     '<div style="display:grid;grid-template-columns:1fr;gap:0" class="tplgrid"><div>' +
     field("检查方法", "method", 3) + field("影像所见", "findings", 6) + "</div><div>" +
@@ -1523,11 +1618,11 @@ function pageView(page) {
 }
 function notesView() {
   return detailShell("学习笔记",
-    '<p class="small dim" style="margin:0;line-height:1.7">链接版笔记仅在本次打开期间保留，关闭页面即清除；需要长期保存请点「导出全部笔记」下载文本。</p>' +
+    '<p class="small dim" style="margin:0;line-height:1.7">笔记保存在这台手机里，关掉重开还在；换手机或清浏览器数据会丢失，重要笔记可点「导出全部笔记」下载留底。</p>' +
     infoBlock("新建笔记",
       '<input class="input" style="margin-top:0;background:var(--bg)" data-newnotetitle aria-label="笔记标题" placeholder="标题（如：肺结节鉴别）">' +
       '<textarea class="input" rows="3" data-newnotebody aria-label="笔记内容" placeholder="记录理解、易错点…"></textarea>' +
-      '<button type="button" class="btn" style="margin-top:8px" data-newnotesave aria-label="保存笔记">保存笔记（本次有效）</button>') +
+      '<button type="button" class="btn" style="margin-top:8px" data-newnotesave aria-label="保存笔记">保存笔记到本机</button>') +
     (S.notes.length ? '<button type="button" class="btn plain block" style="margin-top:12px" data-notesexport aria-label="导出全部笔记">导出全部笔记（下载文本）</button>' : "") +
     '<div class="stack" style="margin-top:16px;gap:12px">' +
     (S.notes.length ? S.notes.map((n, i) =>
@@ -1549,7 +1644,7 @@ function favoritesView() {
     '<button type="button" class="card" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:16px" data-open="' + esc(openStr) + '" aria-label="' + esc(label) + '">' +
     '<span><span style="display:block;font-weight:700">' + esc(label) + (S.learned.has(id) ? " · 已学 ✓" : "") + '</span><span class="small dim">' + esc(sub) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>';
   return detailShell("我的收藏",
-    '<p class="small dim" style="margin:0 0 12px">收藏仅在本次打开期间有效，关闭页面不保存。</p>' +
+    '<p class="small dim" style="margin:0 0 12px">收藏保存在这台手机里，关掉重开还在。</p>' +
     (total === 0 ? '<div class="empty">还没有收藏。在目录、疾病、模板等条目上点 ☆ 即可收藏。</div>' : "") +
     '<div class="stack">' +
     favCatalog.map((c) => row(c.title, "影像目录 · " + c.modality, "catalog:" + c.id, c.id)).join("") +
@@ -1563,11 +1658,11 @@ function plansView() {
   const today = new Date();
   const todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
   return detailShell("学习计划",
-    '<p class="small dim" style="margin:0;line-height:1.7">计划仅在本次打开期间保留。建议顺序：影像 → 3D 对照 → 图谱 → 习题 → 笔记 → 计划复习。</p>' +
+    '<p class="small dim" style="margin:0;line-height:1.7">计划保存在这台手机里，关掉重开还在。建议顺序：影像 → 3D 对照 → 图谱 → 习题 → 笔记 → 计划复习。</p>' +
     infoBlock("新建计划",
       '<input class="input" style="margin-top:0;background:var(--bg)" data-newplantitle aria-label="计划标题" placeholder="计划（如：复习肺结节鉴别）">' +
       '<input class="input" style="background:var(--bg)" type="date" data-newplandate aria-label="计划日期" value="' + todayStr + '">' +
-      '<button type="button" class="btn" style="margin-top:8px" data-newplansave aria-label="添加计划">添加计划（本次有效）</button>') +
+      '<button type="button" class="btn" style="margin-top:8px" data-newplansave aria-label="添加计划">添加计划并保存</button>') +
     '<div class="stack" style="margin-top:16px;gap:12px">' +
     (S.plans.length ? S.plans.map((p, i) =>
       '<div class="card" style="padding:16px;display:flex;align-items:center;gap:12px">' +
@@ -1588,7 +1683,7 @@ function toolsView() {
     ["Aa", "医学英语随查", D.counts.words + " 词 · " + D.wordBooks.length + " 本词书，英文预生成读音", "page:english"],
     ["✦", "异常征象速查", "按专题背诵 100 种疾病的关键征象", "page:learn:signs"],
     ["⇄", "鉴别诊断速查", "按专题对照相似疾病的鉴别点", "page:learn:differential"],
-    ["✎", "学习笔记", "本次打开期间记录，可导出下载", "page:notes"],
+    ["✎", "学习笔记", "保存在本机，可导出下载", "page:notes"],
   ];
   return detailShell("影像工具箱",
     '<p class="small dim" style="margin:0;line-height:1.8">知影式学习闭环工具：看影像 → 3D 对照 → 查模板 → 做习题 → 记笔记 → 排计划。所有工具均在本机运行，不上传文件。</p>' +
@@ -1604,7 +1699,7 @@ function aboutView() {
       D.counts.courses + " 节、医学英语 " + D.counts.words + " 词、习题 " + D.counts.quiz + " 道、真实影像 " + D.mediaCount.images +
       " 张、真实视频 " + (D.mediaCount.videos + 8) + " 支、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
     infoBlock("保存说明",
-      "这是可分享链接的静态版：任何人打开链接即可学习。收藏、已学、笔记、计划、错题与单词清单仅在本次打开期间保存在内存，关闭页面即清除，不带任何个人数据；笔记与报告草稿可下载保存。英文单词为预生成读音，中文朗读使用设备语音。") +
+      "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，不上传服务器；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入。报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
     infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
 }
 /* 窗宽窗位模拟 */
@@ -1662,7 +1757,7 @@ function bindQuiz(root) {
     if (finished || !questions[idx]) {
       host.innerHTML = '<div class="card" style="text-align:center;padding:24px">' +
         '<p style="margin:0;font-size:36px;font-weight:800;color:var(--accent)">' + score + " / " + questions.length + "</p>" +
-        '<p class="small dim" style="margin:8px 0 0">得分已记录（本次），错题已加入错题复习队列。</p>' +
+        '<p class="small dim" style="margin:8px 0 0">得分与错题已保存在这台手机里，错题在「错题复习」里巩固。</p>' +
         '<button type="button" class="btn block" style="margin-top:20px" data-back aria-label="返回">完成</button></div>';
       bindBackButtons(host);
       return;
@@ -2005,6 +2100,35 @@ function bindView() {
   bindQuiz(root);
   bindDicom(root);
   $$("[data-act]", root).forEach((b) => b.addEventListener("click", () => handleAct(b.dataset.act)));
+  $$("[data-checkin]", root).forEach((b) => b.addEventListener("click", doCheckin));
+  const expBtn = $("[data-exportrecords]", root);
+  if (expBtn) expBtn.addEventListener("click", () => {
+    downloadText("影像智学-学习记录备份-" + dayStr() + ".json", JSON.stringify(savedSnapshot(), null, 1));
+    toast("备份已导出，换手机后在「我的」导入即可恢复");
+  });
+  const impInput = $("[data-importrecords]", root);
+  if (impInput) impInput.addEventListener("change", () => {
+    const f = impInput.files && impInput.files[0];
+    if (!f) return;
+    f.text().then((txt) => {
+      const d = JSON.parse(txt);
+      if (!d || typeof d !== "object" || !("checkins" in d || "favorites" in d || "notes" in d)) throw new Error("bad");
+      applySaved(d); saveState();
+      toast("导入成功：打卡 " + S.checkins.length + " 天 · 收藏 " + S.favorites.size + " · 笔记 " + S.notes.length);
+      render._pendingScroll = window.scrollY; render();
+    }).catch(() => toast("导入失败：这不是影像智学的备份文件"));
+  });
+  const clearBtn = $("[data-clearrecords]", root);
+  if (clearBtn) clearBtn.addEventListener("click", () => {
+    if (clearBtn.dataset.armed !== "1") {
+      clearBtn.dataset.armed = "1"; clearBtn.textContent = "再点一次确认清除（不可恢复）";
+      setTimeout(() => { clearBtn.dataset.armed = ""; clearBtn.textContent = "清除本机记录"; }, 4000);
+      return;
+    }
+    applySaved({}); saveState();
+    toast("本机学习记录已清除");
+    render._pendingScroll = 0; render();
+  });
   $$("[data-fav]", root).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleFav(b.dataset.fav); }));
   $$("[data-learned]", root).forEach((b) => b.addEventListener("click", () => toggleLearned(b.dataset.learned)));
   $$("[data-cattab]", root).forEach((b) => b.addEventListener("click", () => { S.catTab = b.dataset.cattab; render._pendingScroll = 0; render(); }));
@@ -2055,15 +2179,17 @@ function bindView() {
     const d = new Date();
     const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     if (!S.plans.some((p) => p.title === title && !p.done)) S.plans.unshift({ title, date: today, done: false });
-    toast("已加入今日计划：" + title + "（本次有效）");
+    saveState();
+    toast("已加入今日计划并保存：" + title);
   }));
   $$("[data-notesave]", root).forEach((b) => b.addEventListener("click", () => {
     const ta = $("[data-noteinput]", root);
     const body = ta ? ta.value.trim() : "";
     if (!body) { toast("先写一点内容再保存"); return; }
     S.notes.unshift({ title: b.dataset.notesave, body, link: b.dataset.notesave, createdAt: Date.now() });
+    saveState();
     if (ta) ta.value = "";
-    toast("笔记已保存（本次打开期间有效）");
+    toast("笔记已保存到这台手机");
   }));
   const newNoteSave = $("[data-newnotesave]", root);
   if (newNoteSave) newNoteSave.addEventListener("click", () => {
@@ -2071,8 +2197,9 @@ function bindView() {
     const body = $("[data-newnotebody]", root).value.trim();
     if (!body) { toast("先写一点内容再保存"); return; }
     S.notes.unshift({ title: title || "未命名笔记", body, link: "", createdAt: Date.now() });
+    saveState();
     render._pendingScroll = window.scrollY; render();
-    toast("笔记已保存（本次有效）");
+    toast("笔记已保存到这台手机");
   });
   const notesExport = $("[data-notesexport]", root);
   if (notesExport) notesExport.addEventListener("click", () => {
@@ -2084,6 +2211,7 @@ function bindView() {
   }));
   $$("[data-notedel]", root).forEach((b) => b.addEventListener("click", () => {
     S.notes.splice(Number(b.dataset.notedel), 1);
+    saveState();
     render._pendingScroll = window.scrollY; render();
   }));
   const newPlanSave = $("[data-newplansave]", root);
@@ -2092,23 +2220,27 @@ function bindView() {
     const date = $("[data-newplandate]", root).value;
     if (!title) { toast("先填写计划标题"); return; }
     S.plans.unshift({ title, date: date || "", done: false });
+    saveState();
     render._pendingScroll = window.scrollY; render();
-    toast("计划已添加（本次有效）");
+    toast("计划已添加并保存");
   });
   $$("[data-plantoggle]", root).forEach((b) => b.addEventListener("click", () => {
     const p = S.plans[Number(b.dataset.plantoggle)];
     p.done = !p.done;
+    saveState();
     render._pendingScroll = window.scrollY; render();
   }));
   $$("[data-plandel]", root).forEach((b) => b.addEventListener("click", () => {
     S.plans.splice(Number(b.dataset.plandel), 1);
+    saveState();
     render._pendingScroll = window.scrollY; render();
   }));
   /* 词书 */
   $$("[data-bookaddall]", root).forEach((b) => b.addEventListener("click", () => {
     const wb = byId(D.wordBooks, b.dataset.bookaddall);
     S.wordList = [...new Set([...S.wordList, ...wb.words.map((w) => w.id)])];
-    toast("已整本加入清单（本次有效）");
+    saveState();
+    toast("已整本加入清单，保存在本机");
   }));
   bindWordRows(root, () => { render._pendingScroll = window.scrollY; render(); });
   /* 课程进度 */
