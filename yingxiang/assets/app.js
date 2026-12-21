@@ -306,7 +306,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261220i";
+    s.src = CHUNKS[name] + "?v=20261221a";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1168,7 +1168,7 @@ function mineView() {
   const openPlans = S.plans.filter((p) => !p.done);
   const rows = [["学习笔记", "page:notes", S.notes.length + " 条"], ["我的收藏", "page:favorites", S.favorites.size + " 条"],
     ["学习计划", "page:plans", openPlans.length + " 项待完成"], ["影像工具箱", "page:tools", "DICOM 查看 · 窗宽窗位 · 征象速查"],
-    ["影像文件", "page:dicom", "图片 / DICOM（本机打开，不上传）"], ["关于链接版", "page:about", "内容范围与保存说明"]];
+    ["影像文件", "page:dicom", "图片 / DICOM（本机打开，不上传）"], ["信源核验与可信度", "page:sources", "出处、许可与交叉验证结果"], ["关于链接版", "page:about", "内容范围与保存说明"]];
   return '<main><div class="topbar"><div class="wrap"><h1 style="margin:0;font-size:22px;font-weight:800">我的</h1>' +
     '<p style="margin:6px 0 0;color:rgba(255,255,255,.85);font-size:14px">打卡、收藏、笔记、计划、进度、错题都保存在这台手机里，关掉重开还在。</p></div></div>' +
     '<div class="wrap">' + checkinCard(false) +
@@ -1638,6 +1638,7 @@ function pageView(page) {
   if (page === "calculators") return calculatorsView();
   if (page === "window") return windowView();
   if (page === "dicom") return dicomView();
+  if (page === "sources") return sourcesView();
   if (page === "about") return aboutView();
   if (page === "english" || page.startsWith("english:")) {
     const q = page.startsWith("english:") ? page.slice(8) : "";
@@ -1733,7 +1734,7 @@ function plansView() {
 }
 function toolsView() {
   const tools = [
-    ["∑", "影像计算器", "71 项测量与分级计分：ABC/2、ASPECTS、NASCET、TI-RADS、Bosniak 等，填入即算可复制", "page:calculators"],
+    ["∑", "影像计算器", "127 项测量与分级计分：ABC/2、ASPECTS、NASCET、TI-RADS、Bosniak 等，填入即算可复制", "page:calculators"],
     ["⧉", "DICOM / 图片查看器", "本机打开 .dcm、JPG、PNG：缩放、拖动、反相、调窗、标注与测量，不上传服务器", "page:dicom"],
     ["◐", "窗宽窗位模拟", "用真实 CT 影像练脑窗、肺窗、纵隔窗、骨窗的显示效果", "page:window"],
     ["▦", "报告模板速查", D.counts.templates + " 个模板：检查方法 · 影像所见 · 诊断印象，可编辑复制下载", "cat:templates"],
@@ -1750,7 +1751,7 @@ function toolsView() {
       '<button type="button" class="toolcard" data-act="' + act + '" aria-label="' + title + '"><span class="ic" aria-hidden="true">' + icon + '</span>' +
       '<span class="t">' + title + '</span><span class="s">' + sub + "</span></button>").join("") + "</div>");
 }
-/* 影像计算器：与原版同一套 71 项，懒加载独立模块 */
+/* 影像计算器：与原版同一套 127 项，懒加载独立模块 */
 function calculatorsView() {
   return detailShell("影像计算器",
     '<div class="calcwrap" id="calcHost"><div class="empty">正在加载计算器…</div></div>');
@@ -1764,7 +1765,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261220i";
+      sc.src = "assets/calculators.js?v=20261221a";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
@@ -1774,13 +1775,46 @@ function bindCalculators(root) {
     host.innerHTML = '<div class="empty">计算器组件加载失败，请检查网络后刷新重试。</div>';
   });
 }
+/* 信源核验与可信度：数字为 2026-12-21 全量对账时的媒体清单计数（与原版同口径）。 */
+function sourcesView() {
+  const stat = (label, n) => '<div class="card-sm" style="text-align:center;padding:16px"><p style="margin:0;font-size:24px;font-weight:800;color:var(--accent)">' + n +
+    '</p><p class="tiny dim" style="margin:4px 0 0;line-height:1.6">' + label + "</p></div>";
+  return detailShell("信源核验与可信度",
+    '<p class="small dim" style="margin:0;line-height:1.8">结论先行：真实影像与视频全部来自开放许可的同行评审期刊与 Wikimedia Commons，逐项标注作者、许可与出处链接；' +
+    "2026-12-21 已做全量交叉对账（方法与结果见下）。疾病征象/鉴别文本为教学整理、无逐条文献引用，是全工具交叉验证最薄弱的一环，不能替代指南与原文。</p>" +
+    '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">' +
+    stat("真实影像/视频条目（逐项带出处）", "1213") +
+    stat("PubMed Central 开放获取（551 篇文章）", "710") +
+    stat("Wikimedia Commons（435 个文件）", "503") +
+    stat("无出处条目", "0") + "</div>" +
+    '<p class="small dim" style="margin:12px 0 0;line-height:1.8">许可分布（前六）：CC BY 4.0 318 · CC BY 229 · CC BY-SA 3.0 145 · CC BY-SA 4.0 144 · CC0 97 · CC BY-NC-ND 56。' +
+    "含 NC（非商业）/ND（禁止演绎）许可的图仅供个人学习查看，不得商用或改编再发布；每张图图注的「出处」链接可直达原文或文件页自行核对。</p>" +
+    infoBlock("2026-12-21 全量核验：查了什么、结果如何",
+      "用 Europe PMC 数据库逐篇核对 551 篇 PMC 文章的存在与许可、用 Commons 官方接口逐个核对 435 个文件的许可，并与本工具标注对账：" +
+      "Commons 435/435 全部一致；PMC 中 3 处标注与源站不符（骨纤维异常增殖症第二图、喉软骨肉瘤主图实为 CC BY，慢性血栓栓塞性肺动脉高压主图实为 CC BY-NC-SA），已按源站改正；" +
+      "批量查询另有 2 篇未命中，逐篇复查：1 篇单查确认为 CC BY 与标注一致，1 篇 Europe PMC 未收录、经 NCBI 记录核实真实存在（Cureus 2024，慢性胰腺炎 MRCP 图）。改正后全部条目标注与源站一致。" +
+      "同轮抽查计算器界值：肝脏硬度 Baveno VII 五分法（10/15/20/25 kPa）与肾上腺偶发瘤 ACR 2017 白皮书（＜1 cm 免随访、≤10 HU 富脂腺瘤、≥4 cm 考虑切除）均与原文一致。") +
+    infoBlock("权威性分层（从高到低）",
+      "① 计算器界值：取自学会指南与共识（ACR、ESGAR、ASE、ESC、ESUR、SRU、Mannheim、Baveno VII 等），每个工具的说明里注明出处、版本与界值争议，纯本地计算。" +
+      "② 真实影像：PMC 开放获取的同行评审期刊文章（以 Cureus、Radiology Case Reports、Diagnostics、Medicine、International Journal of Surgery Case Reports 等病例与影像期刊为主）与 Commons 临床医生上传的开放许可影像。" +
+      "须知：病例报告是单病例证据，期刊影响力属中等，胜在真实病例、开放许可、图注可核；特殊/非典型病例已在图注披露，不代表该病的典型表现。Commons 作者水平不一，已逐图目检模态、部位与标注，仍请点出处复核。" +
+      "③ 三维模型：BodyParts3D / Z-Anatomy（CC BY-SA 4.0）与 HuBMAP Human Reference Atlas（CC BY 4.0）真实网格渲染，不含内脏、血管、神经之处已明示。" +
+      "④ 疾病征象、鉴别、口诀与报告模板文本：原创教学整理，依据通行影像学知识与配图原文图注互证，但没有逐条文献引用——引用或临床决策前请查指南与原文。" +
+      "⑤ 教学示意图：原创绘制，界面明示「非真实影像」，仅辅助认结构。") +
+    infoBlock("交叉验证怎么做",
+      "每种疾病配主图与独立第二图（多为不同文章、不同病例）互证征象；入选前核对原文图注的模态、部位、层面与病灶标注，屏摄照片、病理图、临床照片与不对题图一律淘汰并记录；" +
+      "许可逐篇核实并定期与源站对账；计算器界值逐项联网核对指南原文；每周自动补充的内容必须附实际核实过的来源链接，无来源不入库。") +
+    infoBlock("仍存缺口（如实保留）",
+      "疾病文本无逐条引文；约 36 个子分类仍无合规真实影像而保持空缺、不以示意图冒充；少数低分辨率图按接近原始尺寸显示、不放大造假；" +
+      "指南与共识会更新，界值以最新版为准。发现标注错误或征象有误，请以出处原文为准并反馈校正。"));
+}
 function aboutView() {
   return detailShell("关于链接版",
     infoBlock("内容范围",
       "影像断层目录 " + D.counts.catalog + " 条（CT / X线 / 磁共振 / DSA / 超声）、疾病库 " + D.counts.diseases +
       " 条（全身总览 10 专题）、报告模板 " + D.counts.templates + " 个、解剖图谱 " + D.counts.atlas + " 个结构、图文课程 " +
       D.counts.courses + " 节、医学英语 " + D.counts.words + " 词、习题 " + D.counts.quiz + " 道、真实影像 " + D.mediaCount.images +
-      " 张、真实视频 " + (D.mediaCount.videos + 8) + " 支、影像计算器 71 项、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
+      " 张、真实视频 " + (D.mediaCount.videos + 8) + " 支、影像计算器 127 项、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
     infoBlock("保存说明",
       "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，不上传服务器；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入。报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
     infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
