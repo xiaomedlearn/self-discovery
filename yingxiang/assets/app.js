@@ -306,7 +306,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261221b";
+    s.src = CHUNKS[name] + "?v=20261221c";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -343,6 +343,7 @@ function neededChunks() {
     if (page === "window") return ["catalog"];
     if (page === "english" || page.startsWith("english:")) return ["words"];
     if (page.startsWith("quiz")) return ["quiz"];
+    if (page === "sources") return ["catalog", "diseases", "templates", "atlas", "courses", "words", "quiz"];
     return [];
   }
   if (S.tab === "home") return dailyDisease() ? [] : ["diseases"];
@@ -1329,7 +1330,7 @@ function catalogDetailView(id) {
     infoBlock("关键解剖标志", esc(d.landmarks), d.landmarks) +
     infoBlock("常见征象", esc(d.signs)) +
     infoBlock("鉴别思路", esc(d.differential)) +
-    (d.standard ? infoBlock("参考标准与证据边界", esc(d.standard)) : "") +
+    (d.standard ? infoBlock("参考标准与证据边界" + (d.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[d.standardStatus] + "）" : ""), esc(d.standard)) : "") +
     infoBlock("易错点", esc(d.pitfalls)) +
     recallBlock("背诵口诀", d.mnemonic) +
     infoBlock("阅读清单", "<ol>" + d.checklist.map((c) => "<li>" + esc(c) + "</li>").join("") + "</ol>") +
@@ -1369,7 +1370,7 @@ function diseaseDetailView(id) {
     caseBlock +
     recallBlock("关键征象（背诵）", "主要模态：" + disease.modalities + "。" + disease.keySign + "。") +
     recallBlock("鉴别诊断（背诵）", disease.differential + "。") +
-    (disease.standard ? infoBlock("参考标准与证据边界", esc(disease.standard)) : "") +
+    (disease.standard ? infoBlock("参考标准与证据边界" + (disease.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[disease.standardStatus] + "）" : ""), esc(disease.standard)) : "") +
     infoBlock("关联目录", '<div class="chips">' +
       relatedCatalog.map((c) => '<button type="button" class="chip" data-open="catalog:' + esc(c.id) + '">' + esc(c.title) + "</button>").join("") +
       relatedTemplates.map((t) => '<button type="button" class="chip" data-open="template:' + esc(t.id) + '">模板：' + esc(t.title) + "</button>").join("") +
@@ -1523,9 +1524,18 @@ function templateDetailView(id) {
   const draft = S.tplDrafts[id] || tpl.body;
   const field = (label, key, rows) => infoBlock(label,
     '<textarea class="input" style="margin-top:0" rows="' + rows + '" data-tplfield="' + key + '" aria-label="' + label + '">' + esc(draft[key]) + "</textarea>");
+  const meta = tpl.meta || null;
   const body = '<p class="small dim" style="margin:0">' + esc(tpl.modality) + " · " + esc(tpl.group) +
     "。学习草稿：结合实际影像逐项核对占位符后使用；草稿仅在本次打开期间保留，不保存在手机里（避免患者信息落盘），需要留存请复制或下载。</p>" +
-    (tpl.basis ? infoBlock("模板依据与适用范围", esc(tpl.basis) + "适用范围：" + esc(tpl.body.scope || "") + "。") : "") +
+    (meta ? '<p role="alert" style="margin:12px 0 0;background:var(--accent);color:var(--on-accent,#fff);border-radius:16px;padding:10px 16px;font-size:14px;font-weight:700;line-height:1.7">⚠ ' + esc(meta.warning) + "</p>" +
+    infoBlock("来源（独立字段）", esc(meta.source)) +
+    infoBlock("对应临床指南/标准", esc(meta.guideline)) +
+    infoBlock("适用部位与检查方式", "适用部位：" + esc(meta.applicableSite) + "。适用方式：" + esc(meta.applicableMethod)) +
+    infoBlock("适用疾病/检查范围", esc(meta.diseaseScope)) +
+    infoBlock("必须填写的关键测量项目", "<ol>" + meta.keyMeasurements.map((m) => "<li>" + esc(m) + "</li>").join("") + "</ol>") +
+    infoBlock("正常与异常表现区分", esc(meta.normalVsAbnormal)) +
+    infoBlock("鉴别诊断提示", esc(meta.differential))
+    : (tpl.basis ? infoBlock("模板依据与适用范围", esc(tpl.basis) + "适用范围：" + esc(tpl.body.scope || "") + "。") : "")) +
     '<p class="small" role="status" data-tplph style="margin:8px 0 0;font-weight:700"></p>' +
     '<div style="display:grid;grid-template-columns:1fr;gap:0" class="tplgrid"><div>' +
     field("检查方法", "method", 3) + field("影像所见", "findings", 6) + "</div><div>" +
@@ -1545,9 +1555,9 @@ function bindTemplate(root) {
   const tpl = byId(D.templates, detail.id);
   const ph = $("[data-tplph]", root);
   const get = (k) => fields.find((f) => f.dataset.tplfield === k).value;
-  const full = () => tpl.title + "报告（学习草稿）\n\n检查方法：\n" + get("method") + "\n\n影像所见：\n" + get("findings") + "\n\n诊断印象：\n" + get("impression");
+  const full = () => tpl.title + "报告（学习草稿）\n【" + ((tpl.meta && tpl.meta.warning) || "教学示例，不能直接作为正式诊断报告：必须根据患者真实影像逐项核对后使用。") + "】\n\n检查方法：\n" + get("method") + "\n\n影像所见：\n" + get("findings") + "\n\n诊断印象：\n" + get("impression");
   const updatePh = () => {
-    const n = (full().match(/「[^」]*」/g) || []).length;
+    const n = ((get("method") + get("findings") + get("impression")).match(/「[^」]*」/g) || []).length;
     ph.textContent = n > 0 ? "仍有 " + n + " 处「」占位未填写，复制/下载前请逐项核对。" : "占位符已全部填写，仍须结合实际影像逐项核对。";
     S.tplDrafts[tpl.id] = { method: get("method"), findings: get("findings"), impression: get("impression"), abnormal: tpl.body.abnormal };
   };
@@ -1564,7 +1574,7 @@ function bindTemplate(root) {
     updatePh(); toast("已恢复模板原文");
   });
   $("[data-tplcopy]", root).addEventListener("click", async () => {
-    const n = (full().match(/「[^」]*」/g) || []).length;
+    const n = ((get("method") + get("findings") + get("impression")).match(/「[^」]*」/g) || []).length;
     toast(await copyText(full()) ? (n > 0 ? "已复制（仍有 " + n + " 处占位未填）" : "已复制到剪贴板") : "复制失败，请长按文本手动复制");
     logStudy();
   });
@@ -1766,7 +1776,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261221b";
+      sc.src = "assets/calculators.js?v=20261221c";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
@@ -1780,6 +1790,25 @@ function bindCalculators(root) {
 const SOURCE_RECORDS = [{"name":"UICC TNM Classification of Malignant Tumours","org":"Union for International Cancer Control (UICC)","version":"第 9 版（2025 年出版，2026-01-01 起施行）","chapter":"按解剖部位分章（头颈、消化、胸部、泌尿生殖等），本工具引用口腔、鼻咽、喉、鼻腔鼻窦、涎腺、胃、食管、胰腺、结直肠、肾、膀胱、胸膜间皮瘤各章","scope":"恶性肿瘤 TNM 分期；第 9 版修订鼻咽、HPV 相关口咽、涎腺、口腔、肺、胸腺、间皮瘤等部位，多数部位定义未变；非肿瘤疾病不适用","grade":"不适用（分期分类系统，无 COR 推荐等级）","link":"https://www.uicc.org/news-and-updates/25-7-announcements/9th-edition-uicc-tnm-classification-malignant-tumours-now-available","secondSource":"UICC 官方更新摘要 PDF 与 BAHNO 解读交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"AJCC Cancer Staging System (Version 9 protocols)","org":"American Joint Committee on Cancer (AJCC) / American College of Surgeons","version":"Version 9 按癌种逐个发布（宫颈 2021；阑尾/肛管/脑脊髓 2023；神经内分泌肿瘤与外阴 2024；鼻咽/胸腺/肺/胸膜间皮瘤 2025；涎腺与 HPV 相关口咽 2026；结直肠计划 2027），未发布癌种仍为第 8 版","chapter":"按癌种分章/逐癌种 Version 9 协议，本工具逐癌种引用对应章节版本","scope":"恶性肿瘤分期，逐癌种确定实际版本；与 UICC 为两套体系、不可统称第 9 版；非肿瘤疾病不适用","grade":"不适用（分期分类系统）","link":"https://publish.facswebsites.com/media/wlmmwiz0/ajcc-staging-insights-into-new-2026-changes-and-clarification-of-staging-issues.pdf","secondSource":"ACS 2026 官方讲义与癌症登记标准变更文件交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"ACR Bone-RADS","org":"American College of Radiology (ACR)","version":"v2023（评估类别表 2024-02 修订）","chapter":"评估类别与计分系统表（Margins/Periosteal Reaction/Endosteal Erosion 等计分项）","scope":"仅 X 线潜在肿瘤性（孤立性、不确定）骨病变恶性风险分层，0–4 类；ACR 标记为仍在完善中的工作项目；骨折、骨质疏松、骨髓炎不适用","grade":"不适用（风险分层系统，证据尚不足以常规使用）","link":"https://edge.sitecorecloud.io/americancol0fab-acrorgde10-qab53e-55c8/media/ACR/Files/RADS/Bone-RADS/Bone-RADS-v2023-Assessment-Categories.pdf","secondSource":"JACR 2023 共识原文（Caracciolo 等）与 RADS 综述交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"ACR O-RADS Ultrasound / MRI","org":"American College of Radiology (ACR)","version":"超声 v2022（现行，US/MRI v2026 协调修订在研）","chapter":"超声评估类别表与 Governing Concepts（适用性条款）","scope":"仅卵巢/输卵管附件病变与卵巢旁囊肿的恶性风险分层；异位妊娠、盆腔炎、正常卵巢扭转、明确子宫来源肌瘤、睾丸/精索/膀胱病变不适用","grade":"不适用（风险分层系统）","link":"https://radssupport.acr.org/support/solutions/articles/11000124649-applicability-criteria-and-management","secondSource":"ACR O-RADS US v2022 评估类别表（Governing Concepts）交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"WHO Classification of Tumours of the Central Nervous System (WHO CNS5)","org":"World Health Organization (WHO)","version":"第 5 版（2021）","chapter":"CNS 肿瘤各组织学类型章节（胶质瘤、脑膜瘤、垂体肿瘤、神经鞘瘤等）","scope":"仅中枢神经系统肿瘤分子病理整合分类；脑积水、脑膜炎、脑脓肿等非肿瘤疾病不适用","grade":"不适用（肿瘤分类体系）","link":"","secondSource":"待补官方链接后与第二来源交叉核对","status":"适用范围已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"Bosniak Classification of Cystic Renal Masses","org":"Bosniak 分类工作组（Silverman 等，Radiology 2019）","version":"Version 2019","chapter":"囊性肾肿块 I/II/IIF/III/IV 分类定义章","scope":"仅 CT/MRI 肾囊性肿块风险分类（I/II/IIF/III/IV）；肾结石、肾结核、肾上腺腺瘤、气肿性肾盂肾炎、实性肾肿瘤不适用，超声不作 Bosniak 分级","grade":"不适用（风险分类系统）","link":"","secondSource":"欧洲泌尿外科学会肾癌指南引用范围交叉核对；官方链接待补","status":"适用范围已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"ACR TI-RADS","org":"American College of Radiology (ACR)","version":"2017 白皮书（现行未修订）","chapter":"五项超声特征计分与 TR1–TR5 穿刺/随访阈值章","scope":"仅甲状腺结节超声风险分层（TR1–TR5 与穿刺/随访大小阈值）；甲状腺相关眼病、桥本甲状腺炎、亚急性甲状腺炎不适用，CT/MRI 不作 TI-RADS 分类；国内 C-TIRADS 2020 为另一系统、不可互换","grade":"不适用（风险分层系统）","link":"","secondSource":"Tessler 等 JACR 2017 白皮书与 RADS 综述交叉核对；官方链接待补","status":"适用范围已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"PE-RADS (Pulmonary Embolism Reporting and Data System)","org":"ACR 联合 CHEST、ACEP、PERT Consortium、STR、SCAI、SIR","version":"v2026（Radiology 与 CHEST 同步联合发表）","chapter":"序数分级表（Table 2）与评估类别/修饰符表（Table 5），含 N/0L 图像质量标记定义","scope":"CT/MR 肺动脉造影急性肺栓塞结构化分级 0–4 级加 RV+/T+/E/N/0L 修饰；N 仅中央肺动脉不可评价、不能排除栓塞时用，0L 仅中央可评价且无栓塞但段/亚段受限时用，明确发现急性栓子时不得用 N/0L","grade":"不适用（结构化报告系统）","link":"https://doi.org/10.1148/radiol.252721","secondSource":"CHEST 同步发表版与 ACR PE-RADS v2026 评估类别表交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"ACR BI-RADS","org":"American College of Radiology (ACR)","version":"v2025 第 6 版","chapter":"乳腺 X 线摄影、超声、MRI 分模态词表与评估类别章","scope":"乳腺影像 0–6 类评估（乳腺 X 线摄影/超声/MRI 分模态词表）；非乳腺病变不适用","grade":"不适用（评估分类系统）","link":"","secondSource":"待补官方链接后交叉核对","status":"版本已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"LI-RADS","org":"American College of Radiology (ACR)","version":"CT/MRI 诊断版 v2018、超声监测与治疗反应 v2024、CEUS v2027 Core（分轨）","chapter":"CT/MRI 诊断算法、超声监测与治疗反应算法分轨章节","scope":"仅肝细胞癌高危人群肝脏病变分类，各轨道类别不可互换","grade":"不适用（风险分层系统）","link":"","secondSource":"待补官方链接后交叉核对","status":"版本已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"PI-RADS","org":"ACR / ESUR / AdMeTech","version":"v2.1（2019，现行）","chapter":"前列腺外周带/移行带评分章","scope":"仅前列腺多参数 MRI 病灶评分；Pathway 2026 在研未替代","grade":"不适用（评分系统）","link":"","secondSource":"待补官方链接后交叉核对","status":"版本已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"Lung-RADS","org":"American College of Radiology (ACR)","version":"v2026","chapter":"低剂量 CT 筛查结节分类与管理章","scope":"仅低剂量 CT 肺癌筛查结节分类；偶发肺结节用 Fleischner 2017、肺癌分期用 IASLC 第 9 版 TNM，三者人群不可混用","grade":"不适用（筛查分类系统）","link":"","secondSource":"待补官方链接后交叉核对","status":"版本已核，官方链接待补","checkedAt":"2026-12-21"}];
 /* 信源核验与可信度：数字为 2026-12-21 全量对账时的媒体清单计数（与原版同口径）。 */
 function sourcesView() {
+  /* 全量审校清单数字实时计算（与原版同口径）：疾病/目录 standard 三分类、模板独立来源、信源链接、媒体许可 */
+  const disStd = { applicable: D.diseases.filter((d) => d.standardStatus === "applicable").length,
+    pending: D.diseases.filter((d) => d.standardStatus === "pending"),
+    notApplicable: D.diseases.filter((d) => d.standardStatus === "not_applicable").length };
+  const catStd = { applicable: D.catalog.filter((c) => c.detail && c.detail.standardStatus === "applicable").length,
+    notApplicable: D.catalog.filter((c) => c.detail && c.detail.standardStatus === "not_applicable").length };
+  const tplLearning = D.templates.filter((t) => t.meta && t.meta.guideline.includes("无逐份")).length;
+  const srcNoLink = SOURCE_RECORDS.filter((r) => !r.link).length;
+  const mediaSeen = new Map();
+  const collectMedia = (o) => { if (!o || typeof o !== "object") return;
+    if (typeof o.license === "string" && o.src) mediaSeen.set(o.src + "|" + (o.page || ""), o);
+    Object.values(o).forEach(collectMedia); };
+  [D.catalog, D.diseases, D.atlasEntries, D.courses].forEach(collectMedia);
+  const mediaAll = Array.from(mediaSeen.values());
+  const ncCount = mediaAll.filter((m) => m.license.includes("NC")).length;
+  const ndCount = mediaAll.filter((m) => m.license.includes("ND")).length;
+  const wordTotal = D.wordBooks.reduce((a, b) => a + b.words.length, 0);
+  const abbrCount = D.wordBooks.flatMap((b) => b.words).filter((w) => w.abbr).length;
+  const auditLine = (t) => '<p style="margin:0 0 10px;line-height:1.8">' + t + "</p>";
   const stat = (label, n) => '<div class="card-sm" style="text-align:center;padding:16px"><p style="margin:0;font-size:24px;font-weight:800;color:var(--accent)">' + n +
     '</p><p class="tiny dim" style="margin:4px 0 0;line-height:1.6">' + label + "</p></div>";
   return detailShell("信源核验与可信度",
@@ -1819,6 +1848,23 @@ function sourcesView() {
         "第二独立来源：" + esc(r.secondSource) +
         (r.link ? '；<a href="' + esc(r.link) + '" target="_blank" rel="noreferrer" style="font-weight:700;color:var(--accent)">DOI/官方链接</a>'
                 : "；官方链接待补（不以二手摘要冒充原文）") + "</p>").join("")) +
+    infoBlock("全量审校清单（8 项 · 2026-12-21 整改口径，数字实时计算）",
+      auditLine("① 医学事实是否正确：部分完成。疾病 " + D.diseases.length + " 条、习题 " + D.quiz.length + " 题已做结构全量核验与重点抽查（分类标准误用清零、习题答案唯一且与解析对应），但未完成数千项医学事实逐条审校，不宣称全部通过。") +
+      auditLine("② 适用人群是否准确：部分完成。模板逐份标注适用部位/方式/疾病范围，分类标准逐条标注适用与不适用范围；疾病条目适用人群（年龄/妊娠/免疫状态等）尚未逐条独立字段化。") +
+      auditLine("③ 适应证与禁忌证是否完整：部分完成。目录逐条有适用场景与易错点，增强/MRI 安全筛查在习题与模板警告中明示；各检查禁忌证尚未逐条独立成栏。") +
+      auditLine("④ 评分或分类标准是否正确：已区分三类。疾病 standard：适用标准 " + disStd.applicable + " 条、不适用（已判定）" + disStd.notApplicable + " 条、漏填待补 " + disStd.pending.length + " 条；目录依据：适用 " + catStd.applicable + " 条、不适用 " + catStd.notApplicable + " 条、无空字段。漏填清单见下方，补核前不以泛化标准冒充。") +
+      auditLine("⑤ 是否有最新指南或原始文献支持：部分完成。标准信源记录 " + SOURCE_RECORDS.length + " 条（名称/机构/版本/章节/适用范围/推荐等级/第二来源/核验日期齐全），其中官方链接待补 " + srcNoLink + " 条；模板 " + D.templates.length + " 份均有独立来源字段，其中 " + tplLearning + " 份如实标注「学习参考、无逐份指南依据」，不冒充指南模板。") +
+      auditLine("⑥ 是否存在误导初学者的表述：已整改。模板详情页顶部教学警告、复制/下载文本带警告、占位符未填计数、正常与异常区分栏；标准误用（O-RADS/Bosniak/Bone-RADS/WHO CNS5/AJCC-UICC 混写）已逐条清零。") +
+      auditLine("⑦ 是否存在版权或授权问题：已逐图明示。含 NC 许可 " + ncCount + " 条仅个人学习、商业化前须移除替换；含 ND 许可 " + ndCount + " 条不裁剪不改编（曾裁分的 1 张 ND 图已恢复原图完整呈现）；其余许可逐图标注作者与出处链接。") +
+      auditLine("⑧ 是否需要修改原始数据：需要，清单即下方漏填 " + disStd.pending.length + " 条疾病 standard 与 " + srcNoLink + " 条标准官方链接；其余模块（目录 " + D.catalog.length + "、图谱 " + D.atlasEntries.length + "、课程 " + D.courses.length + "、英语 " + wordTotal + " 词、习题 " + D.quiz.length + " 题）字段已全量齐备，医学事实逐条审校仍为长期维护项。")) +
+    infoBlock("疾病 standard 漏填待补清单（" + disStd.pending.length + " 条，逐条核对版本后补入）",
+      esc(disStd.pending.map((d) => d.name).join("、")) + "。以上条目确有专用分型/分级/评分体系，但版本与适用范围尚未逐条核对，条目页已标注「漏填待补」，与「不适用（已判定）」" + disStd.notApplicable + " 条明确区分，不再以空白字段混同。") +
+    infoBlock("各模块审校口径（习题 · 目录 · 图谱 · 课程 · 英语）",
+      "习题 " + D.quiz.length + " 题逐题带依据与验证状态（词书/疾病题答案与源条目原文一致；目录/解剖/报告原创题四选项互斥、答案唯一，界值以解析注明指南为准，无逐题文献出处已明示）。" +
+      "目录 " + D.catalog.length + " 条逐条有依据字段（适用标准或已判定不适用+专属标志/顺序/焦点）。" +
+      "图谱 " + D.atlasEntries.length + " 个结构逐条有影像对应与定位依据，预览图逐结构对应、无图明示不冒充。" +
+      "课程 " + D.courses.length + " 门逐门对应目录/模板/疾病条目（课程页可点开）。" +
+      "英语 " + wordTotal + " 词逐词有中文释义、美式音标、词根提示与报告语境例句（词条行直接显示例句）；缩写仅标注通行缩写 " + abbrCount + " 个，无缩写者不硬造。") +
     infoBlock("仍存缺口（如实保留）",
       "疾病文本无逐条引文；约 36 个子分类仍无合规真实影像而保持空缺、不以示意图冒充；少数低分辨率图按接近原始尺寸显示、不放大造假；" +
       "指南与共识会更新，界值以最新版为准。发现标注错误或征象有误，请以出处原文为准并反馈校正。"));
