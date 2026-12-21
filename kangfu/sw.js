@@ -1,6 +1,6 @@
 /* 循证康复 Service Worker：媒体缓存优先（二次打开秒开），页面网络优先+超时回退缓存（弱网也能开）。
    每次重新部署媒体时须同步更新 VER（与 index.html 内加载器 VER 一致）。 */
-var VER = "20261220b";
+var VER = "20261221c";
 var CACHE = "kangfu-" + VER;
 
 self.addEventListener("install", function (e) {
