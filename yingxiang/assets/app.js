@@ -6,7 +6,7 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const DISCLAIMER = "本工具仅用于医学知识学习，不用于疾病诊断、治疗决策或其他临床医疗用途。";
 const stem = (p) => p.split("/").pop().replace(/\.[^.]+$/, "");
-/* 图片雪碧图：缩略图 assets/sprite/tNNN.webp（宽≤512，列表预览）、全图 fNNN.webp（原图分辨率，内容主图与点图放大用），
+/* 图片雪碧图：缩略图 assets/thumb/<图名>.webp（宽≤512，列表预览）、全图 fNNN.webp（原图分辨率，内容主图与点图放大用），
    均由原图重新编码（f q90 / t q85）；按索引把单图裁到 canvas 显示，滚到哪集下哪集。
    视频海报图保留单张文件 assets/img/（原图 q92）。 */
 const CONN = navigator.connection || {};
@@ -52,8 +52,8 @@ function loadSheet(url) {
 function blobToImage(blob) {
   return new Promise((resolve, reject) => {
     const im = new Image();
-    im.onload = () => resolve(im);
-    im.onerror = reject;
+    im.onload = () => {URL.revokeObjectURL(im.src);resolve(im)};
+    im.onerror = e => {URL.revokeObjectURL(im.src);reject(e)};
     im.src = URL.createObjectURL(blob);
   });
 }
@@ -65,9 +65,21 @@ function drawSprite(el) {
   if (!r) return;
   el.dataset.done = "1";
   const retry = Number(el.dataset.retry || 0);
-  loadSheet(sheetUrl(kind, r[0], retry)).then((bmp) => {
+  // The manifest has individual thumbnails and full-size sheets only.
+  const url=kind==="t" ? "assets/thumb/"+encodeURIComponent(st)+".webp" : sheetUrl("f",r[0],retry);
+  const get=loadSheet(url).catch(err=>{
+    if(!("serviceWorker" in navigator) || !navigator.serviceWorker.controller){
+      // Public Pages stores each WebP as base64. Browsers without a worker can decode it directly.
+      const path=url.split("?")[0];
+      return fetch(path+".b64").then(res=>{if(!res.ok)throw err;return res.text()})
+        .then(raw=>blobToImage(new Blob([Uint8Array.from(atob(raw),c=>c.charCodeAt(0))],{type:"image/webp"})));
+    }
+    throw err;
+  });
+  get.then((bmp) => {
     const ctx = el.getContext("2d");
-    if (ctx) ctx.drawImage(bmp, r[1], r[2], r[3], r[4], 0, 0, r[3], r[4]);
+    if(ctx && kind==="t")ctx.drawImage(bmp,0,0,r[3],r[4]);
+    else if (ctx) ctx.drawImage(bmp, r[1], r[2], r[3], r[4], 0, 0, r[3], r[4]);
     el.classList.remove("imgfail");
   }).catch(() => {
     delete el.dataset.done;
