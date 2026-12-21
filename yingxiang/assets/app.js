@@ -306,7 +306,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261221a";
+    s.src = CHUNKS[name] + "?v=20261221b";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1525,6 +1525,7 @@ function templateDetailView(id) {
     '<textarea class="input" style="margin-top:0" rows="' + rows + '" data-tplfield="' + key + '" aria-label="' + label + '">' + esc(draft[key]) + "</textarea>");
   const body = '<p class="small dim" style="margin:0">' + esc(tpl.modality) + " · " + esc(tpl.group) +
     "。学习草稿：结合实际影像逐项核对占位符后使用；草稿仅在本次打开期间保留，不保存在手机里（避免患者信息落盘），需要留存请复制或下载。</p>" +
+    (tpl.basis ? infoBlock("模板依据与适用范围", esc(tpl.basis) + "适用范围：" + esc(tpl.body.scope || "") + "。") : "") +
     '<p class="small" role="status" data-tplph style="margin:8px 0 0;font-weight:700"></p>' +
     '<div style="display:grid;grid-template-columns:1fr;gap:0" class="tplgrid"><div>' +
     field("检查方法", "method", 3) + field("影像所见", "findings", 6) + "</div><div>" +
@@ -1765,7 +1766,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261221a";
+      sc.src = "assets/calculators.js?v=20261221b";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
@@ -1775,6 +1776,8 @@ function bindCalculators(root) {
     host.innerHTML = '<div class="empty">计算器组件加载失败，请检查网络后刷新重试。</div>';
   });
 }
+/* 标准信源记录（2026-12-21 核验，与原版 sourceRecords 同步）：指南名称/发布机构/版本年份/对应章节/适用范围/推荐等级/DOI或官方链接/第二独立来源/核验状态/最后核验日期逐条保存；图片版权来源、医学知识依据、计分依据三类引用分开保存、互不替代。无官方链接核实者 link 留空并如实标注。 */
+const SOURCE_RECORDS = [{"name":"UICC TNM Classification of Malignant Tumours","org":"Union for International Cancer Control (UICC)","version":"第 9 版（2025 年出版，2026-01-01 起施行）","chapter":"按解剖部位分章（头颈、消化、胸部、泌尿生殖等），本工具引用口腔、鼻咽、喉、鼻腔鼻窦、涎腺、胃、食管、胰腺、结直肠、肾、膀胱、胸膜间皮瘤各章","scope":"恶性肿瘤 TNM 分期；第 9 版修订鼻咽、HPV 相关口咽、涎腺、口腔、肺、胸腺、间皮瘤等部位，多数部位定义未变；非肿瘤疾病不适用","grade":"不适用（分期分类系统，无 COR 推荐等级）","link":"https://www.uicc.org/news-and-updates/25-7-announcements/9th-edition-uicc-tnm-classification-malignant-tumours-now-available","secondSource":"UICC 官方更新摘要 PDF 与 BAHNO 解读交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"AJCC Cancer Staging System (Version 9 protocols)","org":"American Joint Committee on Cancer (AJCC) / American College of Surgeons","version":"Version 9 按癌种逐个发布（宫颈 2021；阑尾/肛管/脑脊髓 2023；神经内分泌肿瘤与外阴 2024；鼻咽/胸腺/肺/胸膜间皮瘤 2025；涎腺与 HPV 相关口咽 2026；结直肠计划 2027），未发布癌种仍为第 8 版","chapter":"按癌种分章/逐癌种 Version 9 协议，本工具逐癌种引用对应章节版本","scope":"恶性肿瘤分期，逐癌种确定实际版本；与 UICC 为两套体系、不可统称第 9 版；非肿瘤疾病不适用","grade":"不适用（分期分类系统）","link":"https://publish.facswebsites.com/media/wlmmwiz0/ajcc-staging-insights-into-new-2026-changes-and-clarification-of-staging-issues.pdf","secondSource":"ACS 2026 官方讲义与癌症登记标准变更文件交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"ACR Bone-RADS","org":"American College of Radiology (ACR)","version":"v2023（评估类别表 2024-02 修订）","chapter":"评估类别与计分系统表（Margins/Periosteal Reaction/Endosteal Erosion 等计分项）","scope":"仅 X 线潜在肿瘤性（孤立性、不确定）骨病变恶性风险分层，0–4 类；ACR 标记为仍在完善中的工作项目；骨折、骨质疏松、骨髓炎不适用","grade":"不适用（风险分层系统，证据尚不足以常规使用）","link":"https://edge.sitecorecloud.io/americancol0fab-acrorgde10-qab53e-55c8/media/ACR/Files/RADS/Bone-RADS/Bone-RADS-v2023-Assessment-Categories.pdf","secondSource":"JACR 2023 共识原文（Caracciolo 等）与 RADS 综述交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"ACR O-RADS Ultrasound / MRI","org":"American College of Radiology (ACR)","version":"超声 v2022（现行，US/MRI v2026 协调修订在研）","chapter":"超声评估类别表与 Governing Concepts（适用性条款）","scope":"仅卵巢/输卵管附件病变与卵巢旁囊肿的恶性风险分层；异位妊娠、盆腔炎、正常卵巢扭转、明确子宫来源肌瘤、睾丸/精索/膀胱病变不适用","grade":"不适用（风险分层系统）","link":"https://radssupport.acr.org/support/solutions/articles/11000124649-applicability-criteria-and-management","secondSource":"ACR O-RADS US v2022 评估类别表（Governing Concepts）交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"WHO Classification of Tumours of the Central Nervous System (WHO CNS5)","org":"World Health Organization (WHO)","version":"第 5 版（2021）","chapter":"CNS 肿瘤各组织学类型章节（胶质瘤、脑膜瘤、垂体肿瘤、神经鞘瘤等）","scope":"仅中枢神经系统肿瘤分子病理整合分类；脑积水、脑膜炎、脑脓肿等非肿瘤疾病不适用","grade":"不适用（肿瘤分类体系）","link":"","secondSource":"待补官方链接后与第二来源交叉核对","status":"适用范围已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"Bosniak Classification of Cystic Renal Masses","org":"Bosniak 分类工作组（Silverman 等，Radiology 2019）","version":"Version 2019","chapter":"囊性肾肿块 I/II/IIF/III/IV 分类定义章","scope":"仅 CT/MRI 肾囊性肿块风险分类（I/II/IIF/III/IV）；肾结石、肾结核、肾上腺腺瘤、气肿性肾盂肾炎、实性肾肿瘤不适用，超声不作 Bosniak 分级","grade":"不适用（风险分类系统）","link":"","secondSource":"欧洲泌尿外科学会肾癌指南引用范围交叉核对；官方链接待补","status":"适用范围已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"ACR TI-RADS","org":"American College of Radiology (ACR)","version":"2017 白皮书（现行未修订）","chapter":"五项超声特征计分与 TR1–TR5 穿刺/随访阈值章","scope":"仅甲状腺结节超声风险分层（TR1–TR5 与穿刺/随访大小阈值）；甲状腺相关眼病、桥本甲状腺炎、亚急性甲状腺炎不适用，CT/MRI 不作 TI-RADS 分类；国内 C-TIRADS 2020 为另一系统、不可互换","grade":"不适用（风险分层系统）","link":"","secondSource":"Tessler 等 JACR 2017 白皮书与 RADS 综述交叉核对；官方链接待补","status":"适用范围已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"PE-RADS (Pulmonary Embolism Reporting and Data System)","org":"ACR 联合 CHEST、ACEP、PERT Consortium、STR、SCAI、SIR","version":"v2026（Radiology 与 CHEST 同步联合发表）","chapter":"序数分级表（Table 2）与评估类别/修饰符表（Table 5），含 N/0L 图像质量标记定义","scope":"CT/MR 肺动脉造影急性肺栓塞结构化分级 0–4 级加 RV+/T+/E/N/0L 修饰；N 仅中央肺动脉不可评价、不能排除栓塞时用，0L 仅中央可评价且无栓塞但段/亚段受限时用，明确发现急性栓子时不得用 N/0L","grade":"不适用（结构化报告系统）","link":"https://doi.org/10.1148/radiol.252721","secondSource":"CHEST 同步发表版与 ACR PE-RADS v2026 评估类别表交叉核对","status":"已交叉验证","checkedAt":"2026-12-21"},{"name":"ACR BI-RADS","org":"American College of Radiology (ACR)","version":"v2025 第 6 版","chapter":"乳腺 X 线摄影、超声、MRI 分模态词表与评估类别章","scope":"乳腺影像 0–6 类评估（乳腺 X 线摄影/超声/MRI 分模态词表）；非乳腺病变不适用","grade":"不适用（评估分类系统）","link":"","secondSource":"待补官方链接后交叉核对","status":"版本已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"LI-RADS","org":"American College of Radiology (ACR)","version":"CT/MRI 诊断版 v2018、超声监测与治疗反应 v2024、CEUS v2027 Core（分轨）","chapter":"CT/MRI 诊断算法、超声监测与治疗反应算法分轨章节","scope":"仅肝细胞癌高危人群肝脏病变分类，各轨道类别不可互换","grade":"不适用（风险分层系统）","link":"","secondSource":"待补官方链接后交叉核对","status":"版本已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"PI-RADS","org":"ACR / ESUR / AdMeTech","version":"v2.1（2019，现行）","chapter":"前列腺外周带/移行带评分章","scope":"仅前列腺多参数 MRI 病灶评分；Pathway 2026 在研未替代","grade":"不适用（评分系统）","link":"","secondSource":"待补官方链接后交叉核对","status":"版本已核，官方链接待补","checkedAt":"2026-12-21"},{"name":"Lung-RADS","org":"American College of Radiology (ACR)","version":"v2026","chapter":"低剂量 CT 筛查结节分类与管理章","scope":"仅低剂量 CT 肺癌筛查结节分类；偶发肺结节用 Fleischner 2017、肺癌分期用 IASLC 第 9 版 TNM，三者人群不可混用","grade":"不适用（筛查分类系统）","link":"","secondSource":"待补官方链接后交叉核对","status":"版本已核，官方链接待补","checkedAt":"2026-12-21"}];
 /* 信源核验与可信度：数字为 2026-12-21 全量对账时的媒体清单计数（与原版同口径）。 */
 function sourcesView() {
   const stat = (label, n) => '<div class="card-sm" style="text-align:center;padding:16px"><p style="margin:0;font-size:24px;font-weight:800;color:var(--accent)">' + n +
@@ -1804,6 +1807,18 @@ function sourcesView() {
     infoBlock("交叉验证怎么做",
       "每种疾病配主图与独立第二图（多为不同文章、不同病例）互证征象；入选前核对原文图注的模态、部位、层面与病灶标注，屏摄照片、病理图、临床照片与不对题图一律淘汰并记录；" +
       "许可逐篇核实并定期与源站对账；计算器界值逐项联网核对指南原文；每周自动补充的内容必须附实际核实过的来源链接，无来源不入库。") +
+    infoBlock("三类引用分开保存、互不替代",
+      "① 图片版权来源：每张真实影像/视频图注标注作者、许可与出处链接，只证明图片可合法查看，不证明疾病文本正确。" +
+      "② 医学知识依据：分类/分期标准按下表逐条记录（指南名称、发布机构、版本年份、适用范围、推荐等级、DOI/官方链接、第二独立来源、核验状态、最后核验日期）；疾病征象文本仍为教学整理、无逐条引文。" +
+      "③ 计分依据：影像计算器的公式与界值在各工具说明里单独注明出处与版本，与图片版权、疾病文本互不替代。") +
+    infoBlock("分类/分期标准信源记录（2026-12-21 核验）",
+      SOURCE_RECORDS.map((r) =>
+        '<p style="margin:0 0 12px"><strong>' + esc(r.name) + "</strong>（" + esc(r.org) + "）· " + esc(r.version) + "<br>" +
+        "对应章节：" + esc(r.chapter) + "<br>适用范围：" + esc(r.scope) + "<br>" +
+        "推荐等级：" + esc(r.grade) + "；核验状态：" + esc(r.status) + "；最后核验：" + esc(r.checkedAt) + "<br>" +
+        "第二独立来源：" + esc(r.secondSource) +
+        (r.link ? '；<a href="' + esc(r.link) + '" target="_blank" rel="noreferrer" style="font-weight:700;color:var(--accent)">DOI/官方链接</a>'
+                : "；官方链接待补（不以二手摘要冒充原文）") + "</p>").join("")) +
     infoBlock("仍存缺口（如实保留）",
       "疾病文本无逐条引文；约 36 个子分类仍无合规真实影像而保持空缺、不以示意图冒充；少数低分辨率图按接近原始尺寸显示、不放大造假；" +
       "指南与共识会更新，界值以最新版为准。发现标注错误或征象有误，请以出处原文为准并反馈校正。"));
