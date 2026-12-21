@@ -34,7 +34,7 @@
   }
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     /* 新版 SW 接管后刷新一次，确保用上新资源清单；首次安装不走这里 */
-    if (hadController) reloadOnce("yx-sw-updated-20261221c");
+    if (hadController) reloadOnce("yx-sw-updated-20261221d");
   });
   navigator.serviceWorker.register("sw.js").then(function () {
     return navigator.serviceWorker.ready;
@@ -58,15 +58,16 @@ img{max-width:100%}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .font-term{font-family:Georgia,"Times New Roman",serif}
 .wrap{max-width:768px;margin:0 auto;padding:0 16px}
-@media(min-width:1024px){.wrap{max-width:1152px}}
+@media(min-width:1024px){.wrap{max-width:min(1152px,100%)}}
 main{padding-bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-@media(min-width:1024px){main{padding-bottom:48px}body{padding-left:240px}}
+/* 桌面版：侧边栏占位两列布局，内容列不可能被侧边栏压住裁切 */
+@media(min-width:1024px){main{padding-bottom:48px}body{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}#app{grid-column:2;grid-row:1;min-width:0}#toast{left:calc(50% + 120px)}}
 /* bottom / side nav */
 #tabbar{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;background:var(--surface);border:1px solid var(--border);border-radius:999px;box-shadow:0 10px 36px rgba(143,15,29,.16);display:flex;padding:6px}
 #tabbar button{flex:1;border-radius:999px;padding:8px 4px;font-size:13px;font-weight:600;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
 #tabbar button .ic{font-size:19px;line-height:1}
 #tabbar button.on{background:var(--surface-alt);color:var(--accent)}
-@media(min-width:1024px){#tabbar{left:0;right:auto;top:0;bottom:0;width:240px;border-radius:0;border:0;border-right:1px solid var(--border);flex-direction:column;justify-content:flex-start;padding:28px 16px;gap:6px;box-shadow:none}
+@media(min-width:1024px){#tabbar{position:sticky;grid-column:1;grid-row:1;left:auto;right:auto;top:0;bottom:auto;width:auto;height:100vh;height:100dvh;overflow-y:auto;border-radius:0;border:0;border-right:1px solid var(--border);flex-direction:column;justify-content:flex-start;padding:28px 16px;gap:6px;box-shadow:none}
 #tabbar button{flex:none;flex-direction:row;gap:12px;padding:13px 18px;font-size:16px;border-radius:16px;text-align:left}
 #tabbar .brand{display:block!important}}
 #tabbar .brand{display:none;font-size:22px;font-weight:800;color:var(--accent);padding:6px 18px 20px}
