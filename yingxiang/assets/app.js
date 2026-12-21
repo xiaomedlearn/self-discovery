@@ -664,7 +664,7 @@ function rotationBar(){
     '<button type="button" data-fit>自适应</button></div>';
 }
 function bindTurns(root,turn) {
-  $("[data-turn]",root).forEach(b=>b.addEventListener("click",()=>turn(Number(b.dataset.turn))));
+  $$("[data-turn]",root).forEach(b=>b.addEventListener("click",()=>turn(Number(b.dataset.turn))));
   $("[data-fit]",root).addEventListener("click",()=>turn(0));
 }
 function enlargeVideo(wrap) {
