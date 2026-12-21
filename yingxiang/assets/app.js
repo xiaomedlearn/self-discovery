@@ -418,7 +418,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261222lumbar";
+    s.src = CHUNKS[name] + "?v=20261222media";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -578,6 +578,7 @@ function mediaCaption(m, kind, role, idx, total, point) {
   return "<figcaption>" +
     (role ? '<span class="role">' + (total ? (idx + 1) + "/" + total + " · " : "") + esc(role) + "</span>" : '<span class="role">' + (kind === "video" ? "真实视频" : "真实影像") + "</span>") +
     '<span class="cap">' + esc(m.caption) + "</span>" +
+    (m.paper ? '<a class="chip" target="_blank" rel="noopener noreferrer" href="'+esc(m.paper)+'">原研究与补充视频 ↗</a>' : "") +
     (point ? '<span style="display:block;margin-top:4px"><b>结构标注 · 读图要点：</b>' + esc(point) + "</span>" : "") +
     (m.maxW && m.maxW < 640 ? '<span class="src">原图分辨率有限（宽约 ' + m.maxW + 'px），已按接近原始尺寸显示，不拉伸造假。</span>' : "") +
     '<span class="src">来源：' + esc(m.source || "Wikimedia Commons") + (m.artist ? " · 作者 " + esc(m.artist) : "") + " · 许可 " + esc(m.license) +
@@ -643,28 +644,64 @@ function bindVideos(root) {
     $("[data-venlarge]", wrap).addEventListener("click", () => enlargeVideo(wrap));
   });
 }
-function enlargeVideo(wrap) {
-  const ov = document.createElement("div");
-  ov.className = "overlay"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "视频放大播放");
-  ov.innerHTML = '<div class="ohead"><span style="flex:1;font-weight:700">放大播放</span><button type="button" class="obtn acc" data-close>✕ 退出放大</button></div><div class="obody" style="align-items:stretch"></div>';
-  const holder = $(".obody", ov);
-  const parent = wrap.parentNode, next = wrap.nextSibling;
-  holder.appendChild(wrap);
-  wrap.style.width = "100%";
-  const v = $("video", wrap); v.style.maxHeight = "calc(100vh - 190px)"; v.style.height = "100%";
-  document.body.appendChild(ov);
-  document.body.style.overflow = "hidden";
-  const close = () => {
-    v.style.maxHeight = ""; v.style.height = ""; wrap.style.width = "";
-    parent.insertBefore(wrap, next);
-    ov.remove(); document.body.style.overflow = "";
-    document.removeEventListener("keydown", onKey);
-  };
-  const onKey = (e) => { if (e.key === "Escape") close(); };
-  document.addEventListener("keydown", onKey);
-  $("[data-close]", ov).addEventListener("click", close);
+// Quarter turns change only the viewport, never the source or anatomical labels.
+function fitFrame(w,h,nw,nh,angle) {
+  if (!(w>0 && h>0 && nw>0 && nh>0)) return null;
+  const swap=angle%180!==0, s=Math.min((swap?h:w)/nw,(swap?w:h)/nh);
+  return {width:nw*s,height:nh*s,screenW:(swap?nh:nw)*s,screenH:(swap?nw:nh)*s};
 }
-
+function sourcePoint(dx,dy,angle,zoom,frame) {
+  const t=angle*Math.PI/180, c=Math.cos(t), s=Math.sin(t);
+  const x=50+100*(dx*c+dy*s)/(zoom*frame.width);
+  const y=50+100*(dy*c-dx*s)/(zoom*frame.height);
+  return x<0 || y<0 || x>100 || y>100 ? null : {x,y};
+}
+function rotationBar(){
+  return '<div class="turnbar" role="group" aria-label="调整画面方向">'+
+    '<button type="button" data-turn="-90" aria-label="向左旋转90度">↶ 左转</button>'+
+    '<output data-angle aria-live="polite">0°</output>'+
+    '<button type="button" data-turn="90" aria-label="向右旋转90度">右转 ↷</button>'+
+    '<button type="button" data-fit>自适应</button></div>';
+}
+function bindTurns(root,turn) {
+  $("[data-turn]",root).forEach(b=>b.addEventListener("click",()=>turn(Number(b.dataset.turn))));
+  $("[data-fit]",root).addEventListener("click",()=>turn(0));
+}
+function enlargeVideo(wrap) {
+  if (wrap.closest(".overlay")) return;
+  const ov=document.createElement("div"), v=$("video",wrap), parent=wrap.parentNode, next=wrap.nextSibling;
+  const big=$("[data-venlarge]",wrap), oldStyle=v.style.cssText;
+  ov.className="overlay movie-view"; ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","视频放大播放");
+  ov.innerHTML='<div class="ohead">'+rotationBar()+'<button class="obtn" data-reset>复位</button><button class="obtn acc" data-close>关闭</button></div><div class="obody"></div>';
+  const oldOverflow=document.body.style.overflow;
+  document.body.appendChild(ov);document.body.style.overflow="hidden";
+  function move(to,before){
+    const playing=!v.paused;
+    if(to.moveBefore && to.isConnected && wrap.isConnected) to.moveBefore(wrap,before);
+    else to.insertBefore(wrap,before);
+    if(playing && v.paused) v.play().catch(()=>{});
+  }
+  big.hidden=true; move($(".obody",ov),null);
+  const stage=v.parentElement;
+  let angle=0;
+  function fit(){
+    const w=stage.clientWidth,h=stage.clientHeight;
+    if(!w||!h)return;
+    Object.assign(v.style,{width:(angle%180?h:w)+"px",height:(angle%180?w:h)+"px",transform:"translate(-50%,-50%) rotate("+angle+"deg)"});
+    $("[data-angle]",ov).textContent=angle+"°";
+  }
+  const ro=new ResizeObserver(fit);ro.observe(stage);
+  bindTurns(ov,delta=>{angle=(angle+delta+360)%360;fit()});
+  $("[data-reset]",ov).onclick=()=>{angle=0;fit()};
+  function close(){
+    ro.disconnect();document.removeEventListener("keydown",key);
+    v.style.cssText=oldStyle;big.hidden=false;move(parent,next);
+    ov.remove();document.body.style.overflow=oldOverflow;big.focus({preventScroll:true});
+  }
+  function key(e){if(e.key==="Escape")close()}
+  document.addEventListener("keydown",key);
+  $("[data-close]",ov).onclick=close;$("[data-close]",ov).focus();fit();
+}
 /* ---------- 多图画廊 ---------- */
 let gallerySeq = 0;
 function galleryHtml(items, gapLabel) {
@@ -675,7 +712,7 @@ function galleryHtml(items, gapLabel) {
   let h = '<section aria-label="多图学习画廊" data-gallery="' + gid + '" style="margin-bottom:12px">';
   h += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px">' +
     '<span class="gal-badge">本条目真实影像 ' + items.length + " 项（图 " + imgCount + (vidCount ? " · 视频 " + vidCount : "") + "）</span>" +
-    '<span class="tiny dim">本条目图 · 点图放大（全图高清）· 双指缩放 · 左右滑动切换</span>' +
+    '<span class="tiny dim">本条目图 · 点图放大（全图高清）· 自适应 · 旋转 · 双指缩放</span>' +
     (items.length === 1 && !items[0].role.includes("多面板") ? '<span class="gal-note">单图条目：多层面/多序列图仍缺合规来源</span>' : "") +
     (items.length === 1 && items[0].role.includes("多面板") ? '<span class="gal-note">主图为多面板拼图，逐面板读图注</span>' : "") +
     (gapLabel ? '<span class="gal-note">' + esc(gapLabel) + "</span>" : "") + "</div>";
@@ -708,6 +745,10 @@ function bindGalleries(root) {
     const items = galleryData[sec.dataset.gallery];
     if (!items) return;
     const gkey = galleryData[sec.dataset.gallery + ":key"];
+    if(cineStart && galleryIndex[gkey]===undefined){
+      const selected=items.findIndex(g=>g.media.src==="assets/real/"+cineStart[1]+".mp4");
+      if(selected>=0)galleryIndex[gkey]=selected;
+    }
     let idx = Math.min(galleryIndex[gkey] || 0, items.length - 1), playing = false, showPoint = true, timer = 0;
     const stage = $("[data-galstage]", sec);
     const slider = $("[data-galslider]", sec), pos = $("[data-galpos]", sec);
@@ -783,6 +824,7 @@ function bindGalleries(root) {
 }
 /* 页内放大查看：全图高清原图，双指捏合/拖动平移/双击切换/滚轮缩放，不走系统全屏避免卡顿 */
 function zoomImage(items, startIdx, showPoint, onChange) {
+  let angle=0, observer, refit=()=>{};
   let idx = startIdx, scale = 1, tx = 0, ty = 0, fitW = 0, fitH = 0, closed = false;
   const ov = document.createElement("div");
   ov.className = "overlay"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "图片放大查看");
@@ -791,11 +833,11 @@ function zoomImage(items, startIdx, showPoint, onChange) {
   function applyTransform() {
     const pan = $(".zpan", ov), body = $(".obody", ov);
     if (!pan || !body) return;
-    const maxTx = Math.max(0, (fitW * scale - body.clientWidth) / 2);
-    const maxTy = Math.max(0, (fitH * scale - body.clientHeight) / 2);
+    const maxTx = Math.max(0, ((angle%180?fitH:fitW) * scale - body.clientWidth) / 2);
+    const maxTy = Math.max(0, ((angle%180?fitW:fitH) * scale - body.clientHeight) / 2);
     tx = Math.min(maxTx, Math.max(-maxTx, tx));
     ty = Math.min(maxTy, Math.max(-maxTy, ty));
-    pan.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+    pan.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ") rotate("+angle+"deg)";
     const pct = $("[data-zpct]", ov);
     if (pct) pct.textContent = Math.round(scale * 100) + "%";
     const zin = $("[data-zin]", ov), zout = $("[data-zout]", ov);
@@ -818,6 +860,7 @@ function zoomImage(items, startIdx, showPoint, onChange) {
   }
   function draw() {
     const cur = items[idx];
+    angle=0; if(observer)observer.disconnect();
     scale = 1; tx = 0; ty = 0;
     const nat = zoomNativeSize(cur.media);
     ov.innerHTML =
@@ -827,7 +870,7 @@ function zoomImage(items, startIdx, showPoint, onChange) {
       '<button type="button" class="obtn" data-zin aria-label="放大图片">＋</button>' +
       '<button type="button" class="obtn" data-zreset>复位</button>' +
       '<button type="button" class="obtn acc" data-close>关闭</button></div>' +
-      '<div class="obody"><span class="zload" data-zload>全图高清加载中…</span><div class="zpan">' + atlZoom(cur.media) + "</div></div>" +
+      rotationBar() + '<div class="obody"><span class="zload" data-zload>全图高清加载中…</span><div class="zpan">' + atlZoom(cur.media) + "</div></div>" +
       '<div class="zcap" data-zcap hidden>' + esc(cur.media.caption) + (showPoint && cur.point ? " 结构标注：" + esc(cur.point) : "") +
       '<span data-znat>' + (nat ? "（原图 " + nat[0] + "×" + nat[1] + " · 双指缩放 · 拖动平移 · 双击放大）" : "（双指缩放 · 拖动平移 · 双击放大）") + "</span></div>" +
       '<div class="ofoot"><button type="button" class="obtn" data-zprev aria-label="放大层上一张"' + (idx === 0 ? " disabled" : "") + ">‹ 上一张</button>" +
@@ -836,12 +879,20 @@ function zoomImage(items, startIdx, showPoint, onChange) {
     const body = $(".obody", ov), pan = $(".zpan", ov), load = $("[data-zload]", ov);
     const el = $("img,canvas", pan);
     function fit(nw, nh) {
-      if (!nw || !nh || closed || !body.clientWidth || !body.clientHeight) return;
-      const s = Math.min(body.clientWidth / nw, body.clientHeight / nh);
-      fitW = Math.round(nw * s); fitH = Math.round(nh * s);
+      if (!pan.isConnected || !nw || !nh || closed || !body.clientWidth || !body.clientHeight) return;
+      const frame=fitFrame(body.clientWidth,body.clientHeight,nw,nh,angle);
+      fitW=frame.width;fitH=frame.height;
       pan.style.width = fitW + "px"; pan.style.height = fitH + "px";
       applyTransform();
     }
+    refit=()=>fit(el.tagName==="CANVAS"?el.width:el.naturalWidth,el.tagName==="CANVAS"?el.height:el.naturalHeight);
+    observer=new ResizeObserver(refit);observer.observe(body);
+    function turn(delta){
+      angle=(angle+delta+360)%360;
+      $("[data-angle]",ov).textContent=angle+"°";
+      scale=1; tx=ty=0; refit();
+    }
+    bindTurns(ov,turn);
     function ready(nw, nh) {
       if (load) load.remove();
       fit(nw, nh);
@@ -853,7 +904,7 @@ function zoomImage(items, startIdx, showPoint, onChange) {
       drawSprite(el);
       const t0 = Date.now();
       const iv = setInterval(() => {
-        if (closed || !document.body.contains(ov)) { clearInterval(iv); return; }
+        if (closed || !pan.isConnected) { clearInterval(iv); return; }
         if (el.dataset.done && !el.classList.contains("imgfail")) { clearInterval(iv); if (load) load.remove(); }
         else if (Date.now() - t0 > 15000) { clearInterval(iv); if (load) load.textContent = "高清图加载较慢，请稍候或检查网络"; }
       }, 200);
@@ -874,7 +925,7 @@ function zoomImage(items, startIdx, showPoint, onChange) {
     requestAnimationFrame(() => { const el2 = $("img,canvas", pan); if (el2 && (el2.naturalWidth || el2.width)) fit(el2.naturalWidth || el2.width, el2.naturalHeight || el2.height); });
     $("[data-zin]", ov).addEventListener("click", () => setScale(Math.round((scale + 0.5) * 10) / 10));
     $("[data-zout]", ov).addEventListener("click", () => setScale(Math.round((scale - 0.5) * 10) / 10));
-    $("[data-zreset]", ov).addEventListener("click", () => setScale(1));
+    $("[data-zreset]", ov).addEventListener("click", () => turn(-angle));
     const pv = $("[data-zprev]", ov), nx = $("[data-znext]", ov);
     if (pv) pv.addEventListener("click", () => go(idx - 1));
     if (nx) nx.addEventListener("click", () => go(idx + 1));
@@ -946,7 +997,7 @@ function zoomImage(items, startIdx, showPoint, onChange) {
   }
   function close() {
     if (closed) return;
-    closed = true;
+    closed = true; if(observer)observer.disconnect();
     ov.remove(); document.body.style.overflow = "";
     document.removeEventListener("keydown", onKey);
     window.removeEventListener("resize", onResize);
@@ -959,12 +1010,7 @@ function zoomImage(items, startIdx, showPoint, onChange) {
     else if (e.key === "+" || e.key === "=") setScale(scale + 0.5);
     else if (e.key === "-") setScale(scale - 0.5);
   };
-  let lastWinW = window.innerWidth;
-  const onResize = () => {
-    if (closed || Math.abs(window.innerWidth - lastWinW) < 40) return;
-    lastWinW = window.innerWidth;
-    draw();
-  };
+  const onResize=()=>refit();
   document.addEventListener("keydown", onKey);
   window.addEventListener("resize", onResize);
   draw();
@@ -1337,6 +1383,7 @@ function homeView() {
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
     '</div></div><div class="wrap">' +
+    '<section class="card cinehub" aria-label="动态影像精读"><b>动态影像精读</b><div class="cinegrid"><a href="?cine=aorta">门控 CTA<small>跟踪内膜片</small></a><a href="?cine=thyroid">剪切波成像<small>对照弹性图</small></a><a href="?cine=lung">床旁肺超声<small>辨认特殊征象</small></a></div></section>' +
     '<section class="card daily" aria-label="每日影像"><p style="margin:0;font-size:14px;font-weight:700;color:var(--accent)">每日影像 · 今日推荐</p>' +
     '<div class="daily-flex"><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:24px;font-weight:800">' + esc(daily.name) + "</h2>" +
     '<p class="small dim" style="line-height:1.7;margin:8px 0 0"><b style="color:var(--text)">典型征象：</b>' + esc(daily.keySign.split("；")[0]) + "。</p>" +
@@ -2391,7 +2438,7 @@ function plansView() {
 function toolsView() {
   const tools = [
     ["∑", "影像计算器", "127 项测量与分级计分：ABC/2、ASPECTS、NASCET、TI-RADS、Bosniak 等，填入即算可复制", "page:calculators"],
-    ["⧉", "DICOM / 图片查看器", "本机打开 .dcm、JPG、PNG：缩放、拖动、反相、调窗、标注与测量，不上传服务器", "page:dicom"],
+    ["⧉", "DICOM / 图片查看器", "本机打开 .dcm、JPG、PNG：缩放、拖动、旋转、反相、调整亮度与对比度、标注与相对测量，不上传服务器", "page:dicom"],
     ["◐", "窗宽窗位模拟", "用真实 CT 影像练脑窗、肺窗、纵隔窗、骨窗的显示效果", "page:window"],
     ["▦", "报告模板速查", D.counts.templates + " 个模板：检查方法 · 影像所见 · 诊断印象，可编辑复制下载", "cat:templates"],
     ["◎", "真实3D解剖", "634 个命名结构：旋转、缩放、图层、区域定位、结构搜索", "page:anatomy3d"],
@@ -2550,7 +2597,7 @@ function dicomView() {
     '<b style="color:var(--accent)">打开前请去除患者姓名、身份证号等标识信息。</b>文件只在本机浏览器内解析，不上传、不保存。</p>' +
     '<label class="btn block" style="margin-top:12px;cursor:pointer">选择 DICOM / 图片文件' +
     '<input type="file" multiple accept=".dcm,application/dicom,image/jpeg,image/png" hidden data-dicominput aria-label="选择DICOM或图片文件"></label></div>' +
-    '<div data-dicomarea style="margin-top:16px"><div class="empty">还没有打开文件。打开后可缩放、拖动、反相、调窗、标注与测量。</div></div>');
+    '<div data-dicomarea style="margin-top:16px"><div class="empty">还没有打开文件。打开后可缩放、拖动、旋转、反相、调整亮度与对比度、标注与相对测量。</div></div>');
 }
 
 /* ---------- 习题 ---------- */
@@ -2745,7 +2792,10 @@ function parseDicom(buffer) {
 function bindDicom(root) {
   const input = $("[data-dicominput]", root), area = $("[data-dicomarea]", root);
   if (!input || !area) return;
-  let files = [], current = 0;
+  let files = [], current = 0, watcher;
+  function release(){if(watcher) watcher.disconnect();files.forEach(f=>{if(f.url)URL.revokeObjectURL(f.url)})}
+  const dispose=new MutationObserver(()=>{if(!area.isConnected){release();dispose.disconnect()}});
+  dispose.observe($("#app"),{childList:true});
   input.addEventListener("change", async () => {
     const list = Array.from(input.files || []);
     input.value = "";
@@ -2769,13 +2819,14 @@ function bindDicom(root) {
       if (sa !== sb) return sa - sb;
       return Number((a.parsed && a.parsed.meta.instanceNumber) || 0) - Number((b.parsed && b.parsed.meta.instanceNumber) || 0);
     });
-    files = loaded; current = 0;
+    release(); files = loaded; current = 0;
     if (files.length) toast("已打开 " + files.length + " 个文件（本机解析，未上传）");
     draw();
   });
   function draw() {
+    if(watcher)watcher.disconnect();
     if (!files.length) {
-      area.innerHTML = '<div class="empty">还没有打开文件。打开后可缩放、拖动、反相、调窗、标注与测量。</div>';
+      area.innerHTML = '<div class="empty">还没有打开文件。打开后可缩放、拖动、旋转、反相、调整亮度与对比度、标注与相对测量。</div>';
       return;
     }
     const f = files[Math.min(current, files.length - 1)];
@@ -2796,7 +2847,7 @@ function bindDicom(root) {
         : f.parsed && f.parsed.pixels
           ? '<canvas data-dicomcanvas aria-label="' + esc(f.name) + ' DICOM 预览"></canvas>'
           : '<div style="min-height:220px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:14px;color:rgba(255,255,255,.85)">' + esc(f.parsed ? f.parsed.note : "正在解析 DICOM…") + "</div>") +
-      '<span data-viewmarks></span></div></div>' +
+      '<span data-viewmarks></span></div></div>' + rotationBar() +
       '<div class="card" style="margin-top:12px;padding:16px">' +
       '<p style="margin:0;font-weight:700;word-break:break-all">' + esc(f.name) + ' <span class="small dim" style="font-weight:400">' + (f.kind === "dicom" ? "DICOM" : "图片") + " · " + (f.size / 1024).toFixed(1) + " KB</span></p>" +
       (metaRows.length ? '<div style="margin-top:8px">' + metaRows.map(([k, v]) => '<div class="kv"><b>' + k + "</b><span>" + esc(v) + "</span></div>").join("") + "</div>" : "") +
@@ -2808,8 +2859,8 @@ function bindDicom(root) {
       '<button type="button" class="chip" data-viewinvert aria-pressed="false">反相</button>' +
       '<button type="button" class="chip" data-viewreset>复位</button>' +
       '<button type="button" class="chip" data-viewclear>清除标注</button></div>' +
-      '<div class="sliderrow"><span style="min-width:52px">窗位</span><input type="range" min="40" max="180" value="100" data-viewbright aria-label="窗位亮度"><span data-viewbrightval>100%</span></div>' +
-      '<div class="sliderrow"><span style="min-width:52px">窗宽</span><input type="range" min="30" max="220" value="100" data-viewcontrast aria-label="窗宽对比度"><span data-viewcontrastval>100%</span></div>' +
+      '<div class="sliderrow"><span style="min-width:52px">亮度</span><input type="range" min="40" max="180" value="100" data-viewbright aria-label="亮度"><span data-viewbrightval>100%</span></div>' +
+      '<div class="sliderrow"><span style="min-width:52px">对比度</span><input type="range" min="30" max="220" value="100" data-viewcontrast aria-label="对比度"><span data-viewcontrastval>100%</span></div>' +
       '<p class="small dim" data-viewdist style="margin:8px 0 0"></p></div>' +
       '<div class="stack" style="margin-top:12px">' + files.map((x, i) =>
         '<button type="button" class="row" data-dfile="' + i + '" aria-label="查看 ' + esc(x.name) + '"><span class="main"><span class="t" style="word-break:break-all">' + esc(x.name) + '</span>' +
@@ -2827,20 +2878,43 @@ function bindDicom(root) {
       }
       ctx.putImageData(img, 0, 0);
     }
-    let zoom = 1, pan = { x: 0, y: 0 }, invert = false, bright = 100, contrast = 100, mode = "pan";
+    let angle=0, frame=null, zoom = 1, pan = { x: 0, y: 0 }, invert = false, bright = 100, contrast = 100, mode = "pan";
     let marks = [], measure = [], drag = null;
     const stage = $("[data-viewstage]", area), inner = $("[data-viewinner]", area), marksHost = $("[data-viewmarks]", area);
     const distEl = $("[data-viewdist]", area);
+    const image=$("img,canvas",inner);
+    function layout(){
+      if(!image) return;
+      const w=canvas?canvas.width:image.naturalWidth,h=canvas?canvas.height:image.naturalHeight;
+      frame=fitFrame(stage.clientWidth,stage.clientHeight,w,h,angle);
+      if(!frame)return;
+      inner.style.width=frame.width+"px"; inner.style.height=frame.height+"px";
+      apply();
+    }
+    function turn(delta){
+      angle=(angle+delta+360)%360; zoom=1;pan={x:0,y:0};drag=null;
+      $("[data-angle]",area).textContent=angle+"°";layout();
+    }
+    bindTurns(area,turn);
+    if(!image)$(".turnbar",area).hidden=true;
+    watcher=new ResizeObserver(layout);watcher.observe(stage);
+    if(image&&!canvas) image.addEventListener("load",layout);
+    layout();
     function apply() {
-      inner.style.transform = "translate(" + pan.x + "px," + pan.y + "px) scale(" + zoom + ")";
-      inner.style.filter = (invert ? "invert(1) " : "") + "brightness(" + bright + "%) contrast(" + contrast + "%)";
+      if(frame){
+        const limit=(v,b)=>Math.min(Math.max(0,b),Math.max(-Math.max(0,b),v));
+        pan.x=limit(pan.x,(frame.screenW*zoom-stage.clientWidth)/2);
+        pan.y=limit(pan.y,(frame.screenH*zoom-stage.clientHeight)/2);
+      }
+      inner.style.setProperty("--unturn",(-angle)+"deg");
+      inner.style.transform = "translate(" + pan.x + "px," + pan.y + "px) scale(" + zoom + ") rotate("+angle+"deg)";
+      if(image)image.style.filter = (invert ? "invert(1) " : "") + "brightness(" + bright + "%) contrast(" + contrast + "%)";
       marksHost.innerHTML = marks.map((m, i) => '<span class="markpin" style="left:' + m.x + "%;top:" + m.y + '%">' + (i + 1) + "</span>").join("") +
         measure.map((m) => '<span class="markpin" style="left:' + m.x + "%;top:" + m.y + '%;background:#059669">·</span>').join("");
       if (measure.length === 2) {
-        const rect = stage.getBoundingClientRect();
-        const aspect = rect.width ? rect.height / rect.width : 1;
+        const aspect = frame ? frame.height/frame.width : 1;
         const dist = Math.hypot(measure[0].x - measure[1].x, (measure[0].y - measure[1].y) * aspect).toFixed(1);
-        distEl.textContent = "测量距离约占画面宽度 " + dist + "%（相对值，真实尺寸需结合 DICOM 像素间距校准）";
+        distEl.textContent = "测量距离约占原图宽度 " + dist + "%（相对值，真实尺寸需结合 DICOM 像素间距校准）";
       } else distEl.textContent = mode === "measure" ? "测量模式：依次点两个位置" : mode === "mark" ? "标注模式：点画面添加编号标注" : "";
     }
     stage.addEventListener("pointerdown", (e) => {
@@ -2848,8 +2922,10 @@ function bindDicom(root) {
       if (mode === "pan") { drag = { sx: e.clientX, sy: e.clientY, px: pan.x, py: pan.y }; return; }
       const rect = stage.getBoundingClientRect();
       const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-      const x = ((cx + (e.clientX - cx - pan.x) / zoom) - rect.left) / rect.width * 100;
-      const y = ((cy + (e.clientY - cy - pan.y) / zoom) - rect.top) / rect.height * 100;
+      if(!frame)return;
+      const point=sourcePoint(e.clientX-cx-pan.x,e.clientY-cy-pan.y,angle,zoom,frame);
+      if(!point)return;
+      const {x,y}=point;
       if (mode === "mark") marks.push({ x, y });
       if (mode === "measure") measure = measure.length >= 2 ? [{ x, y }] : [...measure, { x, y }];
       apply();
@@ -2867,7 +2943,7 @@ function bindDicom(root) {
     $("[data-viewzoomout]", area).addEventListener("click", () => { zoom = Math.max(0.5, zoom / 1.25); apply(); });
     const invBtn = $("[data-viewinvert]", area);
     invBtn.addEventListener("click", () => { invert = !invert; invBtn.classList.toggle("on", invert); invBtn.setAttribute("aria-pressed", String(invert)); apply(); });
-    $("[data-viewreset]", area).addEventListener("click", () => { zoom = 1; pan = { x: 0, y: 0 }; invert = false; bright = 100; contrast = 100; draw(); });
+    $("[data-viewreset]", area).addEventListener("click", () => { invert=false;bright=contrast=100;br.value=ct2.value=100;invBtn.setAttribute("aria-pressed","false");invBtn.classList.remove("on");$("[data-viewbrightval]",area).textContent=$("[data-viewcontrastval]",area).textContent="100%";turn(-angle); });
     $("[data-viewclear]", area).addEventListener("click", () => { marks = []; measure = []; apply(); });
     const br = $("[data-viewbright]", area), ct2 = $("[data-viewcontrast]", area);
     br.addEventListener("input", () => { bright = Number(br.value); $("[data-viewbrightval]", area).textContent = bright + "%"; apply(); });
@@ -3164,8 +3240,11 @@ function loadModel3d(host) {
 }
 /* 初始化 */
 $$("#tabbar button[data-tab]").forEach((b) => b.addEventListener("click", () => goTab(b.dataset.tab)));
+const cineOptions=new Map([["lung",["气胸","pneumothorax-us"]],["aorta",["主动脉夹层","aortic-flap"]],["thyroid",["甲状腺结节","thyroid-elasto"]]]);
+const cineStart=cineOptions.get(new URLSearchParams(location.search).get("cine"));
 const lumbarStart = new URLSearchParams(location.search).get("lumbar");
-if (lumbarStart === "disc") open({kind:"disease",id:"disease-腰椎间盘突出"});
+if(cineStart)open({kind:"disease",id:"disease-"+cineStart[0]});
+else if (lumbarStart === "disc") open({kind:"disease",id:"disease-腰椎间盘突出"});
 else if (lumbarStart === "mr") open({kind:"catalog",id:"磁共振-腰椎MR"});
 else render();
 schedulePrefetch();
