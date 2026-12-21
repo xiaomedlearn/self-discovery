@@ -7,7 +7,7 @@
    优化：拦截时立即移除 src 避免无效 404 请求；限并发队列（可见图优先、海报低优先）；
    失败自动重试；弱网减小预加载距离与并发；带版本号便于缓存更新。 */
 (function(){
-var VER="20261221a";
+var VER="20261221b";
 var conn=navigator.connection||{};
 var SLOW=!!conn.saveData||conn.effectiveType==="slow-2g"||conn.effectiveType==="2g"||conn.effectiveType==="3g"||(conn.downlink>0&&conn.downlink<1.5);
 var MAXC=SLOW?2:4,running=0,queue=[],cache={};
@@ -296,6 +296,14 @@ figure.media video{background:var(--surface-alt)}
 <body>
 <div id="app"><main class="wrap skl" aria-hidden="true"><div class="bar" style="width:56%;height:34px"></div><div class="bar" style="width:72%;height:18px;margin-top:10px"></div><div class="bar" style="height:48px;border-radius:999px;margin-top:18px"></div><div class="bar" style="height:92px;margin-top:22px"></div><div class="bar" style="height:150px;margin-top:14px"></div><p class="sub" style="margin-top:16px">正在加载…网络较慢时请稍候，内容马上就来。</p></main></div>
 <nav class="bottomnav" aria-label="主导航"><div class="in" id="bottomnav"><button type="button" class="on">首页</button><button type="button">资料库</button><button type="button">量表</button><button type="button">我的</button></div></nav>
+<details id="source-audit" style="max-width:720px;margin:12px auto 96px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:16px;color:var(--text);font-size:14px;line-height:1.7">
+<summary style="font-weight:700;font-size:16px;cursor:pointer">信源核查（2026-12-21）</summary>
+<p>结论：主源以国际/洲际学会最新版指南为一线，逐条写明版本、推荐强度/确定性与适用边界；查不到直接指南或证据确定性低的条目如实标为证据边界，不包装成强推荐。269 条中证据已验证 169 条、证据边界 100 条。</p>
+<p><b>权威分层</b>：一线 WHO、AHA/ASA、ESC、GOLD、NICE、APTA、ATS 等指南；二线国家/专科学会共识与标准（如 AWGS、IDDSI）；三线 Cochrane 等系统综述；四线专家意见与自定协议（只作操作参考，不冒充标准化）。</p>
+<p><b>本轮交叉验证抽查</b>：AHA/ASA 2026 卒中康复、GOLD 2026、ESC 2026 心脏康复、WHO 2026 儿童青少年肥胖、NPIAP/EPUAP/PPPIA 压力性损伤第 4 版均与正文对上；肌少症证据说明已由 AWGS 2019 修正至 AWGS 2025。</p>
+<p>出处：<a href="https://professional.heart.org/en/science-news/2026-guideline-for-adult-stroke-rehabilitation-and-recovery/top-things-to-know" target="_blank" rel="noreferrer">AHA 官方要点</a> · <a href="https://www.who.int/news/item/07-10-2026-who-issues-first-global-guidelines-on-child-and-adolescent-obesity" target="_blank" rel="noreferrer">WHO 官方发布</a> · <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/agm2.70082" target="_blank" rel="noreferrer">AWGS 2025 解读</a></p>
+<p><b>还没覆盖全的</b>：多数条目尚无逐条原文链接/DOI；100 条证据边界只能作原则参考；本静态版量表数（497）落后于原版（1496），同步完成前不宣称两版一致。</p>
+</details>
 <script>
 "use strict";
 /* 网络感知：弱网/省流量时减小首屏列表、图片先显缩略图、视频不预载海报 */
