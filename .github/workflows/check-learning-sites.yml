@@ -1,7 +1,7 @@
 name: Learning site checks
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/media-viewport-1222']
     paths: ['kangfu/**', 'yingxiang/**', 'scripts/check-learning-sites.cjs', '.github/workflows/check-learning-sites.yml']
   workflow_dispatch:
 permissions:
@@ -21,7 +21,8 @@ jobs:
           sparse-checkout: |
             /kangfu/index.html
             /kangfu/assets/scales.json
+            /yingxiang/index.html
             /yingxiang/assets/app.js
             /yingxiang/assets/data/*.js
             /scripts/check-learning-sites.cjs
-      - run: node scripts/check-learning-sites.cjs
+      - run: CHECK_VIEWER=1 node scripts/check-learning-sites.cjs
