@@ -1,0 +1,27 @@
+name: Learning site checks
+on:
+  push:
+    branches: [main]
+    paths: ['kangfu/**', 'yingxiang/**', 'scripts/check-learning-sites.cjs', '.github/workflows/check-learning-sites.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: learning-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /kangfu/index.html
+            /kangfu/assets/scales.json
+            /yingxiang/assets/app.js
+            /yingxiang/assets/data/*.js
+            /scripts/check-learning-sites.cjs
+      - run: node scripts/check-learning-sites.cjs
