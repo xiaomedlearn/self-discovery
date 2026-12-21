@@ -56,3 +56,82 @@ assert.doesNotMatch(bp().interpretation,/达到筛查界值/);
 fields.standSbp1='100';
 assert.match(bp().interpretation,/达到筛查界值/);
 console.log('Structural and regression checks passed. Clinical content requires separate review.');
+
+const media = [...catalog,...diseases].flatMap(d=>d.gallery);
+for(const {media:m,kind} of media) {
+  assert(m.src && m.caption && m.page && m.license, m.src);
+  if(kind==='video')assert(m.poster, m.src);
+}
+for(const [id,entry] of Object.entries(ctx.DATA.entryMedia)){
+  for (const key of entry.keys)assert(ctx.DATA.MEDIA[key]?.src, id+' / '+key);
+}
+console.log('Media references:',media.length,Object.keys(ctx.DATA.MEDIA).length);
+const funcs = names => names.map(name=>{
+  const start=app.indexOf('function '+name+'(');
+  assert(start>=0,name);
+  return app.slice(start,app.indexOf('\n}',start)+2);
+}).join('\n');
+const geometry=funcs(['fitFrame','sourcePoint']);
+const fns={};vm.runInNewContext(geometry,fns);
+for(const [w,h] of [[320,580],[844,260],[1440,800]])for(const angle of [0,90,180,270]){
+  const frame=fns.fitFrame(w,h,1200,610,angle);
+  assert(frame.screenW<=w+.001&&frame.screenH<=h+.001);
+  const t=angle*Math.PI/180;
+  const a=frame.width*.25, b=-frame.height*.32;
+  const p=fns.sourcePoint(2*(a*Math.cos(t)-b*Math.sin(t)),2*(b*Math.cos(t)+a*Math.sin(t)),angle,2,frame);
+  assert(Math.abs(p.x-75)<.001&&Math.abs(p.y-18)<.001);
+  assert.equal(fns.sourcePoint(w*2,h*2,angle,1,frame),null);
+}
+if(process.env.CHECK_VIEWER){
+  const {execFileSync}=require('node:child_process');
+  const styles=read('yingxiang/index.html').match(/<style>[\s\S]*?<\/style>/g).join('\n');
+  const js=geometry+'\n'+funcs(['rotationBar','bindTurns','atlZoom','zoomNativeSize','zoomImage','videoHtml','enlargeVideo','bindDicom']);
+  new vm.Script(js);
+  function smoke(){
+    const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+    const esc=String,vidSeg=()=>[0,0,10],vidUrl=()=>'',toast=()=>{};
+    const rect=s=>$(s).getBoundingClientRect();
+    function check(ok,msg){if(!ok)throw Error(msg)}
+    function fits(a,b){
+      const r=rect(a),p=rect(b);
+      check(r.width>10&&r.height>10&&r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1,a+' overflows '+b);
+    }
+    async function test(){
+      const c=document.createElement('canvas');c.width=720;c.height=400;
+      const src=c.toDataURL();
+      zoomImage([{media:{direct:src,caption:'test'},kind:'image'}],0,false,()=>{});
+      await $('.zpan img').decode();
+      for(const delta of [90,90,-90]){
+        $('[data-turn="'+delta+'"]').click();fits('.zpan','.obody');fits('[data-close]','.overlay')
+      }
+      $('[data-zin]').click();$('[data-fit]').click();fits('.zpan','.obody');
+      $('[data-zreset]').click();check($('[data-angle]').textContent==='0°','reset');$('[data-close]').click();
+      const host=$('#app');host.innerHTML=videoHtml({src:'x',caption:'test'});
+      enlargeVideo($('.vwrap'));$('[data-turn="90"]').click();
+      fits('video','.vwrap>div');fits('.vbar','.overlay');fits('[data-close]','.overlay');$('[data-close]').click();
+      host.innerHTML='<input type=file data-dicominput><div data-dicomarea></div>';
+      bindDicom(host);
+      const dt=new DataTransfer();dt.items.add(new File([await (await fetch(src)).blob()],'test.png',{type:'image/png'}));
+      const input=$('input');input.files=dt.files;input.dispatchEvent(new Event('change'));
+      for(let tries=0;tries<40&&!$('.viewstage img');tries++)await new Promise(r=>setTimeout(r,20));
+      await $('.viewstage img').decode();$('[data-turn="90"]').click();fits('.inner img','.viewstage');
+      $('[data-viewmode=mark]').click();
+      const r=rect('.inner img'),x=r.left+r.width*.2,y=r.top+r.height*.7;
+      $('.viewstage').dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y}));
+      const pin=rect('.markpin');check(Math.abs(pin.left+pin.width/2-x)<2&&Math.abs(pin.top+pin.height/2-y)<2,'pin offset');
+      $('[data-viewreset]').click();check($('.markpin'),'lost annotation');
+    }
+    test().then(()=>document.body.textContent='VIEWER_OK').catch(e=>document.body.textContent='FAIL '+e.stack);
+  }
+  const source=smoke.toString().replace('async function test()',js+'\nasync function test()');
+  new vm.Script('('+source+')()');
+  const file=require('node:path').resolve('viewer-smoke.html');
+  fs.writeFileSync(file,'<!doctype html><meta charset=utf-8>'+styles+'<body><div id="app"></div><script>('+source+')()</script>');
+  try{
+    for (const size of ['360,780','844,390','1280,850']){
+      const dom=execFileSync('google-chrome',['--headless','--disable-gpu','--window-size='+size,'--virtual-time-budget=6000','--dump-dom','file://'+file],{encoding:'utf8',timeout:24000,stdio:['ignore','pipe','pipe']});
+      assert(dom.includes('<body>VIEWER_OK</body>'),size+': '+dom.split('<body>').pop().slice(0,400));
+      console.log('Viewer passed',size);
+    }
+  }finally{fs.unlinkSync(file)}
+}
