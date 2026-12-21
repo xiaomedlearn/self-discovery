@@ -418,7 +418,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261221m";
+    s.src = CHUNKS[name] + "?v=20261222lumbar";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1938,6 +1938,13 @@ function detailView(detail) {
   }
   return pageView(detail.id);
 }
+function lumbarLinks(id) {
+  if (!["disease-腰椎间盘突出","磁共振-腰椎MR","CT-腰椎CT","X线-腰椎X线"].includes(id)) return "";
+  return infoBlock("从读片到康复评估",
+    "影像异常不一定是痛源。腰腿痛伴新发排尿困难、会阴麻木或进行性无力，应立即急诊评估。"+
+    '<p><a class="chip" href="../kangfu/#/article/lu01">腰痛红旗筛查 ↗</a> <a class="chip" href="../kangfu/#/article/lu02">神经查体与康复 ↗</a></p>'+
+    '<p><a href="https://pubmed.ncbi.nlm.nih.gov/24768732/">命名法 2.0</a> · <a href="https://acsearch.acr.org/list/TopicNarrativePdf?topicId=141">ACR 腰痛影像指南</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/25430861/">无症状人群系统综述</a></p>');
+}
 function catalogDetailView(id) {
   const item = byId(D.catalog, id);
   if (!item) return detailShell("条目不存在", '<div class="empty">该条目不存在。</div>');
@@ -1955,7 +1962,7 @@ function catalogDetailView(id) {
     infoBlock("关键解剖标志", esc(d.landmarks), d.landmarks) +
     infoBlock("常见征象", esc(d.signs)) +
     infoBlock("鉴别思路", esc(d.differential)) +
-    (d.standard ? infoBlock("参考标准与证据边界" + (d.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[d.standardStatus] + "）" : ""), esc(d.standard)) : "") +
+    lumbarLinks(id) + (d.standard ? infoBlock("参考标准与证据边界" + (d.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[d.standardStatus] + "）" : ""), esc(d.standard)) : "") +
     infoBlock("易错点", esc(d.pitfalls)) +
     recallBlock("背诵口诀", d.mnemonic) +
     infoBlock("阅读清单", "<ol>" + d.checklist.map((c) => "<li>" + esc(c) + "</li>").join("") + "</ol>") +
@@ -1995,7 +2002,7 @@ function diseaseDetailView(id) {
     caseBlock +
     recallBlock("关键征象（背诵）", "主要模态：" + disease.modalities + "。" + disease.keySign + "。") +
     recallBlock("鉴别诊断（背诵）", disease.differential + "。") +
-    (disease.standard ? infoBlock("参考标准与证据边界" + (disease.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[disease.standardStatus] + "）" : ""), esc(disease.standard)) : "") +
+    lumbarLinks(id) + (disease.standard ? infoBlock("参考标准与证据边界" + (disease.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[disease.standardStatus] + "）" : ""), esc(disease.standard)) : "") +
     infoBlock("关联目录", '<div class="chips">' +
       relatedCatalog.map((c) => '<button type="button" class="chip" data-open="catalog:' + esc(c.id) + '">' + esc(c.title) + "</button>").join("") +
       relatedTemplates.map((t) => '<button type="button" class="chip" data-open="template:' + esc(t.id) + '">模板：' + esc(t.title) + "</button>").join("") +
@@ -3157,5 +3164,8 @@ function loadModel3d(host) {
 }
 /* 初始化 */
 $$("#tabbar button[data-tab]").forEach((b) => b.addEventListener("click", () => goTab(b.dataset.tab)));
-render();
+const lumbarStart = new URLSearchParams(location.search).get("lumbar");
+if (lumbarStart === "disc") open({kind:"disease",id:"disease-腰椎间盘突出"});
+else if (lumbarStart === "mr") open({kind:"catalog",id:"磁共振-腰椎MR"});
+else render();
 schedulePrefetch();
