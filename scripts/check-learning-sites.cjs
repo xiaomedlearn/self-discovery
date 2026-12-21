@@ -74,6 +74,22 @@ const funcs = names => names.map(name=>{
   assert(start>=0,name);
   return app.slice(start,app.indexOf('\n}',start)+2);
 }).join('\n');
+new vm.Script(read('yingxiang/sw.js'));
+const manifest=JSON.parse(read('yingxiang/assets-manifest.json'));
+const mapScope={window:{}};
+vm.runInNewContext(read('yingxiang/assets/sprite-map.js'),mapScope,{timeout:2000});
+const index=mapScope.window.__SPRITE__;
+const originals=index.f.split(';');
+const names=index.s.split('|');
+assert.equal(names.length,originals.length);
+assert.equal(names.length,index.t.split(';').length);
+names.forEach((name,j)=>{
+  const id=originals[j].split(',')[0].padStart(3,'0');
+  for(const path of ['thumb/'+name+'.webp','sprite/f'+id+'.webp']){
+    assert(manifest[path]?.size>0 && manifest[path].files.length, path);
+  }
+});
+console.log('Manifest pairs:',names.length);
 const geometry=funcs(['fitFrame','sourcePoint']);
 const fns={};vm.runInNewContext(geometry,fns);
 for(const [w,h] of [[320,580],[844,260],[1440,800]])for(const angle of [0,90,180,270]){
