@@ -100,7 +100,7 @@ if(process.env.CHECK_VIEWER){
       const c=document.createElement('canvas');c.width=720;c.height=400;
       const src=c.toDataURL();
       zoomImage([{media:{direct:src,caption:'test'},kind:'image'}],0,false,()=>{});
-      await $('.zpan img').decode();
+      if(!$('.zpan img').naturalWidth)await new Promise((ok,fail)=>{ $('.zpan img').onload=ok;$('.zpan img').onerror=fail; });
       for(const delta of [90,90,-90]){
         $('[data-turn="'+delta+'"]').click();fits('.zpan','.obody');fits('[data-close]','.overlay')
       }
@@ -114,7 +114,7 @@ if(process.env.CHECK_VIEWER){
       const dt=new DataTransfer();dt.items.add(new File([await (await fetch(src)).blob()],'test.png',{type:'image/png'}));
       const input=$('input');input.files=dt.files;input.dispatchEvent(new Event('change'));
       for(let tries=0;tries<40&&!$('.viewstage img');tries++)await new Promise(r=>setTimeout(r,20));
-      await $('.viewstage img').decode();$('[data-turn="90"]').click();fits('.inner img','.viewstage');
+      if(!$('.viewstage img').naturalWidth)await new Promise((ok,fail)=>{ $('.viewstage img').onload=ok;$('.viewstage img').onerror=fail });$('[data-turn="90"]').click();fits('.inner img','.viewstage');
       $('[data-viewmode=mark]').click();
       const r=rect('.inner img'),x=r.left+r.width*.2,y=r.top+r.height*.7;
       $('.viewstage').dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y}));
@@ -130,7 +130,7 @@ if(process.env.CHECK_VIEWER){
   try{
     for (const size of ['360,780','844,390','1280,850']){
       const dom=execFileSync('google-chrome',['--headless','--disable-gpu','--window-size='+size,'--virtual-time-budget=6000','--dump-dom','file://'+file],{encoding:'utf8',timeout:24000,stdio:['ignore','pipe','pipe']});
-      assert(dom.includes('<body>VIEWER_OK</body>'),size+': '+dom.split('<body>').pop().slice(0,400));
+      assert(/<body[^>]*>VIEWER_OK<\/body>/.test(dom),size+': '+dom.split(/<body[^>]*>/).pop().slice(0,680));
       console.log('Viewer passed',size);
     }
   }finally{fs.unlinkSync(file)}
