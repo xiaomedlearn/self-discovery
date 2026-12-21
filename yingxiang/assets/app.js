@@ -6,49 +6,167 @@ const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const DISCLAIMER = "本工具仅用于医学知识学习，不用于疾病诊断、治疗决策或其他临床医疗用途。";
 const stem = (p) => p.split("/").pop().replace(/\.[^.]+$/, "");
-/* 图片单张文件：缩略图 assets/thumb/、全图 assets/full/，看到哪张下哪张 */
+/* 图片雪碧图：缩略图 assets/sprite/tNNN.webp（宽≤512，列表预览）、全图 fNNN.webp（原图分辨率，内容主图与点图放大用），
+   均由原图重新编码（f q90 / t q85）；按索引把单图裁到 canvas 显示，滚到哪集下哪集。
+   视频海报图保留单张文件 assets/img/（原图 q92）。 */
 const CONN = navigator.connection || {};
 const SLOW = !!(CONN.saveData || /^(slow-)?2g$|^3g$/.test(CONN.effectiveType || "") || (CONN.downlink && CONN.downlink < 1.2));
-const IMG_SLOW = !!(CONN.saveData || /^(slow-)?2g$/.test(CONN.effectiveType || ""));
 const POSTER_KEEP = {"aortic-echo":1,"aortic-flap":1,"aortic-tee":1,"bronchoscopy":1,"carotid-doppler":1,"carotid-duplex":1,"course-abdomen":1,"course-cardio":1,"course-chest":1,"course-head":1,"course-lower":1,"course-spine":1,"course-upper":1,"fetal-us":1,"gallbladder-us":1,"gyne-scan":1,"hcm-echo":1,"pneumothorax-us":1,"teaching-overview":1,"thyroid-elasto":1};
-function imgUrl(p) {
-  const st = stem(p);
-  return POSTER_KEEP[st] ? "assets/img/" + st + ".webp" : "assets/full/" + st + ".webp";
+function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261221j"; }
+const SPR = (() => {
+  const m = window.__SPRITE__;
+  if (!m) return null;
+  const idx = {};
+  m.s.split("|").forEach((s, i) => { idx[s] = i; });
+  const parse = (str) => str.split(";").map((r) => r.split(",").map(Number));
+  return { idx, t: parse(m.t), f: parse(m.f) };
+})();
+function spriteRect(st, kind) {
+  if (!SPR || SPR.idx[st] == null) return null;
+  return (kind === "f" ? SPR.f : SPR.t)[SPR.idx[st]];
 }
-function thumbUrl(p) { return "assets/thumb/" + stem(p) + ".webp"; }
+function sheetUrl(kind, sheet, retry) {
+  return "assets/sprite/" + kind + String(sheet).padStart(3, "0") + ".webp?v=20261221j" + (retry ? "&r=" + retry : "");
+}
+/* 图集缓存：同一集只下一次；最多留 5 集解码图，旧的释放防手机内存爆 */
+const sheetCache = new Map();
+function loadSheet(url) {
+  const hit = sheetCache.get(url);
+  if (hit) { sheetCache.delete(url); sheetCache.set(url, hit); return hit; }
+  const p = fetch(url).then((res) => {
+    if (!res.ok) throw new Error("sheet " + res.status);
+    return res.blob();
+  }).then((blob) => {
+    if (window.createImageBitmap) return createImageBitmap(blob).catch(() => blobToImage(blob));
+    return blobToImage(blob);
+  });
+  sheetCache.set(url, p);
+  p.catch(() => { if (sheetCache.get(url) === p) sheetCache.delete(url); });
+  while (sheetCache.size > 5) {
+    const k = sheetCache.keys().next().value, old = sheetCache.get(k);
+    sheetCache.delete(k);
+    old.then((bmp) => { if (bmp && bmp.close) setTimeout(() => { try { bmp.close(); } catch (e) {} }, 4000); }).catch(() => {});
+  }
+  return p;
+}
+function blobToImage(blob) {
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = reject;
+    im.src = URL.createObjectURL(blob);
+  });
+}
+function drawSprite(el) {
+  if (el.dataset.done) return;
+  const sep = el.dataset.sprite.indexOf(":");
+  const kind = el.dataset.sprite.slice(0, sep), st = el.dataset.sprite.slice(sep + 1);
+  const r = spriteRect(st, kind);
+  if (!r) return;
+  el.dataset.done = "1";
+  const retry = Number(el.dataset.retry || 0);
+  loadSheet(sheetUrl(kind, r[0], retry)).then((bmp) => {
+    const ctx = el.getContext("2d");
+    if (ctx) ctx.drawImage(bmp, r[1], r[2], r[3], r[4], 0, 0, r[3], r[4]);
+    el.classList.remove("imgfail");
+  }).catch(() => {
+    delete el.dataset.done;
+    if (retry >= 3) {
+      el.classList.add("imgfail");
+      el.title = "图片加载失败，点按重试";
+      if (!el.dataset.tapretry) {
+        el.dataset.tapretry = "1";
+        el.addEventListener("click", (ev) => {
+          if (!el.classList.contains("imgfail")) return;
+          ev.preventDefault(); ev.stopPropagation();
+          el.classList.remove("imgfail");
+          el.dataset.retry = "0";
+          drawSprite(el);
+        });
+      }
+      return;
+    }
+    el.dataset.retry = String(retry + 1);
+    setTimeout(() => drawSprite(el), 1000 * (retry + 1));
+  });
+}
+function preloadSprite(p) {
+  const st = stem(p);
+  if (POSTER_KEEP[st]) { const im = new Image(); im.src = imgUrl(p); return; }
+  const r = spriteRect(st, "f");
+  if (r) loadSheet(sheetUrl("f", r[0], 0)).catch(() => {});
+}
+function spriteCanvas(p, kind, cls, fit, alt, style, extra, eager) {
+  const st = stem(p), r = spriteRect(st, kind);
+  if (!r) return '<img class="' + cls + '" src="' + imgUrl(p) + '" alt="' + esc(alt) + '" decoding="async" style="object-fit:' + (fit || "cover") + (style ? ";" + style : "") + '"' + (extra ? " " + extra : "") + ">";
+  return '<canvas class="' + cls + '" width="' + r[3] + '" height="' + r[4] + '" data-sprite="' + kind + ":" + esc(st) + '"' +
+    (eager ? ' data-eager="1"' : "") + ' role="img" aria-label="' + esc(alt) + '" style="object-fit:' + (fit || "cover") +
+    (style ? ";" + style : "") + '"' + (extra ? " " + extra : "") + "></canvas>";
+}
 function atlBox(p, kind, fit, alt, wrapStyle, eager) {
-  const src = kind === "f" && !IMG_SLOW ? imgUrl(p) : thumbUrl(p);
-  const img = eager
-    ? '<img class="atlimg" src="' + src + '" alt="' + esc(alt) + '" loading="eager" fetchpriority="high" decoding="async" style="object-fit:' + (fit || "cover") + '">'
-    : '<img class="atlimg" data-src="' + src + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" style="object-fit:' + (fit || "cover") + '">';
-  return wrapStyle ? '<span class="atl" style="' + wrapStyle + '">' + img + "</span>" : img;
+  /* 内容图一律用全图（f），不再因弱网判定降级成缩略图导致模糊；缩略图只用于列表小预览 */
+  const eff = kind === "f" ? "f" : "t";
+  let el;
+  if (eff === "f" && POSTER_KEEP[stem(p)]) {
+    el = eager
+      ? '<img class="atlimg" src="' + imgUrl(p) + '" alt="' + esc(alt) + '" loading="eager" fetchpriority="high" decoding="async" style="object-fit:' + (fit || "cover") + '">'
+      : '<img class="atlimg" data-src="' + imgUrl(p) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" style="object-fit:' + (fit || "cover") + '">';
+  } else if (eff === "t") {
+    /* GitHub 版列表缩略图用仓库已有单图 thumb/（海报图用 img/ 高清图），只下看到的那张；主图与放大仍用 f 全图高清图集 */
+    const tsrc = POSTER_KEEP[stem(p)] ? imgUrl(p) : "assets/thumb/" + stem(p) + ".webp";
+    el = eager
+      ? '<img class="atlimg" src="' + tsrc + '" alt="' + esc(alt) + '" loading="eager" fetchpriority="high" decoding="async" style="object-fit:' + (fit || "cover") + '">'
+      : '<img class="atlimg" data-src="' + tsrc + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" style="object-fit:' + (fit || "cover") + '">';
+  } else {
+    el = spriteCanvas(p, eff, "atlimg", fit, alt, "", "", eager);
+  }
+  return wrapStyle ? '<span class="atl" style="' + wrapStyle + '">' + el + "</span>" : el;
 }
 function atlMain(p, alt, cap, extra) {
-  const src = IMG_SLOW ? thumbUrl(p) : imgUrl(p);
-  const style = cap ? ' style="max-width:min(' + cap + 'px,100%)"' : "";
-  return '<img class="main" src="' + src + '" alt="' + esc(alt) + '" decoding="async"' + style + (extra ? " " + extra : "") + ">";
+  const style = cap ? "max-width:min(" + cap + "px,100%)" : "";
+  if (POSTER_KEEP[stem(p)]) {
+    return '<img class="main" src="' + imgUrl(p) + '" alt="' + esc(alt) + '" decoding="async"' +
+      (style ? ' style="' + style + '"' : "") + (extra ? " " + extra : "") + ">";
+  }
+  return spriteCanvas(p, "f", "main", "contain", alt, style, extra, true);
 }
-function atlZoom(p, alt, scale) {
-  const style = scale > 1
-    ? ' style="width:' + Math.round(scale * 100) + '%;max-width:none;height:auto"'
-    : ' style="max-width:100%;max-height:100%;object-fit:contain"';
-  return '<img src="' + imgUrl(p) + '" alt="' + esc(alt) + '" decoding="async"' + style + ">";
+/* 放大层一律用全图高清（f 图集按原图分辨率编码）；direct 为整图直链（器官渲染图等） */
+function atlZoom(media) {
+  if (media.direct) {
+    return '<img src="' + esc(media.direct) + '" alt="' + esc(media.caption) + '" decoding="async">';
+  }
+  if (POSTER_KEEP[stem(media.src)]) {
+    return '<img src="' + imgUrl(media.src) + '" alt="' + esc(media.caption) + '" decoding="async">';
+  }
+  return spriteCanvas(media.src, "f", "", "contain", media.caption, "", "", true);
+}
+function zoomNativeSize(media) {
+  if (media.direct) return null;
+  const r = spriteRect(stem(media.src), "f");
+  return r ? [r[3], r[4]] : null;
 }
 /* 懒图：滚到附近才真正下载，避免列表一次拉几十张 */
 let lazyIO = null;
 function observeLazyImgs(root) {
-  const imgs = $$("img[data-src]", root || document);
-  if (!imgs.length) return;
-  if (!("IntersectionObserver" in window)) { imgs.forEach((im) => { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute("data-src"); }); return; }
+  const scope = root || document;
+  $$("canvas[data-sprite][data-eager]", scope).forEach(drawSprite);
+  const imgs = $$("img[data-src]", scope);
+  const canvases = $$("canvas[data-sprite]:not([data-eager])", scope).filter((c) => !c.dataset.done);
+  if (!imgs.length && !canvases.length) return;
+  const activate = (el) => {
+    if (el.tagName === "CANVAS") { drawSprite(el); return; }
+    if (el.dataset.src) { if (el.dataset.srcset) el.srcset = el.dataset.srcset; el.src = el.dataset.src; el.removeAttribute("data-src"); }
+  };
+  if (!("IntersectionObserver" in window)) { imgs.forEach(activate); canvases.forEach(activate); return; }
   if (!lazyIO) lazyIO = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
-      const im = en.target;
-      lazyIO.unobserve(im);
-      if (im.dataset.src) { if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; im.removeAttribute("data-src"); }
+      lazyIO.unobserve(en.target);
+      activate(en.target);
     });
   }, { rootMargin: "420px 0px" });
   imgs.forEach((im) => lazyIO.observe(im));
+  canvases.forEach((c) => lazyIO.observe(c));
 }
 /* 弱网图片失败自动重试两次 */
 document.addEventListener("error", (e) => {
@@ -306,7 +424,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261221c";
+    s.src = CHUNKS[name] + "?v=20261221j";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -344,6 +462,7 @@ function neededChunks() {
     if (page === "english" || page.startsWith("english:")) return ["words"];
     if (page.startsWith("quiz")) return ["quiz"];
     if (page === "sources") return ["catalog", "diseases", "templates", "atlas", "courses", "words", "quiz"];
+    if (page === "chapters" || page.startsWith("chapter:") || page === "videos") return ["catalog", "diseases", "templates", "atlas", "courses", "words", "quiz"];
     return [];
   }
   if (S.tab === "home") return dailyDisease() ? [] : ["diseases"];
@@ -562,7 +681,7 @@ function galleryHtml(items, gapLabel) {
   let h = '<section aria-label="多图学习画廊" data-gallery="' + gid + '" style="margin-bottom:12px">';
   h += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px">' +
     '<span class="gal-badge">本条目真实影像 ' + items.length + " 项（图 " + imgCount + (vidCount ? " · 视频 " + vidCount : "") + "）</span>" +
-    '<span class="tiny dim">本条目图 · 点图放大 · 左右滑动切换</span>' +
+    '<span class="tiny dim">本条目图 · 点图放大（全图高清）· 双指缩放 · 左右滑动切换</span>' +
     (items.length === 1 && !items[0].role.includes("多面板") ? '<span class="gal-note">单图条目：多层面/多序列图仍缺合规来源</span>' : "") +
     (items.length === 1 && items[0].role.includes("多面板") ? '<span class="gal-note">主图为多面板拼图，逐面板读图注</span>' : "") +
     (gapLabel ? '<span class="gal-note">' + esc(gapLabel) + "</span>" : "") + "</div>";
@@ -574,7 +693,7 @@ function galleryHtml(items, gapLabel) {
       '<button type="button" class="chip" data-galpoint aria-pressed="true">标注开</button></div>';
     h += '<div class="galnav"><button type="button" class="navbtn" data-galprev aria-label="上一张图">‹ 上一张</button>' +
       '<div class="thumbstrip" aria-label="画廊缩略图">' +
-      items.map((g, i) => '<button type="button" data-galthumb="' + i + '" aria-label="第 ' + (i + 1) + " 张：" + esc(g.role) + '">' +
+      items.map((g, i) => '<button type="button" data-galthumb="' + i + '" aria-label="第 ' + (i + 1) + " 张：" + esc(g.role) + (g.kind === "image" ? "，点按放大查看" : "") + '">' +
         (g.kind === "image"
           ? atlBox(g.media.src, "t", "cover", "")
           : g.media.poster
@@ -600,19 +719,24 @@ function bindGalleries(root) {
     const slider = $("[data-galslider]", sec), pos = $("[data-galpos]", sec);
     const playBtn = $("[data-galplay]", sec), pointBtn = $("[data-galpoint]", sec);
     const prevBtn = $("[data-galprev]", sec), nextBtn = $("[data-galnext]", sec);
+    let lastSwipeAt = 0;
     function draw() {
       galleryIndex[gkey] = idx;
       const cur = items[idx];
       const cap = cur.media.maxW ? Math.min(cur.media.maxW, 760) : 760;
       stage.innerHTML = '<figure class="media">' +
         (cur.kind === "image"
-          ? '<button type="button" class="stage" data-galzoom aria-label="放大查看：' + esc(cur.media.caption) + '">' + atlMain(cur.media.src, cur.media.caption, cap) + '</button>'
+          ? '<button type="button" class="stage" data-galzoom aria-label="放大查看：' + esc(cur.media.caption) + '">' + atlMain(cur.media.src, cur.media.caption, cap) + '<span class="zoombadge" aria-hidden="true">⛶ 点图放大</span></button>'
           : videoHtml(cur.media)) +
         mediaCaption(cur.media, cur.kind, cur.role, idx, items.length, showPoint ? cur.point : "") + "</figure>";
       bindVideos(stage);
       observeLazyImgs(stage);
       const zb = $("[data-galzoom]", stage);
-      if (zb) zb.addEventListener("click", () => zoomImage(items, idx, showPoint, (n) => { idx = n; draw(); }));
+      if (zb) zb.addEventListener("click", () => {
+        if (Date.now() - lastSwipeAt < 450) return;
+        setPlaying(false);
+        zoomImage(items, idx, showPoint, (n) => { idx = n; draw(); });
+      });
       if (slider) slider.value = idx;
       if (pos) pos.textContent = (cur.kind === "video" ? "视频 " : "层面 ") + (idx + 1) + "/" + items.length + " · " + cur.role;
       if (prevBtn) prevBtn.disabled = idx === 0;
@@ -621,7 +745,7 @@ function bindGalleries(root) {
       const strip = $(".thumbstrip", sec), th = $$("[data-galthumb]", sec)[idx];
       if (strip && th) strip.scrollTo({ left: th.offsetLeft - (strip.clientWidth - th.clientWidth) / 2, behavior: "smooth" });
       const nxt = items[idx + 1];
-      if (!SLOW && nxt && nxt.kind === "image") { const im = new Image(); im.src = imgUrl(nxt.media.src); }
+      if (!SLOW && nxt && nxt.kind === "image") preloadSprite(nxt.media.src);
     }
     function setPlaying(p) {
       playing = p;
@@ -642,13 +766,20 @@ function bindGalleries(root) {
     if (slider) slider.addEventListener("input", () => { setPlaying(false); idx = Number(slider.value); draw(); });
     if (prevBtn) prevBtn.addEventListener("click", () => { setPlaying(false); idx = Math.max(0, idx - 1); draw(); });
     if (nextBtn) nextBtn.addEventListener("click", () => { setPlaying(false); idx = Math.min(items.length - 1, idx + 1); draw(); });
-    $$("[data-galthumb]", sec).forEach((b) => b.addEventListener("click", () => { setPlaying(false); idx = Number(b.dataset.galthumb); draw(); }));
+    /* 点缩略图直接放大该图（全图高清）；视频缩略图只切换到视频 */
+    $$("[data-galthumb]", sec).forEach((b) => b.addEventListener("click", () => {
+      setPlaying(false);
+      idx = Number(b.dataset.galthumb);
+      draw();
+      if (items[idx].kind === "image") zoomImage(items, idx, showPoint, (n) => { idx = n; draw(); });
+    }));
     let touchX = null;
     stage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
     stage.addEventListener("touchend", (e) => {
       if (touchX == null) return;
       const dx = e.changedTouches[0].clientX - touchX; touchX = null;
       if (Math.abs(dx) < 48) return;
+      lastSwipeAt = Date.now();
       setPlaying(false);
       idx = dx < 0 ? Math.min(items.length - 1, idx + 1) : Math.max(0, idx - 1);
       draw();
@@ -656,42 +787,433 @@ function bindGalleries(root) {
     draw();
   });
 }
+/* 页内放大查看：全图高清原图，双指捏合/拖动平移/双击切换/滚轮缩放，不走系统全屏避免卡顿 */
 function zoomImage(items, startIdx, showPoint, onChange) {
-  let idx = startIdx, scale = 1;
+  let idx = startIdx, scale = 1, tx = 0, ty = 0, fitW = 0, fitH = 0, closed = false;
   const ov = document.createElement("div");
-  ov.className = "overlay"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "图片放大查看");
+  ov.className = "overlay"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "图片放大查看");
   document.body.appendChild(ov);
   document.body.style.overflow = "hidden";
+  function applyTransform() {
+    const pan = $(".zpan", ov), body = $(".obody", ov);
+    if (!pan || !body) return;
+    const maxTx = Math.max(0, (fitW * scale - body.clientWidth) / 2);
+    const maxTy = Math.max(0, (fitH * scale - body.clientHeight) / 2);
+    tx = Math.min(maxTx, Math.max(-maxTx, tx));
+    ty = Math.min(maxTy, Math.max(-maxTy, ty));
+    pan.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+    const pct = $("[data-zpct]", ov);
+    if (pct) pct.textContent = Math.round(scale * 100) + "%";
+    const zin = $("[data-zin]", ov), zout = $("[data-zout]", ov);
+    if (zin) zin.disabled = scale >= 4;
+    if (zout) zout.disabled = scale <= 1;
+  }
+  function setScale(next, cx, cy) {
+    const body = $(".obody", ov);
+    const clamped = Math.min(4, Math.max(1, next));
+    if (body && cx != null && clamped !== scale) {
+      /* 以手指/光标位置为中心缩放 */
+      const rect = body.getBoundingClientRect();
+      const px = cx - rect.left - rect.width / 2, py = cy - rect.top - rect.height / 2;
+      tx = px - (px - tx) * (clamped / scale);
+      ty = py - (py - ty) * (clamped / scale);
+    }
+    scale = clamped;
+    if (scale === 1) { tx = 0; ty = 0; }
+    applyTransform();
+  }
   function draw() {
     const cur = items[idx];
+    scale = 1; tx = 0; ty = 0;
+    const nat = zoomNativeSize(cur.media);
     ov.innerHTML =
-      '<div class="ohead"><span style="flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (idx + 1) + "/" + items.length + " · " + esc(cur.role) + "</span>" +
-      '<button type="button" class="obtn" data-zout aria-label="缩小图片"' + (scale <= 1 ? " disabled" : "") + ">－</button>" +
-      '<span class="tiny" style="font-weight:700">' + Math.round(scale * 100) + "%</span>" +
-      '<button type="button" class="obtn" data-zin aria-label="放大图片"' + (scale >= 3 ? " disabled" : "") + ">＋</button>" +
+      '<div class="ohead"><span style="flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (idx + 1) + "/" + items.length + " · " + esc(cur.role || "影像") + "</span>" +
+      '<button type="button" class="obtn" data-zout aria-label="缩小图片" disabled>－</button>' +
+      '<span class="tiny" data-zpct style="font-weight:700;min-width:44px;text-align:center">100%</span>' +
+      '<button type="button" class="obtn" data-zin aria-label="放大图片">＋</button>' +
       '<button type="button" class="obtn" data-zreset>复位</button>' +
       '<button type="button" class="obtn acc" data-close>关闭</button></div>' +
-      '<div class="obody">' + atlZoom(cur.media.src, cur.media.caption, scale) + "</div>" +
+      '<div class="obody"><span class="zload" data-zload>全图高清加载中…</span><div class="zpan">' + atlZoom(cur.media) + "</div></div>" +
       '<div class="ofoot"><button type="button" class="obtn" data-zprev aria-label="放大层上一张"' + (idx === 0 ? " disabled" : "") + ">‹ 上一张</button>" +
-      '<p style="flex:1;min-width:0;margin:0">' + esc(cur.media.caption) + (showPoint ? " 结构标注：" + esc(cur.point) : "") + "（＋放大 · 拖动平移 · 双击切换）</p>" +
+      '<p style="flex:1;min-width:0;margin:0">' + esc(cur.media.caption) + (showPoint && cur.point ? " 结构标注：" + esc(cur.point) : "") +
+      '<span data-znat>' + (nat ? "（原图 " + nat[0] + "×" + nat[1] + " · 双指缩放 · 拖动平移 · 双击放大）" : "（双指缩放 · 拖动平移 · 双击放大）") + "</span></p>" +
       '<button type="button" class="obtn" data-znext aria-label="放大层下一张"' + (idx >= items.length - 1 ? " disabled" : "") + ">下一张 ›</button></div>";
+    const body = $(".obody", ov), pan = $(".zpan", ov), load = $("[data-zload]", ov);
+    const el = $("img,canvas", pan);
+    function fit(nw, nh) {
+      if (!nw || !nh || closed) return;
+      const s = Math.min(body.clientWidth / nw, body.clientHeight / nh);
+      fitW = Math.round(nw * s); fitH = Math.round(nh * s);
+      pan.style.width = fitW + "px"; pan.style.height = fitH + "px";
+      applyTransform();
+    }
+    function ready(nw, nh) {
+      if (load) load.remove();
+      fit(nw, nh);
+      const znat = $("[data-znat]", ov);
+      if (znat && nw && nh && !nat) znat.textContent = "（原图 " + nw + "×" + nh + " · 双指缩放 · 拖动平移 · 双击放大）";
+    }
+    if (el.tagName === "CANVAS") {
+      fit(el.width, el.height);
+      drawSprite(el);
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        if (closed || !document.body.contains(ov)) { clearInterval(iv); return; }
+        if (el.dataset.done && !el.classList.contains("imgfail")) { clearInterval(iv); if (load) load.remove(); }
+        else if (Date.now() - t0 > 15000) { clearInterval(iv); if (load) load.textContent = "高清图加载较慢，请稍候或检查网络"; }
+      }, 200);
+    } else if (el.complete && el.naturalWidth) {
+      ready(el.naturalWidth, el.naturalHeight);
+    } else {
+      el.addEventListener("load", () => ready(el.naturalWidth, el.naturalHeight));
+      el.addEventListener("error", () => { if (load) load.textContent = "图片加载失败，关闭后重试"; });
+    }
     $("[data-close]", ov).addEventListener("click", close);
-    $("[data-zin]", ov).addEventListener("click", () => { scale = Math.min(3, Math.round((scale + 0.5) * 10) / 10); draw(); });
-    $("[data-zout]", ov).addEventListener("click", () => { scale = Math.max(1, Math.round((scale - 0.5) * 10) / 10); draw(); });
-    $("[data-zreset]", ov).addEventListener("click", () => { scale = 1; draw(); });
-    $("img", ov).addEventListener("dblclick", () => { scale = scale > 1 ? 1 : 2; draw(); });
+    $("[data-zin]", ov).addEventListener("click", () => setScale(Math.round((scale + 0.5) * 10) / 10));
+    $("[data-zout]", ov).addEventListener("click", () => setScale(Math.round((scale - 0.5) * 10) / 10));
+    $("[data-zreset]", ov).addEventListener("click", () => setScale(1));
     const pv = $("[data-zprev]", ov), nx = $("[data-znext]", ov);
-    if (pv) pv.addEventListener("click", () => { idx--; scale = 1; if (items[idx].kind === "video") { close(); onChange(idx); } else draw(); });
-    if (nx) nx.addEventListener("click", () => { idx++; scale = 1; if (items[idx].kind === "video") { close(); onChange(idx); } else draw(); });
+    if (pv) pv.addEventListener("click", () => go(idx - 1));
+    if (nx) nx.addEventListener("click", () => go(idx + 1));
+    bindGestures(body);
+  }
+  function go(next) {
+    if (next < 0 || next >= items.length) return;
+    idx = next;
+    if (items[idx].kind === "video") { close(); return; }
+    draw();
+  }
+  function bindGestures(body) {
+    const pointers = new Map();
+    let lastTap = 0, lastTapX = 0, lastTapY = 0, moved = 0, pinchDist = 0, pinchScale = 1, startX = 0, startY = 0, startTx = 0, startTy = 0;
+    body.addEventListener("pointerdown", (e) => {
+      body.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) { startX = e.clientX; startY = e.clientY; startTx = tx; startTy = ty; moved = 0; }
+      if (pointers.size === 2) {
+        const p = [...pointers.values()];
+        pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        pinchScale = scale;
+      }
+    });
+    body.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) {
+        const p = [...pointers.values()];
+        const dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        if (pinchDist > 0) setScale(pinchScale * dist / pinchDist, (p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2);
+        moved = 99;
+      } else if (pointers.size === 1) {
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        moved = Math.max(moved, Math.hypot(dx, dy));
+        if (scale > 1) { tx = startTx + dx; ty = startTy + dy; applyTransform(); }
+      }
+    });
+    function endPointer(e) {
+      const wasPinch = pointers.size >= 2;
+      pointers.delete(e.pointerId);
+      if (pointers.size === 1) {
+        const p = [...pointers.values()][0];
+        startX = p.x; startY = p.y; startTx = tx; startTy = ty;
+      }
+      if (wasPinch || e.type === "pointercancel") return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (scale === 1 && Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        go(idx + (dx < 0 ? 1 : -1));
+        return;
+      }
+      if (moved < 12) {
+        const now = Date.now();
+        if (now - lastTap < 320 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 48) {
+          setScale(scale > 1 ? 1 : 2.5, e.clientX, e.clientY);
+          lastTap = 0;
+        } else {
+          lastTap = now; lastTapX = e.clientX; lastTapY = e.clientY;
+        }
+      }
+    }
+    body.addEventListener("pointerup", endPointer);
+    body.addEventListener("pointercancel", endPointer);
+    body.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      setScale(scale * (e.deltaY < 0 ? 1.15 : 0.87), e.clientX, e.clientY);
+    }, { passive: false });
+    body.addEventListener("dblclick", (e) => e.preventDefault());
   }
   function close() {
+    if (closed) return;
+    closed = true;
     ov.remove(); document.body.style.overflow = "";
     document.removeEventListener("keydown", onKey);
+    window.removeEventListener("resize", onResize);
     onChange(idx);
   }
-  const onKey = (e) => { if (e.key === "Escape") close(); };
+  const onKey = (e) => {
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") go(idx - 1);
+    else if (e.key === "ArrowRight") go(idx + 1);
+    else if (e.key === "+" || e.key === "=") setScale(scale + 0.5);
+    else if (e.key === "-") setScale(scale - 0.5);
+  };
+  let lastWinW = window.innerWidth;
+  const onResize = () => {
+    if (closed || Math.abs(window.innerWidth - lastWinW) < 40) return;
+    lastWinW = window.innerWidth;
+    draw();
+  };
   document.addEventListener("keydown", onKey);
+  window.addEventListener("resize", onResize);
   draw();
+  const closeBtn = $("[data-close]", ov);
+  if (closeBtn) closeBtn.focus();
+}
+
+/* ---------- 教材式章节体系（与原版相同顺序）：总论 → 按系统分章 → 附录 ----------
+   每章固定节序：1 正常解剖与断层 → 2 检查方法与正常表现（含视频课堂）→ 3 基本病变与征象
+   → 4 疾病（先天→感染炎症→血管→肿瘤→外伤→退行性/代谢）→ 5 鉴别诊断 → 6 测量标准与报告模板 → 7 习题与背诵。
+   全部条目（目录/疾病/模板/图谱/课程/词书）均归入唯一章节，无归属为 0。 */
+const CHAPTERS = [
+  { n: 1, title: "影像基础与阅片总论", sub: "成像原理 · 检查方法 · 适应证与禁忌 · 造影与辐射安全 · 窗宽窗位 · 通用阅片顺序" },
+  { n: 2, title: "头颈与颅脑", sub: "颅脑断层 · 脑血管 · 颅内病变" },
+  { n: 3, title: "颌面耳颞与口腔", sub: "颌面骨 · 鼻窦眼眶 · 颞骨内耳 · 口腔牙列" },
+  { n: 4, title: "颈部", sub: "甲状腺 · 颈部血管 · 喉与颈部间隙" },
+  { n: 5, title: "胸部与乳腺", sub: "肺与纵隔 · 胸膜 · 乳腺" },
+  { n: 6, title: "心血管", sub: "心脏 · 冠状动脉 · 主动脉与外周血管" },
+  { n: 7, title: "腹部与消化", sub: "肝胆胰脾 · 胃肠 · 腹膜与肠系膜" },
+  { n: 8, title: "泌尿生殖与盆腔", sub: "肾与尿路 · 女性生殖 · 男性生殖 · 盆腔" },
+  { n: 9, title: "脊柱与骨肌", sub: "脊柱 · 骨与关节 · 肌肉软组织" },
+  { n: 10, title: "附录", sub: "医学英语 · 影像计算器 · 信源核查" },
+];
+const CH_SECTIONS = ["正常解剖与断层", "检查方法与正常表现", "基本病变与征象", "疾病", "鉴别诊断", "测量标准与报告模板", "习题与背诵"];
+/* 视频库：全部 20 支真实视频逐支归章（海报为自身抽帧，播放有声音与字幕/旁白）；
+   作者/许可/出处与各条目详情图注一致。颌面耳颞与口腔章暂无合规视频，如实标注缺口，不凑数。 */
+const VIDEO_LIB = [
+  { ch: 1, stem: "teaching-overview", title: "影像部位总览教学视频", cap: "九个部位真实影像巡览，字幕标注每处要认的结构", artist: "Wikimedia Commons 开放许可影像汇编", license: "见各部位条目图注", page: "" },
+  { ch: 2, stem: "course-head", title: "头颈与脑血管讲解视频", cap: "颅脑与脑血管真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 4, stem: "carotid-doppler", title: "颈总动脉多普勒超声", cap: "颈总动脉长轴与脉冲多普勒波形，取样角度约 58°", artist: "Stolz LA 等", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4380375/" },
+  { ch: 4, stem: "carotid-duplex", title: "颈动脉双功超声（枕动脉变异）", cap: "右颈内动脉双功超声，平行双腔样血流与夹层鉴别，配中文旁白字幕", artist: "Premi E 等", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8579073/" },
+  { ch: 4, stem: "thyroid-elasto", title: "甲状腺结节剪切波弹性成像", cap: "甲状腺结节剪切波弹性成像真实超声", artist: "Slapa R 等", license: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:Shear-Wave-Elastography-May-Add-a-New-Dimension-to-Ultrasound-Evaluation-of-Thyroid-Nodules-Case-657147.f1.ogv" },
+  { ch: 5, stem: "course-chest", title: "胸部与肺血管讲解视频", cap: "胸部真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 5, stem: "pneumothorax-us", title: "气胸肺部超声", cap: "气胸的肺滑动与 B 线征象真实肺部超声", artist: "Volpicelli G 等", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Unusual-new-signs-of-pneumothorax-at-lung-ultrasound-2036-7902-5-10-S2.ogv" },
+  { ch: 5, stem: "bronchoscopy", title: "支气管镜：右支气管树", cap: "真实支气管镜节选，原片 640×426 按接近原始尺寸显示", artist: "Pulmonary Department Evaggelsimos Hospital, Athens", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Right_Bronchial_Tree.ogv" },
+  { ch: 6, stem: "course-cardio", title: "心脏与主动脉讲解视频", cap: "心脏与主动脉真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 6, stem: "aortic-flap", title: "主动脉夹层内膜片 CT 电影", cap: "急性主动脉夹层内膜片随心动周期运动", artist: "Yang S 等", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Abdominal-Aortic-Intimal-Flap-Motion-Characterization-in-Acute-Aortic-Dissection-Assessed-with-pone.0087664.s001.ogv" },
+  { ch: 6, stem: "aortic-echo", title: "主动脉夹层床旁超声", cap: "胸骨旁长轴见主动脉根部内膜片摆动，配中文旁白字幕", artist: "Londono S 等", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13349002/" },
+  { ch: 6, stem: "aortic-tee", title: "主动脉夹层经食管超声", cap: "Stanford A 型夹层环形内膜片，配中文旁白字幕", artist: "Pan H, Sun W", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8317293/" },
+  { ch: 6, stem: "hcm-echo-hd", title: "梗阻性肥厚型心肌病超声心动图", cap: "二尖瓣收缩期前向运动与左室流出道梗阻", artist: "Llamedo MC 等", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810265/" },
+  { ch: 7, stem: "course-abdomen", title: "腹部讲解视频", cap: "腹部真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 7, stem: "gallbladder-us", title: "胆囊扫查超声", cap: "胆囊真实超声扫查", artist: "AhmedAlElg", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Gallbladder_Ultrasound.webm" },
+  { ch: 8, stem: "gyne-scan", title: "经阴道妇科盆腔扫查", cap: "评估宫颈、子宫与附件，配中文旁白字幕", artist: "Pérez Vidal JR 等", license: "CC BY-NC 3.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304445/" },
+  { ch: 8, stem: "fetal-us", title: "孕 30 周胎儿四维超声", cap: "产科四维超声，已裁切去除文字叠加", artist: "Wolfgang Moroder", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Fetal_yawning_4D_ultrasound_ecografia_4D_Dr._Wolfgang_Moroder.theora.ogv" },
+  { ch: 9, stem: "course-spine", title: "脊柱讲解视频", cap: "脊柱真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 9, stem: "course-upper", title: "上肢讲解视频", cap: "上肢真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 9, stem: "course-lower", title: "下肢讲解视频", cap: "下肢真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+];
+function chOfDisease(d) {
+  if (d.topic === "颅脑影像专题") return 2;
+  if (["颌面影像专题", "耳颞部影像专题", "口腔影像专题"].includes(d.topic)) return 3;
+  if (d.topic === "颈部影像专题") return 4;
+  if (d.topic === "胸部影像专题") return 5;
+  if (d.topic === "心血管影像专题") return 6;
+  if (d.topic === "腹部影像专题") return /肾|尿路|输尿管|膀胱/.test(d.name) && !/肾上腺/.test(d.name) ? 8 : 7;
+  if (d.topic === "盆腔影像专题") return 8;
+  return 9;
+}
+function chOfTitle(t) {
+  t = String(t || "");
+  if (/乳腺|钼靶/.test(t)) return 5;
+  if (/妇科|产科|子宫|卵巢|宫颈|前列腺|阴囊|睾丸|膀胱|女性盆腔|男性盆腔|盆腔|骶髂|直肠/.test(t)) return 8;
+  if (/甲状腺|颈部血管|颈动脉|腮腺|淋巴结|浅表肿物|喉/.test(t)) return 4;
+  if (/眼眶|鼻窦|鼻咽|鼻骨|内耳|内听道|颞下颌|颞骨|下颌|牙列|口腔|颌面|耳/.test(t)) return 3;
+  if (/心脏|冠脉|冠状|主动脉|肺动脉|下肢动脉|下肢静脉|左冠|右冠|前降支|心血管/.test(t)) return 6;
+  if (/颅脑|颅内|颅骨|头颈|颈内动脉|椎动脉|基底动脉|颅神经|脑/.test(t)) return 2;
+  if (/肾动脉|肾|尿路|输尿管/.test(t)) return 8;
+  if (/胸|肺|肋骨|纵隔/.test(t)) return 5;
+  if (/脊柱|椎|关节|骨|上肢|下肢|肩|肘|腕|手|髋|膝|踝|足|股骨|胫|腓|跟骨|锁骨|肩胛|肱骨|前臂|肌骨|骨盆|骶骨|指/.test(t)) return 9;
+  if (/腹|肝|胆|胰|脾|胃|肠|阑尾|食管/.test(t)) return 7;
+  return 1;
+}
+function chOfCatalog(c) { return chOfTitle(c.title + " " + c.group); }
+function chOfTemplate(t) {
+  const g = { "颅脑与脑血管": 2, "头颈五官": 3, "胸部": 5, "腹部": 7, "泌尿与盆腔": 8, "脊柱与骨关节": 9, "心血管": 6, "头颈部": 2, "脊柱": 9, "腹部与骨盆": 7, "上肢": 9, "下肢": 9, "特殊体位": 9, "颅脑": 2, "脊柱与椎管": 9, "骨关节与神经": 9, "胸部与心脏": 5, "盆腔": 8, "血管": 6, "头颈血管": 4, "腹部与外周": 7, "浅表": 4, "专项": 1 };
+  const byTitle = chOfTitle(t.title);
+  return byTitle !== 1 ? byTitle : (g[t.group] || 1);
+}
+function chOfAtlas(a) {
+  const byTitle = chOfTitle(a.title);
+  if (byTitle !== 1) return byTitle;
+  return { "头颈": 2, "胸部": 5, "腹部": 7, "盆腔": 8, "脊柱": 9, "上肢": 9, "下肢": 9, "全身": 9 }[a.region] || 9;
+}
+function chOfCourse(c) {
+  if (/颞骨/.test(c.title)) return 3;
+  return { "头颈与脑血管": 2, "胸部与肺血管": 5, "心脏与主动脉": 6, "腹部": 7, "脊柱": 9, "上肢": 9, "下肢": 9 }[c.group] || 1;
+}
+/* 疾病节内顺序：先天 → 感染炎症 → 血管 → 肿瘤 → 外伤 → 退行性/代谢（按疾病库子分类名判定） */
+function diseaseClassRank(name) {
+  const nav = (D.nav || []).find((n) => [...(n.subs || []), ...(n.regionSubs || [])].some((s) => s.diseases.includes(name)));
+  const sub = nav ? [...(nav.subs || []), ...(nav.regionSubs || [])].find((s) => s.diseases.includes(name)) : null;
+  const s = sub ? sub.name : "";
+  if (/先天|发育|畸形/.test(s)) return 0;
+  if (/感染|炎症|炎/.test(s)) return 1;
+  if (/血管|出血|梗死|栓塞|动脉瘤/.test(s)) return 2;
+  if (/肿瘤|囊肿|癌|瘤/.test(s)) return 3;
+  if (/外伤|损伤|骨折|创伤/.test(s)) return 4;
+  if (/退行|退变|代谢|变性|脱髓鞘/.test(s)) return 5;
+  return 6;
+}
+function chapterItems(n) {
+  const secs = CH_SECTIONS.map((title, i) => ({ no: i + 1, title, items: [] }));
+  const add = (sec, title, sub, open, id) => secs[sec - 1].items.push({ title, sub, open, id });
+  if (n === 1) {
+    add(1, "成像原理与检查方法总论", "X 线 · CT · MRI · 超声 · DSA 各自看什么", "page:ch1:principle", "ch1-principle");
+    add(1, "解剖方位与切面基础", "词书：解剖方位 · 影像描述 · 影像技术与物理", "page:learn:basics", "ch1-basics");
+    add(2, "适应证、禁忌与检查选择", "先定临床问题，再选模态与期相/序列", "page:ch1:indication", "ch1-indication");
+    add(2, "造影剂与辐射安全", "碘/钆造影注意 · 辐射防护三原则", "page:ch1:safety", "ch1-safety");
+    add(2, "窗宽窗位模拟", "真实 CT 练脑窗 · 肺窗 · 纵隔窗 · 骨窗", "page:window", "ch1-window");
+    add(3, "通用阅片顺序", "核对信息 → 全局 → 逐层追踪 → 对侧对比 → 盲区复查", "page:ch1:reading", "ch1-reading");
+    add(3, "异常征象速查", D.diseases.length + " 种疾病关键征象按专题背诵", "page:learn:signs", "ch1-signs");
+    add(5, "鉴别诊断速查", "按专题对照相似疾病鉴别点", "page:learn:differential", "ch1-diff");
+    add(6, "报告模板总览", D.templates.length + " 个模板按模态速查", "page:tools", "ch1-tools");
+    D.templates.filter((t) => chOfTemplate(t) === 1).forEach((t) =>
+      add(6, t.title, "报告模板 · " + t.modality + " · " + t.group, "template:" + t.id, t.id));
+    add(7, "习题中心", D.quiz.length + " 道原创题 · 错题复习", "page:quiz:today", "ch1-quiz");
+    add(7, "知识卡背诵", D.diseases.length + " 张征象翻卡", "page:cards", "ch1-cards");
+    add(7, "DICOM / 图片查看器", "本机打开影像练缩放、调窗与测量", "page:dicom", "ch1-dicom");
+    return secs;
+  }
+  if (n === 10) {
+    D.wordBooks.forEach((b) => add(1, "医学英语 · " + b.title, b.words.length + " 词 · " + b.desc, "wordbook:" + b.id, b.id));
+    add(2, "影像计算器", "127 项测量与分级计分，填入即算", "page:calculators", "app-calc");
+    add(2, "影像工具箱", "计算器 · DICOM · 窗宽窗位 · 3D 解剖", "page:tools", "app-tools");
+    add(3, "信源核查与可信度", "指南版本 · 适用范围 · 媒体许可逐项标注", "page:sources", "app-sources");
+    add(3, "关于与使用说明", "保存方式 · 备份导出 · 学习声明", "page:about", "app-about");
+    secs[0].title = "医学英语"; secs[1].title = "影像计算器与工具"; secs[2].title = "信源核查";
+    return secs.filter((s) => s.items.length);
+  }
+  D.atlasEntries.filter((a) => chOfAtlas(a) === n).forEach((a) =>
+    add(1, a.title, "解剖图谱 · " + a.region + (S.learned.has(a.id) ? " · 已学 ✓" : ""), "atlas:" + a.id, a.id));
+  D.courses.filter((c) => chOfCourse(c) === n).forEach((c) =>
+    add(1, "图文课程 · " + c.title, c.group + " · 分步真实影像讲解", "course:" + c.id, c.id));
+  D.catalog.filter((c) => chOfCatalog(c) === n).forEach((c) =>
+    add(2, c.title, c.modality + " · " + c.group + (S.learned.has(c.id) ? " · 已学 ✓" : ""), "catalog:" + c.id, c.id));
+  add(3, "本章基本病变与征象速查", "按疾病逐条背关键征象，先回想再点开看图", "page:learn:signs", "ch" + n + "-signs");
+  D.diseases.filter((d) => chOfDisease(d) === n)
+    .sort((a, b) => diseaseClassRank(a.name) - diseaseClassRank(b.name))
+    .forEach((d) => add(4, d.name, d.modalities + " · " + d.keySign.split("；")[0] + (S.learned.has(d.id) ? " · 已学 ✓" : ""), "disease:" + d.id, d.id));
+  add(5, "本章鉴别诊断速查", "相似疾病逐对对照鉴别点", "page:learn:differential", "ch" + n + "-diff");
+  D.templates.filter((t) => chOfTemplate(t) === n).forEach((t) =>
+    add(6, t.title, "报告模板 · " + t.modality + " · " + t.group, "template:" + t.id, t.id));
+  add(7, "本章习题与背诵", "习题中心按专题练习 · 知识卡翻卡复盘", "page:quiz:today", "ch" + n + "-quiz");
+  return secs;
+}
+function chapterProgress(n) {
+  const ids = chapterItems(n).flatMap((s) => s.items.map((i) => i.id));
+  const learned = ids.filter((id) => S.learned.has(id)).length;
+  return { total: ids.length, learned, pct: ids.length ? Math.round(learned / ids.length * 100) : 0 };
+}
+function videoCardHtml(v, no) {
+  return '<figure class="media" style="margin:12px 0">' +
+    videoHtml({ src: "assets/" + v.stem + ".mp4", poster: "assets/posters/" + v.stem + ".jpg", caption: v.title }, v.title) +
+    '<figcaption><span class="role">' + esc(no) + " · 第" + v.ch + "章视频</span>" +
+    '<span class="cap">' + esc(v.title) + "：" + esc(v.cap) + "</span>" +
+    '<span class="src">作者 ' + esc(v.artist) + " · 许可 " + esc(v.license) +
+    (v.page ? ' · <a href="' + esc(v.page) + '" target="_blank" rel="noreferrer">出处页面 ↗</a>' : "") +
+    "</span></figcaption></figure>";
+}
+function chaptersView() {
+  const totalVideos = VIDEO_LIB.length;
+  return detailShell("教材章节目录",
+    '<p class="small dim" style="margin:0;line-height:1.8">按教材顺序学：第一章总论打基础，再按系统逐章推进，附录放医学英语、计算器与信源核查。每章固定顺序：正常解剖与断层 → 检查方法与正常表现 → 基本病变与征象 → 疾病 → 鉴别诊断 → 测量标准与报告模板 → 习题与背诵。可以跳读，不锁死。</p>' +
+    '<div class="stack" style="margin-top:16px">' +
+    CHAPTERS.map((c) => {
+      const p = chapterProgress(c.n);
+      const vids = VIDEO_LIB.filter((v) => v.ch === c.n).length;
+      return '<button type="button" class="card" style="width:100%;text-align:left;padding:16px" data-open="page:chapter:' + c.n + '" aria-label="第' + c.n + "章 " + esc(c.title) + '">' +
+        '<span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-weight:800;font-size:17px">' +
+        (c.n === 10 ? "附录" : "第" + c.n + "章") + " " + esc(c.title) + '</span><span class="small dim" style="flex-shrink:0">' + p.total + " 条 · 视频 " + vids + " 支</span></span>" +
+        '<span class="small dim" style="display:block;margin-top:4px;line-height:1.7">' + esc(c.sub) + "</span>" +
+        '<span style="display:block;height:6px;border-radius:999px;background:var(--surface-alt);margin-top:10px;overflow:hidden"><span style="display:block;height:100%;width:' + p.pct + '%;background:var(--accent)"></span></span>' +
+        '<span class="tiny dim" style="display:block;margin-top:4px">已学 ' + p.learned + " / " + p.total + "（" + p.pct + "%）</span></button>";
+    }).join("") + "</div>" +
+    '<button type="button" class="btn block" style="margin-top:16px" data-open="page:videos" aria-label="全部视频课堂">▶ 全部视频课堂（' + totalVideos + " 支 · 逐章归位）</button>" +
+    '<p class="tiny dim" style="margin-top:12px;line-height:1.7">视频如实统计：全站共 ' + totalVideos + " 支真实视频（每支有声音与字幕/旁白，海报为自身抽帧）。第三章颌面耳颞与口腔暂无合规对题视频，已标注缺口，宁缺毋滥不凑数。</p>");
+}
+function chapterView(n) {
+  const c = CHAPTERS.find((x) => x.n === n) || CHAPTERS[0];
+  const secs = chapterItems(n);
+  const p = chapterProgress(n);
+  const vids = VIDEO_LIB.filter((v) => v.ch === n);
+  const prev = CHAPTERS.find((x) => x.n === n - 1), next = CHAPTERS.find((x) => x.n === n + 1);
+  let h = '<p class="tiny dim" style="margin:0">教材章节目录 › ' + (n === 10 ? "附录" : "第" + n + "章") + "</p>" +
+    '<h2 style="margin:6px 0 0;font-size:24px;font-weight:800">' + (n === 10 ? "附录" : "第" + n + "章") + " " + esc(c.title) + "</h2>" +
+    '<p class="small dim" style="margin:6px 0 0;line-height:1.7">' + esc(c.sub) + " · 共 " + p.total + " 条 · 已学 " + p.learned + "（" + p.pct + "%）· 本章视频 " + vids.length + " 支</p>" +
+    '<div class="chips" style="margin-top:12px">' + secs.map((s) => '<span class="chip">' + n + "." + s.no + " " + esc(s.title) + "（" + s.items.length + "）</span>").join("") + "</div>";
+  secs.forEach((s) => {
+    h += '<h3 style="margin:24px 0 8px;font-size:18px;font-weight:800">' + n + "." + s.no + " " + esc(s.title) +
+      ' <span class="small dim" style="font-weight:400">' + s.items.length + " 条</span></h3>";
+    if (s.no === 2) {
+      h += vids.length
+        ? '<p class="small dim" style="margin:0;line-height:1.7">本节视频课堂 ' + vids.length + " 支，点播放即可看（有声音与字幕/旁白）：</p>" +
+          vids.map((v, i) => videoCardHtml(v, n + ".2." + (i + 1))).join("")
+        : '<p class="empty" style="text-align:left">本章暂无合规对题视频（缺口如实标注，不以无关视频凑数）；先学下方检查方法条目与图文课程。</p>';
+    }
+    h += '<div class="stack">' + s.items.map((it, i) =>
+      '<button type="button" class="row" data-open="' + esc(it.open) + '" aria-label="' + n + "." + s.no + "." + (i + 1) + " " + esc(it.title) + '">' +
+      '<span class="main"><span class="t"><span style="color:var(--accent);font-weight:800">' + n + "." + s.no + "." + (i + 1) + "</span> " + esc(it.title) + '</span>' +
+      '<span class="s">' + esc(it.sub) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") + "</div>";
+  });
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px">' +
+    (prev ? '<button type="button" class="btn ghost" data-open="page:chapter:' + prev.n + '">‹ 上一章：' + esc(prev.title) + "</button>" : "") +
+    (next ? '<button type="button" class="btn" data-open="page:chapter:' + next.n + '">下一章：' + esc(next.title) + " ›</button>" : "") + "</div>";
+  return detailShell((n === 10 ? "附录" : "第" + n + "章") + " " + c.title, h);
+}
+function videosView() {
+  return detailShell("全部视频课堂",
+    '<p class="small dim" style="margin:0;line-height:1.8">全站共 ' + VIDEO_LIB.length + " 支真实视频，按教材章节顺序排列，全部可见可播（有声音与字幕/旁白，海报为自身抽帧）。第三章暂无合规视频，如实标注缺口。</p>" +
+    CHAPTERS.filter((c) => c.n <= 9).map((c) => {
+      const vids = VIDEO_LIB.filter((v) => v.ch === c.n);
+      return '<h3 style="margin:24px 0 4px;font-size:18px;font-weight:800">第' + c.n + "章 " + esc(c.title) +
+        ' <span class="small dim" style="font-weight:400">' + vids.length + " 支</span></h3>" +
+        (vids.length ? vids.map((v, i) => videoCardHtml(v, c.n + ".2." + (i + 1))).join("")
+          : '<p class="empty" style="text-align:left">本章暂无合规对题视频，缺口待补，不凑数。</p>');
+    }).join(""));
+}
+const CH1_TEXT = {
+  principle: ["1.1 成像原理与检查方法总论", "X 线靠不同组织对射线的衰减差成像，适合骨骼、胸部与腹部平片初筛；CT 用多角度 X 线投影重建断层，密度分辨率高，急诊出血、骨折与肺部细节首选；MRI 靠氢质子在磁场中的弛豫信号成像，软组织对比最好，无电离辐射，适合脑、脊髓、关节与盆腔；超声靠声波反射实时成像，无辐射、可床旁与动态观察，适合腹部、妇产、心脏与浅表器官；DSA 是血管造影减影技术，用于血管狭窄、动脉瘤与介入治疗引导。选检查先问临床问题：看骨、看软组织、看血流还是看功能，再选模态。"],
+  indication: ["1.2 适应证、禁忌与检查选择", "CT 增强与血管成像需评估肾功能与碘造影剂过敏史；MRI 需排查体内金属植入物、起搏器与幽闭恐惧，钆造影剂在重度肾功能不全时慎用；超声无绝对禁忌，但肠气与肥胖会影响腹部显像；X 线与 CT 对孕妇与儿童要严格掌握指征并做好防护。检查选择顺序：能回答临床问题的最简检查优先，急诊先排除危及生命病变（如脑出血、主动脉夹层、肺栓塞），再考虑精细定性。"],
+  safety: ["1.3 造影剂与辐射安全", "碘造影剂常见不良反应为过敏样反应与造影剂相关急性肾损伤，检查前后水化、核对肾功能与用药（如二甲双胍）按现行指南执行；钆造影剂总体安全，肾源性系统性纤维化风险主要见于重度肾功能不全使用高风险制剂时。辐射防护三原则：正当化（检查收益大于风险）、最优化（剂量尽可能低且保证诊断质量）、剂量限值（职业与公众）。儿童与孕妇遵循 ALARA 原则，优先超声与 MRI。"],
+  reading: ["1.4 通用阅片顺序", "第一步核对患者信息、检查部位、侧别标记与图像完整性；第二步全局扫视，了解解剖结构与明显异常；第三步逐层/逐序列追踪每个器官与血管走行，不跳层；第四步左右对比与相邻层面对比，区分真病变、正常变异与伪影；第五步复查盲区（肺尖、膈下、颅底、骨盆边缘等）；第六步结合临床与实验室资料形成印象，并写明部位、大小、密度或信号、强化特点与周围结构关系。"],
+};
+function ch1TextView(key) {
+  const [title, body] = CH1_TEXT[key] || CH1_TEXT.principle;
+  return detailShell(title,
+    '<p class="tiny dim" style="margin:0">教材章节目录 › 第一章 影像基础与阅片总论</p>' +
+    '<p style="margin:16px 0 0;line-height:2;font-size:16px">' + esc(body) + "</p>" +
+    '<div class="chips" style="margin-top:20px">' +
+    '<button type="button" class="chip" data-open="page:chapter:1">回到第一章目录</button>' +
+    '<button type="button" class="chip" data-open="page:window">练窗宽窗位</button>' +
+    '<button type="button" class="chip" data-open="page:learn:basics">基础概念词书</button></div>');
+}
+/* 详情页包屑与同章上一条/下一条（按同类条目在章内顺序） */
+function chapterCrumb(kind, id) {
+  let ch = null, sec = "", list = [], titleOf = (x) => x.title || x.name;
+  if (kind === "disease") { const d = byId(D.diseases, id); if (!d) return ""; ch = chOfDisease(d); sec = "4 疾病"; list = D.diseases.filter((x) => chOfDisease(x) === ch).sort((a, b) => diseaseClassRank(a.name) - diseaseClassRank(b.name)); }
+  else if (kind === "catalog") { const c = byId(D.catalog, id); if (!c) return ""; ch = chOfCatalog(c); sec = "2 检查方法与正常表现"; list = D.catalog.filter((x) => chOfCatalog(x) === ch); }
+  else if (kind === "template") { const t = byId(D.templates, id); if (!t) return ""; ch = chOfTemplate(t); sec = "6 测量标准与报告模板"; list = D.templates.filter((x) => chOfTemplate(x) === ch); }
+  else if (kind === "atlas") { const a = byId(D.atlasEntries, id); if (!a) return ""; ch = chOfAtlas(a); sec = "1 正常解剖与断层"; list = D.atlasEntries.filter((x) => chOfAtlas(x) === ch); }
+  else if (kind === "course") { const c = byId(D.courses, id); if (!c) return ""; ch = chOfCourse(c); sec = "1 正常解剖与断层"; list = D.courses.filter((x) => chOfCourse(x) === ch); }
+  else return "";
+  const idx = list.findIndex((x) => x.id === id);
+  const c = CHAPTERS.find((x) => x.n === ch);
+  const secNo = sec.split(" ")[0];
+  const crumb = '<p class="tiny dim" style="margin:0 0 12px">教材章节目录 › <button type="button" data-open="page:chapter:' + ch + '" style="color:var(--accent);font-weight:700;padding:0;min-height:0">第' + ch + "章 " + esc(c.title) + "</button> › " + ch + "." + secNo + " " + esc(sec.slice(2)) +
+    (idx >= 0 ? " › " + ch + "." + secNo + "." + (idx + 1) : "") + "</p>";
+  const prev = idx > 0 ? list[idx - 1] : null, next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+  const nav = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px">' +
+    (prev ? '<button type="button" class="btn ghost" data-open="' + kind + ":" + esc(prev.id) + '">‹ 上一条：' + esc(titleOf(prev)) + "</button>" : "") +
+    (next ? '<button type="button" class="btn" data-open="' + kind + ":" + esc(next.id) + '">下一条：' + esc(titleOf(next)) + " ›</button>" : "") + "</div>";
+  return { crumb, nav };
 }
 
 /* ---------- 首页 ---------- */
@@ -729,9 +1251,10 @@ function homeView() {
     '<div class="ph">' + previewHtml(daily.preview, false, true) + "</div></div>" +
     '<button type="button" class="btn block" style="margin-top:16px" data-open="disease:' + esc(daily.id) + '">开始学习 →</button></section>' +
     checkinCard() +
-    '<section class="card" style="margin-top:24px" aria-label="学习路径"><h2 style="margin:0;font-size:18px;font-weight:800">按顺序学，不跳步</h2>' +
-    '<p class="small dim" style="margin:4px 0 0">基础概念 → 正常解剖 → 检查方法 → 异常征象 → 疾病 → 鉴别 → 报告 → 习题背诵</p>' +
-    '<div class="pathgrid">' + path.map(([label, act]) => '<button type="button" data-act="' + act + '">' + label + "</button>").join("") + "</div></section>" +
+    '<section class="card" style="margin-top:24px" aria-label="教材章节目录"><h2 style="margin:0;font-size:18px;font-weight:800">教材章节目录 · 按顺序学</h2>' +
+    '<p class="small dim" style="margin:4px 0 0;line-height:1.7">第一章总论 → 按系统分章（头颈颅脑 → 颌面耳颞口腔 → 颈部 → 胸部乳腺 → 心血管 → 腹部消化 → 泌尿生殖盆腔 → 脊柱骨肌）→ 附录。每章：正常解剖 → 检查方法 → 基本病变 → 疾病 → 鉴别 → 报告模板 → 习题背诵。可以跳读。</p>' +
+    '<div class="pathgrid">' + CHAPTERS.map((c) => '<button type="button" data-open="page:chapter:' + c.n + '" aria-label="第' + c.n + "章 " + esc(c.title) + '">' + (c.n === 10 ? "附录" : "第" + c.n + "章") + " " + esc(c.title) + "</button>").join("") + "</div>" +
+    '<button type="button" class="btn block" style="margin-top:12px" data-open="page:videos" aria-label="全部视频课堂">▶ 全部视频课堂（' + VIDEO_LIB.length + " 支 · 逐章归位）</button></section>" +
     '<div class="quick">' + quick.map(([label, icon, act]) =>
       '<button type="button" data-act="' + act + '" aria-label="' + label + '"><span class="ic" aria-hidden="true">' + icon + "</span>" + label + "</button>").join("") + "</div>" +
     '<div class="home2"><div class="card" style="padding:0;overflow:hidden">' +
@@ -913,7 +1436,9 @@ function diseasesView() {
       '<button type="button" class="navbtn" data-dtopic-back aria-label="返回全身总览">‹ 全身总览</button>' +
       '<button type="button" class="navbtn" data-act="search" aria-label="搜索疾病">⌕</button></div>' +
       (organ ? '<figure class="organfig' + (nav.topic === "骨肌影像专题" || nav.topic === "颈部影像专题" ? " tall" : "") + '">' +
+        '<button type="button" class="ozoom" data-organzoom="' + esc(organ[0]) + '" data-organcap="' + esc(organ[1]) + '" aria-label="放大查看：' + esc(organ[1]) + '">' +
         '<img data-src="assets/' + organ[0] + '.webp" data-srcset="assets/' + organ[0] + '-sm.webp 720w, assets/' + organ[0] + '.webp 1440w" sizes="(min-width:1024px) 520px, 92vw" alt="' + esc(organ[1]) + '" loading="lazy" decoding="async">' +
+        '<span class="zoombadge" aria-hidden="true">⛶ 点图放大</span></button>' +
         "<figcaption>" + esc(organ[1]) + "（" + esc(organ[2]) + "；三维模型渲染，非真实影像）</figcaption></figure>" : "") +
       '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div>' +
       '<p class="tiny dim" style="margin:0">疾病库 · 全身总览</p><h2 style="margin:2px 0 0;font-size:24px;font-weight:800">' + esc(nav.topic) + "</h2>" +
@@ -1300,11 +1825,16 @@ function noteQuickAdd(link) {
     '<button type="button" class="btn" style="margin-top:8px" data-notesave="' + esc(link) + '" aria-label="保存笔记">保存笔记到本机</button>');
 }
 function detailView(detail) {
-  if (detail.kind === "catalog") return catalogDetailView(detail.id);
-  if (detail.kind === "disease") return diseaseDetailView(detail.id);
-  if (detail.kind === "template") return templateDetailView(detail.id);
-  if (detail.kind === "atlas") return atlasDetailView(detail.id);
-  if (detail.kind === "course") return courseDetailView(detail.id);
+  if (["catalog", "disease", "template", "atlas", "course"].includes(detail.kind)) {
+    const html = detail.kind === "catalog" ? catalogDetailView(detail.id)
+      : detail.kind === "disease" ? diseaseDetailView(detail.id)
+      : detail.kind === "template" ? templateDetailView(detail.id)
+      : detail.kind === "atlas" ? atlasDetailView(detail.id) : courseDetailView(detail.id);
+    const cn = chapterCrumb(detail.kind, detail.id);
+    if (!cn) return html;
+    return html.replace('<div class="wrap" style="padding-top:16px">', '<div class="wrap" style="padding-top:16px">' + cn.crumb)
+      .replace(/<\/div><\/main>$/, cn.nav + "</div></main>");
+  }
   if (detail.kind === "wordbook") return wordbookView(detail);
   if (detail.kind === "topic") {
     const items = D.diseases.filter((d) => d.topic === detail.id);
@@ -1387,7 +1917,7 @@ function atlasDetailView(id) {
   const m = entry.media;
   const left = (m ? '<p class="small" style="margin:0 0 8px;font-weight:700;color:var(--accent)">预览对应：' + esc(m.look) + "</p>" +
     '<figure class="media">' + (m.kind === "image"
-      ? '<button type="button" class="stage" data-atlaszoom aria-label="放大查看：' + esc(m.media.caption) + '">' + atlMain(m.media.src, m.media.caption, 0) + '</button>'
+      ? '<button type="button" class="stage" data-atlaszoom aria-label="放大查看：' + esc(m.media.caption) + '">' + atlMain(m.media.src, m.media.caption, 0) + '<span class="zoombadge" aria-hidden="true">⛶ 点图放大</span></button>'
       : videoHtml(m.media)) + mediaCaption(m.media, m.kind, "", 0, 0, "") + "</figure>" : "") +
     '<p class="small dim" style="margin-top:12px">' + esc(entry.region) + "解剖图谱 · 第 " + entry.chapter + " 章 · 第 " + entry.index + " 张图解" +
     (m ? "（真实影像）" : "（暂无合规真实影像）") + "</p>";
@@ -1448,7 +1978,9 @@ function bindCoursePlayer(root) {
     host.innerHTML = '<div style="border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)">' +
       '<div class="course-stage"><span class="stepbadge">真实影像分步讲解 · 第 ' + (Math.min(step, steps.length - 1) + 1) + " / " + steps.length + " 步 · 本节 " + totalImages + " 张图</span>" +
       '<div class="imgs' + (curImages.length > 1 ? " two" : "") + '">' +
-      curImages.map(({ media, look }) => "<figure>" + atlBox(media.src, "f", "contain", media.caption, "height:256px;background:#000") +
+      curImages.map(({ media, look }, ci) => '<figure><button type="button" class="czoom" data-coursezoom="' + ci + '" aria-label="放大查看：' + esc(media.caption) + '">' +
+        atlBox(media.src, "f", "contain", media.caption, "height:256px;background:#000") +
+        '<span class="zoombadge" aria-hidden="true">⛶ 点图放大</span></button>' +
         "<figcaption><b style=\"color:var(--text)\">这一步看什么：</b>" + esc(look) + "<br>" + esc(media.caption) +
         " · 来源 " + esc(media.source || "Wikimedia Commons") + " · " + esc(media.artist) + " · 许可 " + esc(media.license) +
         ' · <a href="' + esc(media.page) + '" target="_blank" rel="noreferrer">出处 ↗</a></figcaption></figure>').join("") +
@@ -1465,6 +1997,13 @@ function bindCoursePlayer(root) {
       [0.8, 1, 1.3].map((r) => '<button type="button" class="chip' + (speed === r ? " on" : "") + '" data-cspeed="' + r + '" aria-pressed="' + (speed === r) + '" aria-label="讲解速度 ' + r + ' 倍">' + r + "×</button>").join("") +
       "</div></div></div>";
     bindSpeakButtons(host);
+    observeLazyImgs(host);
+    $$("[data-coursezoom]", host).forEach((b) => b.addEventListener("click", () => {
+      const wasPlaying = playing;
+      if (playing) { playing = false; stopSpeak(); clearTimeout(timer); }
+      const items = curImages.map(({ media, look }) => ({ media, kind: "image", role: "课程影像", point: look }));
+      zoomImage(items, Number(b.dataset.coursezoom), true, () => { if (wasPlaying) draw(); });
+    }));
     $$("[data-cstep]", host).forEach((b) => b.addEventListener("click", () => { stopSpeak(); clearTimeout(timer); step = Number(b.dataset.cstep); if (playing) schedule(); draw(); }));
     $("[data-cplay]", host).addEventListener("click", () => {
       if (playing) { playing = false; stopSpeak(); clearTimeout(timer); draw(); return; }
@@ -1477,7 +2016,7 @@ function bindCoursePlayer(root) {
     $("[data-cvoice]", host).addEventListener("click", () => { voiceOn = !voiceOn; if (!voiceOn) stopSpeak(); draw(); if (playing) schedule(); });
     $$("[data-cspeed]", host).forEach((b) => b.addEventListener("click", () => { speed = Number(b.dataset.cspeed); draw(); if (playing) schedule(); }));
     const nxtImgs = course.steps[step + 1] || [];
-    if (!SLOW) nxtImgs.forEach(({ media }) => { const im = new Image(); im.src = imgUrl(media.src); });
+    if (!SLOW) nxtImgs.forEach(({ media }) => preloadSprite(media.src));
   }
   function schedule() {
     clearTimeout(timer);
@@ -1641,6 +2180,10 @@ function pageView(page) {
           '<span style="display:block;font-weight:700">' + esc(d.name) + " · " + esc(d.modalities) + '</span><span class="small dim" style="display:block;line-height:1.7;margin-top:4px">' + esc(d[field]) + "</span></button>").join("") +
         "</div></section>").join(""));
   }
+  if (page === "chapters") return chaptersView();
+  if (page.startsWith("chapter:")) return chapterView(Number(page.slice(8)) || 1);
+  if (page === "videos") return videosView();
+  if (page.startsWith("ch1:")) return ch1TextView(page.slice(4));
   if (page === "cards") return cardsView();
   if (page === "notes") return notesView();
   if (page === "favorites") return favoritesView();
@@ -1776,7 +2319,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261221c";
+      sc.src = "assets/calculators.js?v=20261221j";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
@@ -1815,7 +2358,7 @@ function sourcesView() {
     '<p class="small dim" style="margin:0;line-height:1.8">结论先行：真实影像与视频全部来自开放许可的同行评审期刊与 Wikimedia Commons，逐项标注作者、许可与出处链接；' +
     "2026-12-21 已做全量交叉对账（方法与结果见下）。疾病征象/鉴别文本为教学整理、无逐条文献引用，是全工具交叉验证最薄弱的一环，不能替代指南与原文。</p>" +
     '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px">' +
-    stat("真实影像/视频条目（逐项带出处）", "1213") +
+    stat("真实影像/视频条目（逐项带出处）", "1208") +
     stat("PubMed Central 开放获取（551 篇文章）", "710") +
     stat("Wikimedia Commons（435 个文件）", "503") +
     stat("无出处条目", "0") + "</div>" +
@@ -1885,7 +2428,9 @@ function windowView() {
   const ct = D.catalog.find((c) => c.title.includes("颅脑CT")) || D.catalog[0];
   return detailShell("窗宽窗位模拟",
     '<p class="small dim" style="margin:0;line-height:1.8">以真实影像（' + esc(ct.title) + "）模拟不同窗宽窗位的显示效果：窗宽决定对比度范围，窗位决定显示中心。预设为常用 CT 窗，滑杆微调亮度与对比度。</p>" +
-    '<figure class="media" style="margin-top:12px">' + atlMain(ct.preview.src, ct.preview.caption, 0, "data-winimg") +
+    '<figure class="media" style="margin-top:12px"><button type="button" class="stage" data-winzoom aria-label="放大查看：' + esc(ct.preview.caption) + '">' +
+    atlMain(ct.preview.src, ct.preview.caption, 0, "data-winimg") +
+    '<span class="zoombadge" aria-hidden="true">⛶ 点图放大</span></button>' +
     "<figcaption>" + esc(ct.preview.caption) + "</figcaption></figure>" +
     '<div class="chips" style="margin-top:12px">' +
     [["脑窗 WW80 WL40", 100, 130], ["肺窗 WW1500 WL-600", 115, 55], ["纵隔窗 WW400 WL40", 100, 100], ["骨窗 WW2000 WL400", 92, 70], ["复位", 100, 100]]
@@ -2437,6 +2982,16 @@ function bindView() {
     const val = $("[data-courseprogval]", root);
     if (val) val.textContent = prog.value + "%";
     logStudy();
+  });
+  /* 器官渲染图放大（用 1440 宽全图） */
+  $$("[data-organzoom]", root).forEach((b) => b.addEventListener("click", () => {
+    zoomImage([{ media: { direct: "assets/" + b.dataset.organzoom + ".webp", caption: b.dataset.organcap }, kind: "image", role: "器官三维渲染", point: "" }], 0, false, () => {});
+  }));
+  /* 窗宽窗位图放大（全图高清，放大层为原始显示） */
+  const winZoom = $("[data-winzoom]", root);
+  if (winZoom) winZoom.addEventListener("click", () => {
+    const ct = D.catalog.find((c) => c.title.includes("颅脑CT")) || D.catalog[0];
+    if (ct && ct.preview) zoomImage([{ media: ct.preview, kind: "image", role: "窗宽窗位模拟", point: "" }], 0, false, () => {});
   });
   /* 图谱放大 */
   const atlasZoom = $("[data-atlaszoom]", root);
