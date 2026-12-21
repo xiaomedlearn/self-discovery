@@ -65,6 +65,9 @@ for(const {media:m,kind} of media) {
 for(const [id,entry] of Object.entries(ctx.DATA.entryMedia)){
   for (const key of entry.keys)assert(ctx.DATA.MEDIA[key]?.src, id+' / '+key);
 }
+for(const [key,m] of Object.entries(ctx.DATA.MEDIA))if(m.kind==='video'){
+  assert(Object.values(ctx.DATA.entryMedia).some(e=>e.keys.includes(key)),'Unlinked video '+key);
+}
 console.log('Media references:',media.length,Object.keys(ctx.DATA.MEDIA).length);
 const funcs = names => names.map(name=>{
   const start=app.indexOf('function '+name+'(');
