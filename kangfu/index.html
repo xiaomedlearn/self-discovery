@@ -7,7 +7,7 @@
    优化：拦截时立即移除 src 避免无效 404 请求；限并发队列（可见图优先、海报低优先）；
    失败自动重试；弱网减小预加载距离与并发；带版本号便于缓存更新。 */
 (function(){
-var VER="20261221e";
+var VER="20261221f";
 var conn=navigator.connection||{};
 var SLOW=!!conn.saveData||conn.effectiveType==="slow-2g"||conn.effectiveType==="2g"||conn.effectiveType==="3g"||(conn.downlink>0&&conn.downlink<1.5);
 var MAXC=SLOW?2:4,running=0,queue=[],cache={};
@@ -301,6 +301,16 @@ figure.media:has(.vidwrap.expanded){overflow:visible}
 .vidwrap.expanded video{width:100%;height:100%;max-height:none;object-fit:contain}
 body.vidlock{overflow:hidden}
 video:fullscreen,video:-webkit-full-screen{width:100%;height:100%;max-height:none;object-fit:contain;background:#000}
+.vidtools{display:none}
+.vidwrap.expanded{overflow:hidden;touch-action:none;height:100dvh}
+.vidwrap.expanded video{touch-action:none;transform-origin:center center;will-change:transform;-webkit-touch-callout:none;user-select:none}
+.vidwrap.expanded .vidtools{position:absolute;top:max(env(safe-area-inset-top,0px),8px);left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 16px);padding:6px;border-radius:18px;background:rgba(0,0,0,.66);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:auto}
+.vidtools button{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.vidtools button[aria-pressed="true"]{background:#fff;color:#123c2c}
+.vidtools .vidzoomgroup{display:inline-flex;align-items:center;gap:6px}.vidtools .vidzoomout,.vidtools .vidzoomin{min-width:40px;justify-content:center;font-size:16px}
+.vidtools .vidzoomval{min-width:50px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.vidtools .vidhint{flex-basis:100%;text-align:center;font-size:11px;line-height:1.4;opacity:.85}
+.vidwrap.expanded .vidbar{touch-action:auto}
 .tag.read{background:var(--surface-alt);color:var(--dim)}
 .tag.fav{background:var(--warn-bg);color:var(--warn)}
 .checkcard{padding:16px;margin-top:16px}
@@ -479,7 +489,8 @@ pause:'<path d="M9 5v14M15 5v14"/>',
 vol:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/>',
 mute:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/>',
 expand:'<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>',
-shrink:'<path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/>'};
+shrink:'<path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/>',
+rotate:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>'};
 return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[name]||"")+'</svg>'}
 /* 缩略图已合并为雪碧图（每张 4x4 共 16 张），减少文件数以满足分享上限；顺序与 assets/sprites/sheet-*.jpg 的格子一致 */
 var THUMB_KEYS=["aac-communication-book","acl-graft","adl-shoelaces","afo","ankle-brace","ankylosing-xray","anti-gravity-treadmill","arm-ability-training-tasks","ashworth-stretch-test","assisted-cognition-answerboard","assistive-keyboard","asthma-spacer","ataxia-coordination","bell-palsy","berg-stance-positions","bfr-bands","bobath-handling","bosu-balance","bp-measurement","brachial-plexus-child","bronchiectasis-hrct","burn-hand-splint","burn-pressure","calcific-xray","cardiac-rehab","carpal-splint","central-poststroke-pain-thermal-tdcs","cerebral-infarction-dwi","cervical-degenerative-mri","cervical-disc-mri","cervical-postop-strengthening","cervical-traction","chair-stand","child-pt","child-writing","clavicle-xray","cmt-facial-asymmetry","colles-xray","compression-bandage","compression-stockings","copd-cycle-rehab","cough-assist","counterforce-brace","cp-riding-machine","cp-treadmill","cpap-mask","cpet-cycle","cpm-knee","crutches","cryotherapy-knee","dcd-leap-motion-training","deadlift","deep-neck-flexor","dementia-balloon-exercise","dexa-scan","dix-hallpike","down-syndrome-stepping-blocks","driving-simulator-assessment","dysarthria-speech-app","dyspnea-forward-lean","ecu-ultrasound","elbow-dislocation-xray","elbow-forearm-orthosis","elbow-joint-position-sense","elbow-mwm","elbow-proprioceptive-training","elbow-splint","fees-safety","fes-device","finger-splint","flutter-airway-clearance","fma-pinch","foam-rolling","forearm-crutches","frailty-multicomponent-exercise","freezing-gait","frozen-shoulder-exercise","gait-harness","gastrocnemius-strain-ultrasound","gbs-kneeling-transition","goniometer-finger","grip-putty-ot","grip-strength","habit-ile-bimanual","hamstring-stretch","hand-dynamometer","hand-oa-xray","hand-splint","hearing","hearing-aid","heel-pressure","heel-raise","heterotopic-elbow","hip-abduction-harness","hip-gait","hip-oa-xray","hip-prosthesis-xray","hip-traction-mobilization","home-wheelchair","hot-pack","hydrotherapy-pool","icu-early-mobilization","icu-robot-mobilization","iddsi-meal-position","iddsi-texture-progression","ild-ct-xray","incentive-spirometer","infant-trunk-control","infrared-lamp","insole","interferential-neck","intermittent-catheterization-training","isokinetic","kangaroo-care","kienbock-xray","kinesio-achilles","kinesio-neck","knee-brace","knee-mobilization","knee-oa-xray","knee-prosthesis-xray","laryngectomy-stoma","laser-therapy-knee","lateral-epicondyle-resistance","leg-extension","long-leg-cast","lumbar-stenosis-mri","lung-auscult","magnetic-therapy","magnifier","manual-lymph-drainage","manual-neck","mckenzie-hands-on","medial-epicondylitis-ultrasound","meniscus-tear","mirror-therapy","mmt-hip","mmt-knee","monofilament-foot","ms-mri-dir","mulligan-ankle","muscle-energy-technique","myofascial-release","neck-collar","neck-proprioception-test","neurodynamic-median","nmes-electrode-placement","nmes-hamstrings","nordic-hamstring","older-adult-resistance","oral-care-procedure","ot-ball","ot-group","ot-pegboard","ot-resume","ot-splint","ot-swing","paraffin-wax-foot","parallel-bars-gait","parkinson-class","patellar-decline-squat","patellofemoral-exercise","pcl-postop-brace","pediatric-flat-foot","pediatric-mbss-aspiration","pelvic-belt-pregnancy","pelvic-floor-biofeedback","pelvic-floor-training-men","pelvic-floor-ultrasound","perineometer","pill-organizer","plank","pneumonia-xray","pnf-stretch","polytrauma-assisted-slr","polytrauma-knee-flexion","post-stroke-home-task-training","prosthesis-gait","prosthesis-walk","pt-explain","pulse-oximeter","pursed-lip-breathing","radial-head-xray","raised-toilet","reacher","resistance-band","robot-arm","rollator","rotator-cuff-sling","sacroiliac-mobilization","scaphoid-cast","scar-post-rehab-appearance","sci-scooting-weight-shift","scoliosis-brace","scoliosis-xray","semg-biofeedback-training","sensory-discrimination-training","shockwave-device","shortwave-diathermy","shoulder-arthroplasty-rom","shoulder-caudal-glide","shoulder-dislocation-xray","shoulder-hand-dorsal","shoulder-hand-palmar","shoulder-pt","shoulder-sling-elastic","six-mwt-gas","sma-trunk-training","speaking-valve","speech-test","spine-postop-frame-walking","squat","standing-frame","stationary-bike","subacromial-supraspinatus-eccentric","supracondylar-xray","supraspinatus-tear-mri","swallow-sea-exercises","taichi","tardieu-assessment","tbi-cognitive-rehab","tendon-splint","tens-device","tfcc-ganglion-ultrasound","thoracic-mobilization","thumb-wrist-brace","tibial-plateau-xray","tlso-brace","tmj-manual","toe-walking","tos-provocative-tests","tpns-foot-drop","transfer-bench","trigger-finger","tug-test","tummy-time-head-lift","ulnar-nerve-gliding","ulnar-nerve-splints","ultrasound-therapy","uv-comb","velpeau-sling","visual-scanning","voice-therapy-exercise","walking-assist","walking-boot","water-swallow-test","wheelchair-pressure","wheelchair-wheel","white-cane","williams-flexion-exercise","wobble-board","wrist-mwm","wrist-plaster-splint","wrist-sprain"];
@@ -802,7 +813,7 @@ function mediaHTML(e){
  m.keys.forEach(function(k){var md=MEDIA[k];if(!md)return;
    var wh=md.size.split("×");var w=wh[0],hh=wh[1];
    h+='<figure class="media">';
-   if(md.kind==="video")h+='<div class="vidwrap"><video src="assets/'+md.src+'" poster="assets/'+md.poster+'" width="'+w+'" height="'+hh+'" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" playsinline webkit-playsinline x5-playsinline preload="'+(NET.slow?"none":"metadata")+'" aria-label="'+esc(md.caption)+'"></video><button type="button" class="vidplay" aria-label="播放视频：'+esc(md.caption)+'"><span class="ic2">'+icon("play",30)+'</span><span class="vidplay-t">点击播放</span></button><div class="vidbar"><button type="button" class="vidtoggle" aria-label="播放">'+icon("play",20)+'</button><span class="vidtime">0:00 / 0:00</span><input type="range" class="vidseek" min="0" max="1000" value="0" step="1" aria-label="播放进度"><button type="button" class="vidmute" aria-label="静音">'+icon("vol",20)+'</button><button type="button" class="videxpand" aria-label="放大播放视频">'+icon("expand",18)+'放大</button></div></div>'+(NET.slow?'<p class="netnote">弱网模式：视频点击播放后才开始加载。</p>':"");
+   if(md.kind==="video")h+='<div class="vidwrap"><video src="assets/'+md.src+'" poster="assets/'+md.poster+'" width="'+w+'" height="'+hh+'" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" playsinline webkit-playsinline x5-playsinline preload="'+(NET.slow?"none":"metadata")+'" aria-label="'+esc(md.caption)+'"></video><button type="button" class="vidplay" aria-label="播放视频：'+esc(md.caption)+'"><span class="ic2">'+icon("play",30)+'</span><span class="vidplay-t">点击播放</span></button><div class="vidtools" role="group" aria-label="视频画面选项"><button type="button" data-vfit="contain" aria-pressed="true">自适应</button><button type="button" data-vfit="cover" aria-pressed="false">铺满</button><button type="button" class="vidauto" aria-pressed="false">自动转屏</button><button type="button" class="vidrotate" aria-label="旋转画面">'+icon("rotate",16)+'<span>旋转 0°</span></button><span class="vidzoomgroup"><button type="button" class="vidzoomout" aria-label="缩小画面">−</button><span class="vidzoomval" aria-live="polite">100%</span><button type="button" class="vidzoomin" aria-label="放大画面">＋</button></span><button type="button" class="vidreset">复位</button><span class="vidhint">双指缩放 · 放大后拖动查看 · 横竖屏自动适应</span></div><div class="vidbar"><button type="button" class="vidtoggle" aria-label="播放">'+icon("play",20)+'</button><span class="vidtime">0:00 / 0:00</span><input type="range" class="vidseek" min="0" max="1000" value="0" step="1" aria-label="播放进度"><button type="button" class="vidmute" aria-label="静音">'+icon("vol",20)+'</button><button type="button" class="videxpand" aria-label="放大播放视频">'+icon("expand",18)+'放大</button></div></div>'+(NET.slow?'<p class="netnote">弱网模式：视频点击播放后才开始加载。</p>':"");
    else if(NET.slow)h+='<span class="thumbsp thumbfirst" style="'+thumbStyle(k)+'" data-full="assets/'+md.src+'" role="img" aria-label="'+esc(md.caption)+'"></span><button type="button" class="fullbtn" data-fullbtn>弱网模式 · 查看原图</button>';
    else h+='<img src="assets/'+md.src+'" alt="'+esc(md.caption)+'" width="'+w+'" height="'+hh+'" loading="lazy" decoding="async">';
    h+='<figcaption>'+(md.kind==="video"?"真人视频：":"真实照片：")+esc(md.caption)+'（'+esc(md.size)+'）。图片版权来源：作者 '+esc(md.credit)+'，许可 '+esc(md.license)+'，<a href="'+esc(md.page)+'" target="_blank" rel="noopener noreferrer">'+esc(md.source||"Wikimedia Commons 出处")+'</a>（只证明图片可用性，不证明医学结论）</figcaption></figure>';
@@ -835,6 +846,39 @@ function bindArticle(e){
   var toggle=wrap.querySelector(".vidtoggle"),seek=wrap.querySelector(".vidseek"),timeEl=wrap.querySelector(".vidtime"),muteBtn=wrap.querySelector(".vidmute");
   if(!v||!btn)return;
   var label=btn.querySelector(".vidplay-t"),seeking=false,failed=false,pushed=false;
+  /* 放大画面选项：自适应/铺满、手动旋转、自动转屏、缩放与拖动 */
+  var tools=wrap.querySelector(".vidtools"),fitBtns=wrap.querySelectorAll("[data-vfit]"),autoBtn=wrap.querySelector(".vidauto"),rotBtn=wrap.querySelector(".vidrotate"),zoomInBtn=wrap.querySelector(".vidzoomin"),zoomOutBtn=wrap.querySelector(".vidzoomout"),zoomVal=wrap.querySelector(".vidzoomval"),resetBtn=wrap.querySelector(".vidreset");
+  var view={fit:"contain",rot:0,auto:false,zoom:1,x:0,y:0};
+  var footW=0,footH=0,availW=0,availH=0,effRot=0,suppressClickUntil=0;
+  function videoRatio(){if(v.videoWidth&&v.videoHeight)return v.videoWidth/v.videoHeight;var aw=parseFloat(v.getAttribute("width")),ah=parseFloat(v.getAttribute("height"));return aw>0&&ah>0?aw/ah:16/9}
+  function layoutVideo(){
+   if(!wrap.classList.contains("expanded")){v.style.width="";v.style.height="";v.style.transform="";wrap.style.padding="";return}
+   var bar=wrap.querySelector(".vidbar");
+   var topH=(tools?tools.offsetHeight:0)+16,botH=bar?bar.offsetHeight:56;
+   wrap.style.padding=topH+"px 0 "+botH+"px";
+   availW=Math.max(120,wrap.clientWidth);
+   availH=Math.max(120,wrap.clientHeight-topH-botH);
+   var ratio=videoRatio();
+   effRot=view.auto?(((ratio>=1)!==(availW>=availH))?90:0):view.rot;
+   var eff=effRot%180?1/ratio:ratio;
+   if(view.fit==="cover"){footW=Math.max(availW,availH*eff);footH=footW/eff}
+   else{footW=Math.min(availW,availH*eff);footH=footW/eff}
+   var side=effRot%180!==0;
+   v.style.width=(side?footH:footW)+"px";
+   v.style.height=(side?footW:footH)+"px";
+   var mx=Math.max(0,(footW*view.zoom-availW)/2),my=Math.max(0,(footH*view.zoom-availH)/2);
+   view.x=Math.max(-mx,Math.min(mx,view.x));
+   view.y=Math.max(-my,Math.min(my,view.y));
+   v.style.transform="translate("+view.x+"px,"+view.y+"px) rotate("+effRot+"deg) scale("+view.zoom+")";
+   if(rotBtn){var rs=rotBtn.querySelector("span");if(rs)rs.textContent="旋转 "+effRot+"°"}
+  }
+  function syncView(){
+   fitBtns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-vfit")===view.fit?"true":"false")});
+   if(autoBtn)autoBtn.setAttribute("aria-pressed",view.auto?"true":"false");
+   if(zoomVal)zoomVal.textContent=Math.round(view.zoom*100)+"%";
+   layoutVideo();
+  }
+  function setZoom(z){view.zoom=Math.max(1,Math.min(4,z));if(view.zoom<=1&&view.fit==="contain"){view.x=0;view.y=0}syncView()}
   function fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),ss=Math.floor(t%60);return m+":"+(ss<10?"0":"")+ss}
   function syncBar(){
    if(timeEl)timeEl.textContent=fmt(v.currentTime)+" / "+fmt(v.duration);
@@ -845,6 +889,7 @@ function bindArticle(e){
    var was=wrap.classList.contains("expanded");
    wrap.classList.toggle("expanded",on);
    document.body.classList.toggle("vidlock",on);
+   if(on){requestAnimationFrame(function(){syncView()})}else{layoutVideo()}
    if(exp){exp.innerHTML=icon(on?"shrink":"expand",18)+(on?"缩小":"放大");exp.setAttribute("aria-label",on?"退出放大":"放大播放视频")}
    /* 放大时压一层历史：手机返回键先退出放大，不直接退文章、不卡死 */
    if(on&&!was&&!pushed){try{history.pushState({vidExpand:1},"");pushed=true}catch(err){}}
@@ -860,7 +905,7 @@ function bindArticle(e){
    var pr=v.play&&v.play();
    if(pr&&pr.catch)pr.catch(function(){btn.hidden=false;if(label)label.textContent="点击播放";syncBar()});
   }
-  v.addEventListener("loadedmetadata",syncBar);
+  v.addEventListener("loadedmetadata",function(){syncBar();if(wrap.classList.contains("expanded"))layoutVideo()});
   v.addEventListener("durationchange",syncBar);
   v.addEventListener("timeupdate",syncBar);
   v.addEventListener("playing",function(){btn.hidden=true;if(label)label.textContent="点击播放";syncBar()});
@@ -873,8 +918,9 @@ function bindArticle(e){
   v.addEventListener("error",function(){failed=true;btn.hidden=false;if(label)label.textContent="加载失败，点击重试";syncBar()},true);
   v.addEventListener("pause",function(){if(!v.ended)btn.hidden=true;syncBar()});
   v.addEventListener("ended",function(){btn.hidden=false;if(label)label.textContent="再看一次";syncBar()});
-  btn.addEventListener("click",function(){if(v.ended)v.currentTime=0;playVideo()});
-  v.addEventListener("click",function(){if(v.paused)playVideo();else v.pause()});
+  btn.addEventListener("click",function(){if(Date.now()<suppressClickUntil)return;if(v.ended)v.currentTime=0;playVideo()});
+  v.addEventListener("click",function(){if(Date.now()<suppressClickUntil)return;if(v.paused)playVideo();else v.pause()});
+  v.addEventListener("dblclick",function(ev){if(!wrap.classList.contains("expanded"))return;ev.preventDefault();view.x=0;view.y=0;setZoom(view.zoom>1?1:2)});
   if(toggle)toggle.addEventListener("click",function(ev){ev.stopPropagation();if(v.paused){if(v.ended)v.currentTime=0;playVideo()}else v.pause()});
   if(seek){
    seek.addEventListener("pointerdown",function(){seeking=true});
@@ -889,6 +935,48 @@ function bindArticle(e){
    setExpanded(on);
    if(on&&v.paused)playVideo();
   });
+  fitBtns.forEach(function(b){b.addEventListener("click",function(ev){ev.stopPropagation();view.fit=b.getAttribute("data-vfit");view.x=0;view.y=0;syncView()})});
+  if(autoBtn)autoBtn.addEventListener("click",function(ev){ev.stopPropagation();view.auto=!view.auto;view.x=0;view.y=0;syncView()});
+  if(rotBtn)rotBtn.addEventListener("click",function(ev){ev.stopPropagation();view.auto=false;view.rot=(effRot+90)%360;view.x=0;view.y=0;syncView()});
+  if(zoomInBtn)zoomInBtn.addEventListener("click",function(ev){ev.stopPropagation();setZoom(view.zoom+0.25)});
+  if(zoomOutBtn)zoomOutBtn.addEventListener("click",function(ev){ev.stopPropagation();setZoom(view.zoom-0.25)});
+  if(resetBtn)resetBtn.addEventListener("click",function(ev){ev.stopPropagation();view={fit:"contain",rot:0,auto:false,zoom:1,x:0,y:0};syncView()});
+  /* 双指缩放、放大后拖动；工具栏与控制条上的触摸不拦截 */
+  var pointers=new Map(),pinchStart=0,zoomStart=1,dragStart=null,gestureMoved=false;
+  function pointerDist(){var a=Array.from(pointers.values());return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+  wrap.addEventListener("pointerdown",function(ev){
+   if(!wrap.classList.contains("expanded"))return;
+   if(ev.target.closest&&ev.target.closest(".vidbar,.vidtools"))return;
+   pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+   if(pointers.size===2){pinchStart=pointerDist();zoomStart=view.zoom;gestureMoved=true;dragStart=null}
+   else if(pointers.size===1){dragStart={x:ev.clientX,y:ev.clientY,vx:view.x,vy:view.y};gestureMoved=false}
+   try{wrap.setPointerCapture(ev.pointerId)}catch(err){}
+  });
+  wrap.addEventListener("pointermove",function(ev){
+   if(!pointers.has(ev.pointerId))return;
+   pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+   if(pointers.size===2&&pinchStart>0){gestureMoved=true;setZoom(zoomStart*pointerDist()/pinchStart)}
+   else if(pointers.size===1&&dragStart&&(view.zoom>1||view.fit==="cover")){
+    var dx=ev.clientX-dragStart.x,dy=ev.clientY-dragStart.y;
+    if(Math.abs(dx)+Math.abs(dy)>4)gestureMoved=true;
+    if(gestureMoved){view.x=dragStart.vx+dx;view.y=dragStart.vy+dy;layoutVideo()}
+   }
+  });
+  function endPointer(ev){
+   if(!pointers.has(ev.pointerId))return;
+   pointers.delete(ev.pointerId);
+   if(gestureMoved)suppressClickUntil=Date.now()+350;
+   if(pointers.size<2)pinchStart=0;
+   if(pointers.size===0){dragStart=null;gestureMoved=false}
+   else{var a=Array.from(pointers.values())[0];dragStart={x:a.x,y:a.y,vx:view.x,vy:view.y}}
+  }
+  wrap.addEventListener("pointerup",endPointer);
+  wrap.addEventListener("pointercancel",endPointer);
+  /* 横竖屏切换 / 窗口尺寸变化时重新自适应 */
+  function onResize(){if(wrap.classList.contains("expanded"))requestAnimationFrame(layoutVideo)}
+  window.addEventListener("resize",onResize);
+  window.addEventListener("orientationchange",function(){setTimeout(onResize,60)});
+  if(window.visualViewport)window.visualViewport.addEventListener("resize",onResize);
   /* 无原生控件就没有原生全屏按钮；个别 WebView 仍强行全屏时退回页内放大，避免卡死 */
   function onFs(){
    var fs=document.fullscreenElement||document.webkitFullscreenElement;
@@ -901,7 +989,12 @@ function bindArticle(e){
   document.addEventListener("fullscreenchange",onFs);
   document.addEventListener("webkitfullscreenchange",onFs);
   document.addEventListener("keydown",function(ev){
-   if(ev.key==="Escape"&&wrap.classList.contains("expanded"))setExpanded(false);
+   if(!wrap.classList.contains("expanded"))return;
+   if(ev.key==="Escape")setExpanded(false);
+   else if(ev.key==="+"||ev.key==="=")setZoom(view.zoom+0.25);
+   else if(ev.key==="-"||ev.key==="_")setZoom(view.zoom-0.25);
+   else if(ev.key==="r"||ev.key==="R"){view.auto=false;view.rot=(effRot+90)%360;view.x=0;view.y=0;syncView()}
+   else if(ev.key==="0"){view={fit:"contain",rot:0,auto:false,zoom:1,x:0,y:0};syncView()}
   });
   syncBar();
  });
