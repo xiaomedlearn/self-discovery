@@ -130,10 +130,21 @@ if(process.env.CHECK_VIEWER){
       fits('video','.vwrap>div');fits('.vbar','.overlay');fits('[data-close]','.overlay');$('[data-close]').click();
       host.innerHTML='<input type=file data-dicominput><div data-dicomarea></div>';
       bindDicom(host);
-      const dt=new DataTransfer();dt.items.add(new File([await (await fetch(src)).blob()],'test.png',{type:'image/png'}));
-      const input=$('input');input.files=dt.files;input.dispatchEvent(new Event('change'));
-      for(let tries=0;tries<40&&!$('.viewstage img');tries++)await new Promise(r=>setTimeout(r,20));
-      if(!$('.viewstage img').naturalWidth)await new Promise((ok,fail)=>{ $('.viewstage img').onload=ok;$('.viewstage img').onerror=fail });$('[data-turn="90"]').click();fits('.inner img','.viewstage');
+      const png=Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));
+      const dt=new DataTransfer();dt.items.add(new File([png],'test.png',{type:'image/png'}));
+      const input=$('input');input.files=dt.files;
+      const ready=new Promise((ok,fail)=>{
+        const observer=new MutationObserver(()=>{
+          const img=$('.viewstage img');if(!img)return;
+          observer.disconnect();
+          if(img.naturalWidth)ok();
+          else{img.onload=ok;img.onerror=()=>fail(Error('Preview failed to load'))}
+        });
+        observer.observe(host,{childList:true,subtree:true});
+      });
+      input.dispatchEvent(new Event('change'));
+      await ready;
+      $('[data-turn="90"]').click();fits('.inner img','.viewstage');
       $('[data-viewmode=mark]').click();
       const r=rect('.inner img'),x=r.left+r.width*.2,y=r.top+r.height*.7;
       $('.viewstage').dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y}));
