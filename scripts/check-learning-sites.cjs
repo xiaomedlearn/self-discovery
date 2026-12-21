@@ -123,7 +123,7 @@ if(process.env.CHECK_VIEWER){
     }
     test().then(()=>document.body.textContent='VIEWER_OK').catch(e=>document.body.textContent='FAIL '+e.stack);
   }
-  const source=smoke.toString().replace('async function test()',js+'\nasync function test()');
+  const source=smoke.toString().replace('async function test()',()=>js+'\nasync function test()');
   new vm.Script('('+source+')()');
   const file=require('node:path').resolve('viewer-smoke.html');
   fs.writeFileSync(file,'<!doctype html><meta charset=utf-8>'+styles+'<body><div id="app"></div><script>('+source+')()</script>');
