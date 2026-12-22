@@ -139,8 +139,11 @@ function card(key){
  const [title,body,...links]=item;
  return '<details class="med-proof"><summary>'+title+'</summary><p>'+body+'</p><div>'+links.map(([name,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+' ↗</a>').join('')+'</div></details>';
 }
+const extraMedia={"tr03":["knee","膝关节"],"tr04":["knee","膝关节"],"kn01":["knee","膝关节"],"前交叉韧带损伤":["knee","膝关节"],"膝关节半月板损伤":["knee","膝关节"],"膝骨关节炎":["knee","膝关节"],"knee-mri-cor":["knee","膝关节"],"knee-mri-tra":["knee","膝关节"],"an02":["achilles","跟腱"],"跟腱断裂":["achilles","跟腱"],"sh01":["shoulder","肩袖"],"sh04":["shoulder","肩袖"],"肩袖损伤":["shoulder","肩袖"],"shoulder-us":["shoulder","肩袖"],"shoulder-us-impingement":["shoulder","肩袖"],"心包积液":["echo","心脏超声"],"cardiac-tamponade-us":["echo","心脏超声"],"cp01":["echo","心脏超声"],"胸腔积液":["pleura","胸腔积液"],"cp15":["pleura","胸腔积液"],"深静脉血栓":["dvt","深静脉血栓"],"wr01":["wrist","腕管"],"腕管综合征":["wrist","腕管"],"n20":["plexus","臂丛神经"],"臂丛神经损伤":["plexus","臂丛神经"],"ex02":["strength","抗阻训练"],"ex06":["strength","抗阻训练"],"lu05":["strength","抗阻训练"]};
 window.studyProof=id=>{
  const key=alias[id]||id;
- return card(key)+(['tr03','tr04'].includes(key)?card('ai'):key==='n07'?card('gait'):'');
+ const media=extraMedia[id];
+ const jump=Array.isArray(media)?'<a style="display:block;margin:12px 0;font-size:15px;font-weight:600;text-decoration:underline" href="../media/#'+media[0]+'">查看'+media[1]+'专题图像与视频 ↗</a>':'';
+ return jump+card(key)+(['tr03','tr04'].includes(key)?card('ai'):key==='n07'?card('gait'):'');
 };
 })();

@@ -285,3 +285,24 @@ const videoKeys=Array.from(app.matchAll(/stem: "([^"]+)", title: "/g),m=>m[1]);
 for(const id of videoKeys)assert(manifest['vid/'+id+'.mp4']&&manifest['img/'+id+'.webp'],id);
 console.log('Media payloads:',files.size,verified,'video cards:',videoKeys.length);
 assert.deepEqual(problems,[]);
+
+const supplement=read('media/index.html').split('<script>')[1].split('</script>')[0];
+new vm.Script(supplement);
+const sections=JSON.parse(supplement.split('const topics=')[1].split(';\nconst $=')[0]);
+const ids=new Set(sections.map(g=>g.id)), urls=new Set();
+assert.equal(ids.size,sections.length);
+for(const group of sections){
+ assert(group.refs.length&&group.refs.every(r=>r[1].startsWith('https://')),group.id);
+ for(const m of group.media){
+  assert(m.t&&m.h&&m.a&&m.dim&&m.mb&&m.lic.startsWith('CC BY'),m.url);
+  assert(m.url.startsWith('https://upload.wikimedia.org/wikipedia/commons/'));
+  assert.equal(!!m.len,m.url.endsWith('.webm'));
+  assert(!urls.has(m.url),m.url);
+  urls.add(m.url);
+ }
+}
+for(const key of [...series.map(c=>c.article),...diseases.map(d=>d.name)]){
+ const href=proof.window.studyProof(key).match(/media\/#([a-z]+)/);
+ if(href)assert(ids.has(href[1]),key);
+}
+console.log('Supplement metadata checked',sections.length,urls.size);

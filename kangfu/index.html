@@ -440,7 +440,7 @@ body.lblock{overflow:hidden}
 .dailyrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px}
 .dailyrow+.dailyrow{border-top:1px solid var(--border)}
 </style>
-<script defer src="../sync/auto.js?v=4" data-course="kangfu"></script><script src="../study-proof.js?v=1" defer></script><style>
+<script defer src="../sync/auto.js?v=4" data-course="kangfu"></script><script src="../study-proof.js?v=2" defer></script><style>
 .med-proof{border:1px solid #79aca555;background:rgba(112,170,168,.09);color:inherit;border-radius:14px;text-align:left;margin:12px 0;padding:12px 14px;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
 .med-proof summary{cursor:pointer;font-weight:650;list-style:revert}
 .med-proof summary:before{content:"文献对照";display:inline-block;font-size:12px;margin-right:8px;opacity:.8}
@@ -946,7 +946,7 @@ function chapterCatalogHTML(){
 function homeHTML(){
  var h='<main class="wrap"><h1>今天想查什么？</h1><p class="sub">循证康复 · 十章教材顺序 · 每日一条 · '+totalVideoCount()+' 支真实示范视频（公开学习版，记录保存在本机）</p>';
  h+='<form class="searchbar" id="homeSearch">'+icon("search",20)+'<input id="homeQ" aria-label="搜索病种、量表、康复技术" placeholder="搜索病种、量表、康复技术"><button class="btn" type="submit">搜索</button></form>';
- h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../kangfu/login/"><b>学习同步</b>　登录与同步 →</a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../cases/"><b>影像与康复 · 案例练习</b>　8 例 →</a>';
+ h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../media/"><b>图像与视频</b>　9 个主题 · 观察提示 →</a><a class="card" style="display:block;margin:12px 0;padding:14px 16px" href="../kangfu/login/"><b>学习同步</b>　登录与同步 →</a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../cases/"><b>影像与康复 · 案例练习</b>　8 例 →</a>';
  h+=storeWarnHTML()+dailyCardHTML();
  h+='<div class="statgrid">'
    +'<button type="button" class="card statcard" data-go="#/me"><span class="n">'+readCount()+'<span style="font-size:13px;color:var(--dim)">/'+ENTRIES.length+'</span></span><span class="l">已学条目</span></button>'

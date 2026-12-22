@@ -1373,7 +1373,8 @@ function chapterView(n) {
 }
 function videosView() {
   return detailShell("全部视频课堂",
-    '<p class="small dim" style="margin:0;line-height:1.8">全站共 ' + realVideoCount() + " 支真实视频，另有 " + tourVideoCount() + " 支影像巡览（静态影像+旁白字幕，单独计数、不混入真实视频），按教材章节顺序排列，每章多支、关键节多角度（正常解剖断层对照 / 检查操作 / 典型征象读片），全部可见可播，有中文旁白与同步字幕，海报为自身抽帧，作者/许可/出处逐支标注。同一支不跨章重复计数。原版另有 20 支章节影像巡览未并入网站版，真实视频 58 支与原版一致，巡览缺口在此明示、不混入真实视频计数。</p>" +
+    '<a class="card" style="display:block;margin-bottom:12px;color:inherit" href="../media/#shoulder">补充视频与图像 · 9 个主题，含外部原片 →</a>' +
+    '<p class="small dim" style="margin:0;line-height:1.8">站内中文视频共 ' + realVideoCount() + " 支真实视频，另有 " + tourVideoCount() + " 支影像巡览（静态影像+旁白字幕，单独计数、不混入真实视频），按教材章节顺序排列，每章多支、关键节多角度（正常解剖断层对照 / 检查操作 / 典型征象读片），全部可见可播，有中文旁白与同步字幕，海报为自身抽帧，作者/许可/出处逐支标注。同一支不跨章重复计数。原版另有 20 支章节影像巡览未并入网站版，真实视频 58 支与原版一致，巡览缺口在此明示、不混入真实视频计数。</p>" +
     CHAPTERS.filter((c) => c.n <= 9).map((c) => {
       const vids = VIDEO_LIB.filter((v) => v.ch === c.n);
       return '<h3 style="margin:24px 0 4px;font-size:18px;font-weight:800">第' + c.n + "章 " + esc(c.title) +
@@ -1456,7 +1457,7 @@ function homeView() {
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
     '</div></div><div class="wrap">' +
-    '<a href="../yingxiang/login/" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　登录与同步 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
+    '<a href="../media/" class="card" style="display:block;margin:12px 0;color:inherit"><b>图像与视频</b>　9 个主题 · 观察提示 →</a><a href="../yingxiang/login/" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　登录与同步 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
     '<section class="card cinehub" aria-label="动态影像精读"><b>动态影像精读</b><div class="cinegrid"><a href="?cine=aorta">门控 CTA<small>跟踪内膜片</small></a><a href="?cine=thyroid">剪切波成像<small>对照弹性图</small></a><a href="?cine=lung">床旁肺超声<small>辨认特殊征象</small></a><a href="?cine=hcm">心脏超声<small>辨认瓣叶运动</small></a></div></section>' +
     '<section class="card daily" aria-label="每日影像"><p style="margin:0;font-size:14px;font-weight:700;color:var(--accent)">每日影像 · 今日推荐</p>' +
     '<div class="daily-flex"><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:24px;font-weight:800">' + esc(daily.name) + "</h2>" +
