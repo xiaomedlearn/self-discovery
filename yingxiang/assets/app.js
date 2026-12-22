@@ -1,5 +1,5 @@
 "use strict";
-/* 影像智学链接版：公开学习内容静态复刻。打卡/收藏/笔记/计划/进度/错题保存在使用者自己手机浏览器的 localStorage，关掉重开还在；可手动同步部分学习记录，换手机或清浏览器数据会丢失。报告草稿与 DICOM 文件不落盘。 */
+/* 影像智学链接版：公开学习内容静态复刻。打卡/收藏/笔记/计划/进度/错题保存在使用者自己手机浏览器的 localStorage，关掉重开还在；可自动同步部分学习记录，换手机或清浏览器数据会丢失。报告草稿与 DICOM 文件不落盘。 */
 const D = Object.assign({catalog:[],diseases:[],templates:[],atlas:[],atlasEntries:[],courses:[],wordBooks:[],quiz:[],nav:[],regionPreviews:{},enManifest:{},enSprites:{}}, window.__BOOT__ || {});
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -240,7 +240,7 @@ function savedSnapshot() {
     recentTemplates: S.recentTemplates, studyActions: S.studyActions, checkins: S.checkins };
 }
 function saveState() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(savedSnapshot())); storeOk = true; }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(savedSnapshot())); storeOk = true; window.MedSync?.schedule(); }
   catch (e) {
     storeOk = false;
     if (!storeWarned) { storeWarned = true; setTimeout(() => toast("本机保存失败：浏览器可能禁用了存储或空间已满，本次记录关掉会丢"), 300); }
@@ -254,7 +254,7 @@ window.addEventListener("pagehide", saveState);
 /* 同一手机开两个标签页时互相同步 */
 window.addEventListener("storage", (e) => {
   if (e.key !== STORE_KEY || !e.newValue) return;
-  try { applySaved(JSON.parse(e.newValue)); render._pendingScroll = window.scrollY; render(); } catch (err) {}
+  try { applySaved(JSON.parse(e.newValue)); if(S.stack.length||document.querySelector("textarea:focus,input:focus"))return; render._pendingScroll = window.scrollY; render(); } catch (err) {}
 });
 /* ---------- 每日打卡 ---------- */
 function dayStr(d) {
@@ -1415,7 +1415,7 @@ function homeView() {
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
     '</div></div><div class="wrap">' +
-    '<a href="../sync/?from=yingxiang" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　登录与备份 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
+    '<a href="../sync/?from=yingxiang" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　自动同步与备份 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
     '<section class="card cinehub" aria-label="动态影像精读"><b>动态影像精读</b><div class="cinegrid"><a href="?cine=aorta">门控 CTA<small>跟踪内膜片</small></a><a href="?cine=thyroid">剪切波成像<small>对照弹性图</small></a><a href="?cine=lung">床旁肺超声<small>辨认特殊征象</small></a><a href="?cine=hcm">心脏超声<small>辨认瓣叶运动</small></a></div></section>' +
     '<section class="card daily" aria-label="每日影像"><p style="margin:0;font-size:14px;font-weight:700;color:var(--accent)">每日影像 · 今日推荐</p>' +
     '<div class="daily-flex"><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:24px;font-weight:800">' + esc(daily.name) + "</h2>" +
@@ -1881,7 +1881,7 @@ function mineView() {
       '<span><span style="display:block;font-weight:700">' + label + '</span><span class="small dim">' + sub + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") +
     '</div>' +
     '<section class="card" style="margin-top:16px" aria-label="本机记录备份"><p style="margin:0;font-weight:800">本机记录备份</p>' +
-    '<p class="small dim" style="margin:6px 0 0;line-height:1.7">默认本机保存，可在首页手动同步部分学习记录。换手机、换浏览器或清浏览器数据（清缓存/网站数据）后会丢失；先导出备份文件，换机后导入即可恢复。' +
+    '<p class="small dim" style="margin:6px 0 0;line-height:1.7">默认本机保存，可在首页自动同步部分学习记录。换手机、换浏览器或清浏览器数据（清缓存/网站数据）后会丢失；先导出备份文件，换机后导入即可恢复。' +
     (storeOk ? "" : '<b style="color:var(--accent)">当前浏览器保存失败，记录关掉会丢，请勿用无痕模式，并尽快导出。</b>') + '</p>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
     '<button type="button" class="btn ghost" data-exportrecords aria-label="导出学习记录备份">导出备份</button>' +
@@ -2604,7 +2604,7 @@ function aboutView() {
       D.counts.courses + " 节、医学英语 " + D.counts.words + " 词、习题 " + D.counts.quiz + " 道、真实影像 " + D.mediaCount.images +
       " 张、真实视频 " + VIDEO_LIB.length + " 支、影像计算器 127 项、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
     infoBlock("保存说明",
-      "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，可手动同步部分学习记录；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入。报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
+      "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，可自动同步部分学习记录；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入。报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
     infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
 }
 /* 窗宽窗位模拟 */

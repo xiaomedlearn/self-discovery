@@ -1,48 +1,16 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const api='https://eginciezywvdsftnbbzv.supabase.co';
-const key='sb_publishable_l4twhtWmwnA6xYPx9t16oQ_cqBPH8SH';
-const table='/rest/v1/medlearn_progress_v1';
+const {modules,table,apiRequest,readLocal,selectFields}=window.MedSync;
 const form=document.querySelector('form'),menu=$('module');
-const modules={
- kangfu:['kangfu-local-v1','打卡、条目收藏、量表收藏、已读',['checkins','favEntries','favScales'],'read'],
- yingxiang:['yingxiang-zhixue-v1','打卡、收藏、已学、错题、课程进度',['checkins','favorites','learned','quizWrong'],'courseProgress'],
- cases:['clinical-cases-v1','每题最近一次作答',[],null]
-};
 const requested=new URLSearchParams(location.search).get('from');
 if(Object.hasOwn(modules,requested))menu.value=requested;
+let login;
 let token='',remote=null,busy=false,ready=false,loaded=false;
 const msg=s=>$('status').textContent=s;
 const config=()=>modules[menu.value];
-function check(ok){if(!ok)throw Error('记录格式异常，已停止操作。')}
-function pick(data){
- check(data && typeof data==='object' && !Array.isArray(data));
- const [,,lists,map]=config(),out={};
- if(!map){
-  for(const [k,v] of Object.entries(data)){
-   check(/^(acl|meniscus|knee|shoulder|achilles|lumbar|swallow|walk)$/.test(k)&&Number.isInteger(v)&&v>=0&&v<=2);
-   out[k]=v;
-  }
-  return out;
- }
- for(const k of lists){
-  const a=data[k]??[];
-  check(Array.isArray(a)&&a.every(v=>typeof v==='string'&&v.length<=180&&!/[<>"'&]/.test(v)));
-  out[k]=a;
- }
- const obj=data[map]??{};
- check(obj&&typeof obj==='object'&&!Array.isArray(obj));
- out[map]=Object.create(null);
- for(const [k,v] of Object.entries(obj)){
-  check(!Object.hasOwn(Object.prototype,k)&&!/[<>"'&]/.test(k)&&Number.isFinite(v)&&v>=0&&(map==='read'||v<=100));
-  out[map][k]=v;
- }
- return out;
-}
-function read(){
- const raw=localStorage.getItem(config()[0]);
- return raw===null?{}:JSON.parse(raw);
-}
+const pick=data=>selectFields(data,menu.value);
+const read=()=>readLocal(menu.value);
+function check(ok){if(!ok)throw Error('云端记录格式异常。')}
 function counts(p){
  if(menu.value==='cases')return [Object.keys(p).length];
  return Object.values(p).map(x=>Object.keys(x).length);
@@ -54,8 +22,14 @@ function summary(p){
 function paint(){
  $('fields').textContent='同步范围 · '+config()[1];
  $('local').textContent='读取失败';
- form.hidden=!ready||!!token;
- $('cloud').hidden=!token;
+ const auto=MedSync.active();
+ form.hidden=auto||!ready||!!token;
+ $('panel').hidden=!auto&&!token;
+ $('enable').hidden=auto;
+ $('now').hidden=$('stop').hidden=!auto;
+ $('account').textContent=auto?'自动同步 · '+MedSync.email():'自动同步未开启';
+ if(!auto)$('state').textContent='';
+ $('cloud').hidden=auto||!token;
  $('remote').textContent=loaded?(remote?summary(remote.payload):'暂无备份'):'请刷新';
  $('time').textContent=remote?new Date(remote.updated_at).toLocaleString('zh-CN'):'';
  for(const el of document.querySelectorAll('button,input,select'))el.disabled=busy;
@@ -66,6 +40,7 @@ function paint(){
  $('upload').disabled=busy||!loaded||!counts(p).some(Boolean);
 }
 function reset(){
+ login=null;
  token='';remote=null;loaded=false;form.reset();$('who').textContent='';
 }
 async function run(fn){
@@ -79,23 +54,9 @@ async function run(fn){
   busy=false;try{paint()}catch{msg('无法读取本机记录，请检查浏览器存储设置。')}
  }
 }
-async function request(path,method='GET',body){
- const headers={apikey:key,'Content-Type':'application/json'};
- if(token)headers.Authorization='Bearer '+token;
- if(path.startsWith(table)&&method!=='GET')headers.Prefer='return=representation';
- const r=await fetch(api+path,{method,headers,body:JSON.stringify(body),signal:AbortSignal.timeout(15000),cache:'no-store'});
- const raw=await r.text();
- let data;try{data=raw?JSON.parse(raw):null}catch{throw Error('服务返回异常，请稍后重试。')}
- if(!r.ok){
-  if(data?.code==='PGRST205')throw Error('云同步尚未初始化。你仍可正常使用本机学习功能。');
-  if(r.status===429)throw Error('请求频繁，请稍后重试。');
-  if(r.status===409)throw Error('云端已更新，请先刷新核对。');
-  if(r.status===401&&token){reset();throw Error('登录已过期，请重新登录。')}
-  if(data?.error_code==='email_not_confirmed')throw Error('请先在邮箱完成验证。');
-  if(path.includes('/token'))throw Error('登录失败，请核对邮箱与密码。');
-  throw Error('操作未完成，请核对账号或稍后重试。');
- }
- return data;
+async function request(path,method,body){
+ try{return await apiRequest(path,method,body,token)}
+ catch(e){if(e.expired)reset();throw e}
 }
 const filter=()=>'?module=eq.'+menu.value;
 async function refresh(){
@@ -122,7 +83,8 @@ form.onsubmit=e=>{
  run(async()=>{
   const result=await request(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',body);
   if(!result.access_token){msg('请查收验证邮件，验证后回到此处登录。已注册可直接登录。');return}
-  token=result.access_token;$('who').textContent=result.user.email;
+  MedSync.verifyOwner(result.user.id);
+  login=result;token=result.access_token;$('who').textContent=result.user.email;
   await refresh();
  });
 };
@@ -160,7 +122,21 @@ $('restore').onclick=()=>run(async()=>{
 });
 window.addEventListener('pagehide',reset);
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+
+$('enable').onclick=()=>run(async()=>{
+ if(!confirm('将本浏览器三门课程的学习进度与 '+login.user.email+' 合并，并保持登录。请确认都是你自己的记录。'))return;
+ MedSync.start(login);
+ reset();msg('');await MedSync.sync();
+});
+$('now').onclick=()=>run(async()=>{msg('');await MedSync.sync()});
+$('stop').onclick=()=>run(async()=>{
+ if(!confirm('关闭本机自动同步并退出？未上传的进度会留在本机。')){msg('');return}
+ reset();ready=true;
+ await MedSync.stop();msg('已关闭自动同步，本机记录保留。');
+});
+window.addEventListener('medstatus',e=>{ $('state').textContent=e.detail;paint() });
 run(async()=>{
- await request('/auth/v1/settings');
- ready=true;msg('');
+ ready=true;
+ if(MedSync.active()){msg('');await MedSync.sync()}
+ else{await request('/auth/v1/settings');msg('')}
 });
