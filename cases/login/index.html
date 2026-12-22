@@ -1,32 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>案例练习 · 登录与同步</title><link rel="stylesheet" href="../../sync/style.css?v=5">
-<script defer src="../../sync/auto.js?v=5" data-login="cases"></script><script defer src="../../sync/sync.js?v=5"></script></head>
-<body data-title="案例练习" style="--accent:#7740a0;--wash:#f3eafd"><main>
-<nav><a href="../">← 返回案例练习</a><small>账号与同步</small></nav>
-<span class="mark"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 5-6"/></svg></span><h1>案例练习</h1><p class="intro">仅同步每道案例题的最近一次作答。登录后不会自动登录其他课程。</p>
-<p role="status" id="status"></p>
-<form hidden>
-<div id="methods" hidden><button type="button" id="mobile">短信登录</button><button type="button" id="mail">邮箱登录</button></div>
-<div id="sms" hidden>
-<label>手机号<input id="phone" type="tel" autocomplete="tel" placeholder="中国大陆 +86 或带区号的号码" maxlength="22"></label>
-<label>短信验证码<span class="code"><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="输入验证码" maxlength="10"><button type="button" id="send" class="alt">获取验证码</button></span></label>
-<small>未注册的手机号将创建新账号。已有邮箱账号请用邮箱登录，记录不会自动合并。</small>
-</div>
-<div id="credentials"><label>邮箱<input type="email" required autocomplete="section-cases username" id="email" placeholder="请输入邮箱"></label>
-<label>密码<span class="code"><input type="password" required minlength="6" autocomplete="section-cases current-password" id="password" placeholder="至少 6 位"><button type="button" class="alt" id="eye">显示</button></span></label></div>
-<label class="remember"><input type="checkbox" id="keep">在此设备保持登录并自动同步本课进度</label>
-<button id="submit">登录</button>
-<button type="button" id="signup" class="text">没有账号？注册邮箱账号</button>
-<small id="hint">未勾选时仅在本窗口登录，可手动备份。</small></form>
-<a id="guest" href="../">暂不登录，继续学习</a>
-<section id="panel" hidden>
-<strong id="account"></strong><p id="state" role="status"></p>
-<small>仅合并案例练习的记录。首次合并时同一题以本机答案为准。请仅在个人设备开启。切换设备前请确认显示“已同步”。关闭并退出后可重新登录使用手动备份。</small>
-<button id="enable">保持登录并开启自动同步</button>
-<div class="row"><button id="now">立即同步</button><button class="alt" id="stop">关闭并退出</button></div>
-</section>
-<details id="more" hidden><summary>本机记录与手动备份</summary><section>本机记录<strong id="local"></strong><small id="fields"></small></section><section hidden id=cloud><small id=who></small><p>云端记录<strong id=remote></strong><small id=time></small></p>
-<div class=row><button id=upload>上传本机</button><button id=restore class=alt>恢复到本机</button></div>
-<div class=row><button id=refresh class=alt>刷新</button></div><button id=remove class=del>删除本模块云端记录</button></section>
-<p><small>不上传笔记、量表记录、报告或影像文件。手动恢复会替换所列项目，其他内容保留。退出后本机记录仍在，请在个人设备使用。</small></p>
-</details><button id=logout class="alt" hidden>退出登录</button></main></body></html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录</title>
+<script>
+(()=>{
+ const base=new URL('../../',location.href);
+ const ref=document.referrer?new URL(document.referrer):null;
+ const previous=ref&&ref.origin===base.origin&&ref.pathname.startsWith(base.pathname)
+   ?ref.pathname.slice(base.pathname.length).split('/')[0]:'';
+ const known=site=>site==='kangfu'||site==='yingxiang';
+ const hint=new URLSearchParams(location.search).get('from');
+ const site=known(previous)?previous:known(hint)?hint:'kangfu';
+ const destination=new URL(site+'/login/',base);
+ 
+ location.replace(destination.href);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../../kangfu/login/"></noscript>
+</head><body>正在打开登录…</body></html>

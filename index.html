@@ -1,42 +1,20 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>医学学习工具</title>
-<style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#17242e;--sub:#5b6b76;--line:#dde4ea;--accent:#0e7c86}
-@media(prefers-color-scheme:dark){:root{--bg:#10161b;--card:#18222a;--ink:#e8eef2;--sub:#9db0bc;--line:#26333d;--accent:#3fb6c2}}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;overflow-x:clip;max-width:100%}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
-min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
-h1{font-size:26px;margin:0 0 8px;font-weight:650}
-p.lead{margin:0 0 28px;color:var(--sub);font-size:15px}
-.entries{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%;max-width:720px}
-a.entry{flex:1 1 260px;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:16px;
-padding:28px 24px;text-decoration:none;color:var(--ink)}
-a.entry h2{margin:0 0 8px;font-size:21px;font-weight:650}
-a.entry p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
-a.entry .go{display:inline-block;margin-top:16px;color:var(--accent);font-size:14px;font-weight:600}
-</style>
-</head>
-<body>
-<h1>医学学习工具</h1>
-<p class="lead">选择要打开的工具</p>
-<div class="entries">
-<a class="entry" href="kangfu/">
-<h2>循证康复</h2>
-<p>康复知识与量表：资料库、量表评定与临床参考。</p>
-<span class="go">打开 →</span>
-</a>
-<a class="entry" href="yingxiang/">
-<h2>影像智学</h2>
-<p>医学影像学习：分类图谱、疾病库与报告模板。</p>
-<span class="go">打开 →</span>
-</a>
-</div>
-</body>
-</html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学习首页</title>
+<script>
+(()=>{
+ const base=new URL('./',location.href);
+ const ref=document.referrer?new URL(document.referrer):null;
+ const previous=ref&&ref.origin===base.origin&&ref.pathname.startsWith(base.pathname)
+   ?ref.pathname.slice(base.pathname.length).split('/')[0]:'';
+ const known=site=>site==='kangfu'||site==='yingxiang';
+ const hint=new URLSearchParams(location.search).get('from');
+ const site=known(previous)?previous:known(hint)?hint:'kangfu';
+ const destination=new URL(site+'/',base);
+ 
+ location.replace(destination.href);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=./kangfu/"></noscript>
+</head><body>正在打开学习首页…</body></html>

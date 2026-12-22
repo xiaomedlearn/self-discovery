@@ -1,5 +1,21 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>案例分析</title><script>
-const from=new URL(document.referrer||location.href);
-const course=from.origin===location.origin&&from.pathname.includes('/kangfu/')?'kangfu':'yingxiang';
-location.replace('../'+course+'/?practice='+encodeURIComponent(location.hash.slice(1)));
-</script><a href="../yingxiang/?practice">在影像智学中打开案例分析</a></html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案例分析</title>
+<script>
+(()=>{
+ const base=new URL('../',location.href);
+ const ref=document.referrer?new URL(document.referrer):null;
+ const previous=ref&&ref.origin===base.origin&&ref.pathname.startsWith(base.pathname)
+   ?ref.pathname.slice(base.pathname.length).split('/')[0]:'';
+ const known=site=>site==='kangfu'||site==='yingxiang';
+ const hint=new URLSearchParams(location.search).get('from');
+ const site=known(previous)?previous:known(hint)?hint:'kangfu';
+ const destination=new URL(site+'/?practice',base);
+ const id=location.hash.slice(1);
+ if(/^[a-z]{1,25}$/.test(id))destination.searchParams.set('practice',id);
+ location.replace(destination.href);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../kangfu/?practice"></noscript>
+</head><body>正在打开案例分析…</body></html>
