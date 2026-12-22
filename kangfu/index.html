@@ -921,6 +921,7 @@ function chapterCatalogHTML(){
 function homeHTML(){
  var h='<main class="wrap"><h1>今天想查什么？</h1><p class="sub">循证康复 · 十章教材顺序 · 每日一条 · '+totalVideoCount()+' 支真实示范视频（公开学习版，记录保存在本机）</p>';
  h+='<form class="searchbar" id="homeSearch">'+icon("search",20)+'<input id="homeQ" aria-label="搜索病种、量表、康复技术" placeholder="搜索病种、量表、康复技术"><button class="btn" type="submit">搜索</button></form>';
+ h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0" href="../cases/"><b>影像与康复 · 案例练习</b>　8 例 →</a>';
  h+=storeWarnHTML()+dailyCardHTML();
  h+='<div class="statgrid">'
    +'<button type="button" class="card statcard" data-go="#/me"><span class="n">'+readCount()+'<span style="font-size:13px;color:var(--dim)">/'+ENTRIES.length+'</span></span><span class="l">已学条目</span></button>'
@@ -1079,6 +1080,8 @@ function articleHTML(e){
  if(v)h+='<div class="evnote"><b>医学知识依据（逐条引用）· '+(v.level==="verified"?"证据已验证":"证据边界（未升级）")+'</b>'+esc(v.note)
    +(v.link?'<p class="evlink">DOI / 官方链接：<a href="'+esc(v.link)+'" target="_blank" rel="noopener noreferrer">'+esc(v.linkRole||"出处")+' · '+esc(v.linkLabel||"打开出处")+' ↗</a></p>':"")
    +(v.checked?'<p class="evmeta">最后核验日期：'+esc(v.checked)+'。本块只管医学知识依据；图片作者与许可在图注单独保存，量表公式与许可在量表详情单独保存，三类引用互不替代。</p>':"")+'</div>';
+ var pairedCases={"tr03":"acl","tr04":"meniscus","kn01":"knee","sh04":"shoulder","an02":"achilles","lu02":"lumbar","st03":"swallow","n07":"walk"};
+ if(pairedCases[e.id])h+='<a class="chip" href="../cases/#'+pairedCases[e.id]+'">配套案例练习 ↗</a>';
  h+='<div class="article-grid"><div>'+mediaHTML(e)+'</div><div>';
  h+='<section class="sec"><h2>评估要点</h2><ul>'+e.assessment.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></section>';
  h+='<section class="sec"><h2>治疗 / 训练要点</h2><ul>'+e.treatment.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></section>';
