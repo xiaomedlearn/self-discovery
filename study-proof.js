@@ -164,9 +164,12 @@ function openCase(id){
  if(!sheet.open){
   overflow=document.documentElement.style.overflow;
   sheet.showModal();document.documentElement.style.overflow='hidden';
-  group='全部';
+  const reviewing=id && all.every(c=>answers[c.id]!=null) &&
+    all.some(c=>c.id===id && answers[id]!==c.key);
+  group=reviewing?'待复习':'全部';
  }
- selected=id||'';render();
+ selected=id||'';
+ render();
 }
 shadow.getElementById('exit').onclick=()=>sheet.close();
 sheet.onclose=()=>{document.documentElement.style.overflow=overflow;root.replaceChildren()};
@@ -183,15 +186,59 @@ document.addEventListener('click',e=>{
 let group='全部',answers={};
 try{
  const saved=localStorage.getItem(answerKey);
- const data=JSON.parse(saved??localStorage.getItem('clinical-cases-v1')??'{}');
+ const data=JSON.parse(saved??'{}');
  for(const c of all)if(Number.isInteger(data?.[c.id])&&c.options[data[c.id]])answers[c.id]=data[c.id];
- if(saved===null)localStorage.setItem(answerKey,JSON.stringify(answers));
+ // A legacy shared answer cannot be attributed to either course. Leave it intact.
 }catch{}
+const style=document.createElement('style');
+style.textContent=`
+.studyDock{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0;color:inherit}
+.studyDock>a,.studyDock>button{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:6px;text-decoration:none;color:inherit;background:var(--card,#fff);border:1px solid #8198ac38;border-radius:17px;padding:14px;font:inherit;font-size:15px;cursor:pointer;text-align:left;min-width:0;margin:0}
+.studyDock>a:after{content:"›";font-size:20px;opacity:.6}
+.studyDock>button{grid-column:1/-1;background:linear-gradient(112deg,var(--start),var(--end));color:white;padding:17px 19px;width:100%;border:0}
+.studyDock b,.studyDock small{display:block}.studyDock small{font:13px/1.5 system-ui;opacity:.86;margin-top:4px}
+.studyDock>button b{font-size:18px}.studyDock i{display:block;width:100%;height:4px;border-radius:4px;background:#ffffff3b;margin-top:10px;overflow:hidden}
+.studyDock i:before{content:"";display:block;background:white;width:var(--completed);height:100%}
+.studyDock em{white-space:nowrap;background:#ffffff24;border-radius:30px;font:600 13px system-ui;padding:9px 12px}
+.studyDock>*:active{transform:scale(.99)}
+@media(max-width:355px){.studyDock>button,.studyDock>a{padding:11px}.studyDock em{padding:7px}}
+`;
+document.head.append(style);
+function refresh(){
+ let dock=document.querySelector('.studyDock');
+ if(!dock){
+ const media=document.querySelector('a[href="./media/"]'),login=media?.nextElementSibling,btn=login?.nextElementSibling;
+ if(!btn?.matches('[data-practice]')||!login.matches('a[href*="login"]'))return;
+ dock=document.createElement('div');dock.className='studyDock';
+ dock.style.cssText=rehab?'--start:#104742;--end:#117467':'--start:#162e55;--end:#31569b';
+ media.before(dock);
+ for(const a of [media,login]){a.removeAttribute('style');a.className='';a.replaceChildren(a.querySelector('b'))}
+ btn.remove();dock.append(media,login);
+ }
+ const done=all.filter(c=>answers[c.id]!=null).length,wrong=all.filter(c=>answers[c.id]!=null&&answers[c.id]!==c.key).length;
+ const n=all.find(c=>answers[c.id]==null)||all.find(c=>answers[c.id]!==c.key);
+ const mark=[done,wrong,n?.id].join('/');
+ if(dock.dataset.mark===mark)return;
+ dock.dataset.mark=mark;
+ const previous=dock.querySelector('button');
+ dock.insertAdjacentHTML('afterbegin','<button type="button" data-practice="'+(done&&n?n.id:'')+'"><span><b>案例分析</b><small>已练 '+done+' / '+all.length+'　待复习 '+wrong+'</small><i style="--completed:'+done/all.length*100+'%"></i></span><em>'+(done&&n?(done===all.length?'复习错题':'继续练习'):'案例目录')+' →</em></button>');
+ if(previous){
+  const updated=dock.firstElementChild;
+  previous.dataset.practice=updated.dataset.practice;
+  previous.replaceChildren(...updated.childNodes);
+  updated.remove();
+ }
+}
+new MutationObserver(refresh).observe(document.body,{subtree:true,childList:true});refresh();
+const css=document.createElement('style');
+css.textContent='#sheet .choices button{width:100%;white-space:normal;min-height:48px}#sheet button:focus-visible{outline:3px solid #c18628;outline-offset:2px}#sheet .filters{flex-wrap:wrap}#sheet .filters button{min-height:44px}#sheet .grid>*{min-width:0}#sheet .box{align-items:flex-start;text-align:left}#sheet #feedback{scroll-margin-top:78px}#sheet .row.foot{gap:12px}#sheet .filters .active,#sheet .next{background:'+(rehab?'#106459':'#26487b')+'}';
+shadow.append(css);
+
 const letters='ABC',nav='';
 function list(){
  const done=all.filter(c=>Number.isInteger(answers[c.id])).length;
- const visible=all.filter(c=>group==='全部'||c.group===group||(group==='待复习'&&answers[c.id]!=null&&answers[c.id]!==c.key));
- root.innerHTML=nav+'<h1>案例分析</h1><p>读病史，找影像线索，再决定下一步。</p><div class="row"><small>模拟病史 · 真实参考图 · 仅供学习</small><b>已练 '+done+' / '+all.length+'</b></div><div class="filters">'+['全部',...new Set(all.map(c=>c.group)),'待复习'].map(g=>'<button class="'+(group===g?'active':'')+'" aria-pressed="'+(g===group)+'">'+g+'</button>').join('')+'</div><div class="grid">'+visible.map(c=>'<button class="box" data-to="'+c.id+'"><span class="tag">0'+(all.indexOf(c)+1)+' / '+c.group+'</span><b>'+c.title+'</b><small>'+(answers[c.id]==null?'开始练习 →':answers[c.id]===c.key?'已答对 · 再练一次':'待复习 · 重新判断')+'</small></button>').join('')+'</div>'+(visible.length?'':'<p>暂无答错的案例。</p>')+'<p class="hint">答题记录只保存在本机本站，每题保留最近一次选择。图像与病史分别用于教学，不代表同一患者。</p>';
+ const visible=all.filter(c=>group==='全部'||(group==='未练习'&&answers[c.id]==null)||c.group===group||(group==='待复习'&&answers[c.id]!=null&&answers[c.id]!==c.key));
+ root.innerHTML=nav+'<h1>案例分析</h1><p>'+(rehab?'结合病史和功能表现，判断下一步。':'观察参考图，结合病史找出判断依据。')+'</p><div class="row"><small>模拟病史 · 真实参考图 · 仅供学习</small><b>已练 '+done+' / '+all.length+'</b></div><div class="filters">'+['全部','未练习',...new Set(all.map(c=>c.group)),'待复习'].map(g=>'<button class="'+(group===g?'active':'')+'" aria-pressed="'+(g===group)+'">'+g+'</button>').join('')+'</div><div class="grid">'+visible.map(c=>'<button class="box" data-to="'+c.id+'"><span class="tag">0'+(all.indexOf(c)+1)+' / '+c.group+'</span><b>'+c.title+'</b><small>'+(answers[c.id]==null?'开始练习 →':answers[c.id]===c.key?'已答对 · 再练一次':'待复习 · 重新判断')+'</small></button>').join('')+'</div>'+(visible.length?'':(group==='未练习'?'<p>全部练完了。</p>':'<p>暂无答错的案例。</p>'))+'<p class="hint">答题记录只保存在本机本站，每题保留最近一次选择。图像与病史分别用于教学，不代表同一患者。</p>';
  root.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{group=b.textContent;list()});
 }
 let mode='fit';
@@ -225,18 +272,25 @@ function render(){
  sheet.scrollTop=0;
  const c=all.find(c=>c.id===selected);if(!c)return list();
  const i=all.indexOf(c);
- root.innerHTML='<nav><button data-to="">‹ 案例目录</button><span>0'+(i+1)+' / 08 · '+c.group+'</span></nav><h1>'+c.title+'</h1><div class="grid"><section class="panel"><span class="tag">模拟病史</span><p>'+c.story+'</p><button class="photo" style="width:100%" aria-label="放大参考影像">加载中…</button><div class="hint">真实参考图，非本例患者 · 点图放大<br>'+c.credit+' · '+c.license+' · <a target="_blank" rel="noopener" href="'+c.page+'">原图出处</a></div><details><summary>看图提示与图注</summary><p>'+c.read+'</p><small>'+c.caption+'</small></details></section><section class="panel"><span class="tag">选择一项</span><h2>'+c.question+'</h2><div class="choices">'+c.options.map((v,j)=>'<button>'+letters[j]+'　'+v+'</button>').join('')+'</div><div id="feedback" aria-live="polite"></div></section></div><div class="row foot">'+(rehab?'<a href="#/article/'+c.article+'" data-article>康复知识点 →</a>':'<a href="./?case='+c.id+'">对照影像图组 →</a>')+'<button class="next" data-to="'+(all[i+1]?.id||'')+'">'+(all[i+1]?'下一例 →':'返回目录')+'</button></div>';
+ const order=all.slice(i+1).concat(all.slice(0,i));
+ const next=order.find(v=>{
+   if(group==='待复习')return answers[v.id]!=null && answers[v.id]!==v.key;
+   if(group==='未练习'||group==='全部')return answers[v.id]==null;
+   return v.group===group && all.indexOf(v)>i;
+ });
+ 
+ root.innerHTML='<nav><button data-to="">‹ 案例目录</button><span>0'+(i+1)+' / 08 · '+c.group+'</span></nav><h1>'+c.title+'</h1><div class="grid"><section class="panel"><span class="tag">模拟病史</span><p>'+c.story+'</p><button class="photo" style="width:100%" aria-label="放大参考影像">加载中…</button><div class="hint">真实参考图，非本例患者 · 点图放大<br>'+c.credit+' · '+c.license+' · <a target="_blank" rel="noopener" href="'+c.page+'">原图出处</a></div><details><summary>看图提示与图注</summary><p>'+c.read+'</p><small>'+c.caption+'</small></details></section><section class="panel"><span class="tag">选择一项</span><h2>'+c.question+'</h2><div class="choices">'+c.options.map((v,j)=>'<button>'+letters[j]+'　'+v+'</button>').join('')+'</div><div id="feedback" aria-live="polite"></div></section></div><div class="row foot">'+(rehab?'<a href="#/article/'+c.article+'" data-article>康复知识点 →</a>':'<a href="./?case='+c.id+'">对照影像图组 →</a>')+'<button class="next" data-to="'+(next?.id||'')+'">'+(next?(group==='待复习'?'下一道错题 →':'下一例 →'):'返回目录')+'</button></div>';
  photo(c,root.querySelector('.photo'));
  const buttons=root.querySelectorAll('.choices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
   answers[c.id]=j;try{localStorage.setItem(answerKey,JSON.stringify(answers))}catch{}
-  buttons.forEach((el,n)=>{el.className=n===c.key?'right':j===n?'wrong':'';el.setAttribute('aria-pressed',String(n===j))});
+  refresh();buttons.forEach((el,n)=>{el.className=n===c.key?'right':j===n?'wrong':'';el.setAttribute('aria-pressed',String(n===j))});
   shadow.getElementById('feedback').innerHTML='<div class="result"><b>'+(j===c.key?'答对了':'你选了 '+letters[j]+'，建议再想一想')+' · 参考答案 '+letters[c.key]+'</b><p>'+c.why+'</p><h2>下一步怎么做</h2><p>'+c.next+'</p><a target="_blank" rel="noopener" href="'+c.url+'">'+c.label+' ↗</a></div>'+(window.studyProof?.(c.article)||'');
  });
 }
 window.addEventListener('storage',e=>{
  if(e.key!==answerKey)return;
- answers=JSON.parse(e.newValue||'{}');if(sheet.open&&!selected)render();
+ try{answers=JSON.parse(e.newValue||'{}')||{}}catch{return}refresh();if(sheet.open&&!selected)render();
 });
 
 const legacy=new URL(location.href);
