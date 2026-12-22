@@ -18,9 +18,15 @@ article,aside{padding:16px;background:white;border:1px solid #dae5e9;border-radi
 aside{margin-top:16px}aside a{display:block;padding:5px 0}dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#081923;color:white}
 dialog[open]{display:flex;flex-direction:column}dialog .controls{justify-content:center;margin:10px}.viewport{flex:1;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain}.viewport img{margin:auto;flex:none;max-width:100%;max-height:100%;object-fit:contain}.viewport.full img{max-width:none;max-height:none}
 .warning{color:#8d390a;background:#fff7ea;padding:10px;border-radius:8px}
+body:has(dialog[open]){overflow:hidden}
+.stage{position:relative}.stage .notice{position:absolute;top:8px;left:8px;background:#102431dc;border-radius:8px;padding:5px 9px;color:white;font-size:14px;pointer-events:none}
+.controls:empty{display:none}.controls button{min-height:44px}
+.viewport img{cursor:zoom-in}.viewport.full img{cursor:zoom-out}
+dialog .controls{padding-top:env(safe-area-inset-top)}
+#mode{margin-bottom:12px}#mode button{flex:auto}
 </style></head><body><main>
 <nav><a href="../kangfu/">循证康复</a><a href="../yingxiang/">影像智学</a><a href="../cases/">案例练习</a></nav>
-<h1>图像与视频</h1><p class="sub">9 个主题 · 9 支视频 · 11 张图片　|　原始语言，中文观察提示</p>
+<h1>图像与视频</h1><p class="sub">9 个主题 · 9 支外部视频 · 6 支站内对照视频 · 11 张图片　|　原始语言，中文观察提示</p>
 <div class="bar" id="topics" aria-label="选择主题"></div><section id="lesson"></section>
 <p class="sub">图像与视频来自 Wikimedia Commons，保留原作者与授权信息。视频点击后联网加载，部分网络或浏览器可能无法直接播放。不同素材来自不同病例，仅供学习。</p></main>
 <dialog aria-label="图片查看器"><div class="controls"><button id="zoom">原始尺寸</button><button id="close">关闭</button></div><div class="viewport" tabindex="0"><img alt=""></div></dialog>
@@ -370,6 +376,88 @@ const topics=[
 ];
 const $=s=>document.querySelector(s);
 const link=(title,href)=>'<a target="_blank" rel="noopener noreferrer" href="'+href+'">'+title+' ↗</a>';
+const comparisons={
+ "knee": [
+  {
+   "id": "knee-mri-cor",
+   "t": "膝关节MRI冠状位压脂逐层",
+   "h": "冠状位T2压脂逐层看半月板与侧副韧带",
+   "a": "Ptrump16",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Knee_MRI_t2_tse_fs_cor_320.ogg",
+   "files": [
+    "vid/knee-mri-cor.mp4.b64"
+   ],
+   "bytes": 761024
+  },
+  {
+   "id": "knee-mri-tra",
+   "t": "膝关节MRI横断位压脂逐层",
+   "h": "横断位PD压脂逐层看髌骨与股骨滑车对合",
+   "a": "Ptrump16",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Knee_MRI_pd_tse_fs_tra_320.ogg",
+   "files": [
+    "vid/knee-mri-tra.mp4.b64"
+   ],
+   "bytes": 686201
+  }
+ ],
+ "shoulder": [
+  {
+   "id": "shoulder-us",
+   "t": "肩袖超声：冈上肌腱钙化",
+   "h": "长轴超声标注冈上肌腱、钙化灶与肱骨大结节",
+   "a": "Riley D, Kaufman M, Ward T, Acevedo Y, Guerra R, Folorunsho A",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emergency-department-diagnosis-of-supraspinatus-tendon-calcification-and-shoulder-impingement-2036-7902-5-2-S1.ogv",
+   "files": [
+    "vid/shoulder-us.mp4.b64"
+   ],
+   "bytes": 1282254
+  },
+  {
+   "id": "shoulder-us-impingement",
+   "t": "肩部超声：肩峰下撞击动态评估",
+   "h": "超声：冈上肌腱长轴动态评估肩峰下撞击（原文补充视频 2，含英文标注）",
+   "a": "Riley D, Kaufman M, Ward T, Acevedo Y, Guerra R, Folorunsho A",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emergency-department-diagnosis-of-supraspinatus-tendon-calcification-and-shoulder-impingement-2036-7902-5-2-S2.ogv",
+   "files": [
+    "vid/shoulder-us-impingement.mp4.b64"
+   ],
+   "bytes": 542470
+  }
+ ],
+ "pleura": [
+  {
+   "id": "lung-us-how",
+   "t": "肺超声：肋膈角与肺滑动",
+   "h": "左肋膈角吸气时肺向下滑动，含气肺形成镜面伪影",
+   "a": "Gargani L, Volpicelli G",
+   "lic": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:How-I-do-it-Lung-ultrasound-1476-7120-12-25-S3.ogv",
+   "files": [
+    "vid/lung-us-how.mp4.b64"
+   ],
+   "bytes": 1570534
+  }
+ ],
+ "echo": [
+  {
+   "id": "cardiac-tamponade-us",
+   "t": "下腔静脉超声：心包填塞时扩张不塌陷",
+   "h": "超声：心包填塞患者下腔静脉增宽、随呼吸变化极小",
+   "a": "Ben Smith",
+   "lic": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:UltrasoundCardiacTamponade.webm",
+   "files": [
+    "vid/cardiac-tamponade-us.mp4.b64"
+   ],
+   "bytes": 771794
+  }
+ ]
+};
 const overlay=$('dialog'),pane=$('.viewport');
 $('#close').onclick=()=>overlay.close();
 $('#zoom').onclick=()=>{
@@ -377,49 +465,107 @@ $('#zoom').onclick=()=>{
  $('#zoom').textContent=full?'适应屏幕':'原始尺寸';
  pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
 };
-function show(){
+pane.querySelector('img').onclick=()=>$('#zoom').click();
+overlay.onclose=()=>pane.querySelector('img').removeAttribute('src');
+let clean=[];
+function show(local=false){
+ clean.splice(0).forEach(stop=>stop());
  if(overlay.open)overlay.close();
  document.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
  const g=topics.find(t=>t.id===location.hash.slice(1))||topics[0];
  $('#topics').innerHTML=topics.map(t=>'<a href="#'+t.id+'" '+(t===g?'aria-current="page"':'')+'>'+t.n+'</a>').join('');
  $('#lesson').innerHTML='<h2>'+g.n+' · '+g.desc+'</h2><div class="cards"></div><aside><b>对照阅读</b>'+g.refs.map(r=>link(...r)).join('')+'</aside>';
- for(const m of g.media){
-  const a=document.createElement('article'),video=!!m.len;
-  const source='https://commons.wikimedia.org/wiki/File:'+m.url.split('/').pop();
+ const extra=comparisons[g.id];
+ if(extra){
+  $('#lesson').insertAdjacentHTML('afterbegin','<div class="controls" id="mode"><button aria-pressed="'+!local+'">主题图视频</button><button aria-pressed="'+local+'">站内对照 · '+extra.length+'</button></div><small>'+(local?'独立示例，病例和切面可能不同。点播时从本站加载 MP4。':'外部素材加载慢时，可切换到站内对照。')+'</small>');
+  $('#mode').firstChild.onclick=()=>{if(local)show(false)};
+  $('#mode').lastChild.onclick=()=>{if(!local)show(true)};
+ }
+ for(const m of local?extra:g.media){
+  const a=document.createElement('article'),video=local||!!m.len;
+  const source=m.page||'https://commons.wikimedia.org/wiki/File:'+m.url.split('/').pop();
   const license='https://creativecommons.org/licenses/'+(m.lic.includes('SA')?'by-sa/':'by/')+m.lic.split(' ').pop()+'/';
-  a.innerHTML='<h3>'+m.t+'</h3><div class="stage"></div><div class="controls"></div><small>'+(video?'视频 · '+m.len+' · ':'图片 · ')+m.dim+' 像素 · '+m.mb+'</small><p>'+m.h+'</p><small>'+m.a+' · '+link(m.lic,license)+'</small>'+link('原始出处',source)+'　'+link(video?'视频文件':'原图',m.url);
+  a.innerHTML='<h3>'+m.t+'</h3><div class="stage"></div><div class="controls"></div><small>'+(local?'站内 MP4 · 传输约 '+(m.bytes*4/3/1e6).toFixed(1)+' MB':(video?'视频 · '+m.len+' · ':'图片 · ')+m.dim+' 像素 · '+m.mb)+'</small><p>'+m.h+'</p><small>'+m.a+' · '+link(m.lic,license)+'</small>'+link('原始出处',source)+(local?'':'　'+link(video?'视频文件':'原图',m.url));
   $('.cards').append(a);
   const stage=a.querySelector('.stage'),tools=a.querySelector('.controls');
   function button(parent,text,fn){
    const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b;
   }
+  let timer,controller,blob,current;
+  function stop(){
+   clearTimeout(timer);
+   controller?.abort();
+   if(current){
+    current.onerror=current.onload=current.onwaiting=current.onplaying=current.oncanplay=null;
+    if(video){current.pause();current.removeAttribute('src');current.load()}
+    else current.removeAttribute('src');
+    current=null;
+   }
+   if(blob)URL.revokeObjectURL(blob);
+   blob=null;stage.onclick=null;stage.style.cursor='';
+  }
+  clean.push(stop);
   function fail(){
    if(!a.isConnected)return;
-   stage.replaceChildren();tools.replaceChildren();
+   stop();stage.replaceChildren();tools.replaceChildren();
    button(stage,'加载失败 · 重试',mount);
-   tools.innerHTML='<span class="warning">可尝试下方原始出处或切换网络。</span>';
+   tools.innerHTML='<span class="warning" role="status">请检查网络或浏览器格式支持。</span>';
+   if(extra&&!local)button(tools,'看站内对照',()=>show(true));
   }
   function mount(){
-   stage.replaceChildren();tools.replaceChildren();
+   stop();stage.replaceChildren();tools.replaceChildren();
+   const note=document.createElement('span');note.className='notice';note.setAttribute('role','status');
+   function ready(){clearTimeout(timer);note.remove();tools.querySelector('.retry')?.remove()}
+   function waiting(){
+    if(note.isConnected)return;
+    note.textContent=video?'视频缓冲中…':'图片加载中…';stage.append(note);
+    timer=setTimeout(()=>{
+     note.textContent='加载较慢，仍在尝试…';
+     button(tools,'重新加载',mount).className='retry';
+    },9000);
+   }
+   waiting();
    if(video){
-    const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='none';v.setAttribute('aria-label',m.t);
-    v.onerror=()=>{if(v.getAttribute('src')&&v.isConnected)fail()};
+    const v=current=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-label',m.t);
+    v.onerror=fail;v.onwaiting=waiting;v.oncanplay=v.onplaying=ready;
     v.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()});
-    stage.append(v);v.src=m.url;
+    stage.append(v);
+    function start(url){
+     v.src=url;
+     v.play().catch(()=>{if(current!==v)return;if(v.error)fail();else if(v.readyState>=3)ready()});
+    }
+    if(local){
+     controller=new AbortController();
+     const signal=controller.signal;
+     (async()=>{
+      let encoded='';
+      for(const f of m.files){
+       const res=await fetch('../yingxiang/assets/'+f,{signal});
+       if(!res.ok)throw Error('HTTP '+res.status);
+       encoded+=await res.text();
+      }
+      if(signal.aborted)return;
+      const raw=atob(encoded);
+      if(raw.length!==m.bytes)throw Error('Incomplete video');
+      blob=URL.createObjectURL(new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:'video/mp4'}));
+      start(blob);
+     })().catch(()=>{if(!signal.aborted)fail()});
+    }else start(m.url);
     for(const rate of [0.5,0.75,1]){
      const b=button(tools,rate+'×',()=>{v.playbackRate=rate;v.defaultPlaybackRate=rate});
      const update=()=>b.setAttribute('aria-pressed',String(v.playbackRate===rate));v.addEventListener('ratechange',update);update();
     }
+    button(tools,'回看 3 秒',()=>{if(v.readyState)v.currentTime=Math.max(0,v.currentTime-3)});
     const repeat=button(tools,'循环',()=>{v.loop=!v.loop;repeat.setAttribute('aria-pressed',String(v.loop))});repeat.setAttribute('aria-pressed','false');
    }else{
-    const im=new Image();im.alt=m.t;im.onerror=fail;im.decoding='async';stage.textContent='图片加载中…';
-    im.onload=()=>{stage.replaceChildren(im);button(tools,'放大查看',open);stage.onclick=open;stage.style.cursor='zoom-in'};
-    function open(){pane.classList.remove('full');$('#zoom').textContent='原始尺寸';const big=pane.querySelector('img');big.src=im.src;big.alt=m.t;overlay.showModal()}
+    const im=current=new Image();im.alt=m.t;im.onerror=fail;im.decoding='async';
+    im.onload=()=>{ready();stage.replaceChildren(im);button(tools,'放大查看',open);stage.onclick=open;stage.style.cursor='zoom-in'};
+    function open(){pane.classList.remove('full');$('#zoom').textContent='原始尺寸';const big=pane.querySelector('img');big.src=im.src;big.alt=m.t;overlay.showModal();pane.scrollTo(0,0)}
     im.src=m.url;
    }
   }
-  if(video)button(stage,'▶ 播放 · '+m.len,()=>{mount();const v=stage.querySelector('video');v.play().catch(()=>{if(v.error&&v.isConnected)fail()})}).className='start';else mount();
+  if(video)button(stage,local?'▶ 播放站内视频':'▶ 播放 · '+m.len,mount).className='start';else mount();
  }
 }
-window.addEventListener('hashchange',show);show();
+window.addEventListener('hashchange',()=>show());show();
 </script></body></html>

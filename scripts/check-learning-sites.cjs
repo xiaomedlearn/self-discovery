@@ -306,3 +306,44 @@ for(const key of [...series.map(c=>c.article),...diseases.map(d=>d.name)]){
  if(href)assert(ids.has(href[1]),key);
 }
 console.log('Supplement metadata checked',sections.length,urls.size);
+
+const alternatives=JSON.parse(supplement.split('const comparisons=')[1].split(';\nconst overlay=')[0]);
+for(const [id,items] of Object.entries(alternatives)){
+ assert(ids.has(id));
+ for(const m of items){
+  const meta=manifest['vid/'+m.id+'.mp4'];
+  assert.deepEqual(meta.files,m.files);
+  assert.equal(meta.size,m.bytes);
+  assert(m.a&&m.h&&m.lic.startsWith('CC BY')&&app.includes(m.page));
+ }
+}
+if(process.env.CHECK_VIEWER){
+ const file=require('node:path').resolve('media-smoke.html');
+ const clip=read('yingxiang/assets/'+alternatives.knee[0].files[0]);
+ const setup=`<script>
+ window.Image=function(){const im=document.createElement('img');Object.defineProperty(im,'src',{set(){queueMicrotask(()=>im.onerror?.())}});return im};
+ window.fetch=async url=>{if(!url.endsWith('/knee-mri-cor.mp4.b64'))throw Error(url);return new Response(${JSON.stringify(clip)})};
+ </script>`;
+ const check=`<script>
+ setTimeout(()=>{
+  const fallback=[...document.querySelectorAll('button')].find(b=>b.textContent==='看站内对照');
+  fallback.click();
+  if(document.querySelectorAll('article').length!==2||document.documentElement.scrollWidth>innerWidth)throw Error('layout');
+  document.querySelector('.start').click();
+  const vid=document.querySelector('video');
+  vid.onloadedmetadata=()=>{
+   if(!vid.videoWidth||!vid.duration)return;
+   document.querySelector('article .controls button').click();
+   if(vid.playbackRate!==0.5)return;
+   document.querySelector('#mode button').click();
+   if(!vid.isConnected&&!vid.hasAttribute('src')&&document.querySelector('#mode button').getAttribute('aria-pressed')==='true')document.body.dataset.media='passed';
+  };
+ },0);
+ </script>`;
+ try{
+  fs.writeFileSync(file,read('media/index.html').replace('<script>',()=>setup+'<script>').replace('</body>',()=>check+'</body>'));
+  const dom=require('node:child_process').execFileSync('google-chrome',['--headless','--disable-gpu','--window-size=390,800','--virtual-time-budget=9000','--dump-dom','file://'+file],{encoding:'utf8',timeout:30000,maxBuffer:6000000,stdio:['ignore','pipe','pipe']});
+  assert(dom.includes('data-media="passed"'), 'Media fallback failed: '+dom.match(/<section id="lesson">[\s\S]{0,850}/)?.[0]);
+  console.log('Media fallback and playback controls passed');
+ }finally{fs.rmSync(file,{force:true})}
+}
