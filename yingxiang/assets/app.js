@@ -33,7 +33,7 @@ const sheetCache = new Map();
 function loadSheet(url) {
   const hit = sheetCache.get(url);
   if (hit) { sheetCache.delete(url); sheetCache.set(url, hit); return hit; }
-  const p = fetch(url).then((res) => {
+  const p = fetch(url,typeof AbortSignal!=="undefined"&&AbortSignal.timeout?{signal:AbortSignal.timeout(18000)}:{}).then((res) => {
     if (!res.ok) throw new Error("sheet " + res.status);
     return res.blob();
   }).then((blob) => {
@@ -63,29 +63,45 @@ function drawSprite(el) {
   const kind = el.dataset.sprite.slice(0, sep), st = el.dataset.sprite.slice(sep + 1);
   const r = spriteRect(st, kind);
   if (!r) return;
-  el.dataset.done = "1";
+  el.dataset.done = "pending";
   const retry = Number(el.dataset.retry || 0);
   // The manifest has individual thumbnails and full-size sheets only.
   const url=kind==="t" ? "assets/thumb/"+encodeURIComponent(st)+".webp" : sheetUrl("f",r[0],retry);
-  const get=loadSheet(url).catch(err=>{
-    if(!("serviceWorker" in navigator) || !navigator.serviceWorker.controller){
-      // Public Pages stores each WebP as base64. Browsers without a worker can decode it directly.
-      const path=url.split("?")[0];
-      return fetch(path+".b64").then(res=>{if(!res.ok)throw err;return res.text()})
-        .then(raw=>blobToImage(new Blob([Uint8Array.from(atob(raw),c=>c.charCodeAt(0))],{type:"image/webp"})));
+  // A full-size single image can still load when a sprite sheet is missing.
+  async function draw(){
+    const ctx=el.getContext("2d");
+    if(!ctx)throw Error("canvas unavailable");
+    const fallback=async path=>{
+      const res=await fetch(path+".b64",{cache:retry?"reload":"default",signal:typeof AbortSignal!=="undefined"&&AbortSignal.timeout?AbortSignal.timeout(14000):undefined});
+      if(!res.ok)throw Error("image "+res.status);
+      return blobToImage(new Blob([Uint8Array.from(atob(await res.text()),c=>c.charCodeAt(0))],{type:"image/webp"}));
+    };
+    if(el.closest(".zpan")&&kind==="f"&&!retry){
+      try{
+        const original=await fallback("assets/full/"+encodeURIComponent(st)+".webp");
+        el.width=original.naturalWidth;el.height=original.naturalHeight;
+        ctx.drawImage(original,0,0);el.title=el.width+" × "+el.height+" 像素";
+        return;
+      }catch{/* Continue with the full sheet. */}
     }
-    throw err;
-  });
-  get.then((bmp) => {
-    const ctx = el.getContext("2d");
-    if(ctx && kind==="t")ctx.drawImage(bmp,0,0,r[3],r[4]);
-    else if (ctx) ctx.drawImage(bmp, r[1], r[2], r[3], r[4], 0, 0, r[3], r[4]);
+    try{
+      const bmp=await loadSheet(url);
+      if(kind==="t")ctx.drawImage(bmp,0,0,r[3],r[4]);
+      else ctx.drawImage(bmp,r[1],r[2],r[3],r[4],0,0,r[3],r[4]);
+    }catch{
+      const bmp=await fallback("assets/"+(kind==="t"?"thumb/":"full/")+encodeURIComponent(st)+".webp");
+      ctx.drawImage(bmp,0,0,r[3],r[4]);
+    }
+  }
+  draw().then(()=>{
+    el.dataset.done="1";el.dispatchEvent(new Event("image-ready"));
     el.classList.remove("imgfail");
   }).catch(() => {
     delete el.dataset.done;
-    if (retry >= 3) {
+    if (retry >= 2) {
       el.classList.add("imgfail");
       el.title = "图片加载失败，点按重试";
+      const notice=el.closest(".obody")?.querySelector("[data-zload]");if(notice){notice.textContent=el.title;notice.style.pointerEvents="none";}
       if (!el.dataset.tapretry) {
         el.dataset.tapretry = "1";
         el.addEventListener("click", (ev) => {
@@ -625,7 +641,7 @@ function bindVideos(root) {
     time.textContent = "0:00 / " + fmtTime(segDur);
     const toggle = () => {
       if (v.paused || v.ended) {
-        if(v.error)v.load();
+        if(v.error){v.load();buf.hidden=false;}
         if (v.ended || v.currentTime < segStart || (segDur && v.currentTime >= segEnd - 0.05)) v.currentTime = segStart;
         v.play().catch(() => toast("播放被浏览器拦截，请再点一次播放按钮"));
       } else v.pause();
@@ -652,15 +668,15 @@ function bindVideos(root) {
       const rel = Math.min(segDur, Math.max(0, v.currentTime - segStart));
       seek.value = rel; time.textContent = fmtTime(rel) + " / " + fmtTime(segDur);
     });
-    v.addEventListener("error", () => { buf.hidden = true; toast("视频加载失败，请检查网络后重试"); });
+    v.addEventListener("error", () => { buf.hidden = true; playBtn.style.display="flex";mainBtn.textContent="↻";mainBtn.setAttribute("aria-label","重新加载视频");toast("视频加载失败，点播放重试"); });
     seek.addEventListener("input", () => { v.currentTime = segStart + Number(seek.value); });
     $$("[data-vskip]", wrap).forEach((b) => b.addEventListener("click", () => {
       v.currentTime = Math.min(segEnd, Math.max(segStart, v.currentTime + Number(b.dataset.vskip)));
     }));
     const rateBtn = $("[data-vrate]", wrap);
     rateBtn.addEventListener("click", () => {
-      const next = v.playbackRate === 1 ? 1.5 : v.playbackRate === 1.5 ? 0.75 : 1;
-      v.playbackRate = next; rateBtn.textContent = next + "×";
+      const next = v.playbackRate === 1 ? 0.75 : v.playbackRate === 0.75 ? 0.5 : v.playbackRate === 0.5 ? 1.5 : 1;
+      v.defaultPlaybackRate = next; v.playbackRate = next; rateBtn.textContent = next + "×";
     });
     $("[data-venlarge]", wrap).addEventListener("click", () => enlargeVideo(wrap));
   });
@@ -733,7 +749,7 @@ function galleryHtml(items, gapLabel) {
   let h = '<section aria-label="多图学习画廊" data-gallery="' + gid + '" style="margin-bottom:12px">';
   h += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px">' +
     '<span class="gal-badge">本条目真实影像 ' + items.length + " 项（图 " + imgCount + (vidCount ? " · 视频 " + vidCount : "") + "）</span>" +
-    '<span class="tiny dim">本条目图 · 点图放大（全图高清）· 自适应 · 旋转 · 双指缩放</span>' +
+    '<span class="tiny dim">本条目图 · 点图放大（完整图片）· 自适应 · 旋转 · 双指缩放</span>' +
     (items.length === 1 && !items[0].role.includes("多面板") ? '<span class="gal-note">单图条目：多层面/多序列图仍缺合规来源</span>' : "") +
     (items.length === 1 && items[0].role.includes("多面板") ? '<span class="gal-note">主图为多面板拼图，逐面板读图注</span>' : "") +
     (gapLabel ? '<span class="gal-note">' + esc(gapLabel) + "</span>" : "") + "</div>";
@@ -902,7 +918,7 @@ function zoomImage(items, startIdx, showPoint, onChange) {
       '<button type="button" class="obtn" data-zin aria-label="放大图片">＋</button>' +
       '<button type="button" class="obtn" data-zreset>复位</button>' +
       '<button type="button" class="obtn acc" data-close>关闭</button></div>' +
-      rotationBar() + '<div class="obody"><span class="zload" data-zload>全图高清加载中…</span><div class="zpan">' + atlZoom(cur.media) + "</div></div>" +
+      rotationBar() + '<div class="obody"><span class="zload" data-zload>正在加载完整图片…</span><div class="zpan">' + atlZoom(cur.media) + "</div></div>" +
       '<div class="zcap" data-zcap hidden>' + esc(cur.media.caption) + (showPoint && cur.point ? " 结构标注：" + esc(cur.point) : "") +
       '<span data-znat>' + (nat ? "（原图 " + nat[0] + "×" + nat[1] + " · 双指缩放 · 拖动平移 · 双击放大）" : "（双指缩放 · 拖动平移 · 双击放大）") + "</span></div>" +
       '<div class="ofoot"><button type="button" class="obtn" data-zprev aria-label="放大层上一张"' + (idx === 0 ? " disabled" : "") + ">‹ 上一张</button>" +
@@ -929,15 +945,16 @@ function zoomImage(items, startIdx, showPoint, onChange) {
       if (load) load.remove();
       fit(nw, nh);
       const znat = $("[data-znat]", ov);
-      if (znat && nw && nh && !nat) znat.textContent = "（原图 " + nw + "×" + nh + " · 双指缩放 · 拖动平移 · 双击放大）";
+      if (znat && nw && nh) znat.textContent = "（原图 " + nw + "×" + nh + " · 双指缩放 · 拖动平移 · 双击放大）";
     }
     if (el.tagName === "CANVAS") {
       fit(el.width, el.height);
+      el.addEventListener("image-ready",()=>ready(el.width,el.height),{once:true});
       drawSprite(el);
       const t0 = Date.now();
       const iv = setInterval(() => {
         if (closed || !pan.isConnected) { clearInterval(iv); return; }
-        if (el.dataset.done && !el.classList.contains("imgfail")) { clearInterval(iv); if (load) load.remove(); }
+        if (el.dataset.done==="1" && !el.classList.contains("imgfail")) { clearInterval(iv); if (load) load.remove(); }
         else if (Date.now() - t0 > 15000) { clearInterval(iv); if (load) load.textContent = "高清图加载较慢，请稍候或检查网络"; }
       }, 200);
     } else if (el.complete && el.naturalWidth) {
@@ -1282,7 +1299,7 @@ function videoCardHtml(v, no) {
     (v.points ? '<span style="display:block;margin-top:4px"><b>学习要点：</b>' + esc(v.points) + "</span>" : "") +
     '<span class="src">作者 ' + esc(v.artist) + " · 许可 " + esc(v.license) +
     (v.page ? ' · <a href="' + esc(v.page) + '" target="_blank" rel="noreferrer">出处页面 ↗</a>' : "") +
-    "</span></figcaption></figure>";
+    "</span></figcaption></figure>" + (window.studyProof?.(v.stem)||"");
 }
 function chaptersView() {
   const totalVideos = realVideoCount();
@@ -2100,6 +2117,7 @@ function diseaseDetailView(id) {
     '<div class="kv"><b>复盘</b><span>合上图注默述关键征象与鉴别点，再逐张对照本条目画廊定位病灶；把易混点写进笔记，并完成习题中心「疾病影像」专题复盘。</span></div></div>');
   const body = '<div class="detailgrid"><div class="sticky">' +
     Object.keys(clinicalCases).filter(key=>clinicalCases[key]===id).map(key=>'<a class="chip" href="../cases/#'+key+'">'+(key==="walk"?"步行案例":key==="swallow"?"吞咽案例":"配套案例练习")+' ↗</a>').join(" ") +
+    (window.studyProof?.(disease.name)||"") +
     galleryHtml(disease.gallery, disease.hasReal ? "" : "该疾病暂无合规真实影像，不以其他条目图片冒充") +
     '<p class="small dim" style="margin-top:12px">' + esc(disease.topic) + " · 适用模态：" + esc(disease.modalities) + "</p></div><div>" +
     (disease.en ? '<p style="margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="font-term" style="font-size:18px;font-weight:700">' +

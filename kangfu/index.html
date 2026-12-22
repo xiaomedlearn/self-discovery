@@ -27,7 +27,7 @@ function enqueue(prio,run){
  });
 }
 function fetchB64(p,attempt){
- return fetch(p+".b64.txt?v="+VER).then(function(r){
+ return fetch(p+".b64.txt?v="+VER,typeof AbortSignal!=="undefined"&&AbortSignal.timeout?{signal:AbortSignal.timeout(/\.mp4$/i.test(p)?90000:24000)}:{}).then(function(r){
   if(!r.ok)throw new Error(r.status);return r.text();
  }).catch(function(err){
   if(attempt>=2)throw err;
@@ -50,7 +50,7 @@ var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
   if(!e.isIntersecting)return;
   io.unobserve(e.target);
   var img=e.target,p=img.dataset.b64;
-  if(p)load(p,1).then(function(u){if(img.dataset.b64===p)img.src=u}).catch(function(){img.dataset.failed=p});
+  if(p)load(p,1).then(function(u){if(img.dataset.b64===p)img.src=u}).catch(function(){img.dataset.failed=p;offerRetry(img,p)});
  });
 },{rootMargin:(SLOW?"300px":"800px")+" 0px"}):null;
 function fixImg(img){
@@ -59,9 +59,24 @@ function fixImg(img){
  if(img.dataset.b64pending===s){if(cache[s])load(s,1).then(function(u){if(img.dataset.b64===s)img.src=u}).catch(function(){});return}
  img.dataset.b64pending=s;img.dataset.b64=s;
  img.removeAttribute("src");
- if(cache[s]||!io){load(s,1).then(function(u){if(img.dataset.b64===s)img.src=u}).catch(function(){img.dataset.failed=s})}
+ if(cache[s]||!io){load(s,1).then(function(u){if(img.dataset.b64===s)img.src=u}).catch(function(){img.dataset.failed=s;offerRetry(img,s)})}
  else io.observe(img);
 }
+// Keep text and provenance accessible when a photo fails to decode or download.
+function offerRetry(img,p){
+ if(!img.isConnected||img.dataset.b64!==p||!img.hasAttribute("data-zoomimg")||img.dataset.retryButton)return;
+ img.dataset.retryButton="1";
+ var b=document.createElement("button");b.type="button";b.textContent="图片加载失败 · 点此重试";
+ b.style.cssText="padding:10px 14px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px";
+ img.after(b);
+ b.onclick=function(){
+  b.disabled=true;b.textContent="正在重新加载…";delete cache[p];
+  load(p,2).then(function(u){img.src=u;return img.decode()}).then(function(){
+   b.remove();delete img.dataset.failed;delete img.dataset.retryButton;
+  }).catch(function(){b.disabled=false;b.textContent="重试加载 · 也可查看下方出处"});
+ };
+}
+document.addEventListener("error",function(e){var im=e.target;if(im.tagName==="IMG"&&im.dataset.b64&&im.getAttribute("src"))offerRetry(im,im.dataset.b64)},true);
 function fixVideo(v){
  var p=v.getAttribute("poster");
  if(p&&p.indexOf("assets/")===0&&v.dataset.b64poster!==p){
@@ -112,7 +127,7 @@ window.addEventListener("online",function(){
  document.querySelectorAll("img[data-failed]").forEach(function(img){
   var p=img.dataset.failed;delete img.dataset.failed;delete img.dataset.b64pending;
   img.dataset.b64pending=p;img.dataset.b64=p;
-  load(p,1).then(function(u){if(img.dataset.b64===p)img.src=u}).catch(function(){img.dataset.failed=p});
+  load(p,1).then(function(u){if(img.dataset.b64===p)img.src=u}).catch(function(){img.dataset.failed=p;offerRetry(img,p)});
  });
 });
 function scan(root){
@@ -425,7 +440,12 @@ body.lblock{overflow:hidden}
 .dailyrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px}
 .dailyrow+.dailyrow{border-top:1px solid var(--border)}
 </style>
-<script defer src="../sync/auto.js?v=4" data-course="kangfu"></script></head>
+<script defer src="../sync/auto.js?v=4" data-course="kangfu"></script><script src="../study-proof.js?v=1" defer></script><style>
+.med-proof{border:1px solid #79aca555;background:rgba(112,170,168,.09);color:inherit;border-radius:14px;text-align:left;margin:12px 0;padding:12px 14px;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.med-proof summary{cursor:pointer;font-weight:650;list-style:revert}
+.med-proof summary:before{content:"文献对照";display:inline-block;font-size:12px;margin-right:8px;opacity:.8}
+.med-proof p{margin:8px 0}.med-proof a{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:3px;margin:4px 14px 4px 0;font-size:14px}
+</style></head>
 <body>
 <div id="app"><main class="wrap skl" aria-hidden="true"><div class="bar" style="width:56%;height:34px"></div><div class="bar" style="width:72%;height:18px;margin-top:10px"></div><div class="bar" style="height:48px;border-radius:999px;margin-top:18px"></div><div class="bar" style="height:92px;margin-top:22px"></div><div class="bar" style="height:150px;margin-top:14px"></div><p class="sub" style="margin-top:16px">正在加载…网络较慢时请稍候，内容马上就来。</p></main></div>
 <nav class="bottomnav" aria-label="主导航"><div class="in" id="bottomnav"><button type="button" class="on">首页</button><button type="button">资料库</button><button type="button">量表</button><button type="button">我的</button></div></nav>
@@ -448,7 +468,7 @@ document.addEventListener("error",function(ev){
 },true);
 window.addEventListener("online",function(){
  document.querySelectorAll("img[data-failed]").forEach(function(img){
-  var src=img.dataset.failed;delete img.dataset.failed;img.dataset.retry=0;img.src=src;});
+  if(img.dataset.retryButton){var retry=img.nextElementSibling;if(retry&&retry.tagName==="BUTTON")retry.click();return}delete img.dataset.b64pending;var src=img.dataset.failed;delete img.dataset.failed;img.dataset.retry=0;img.src=src;});
 });
 /* GitHub Pages 上注册 Service Worker 缓存，二次打开秒开（本地/预览环境不注册） */
 if("serviceWorker" in navigator&&/\.github\.io$/.test(location.hostname)){
@@ -1057,13 +1077,13 @@ function bindLibrary(){
 /* ---------- 条目详情 ---------- */
 function mediaHTML(e){
  var m=EM[e.id];if(!m||!m.keys.length)return"";
- var head=m.specific&&!m.diagnostic?"本节图片与视频 · 请结合图注学习":m.diagnostic?"真实临床 / 诊断影像（严格对题，非操作示范）":"相关场景与对照学习";
+ var head=m.specific&&!m.diagnostic?"本节图片与视频 · 请结合图注学习":m.diagnostic?"临床影像参考 · 请先阅读图注和适用范围":"相关场景与对照学习";
  var h='<p class="mediahead">'+head+'</p>';
  if(m.gap)h+='<p class="gapnote">'+esc(m.gap)+'</p>';
  m.keys.forEach(function(k){var md=MEDIA[k];if(!md)return;
    var wh=md.size.split("×");var w=wh[0],hh=wh[1];
    h+='<figure class="media">';
-   if(md.kind==="video")h+='<div class="vidwrap"><video src="assets/'+md.src+'" poster="assets/'+md.poster+'" width="'+w+'" height="'+hh+'" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" playsinline webkit-playsinline x5-playsinline preload="'+(NET.slow?"none":"metadata")+'" aria-label="'+esc(md.caption)+'"></video><button type="button" class="vidplay" aria-label="播放视频：'+esc(md.caption)+'"><span class="ic2">'+icon("play",30)+'</span><span class="vidplay-t">点击播放</span></button><div class="vidtools" role="group" aria-label="视频画面选项"><button type="button" data-vfit="contain" aria-pressed="true">自适应</button><button type="button" data-vfit="cover" aria-pressed="false">铺满</button><button type="button" class="vidauto" aria-pressed="false">自动转屏</button><button type="button" class="vidrotate" aria-label="旋转画面">'+icon("rotate",16)+'<span>旋转 0°</span></button><span class="vidzoomgroup"><button type="button" class="vidzoomout" aria-label="缩小画面">−</button><span class="vidzoomval" aria-live="polite">100%</span><button type="button" class="vidzoomin" aria-label="放大画面">＋</button></span><button type="button" class="vidreset">复位</button><span class="vidhint">双指缩放 · 放大后拖动查看 · 横竖屏自动适应</span></div><div class="vidbar"><button type="button" class="vidtoggle" aria-label="播放">'+icon("play",20)+'</button><span class="vidtime">0:00 / 0:00</span><input type="range" class="vidseek" min="0" max="1000" value="0" step="1" aria-label="播放进度"><button type="button" class="vidmute" aria-label="静音">'+icon("vol",20)+'</button><button type="button" class="videxpand" aria-label="放大播放视频">'+icon("expand",18)+'放大</button></div></div>'+(NET.slow?'<p class="netnote">弱网模式：视频点击播放后才开始加载。</p>':"");
+   if(md.kind==="video")h+='<div class="vidwrap"><video src="assets/'+md.src+'" poster="assets/'+md.poster+'" width="'+w+'" height="'+hh+'" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" playsinline webkit-playsinline x5-playsinline preload="'+(NET.slow?"none":"metadata")+'" aria-label="'+esc(md.caption)+'"></video><button type="button" class="vidplay" aria-label="播放视频：'+esc(md.caption)+'"><span class="ic2">'+icon("play",30)+'</span><span class="vidplay-t">点击播放</span></button><div class="vidtools" role="group" aria-label="视频画面选项"><button type="button" data-vfit="contain" aria-pressed="true">自适应</button><button type="button" data-vfit="cover" aria-pressed="false">铺满</button><button type="button" class="vidauto" aria-pressed="false">自动转屏</button><button type="button" class="vidrotate" aria-label="旋转画面">'+icon("rotate",16)+'<span>旋转 0°</span></button><span class="vidzoomgroup"><button type="button" class="vidzoomout" aria-label="缩小画面">−</button><span class="vidzoomval" aria-live="polite">100%</span><button type="button" class="vidzoomin" aria-label="放大画面">＋</button></span><button type="button" class="vidrate" aria-label="切换播放速度">1×</button><button type="button" class="vidback">回看 3 秒</button><button type="button" class="vidreset">复位</button><span class="vidhint">双指缩放 · 放大后拖动查看 · 横竖屏自动适应</span></div><div class="vidbar"><button type="button" class="vidtoggle" aria-label="播放">'+icon("play",20)+'</button><span class="vidtime">0:00 / 0:00</span><input type="range" class="vidseek" min="0" max="1000" value="0" step="1" aria-label="播放进度"><button type="button" class="vidmute" aria-label="静音">'+icon("vol",20)+'</button><button type="button" class="videxpand" aria-label="放大播放视频">'+icon("expand",18)+'放大</button></div></div>'+(NET.slow?'<p class="netnote">弱网模式：视频点击播放后才开始加载。</p>':"");
    else if(NET.slow)h+='<span class="thumbsp thumbfirst" style="'+thumbStyle(k)+'" data-photo-key="'+k+'" data-full="assets/'+md.src+'" role="img" aria-label="'+esc(md.caption)+'"></span><button type="button" class="fullbtn" data-fullbtn>弱网模式 · 查看原图</button>';
    else h+='<img src="assets/'+md.src+'" alt="'+esc(md.caption)+'" width="'+w+'" height="'+hh+'" loading="lazy" decoding="async" data-zoomimg="'+k+'" tabindex="0" role="button" aria-label="点图放大：'+esc(md.caption)+'" title="点图放大">';
    if(k==="exoskeleton")h+='<div class="vidnote"><b>儿童外骨骼 · 对照观察</b><p>NIH 原片对比自然行走与使用外骨骼行走。先看站立支撑时膝关节的屈曲程度，再看设备提供伸膝辅助后的变化。两段画面都要对照躯干与髋部动作。</p><p>该研究针对脑瘫儿童屈膝步态，样本小，片段不能预测长期疗效，也不能作为尖足治疗方案。</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5647342/">研究设计与步态分析 ↗</a></div>';
@@ -1087,7 +1107,7 @@ function articleHTML(e){
    +(v.checked?'<p class="evmeta">最后核验日期：'+esc(v.checked)+'。本块只管医学知识依据；图片作者与许可在图注单独保存，量表公式与许可在量表详情单独保存，三类引用互不替代。</p>':"")+'</div>';
  var pairedCases={"tr03":"acl","tr04":"meniscus","kn01":"knee","sh04":"shoulder","an02":"achilles","lu02":"lumbar","st03":"swallow","n07":"walk"};
  if(pairedCases[e.id])h+='<a class="chip" href="../cases/#'+pairedCases[e.id]+'">配套案例练习 ↗</a>';
- h+='<div class="article-grid"><div>'+mediaHTML(e)+'</div><div>';
+ h+='<div class="article-grid"><div>'+(window.studyProof?.(e.id)||'')+mediaHTML(e)+'</div><div>';
  h+='<section class="sec"><h2>评估要点</h2><ul>'+e.assessment.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></section>';
  h+='<section class="sec"><h2>治疗 / 训练要点</h2><ul>'+e.treatment.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></section>';
  h+='<section class="sec danger"><h2>安全提示与转诊红旗</h2><p>'+esc(e.caution)+'</p></section>';
@@ -1183,6 +1203,9 @@ function bindArticle(e){
   var v=wrap.querySelector("video"),btn=wrap.querySelector(".vidplay"),exp=wrap.querySelector(".videxpand");
   var toggle=wrap.querySelector(".vidtoggle"),seek=wrap.querySelector(".vidseek"),timeEl=wrap.querySelector(".vidtime"),muteBtn=wrap.querySelector(".vidmute");
   if(!v||!btn)return;
+  var speed=wrap.querySelector(".vidrate"),back=wrap.querySelector(".vidback");
+  if(speed)speed.onclick=function(){var rate=v.playbackRate===1?0.75:v.playbackRate===0.75?0.5:1;v.defaultPlaybackRate=rate;v.playbackRate=rate;speed.textContent=rate+"×"};
+  if(back)back.onclick=function(){if(v.readyState>0)v.currentTime=Math.max(0,v.currentTime-3)};
   var label=btn.querySelector(".vidplay-t"),seeking=false,failed=false,pushed=false;
   /* 放大画面选项：自适应/铺满、手动旋转、自动转屏、缩放与拖动 */
   var tools=wrap.querySelector(".vidtools"),fitBtns=wrap.querySelectorAll("[data-vfit]"),autoBtn=wrap.querySelector(".vidauto"),rotBtn=wrap.querySelector(".vidrotate"),zoomInBtn=wrap.querySelector(".vidzoomin"),zoomOutBtn=wrap.querySelector(".vidzoomout"),zoomVal=wrap.querySelector(".vidzoomval"),resetBtn=wrap.querySelector(".vidreset");

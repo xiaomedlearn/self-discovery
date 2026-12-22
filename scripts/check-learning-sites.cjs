@@ -191,6 +191,8 @@ if(process.env.CHECK_VIEWER){
       await Promise.resolve();
       get('.vidmute').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
       get('.vidmute').click();
+      get('.vidrate').click();assertOK(get('video').playbackRate===0.75,'Slow replay unavailable');
+      get('.vidback').click();
       assertOK(!requests,'Mute triggered video download');
       get('.vidplay').click();
       await new Promise(ok=>setTimeout(ok,30));
@@ -246,3 +248,40 @@ if(process.env.CHECK_VIEWER){
    assert(dom.includes('<body>CASES_OK</body>'),'case interaction');
  }finally{fs.unlinkSync(file)}
 }
+
+/* Check actual payloads as well as the manifest. */
+const proof={window:{}};
+vm.runInNewContext(read('study-proof.js'),proof,{timeout:2000});
+for(const c of series){
+ const rendered=proof.window.studyProof(c.article);
+ assert((rendered.match(/href="https:\/\//g)||[]).length>=2,c.id+' sources');
+ assert(rendered.includes(c.url),c.id+' primary citation');
+}
+const problems=[];
+function mediaCheck(file,bytes,size){
+ if(!bytes.length||size&&size!==bytes.length)problems.push(file+' length');
+ if(file.endsWith('.mp4')){
+  if(bytes.toString('ascii',4,8)!=='ftyp'||!bytes.includes('moov')||!bytes.includes('mdat'))problems.push(file+' MP4');
+ }else if(file.endsWith('.webp')){
+  if(bytes.toString('ascii',8,12)!=='WEBP'||bytes.readUInt32LE(4)+8!==bytes.length)problems.push(file+' WebP');
+ }else if(/\.jpe?g$/i.test(file)&&bytes.readUInt16BE(0)!==0xffd8)problems.push(file+' JPEG');
+}
+const files=new Set();
+for(const m of Object.values(ctx.DATA.MEDIA))for(const file of [m.src,m.poster].filter(Boolean))files.add(file);
+for(const file of files){
+ const path='kangfu/assets/'+file+'.b64.txt';
+ if(!fs.existsSync(path)){problems.push(path);continue}
+ mediaCheck(file,Buffer.from(read(path),'base64'));
+}
+let verified=0;
+for(const [file,meta] of Object.entries(manifest)){
+ if(!/^(vid|img|full|thumb|sprite)\//.test(file))continue;
+ const paths=meta.files.map(f=>'yingxiang/assets/'+f);
+ if(!paths.every(p=>fs.existsSync(p))){problems.push(file);continue}
+ mediaCheck(file,Buffer.from(paths.map(read).join(''),'base64'),meta.size);
+ verified++;
+}
+const videoKeys=Array.from(app.matchAll(/stem: "([^"]+)", title: "/g),m=>m[1]);
+for(const id of videoKeys)assert(manifest['vid/'+id+'.mp4']&&manifest['img/'+id+'.webp'],id);
+console.log('Media payloads:',files.size,verified,'video cards:',videoKeys.length);
+assert.deepEqual(problems,[]);
