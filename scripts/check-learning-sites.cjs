@@ -90,8 +90,11 @@ names.forEach((name,j)=>{
   }
 });
 console.log('Manifest pairs:',names.length);
-const geometry=funcs(['fitFrame','sourcePoint']);
+const geometry=funcs(['fitFrame','sourcePoint','gallerySwipe']);
 const fns={};vm.runInNewContext(geometry,fns);
+assert(fns.gallerySwipe(-65,10));
+assert(!fns.gallerySwipe(80,105));
+assert(!fns.gallerySwipe(25,0));
 for(const [w,h] of [[320,580],[844,260],[1440,800]])for(const angle of [0,90,180,270]){
   const frame=fns.fitFrame(w,h,1200,610,angle);
   assert(frame.screenW<=w+.001&&frame.screenH<=h+.001);
@@ -164,4 +167,50 @@ if(process.env.CHECK_VIEWER){
       console.log('Viewer passed',size);
     }
   }finally{fs.unlinkSync(file)}
+}
+
+if(process.env.CHECK_VIEWER){
+  const {execFileSync}=require('node:child_process');
+  const page=require('node:path').resolve('rehab-smoke.html');
+  function rehabSmoke(){
+    const assertOK=(v,msg)=>{if(!v)throw Error(msg)};
+    const get=s=>document.querySelector(s);
+    const host=get('#app');
+    let requests=0;
+    window.fetch=async url=>{
+      if(String(url).includes('.mp4.b64'))requests++;
+      return new Response('AAAA');
+    };
+    HTMLMediaElement.prototype.play=async function(){};
+    const show=id=>{
+      host.innerHTML=mediaHTML(byId[id]);bindArticle(byId[id]);
+    };
+    async function run(){
+      NET.slow=true;
+      show('ex18');
+      await Promise.resolve();
+      get('.vidmute').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+      get('.vidmute').click();
+      assertOK(!requests,'Mute triggered video download');
+      get('.vidplay').click();
+      await new Promise(ok=>setTimeout(ok,30));
+      assertOK(requests===1,'Play did not start exactly one download: '+requests);
+      show('lu02');
+      get('[data-fullbtn]').click();
+      const photo=get('[data-zoomimg]');
+      assertOK(photo && photo.tabIndex===0,'Missing accessible photo');
+      photo.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+      assertOK(get('.lb'),'Cannot open enlarged image');
+    }
+    run().then(()=>document.body.textContent='REHAB_OK').catch(e=>document.body.textContent='FAIL '+e.stack);
+  }
+  const out=html.replace(/<script>\s*window\.addEventListener\("hashchange".*?<\/script>/s,'')
+    .replace('window.addEventListener("hashchange",function(){render(true)});\nrender(true);',()=> '('+rehabSmoke.toString()+')();');
+  assert(out.includes('REHAB_OK'));
+  try{
+    fs.writeFileSync(page,out);
+    const dom=execFileSync('google-chrome',['--headless','--disable-gpu','--window-size=390,800','--virtual-time-budget=3000','--dump-dom','file://'+page],{encoding:'utf8',timeout:20000,maxBuffer:6000000,stdio:['ignore','pipe','pipe']});
+    assert(/<body[^>]*>REHAB_OK<\/body>/.test(dom),dom.split(/<body[^>]*>/).pop().slice(0,340));
+    console.log('Rehab controls passed');
+  }finally{fs.unlinkSync(page)}
 }
