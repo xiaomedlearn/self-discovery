@@ -926,7 +926,7 @@ function chapterCatalogHTML(){
 function homeHTML(){
  var h='<main class="wrap"><h1>今天想查什么？</h1><p class="sub">循证康复 · 十章教材顺序 · 每日一条 · '+totalVideoCount()+' 支真实示范视频（公开学习版，记录保存在本机）</p>';
  h+='<form class="searchbar" id="homeSearch">'+icon("search",20)+'<input id="homeQ" aria-label="搜索病种、量表、康复技术" placeholder="搜索病种、量表、康复技术"><button class="btn" type="submit">搜索</button></form>';
- h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0" href="../sync/?from=kangfu"><b>学习同步</b>　自动同步与备份 →</a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0" href="../cases/"><b>影像与康复 · 案例练习</b>　8 例 →</a>';
+ h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../sync/?from=kangfu"><b>学习同步</b>　自动同步与备份 →</a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../cases/"><b>影像与康复 · 案例练习</b>　8 例 →</a>';
  h+=storeWarnHTML()+dailyCardHTML();
  h+='<div class="statgrid">'
    +'<button type="button" class="card statcard" data-go="#/me"><span class="n">'+readCount()+'<span style="font-size:13px;color:var(--dim)">/'+ENTRIES.length+'</span></span><span class="l">已学条目</span></button>'
