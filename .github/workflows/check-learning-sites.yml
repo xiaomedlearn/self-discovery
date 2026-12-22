@@ -2,7 +2,7 @@ name: Learning site checks
 on:
   push:
     branches: [main, 'fix/media-review-1222-cases']
-    paths: ['cases/**', 'kangfu/**', 'yingxiang/**', 'scripts/check-learning-sites.cjs', '.github/workflows/check-learning-sites.yml']
+    paths: ['study-proof.js', 'cases/**', 'kangfu/**', 'yingxiang/**', 'scripts/check-learning-sites.cjs', '.github/workflows/check-learning-sites.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,13 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /study-proof.js
+            /kangfu/assets/**/*.b64.txt
+            /yingxiang/assets/thumb/
+            /yingxiang/assets/full/
+            /yingxiang/assets/sprite/
+            /yingxiang/assets/img/
+            /yingxiang/assets/vid/
             /cases/index.html
             /kangfu/index.html
             /kangfu/assets/scales.json
