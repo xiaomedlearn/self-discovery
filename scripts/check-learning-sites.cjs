@@ -217,9 +217,12 @@ if(process.env.CHECK_VIEWER){
   }finally{fs.unlinkSync(page)}
 }
 
-const casePage=read('cases/index.html');
-const series=JSON.parse(casePage.split('id="cases">')[1].split('</script>')[0]);
-new vm.Script(casePage.split('<script>')[1].split('</script>')[0]);
+const casePage=read('study-proof.js');
+const series=JSON.parse(casePage.split('const all=')[1].split(';\nif(typeof document')[0]);
+for(const src of [app,html]){
+ assert(src.includes('data-practice=""'));
+ assert(!src.includes('../cases/'));
+}
 checkIds(series,'clinical cases');
 for(const c of series){
   assert(ctx.DATA.entries.some(e=>e.id===c.article),c.id);
@@ -232,18 +235,27 @@ for(const c of series){
 if(process.env.CHECK_VIEWER){
  const file=require('node:path').resolve('case-test.html');
  const smoke=()=>{
-   for(const c of all){
-     history.replaceState(null,'','#'+c.id);render();
-     const bs=root.querySelectorAll('.choices button');
-     bs[(c.key+1)%3].click();
-     if(!root.querySelector('.wrong'))throw Error(c.id);
-     bs[c.key].click();
-     if(!root.querySelector('.right')||!root.querySelector('.result a'))throw Error(c.id);
-   }
-   list();document.body.textContent='CASES_OK';
+  const home=document.querySelector('[data-practice]');
+  home.click();
+  if(!sheet.open||root.querySelectorAll('.box').length!==8)throw Error('case directory');
+  const original=location.href;
+  for(const c of all){
+   root.querySelector('[data-to="'+c.id+'"]').click();
+   const bs=root.querySelectorAll('.choices button');
+   bs[(c.key+1)%3].click();
+   if(!root.querySelector('.wrong'))throw Error(c.id);
+   bs[c.key].click();
+   if(!root.querySelector('.right')||!root.querySelector('.result a'))throw Error(c.id);
+   root.querySelector('nav button').click();
+  }
+  if(location.href!==original||!root.textContent.includes('已练 8 / 8'))throw Error('progress or navigation');
+  shadow.getElementById('exit').click();
+  if(sheet.open)throw Error('cannot exit');
+  document.body.textContent='CASES_OK';
  };
  try{
-   fs.writeFileSync(file,casePage.replace('photo(c,root.querySelector(\'.photo\'));','').replace('</body>',()=>'<script>('+smoke.toString()+')()</script></body>'));
+   const code=casePage.replace("photo(c,root.querySelector('.photo'));",'').replace('const legacy=new URL',()=> '('+smoke.toString()+')();const legacy=new URL');
+   fs.writeFileSync(file,'<!doctype html><meta charset="utf-8"><body><button data-practice="">案例分析</button><script>'+code+'</script></body>');
    const dom=require('node:child_process').execFileSync('google-chrome',['--headless','--disable-gpu','--window-size=390,800','--dump-dom','file://'+file],{encoding:'utf8',timeout:24000,stdio:['ignore','pipe','pipe']});
    assert(dom.includes('<body>CASES_OK</body>'),'case interaction');
  }finally{fs.unlinkSync(file)}

@@ -1457,7 +1457,7 @@ function homeView() {
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
     '</div></div><div class="wrap">' +
-    '<a href="../media/" class="card" style="display:block;margin:12px 0;color:inherit"><b>图像与视频</b>　9 个主题 · 观察提示 →</a><a href="../yingxiang/login/" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　登录与同步 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
+    '<a href="../media/" class="card" style="display:block;margin:12px 0;color:inherit"><b>图像与视频</b>　9 个主题 · 观察提示 →</a><a href="../yingxiang/login/" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　登录与同步 →</a><button type="button" data-practice=""  class="card" style="width:100%;font:inherit;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>案例分析</b><span class="chip">8 例 →</span></button>' +
     '<section class="card cinehub" aria-label="动态影像精读"><b>动态影像精读</b><div class="cinegrid"><a href="?cine=aorta">门控 CTA<small>跟踪内膜片</small></a><a href="?cine=thyroid">剪切波成像<small>对照弹性图</small></a><a href="?cine=lung">床旁肺超声<small>辨认特殊征象</small></a><a href="?cine=hcm">心脏超声<small>辨认瓣叶运动</small></a></div></section>' +
     '<section class="card daily" aria-label="每日影像"><p style="margin:0;font-size:14px;font-weight:700;color:var(--accent)">每日影像 · 今日推荐</p>' +
     '<div class="daily-flex"><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:24px;font-weight:800">' + esc(daily.name) + "</h2>" +
@@ -2117,7 +2117,7 @@ function diseaseDetailView(id) {
     '<div class="kv"><b>报告要点</b><span>写明部位（侧别/节段/区带）、大小、密度或信号、强化或血流特点、周围结构受累与对侧对比，并注明所用检查方法与序列/期相。</span></div>' +
     '<div class="kv"><b>复盘</b><span>合上图注默述关键征象与鉴别点，再逐张对照本条目画廊定位病灶；把易混点写进笔记，并完成习题中心「疾病影像」专题复盘。</span></div></div>');
   const body = '<div class="detailgrid"><div class="sticky">' +
-    Object.keys(clinicalCases).filter(key=>clinicalCases[key]===id).map(key=>'<a class="chip" href="../cases/#'+key+'">'+(key==="walk"?"步行案例":key==="swallow"?"吞咽案例":"配套案例练习")+' ↗</a>').join(" ") +
+    Object.keys(clinicalCases).filter(key=>clinicalCases[key]===id).map(key=>'<button type="button" class="chip" data-practice="'+key+'">'+(key==="walk"?"步行案例":key==="swallow"?"吞咽案例":"分析本例")+'</button>').join(" ") +
     (window.studyProof?.(disease.name)||"") +
     galleryHtml(disease.gallery, disease.hasReal ? "" : "该疾病暂无合规真实影像，不以其他条目图片冒充") +
     '<p class="small dim" style="margin-top:12px">' + esc(disease.topic) + " · 适用模态：" + esc(disease.modalities) + "</p></div><div>" +

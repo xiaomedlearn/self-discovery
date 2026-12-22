@@ -73,7 +73,7 @@ function session(){
 }
 const expired=()=>Object.assign(Error('登录已过期，请重新登录。'),{expired:true});
 const conflict=()=>Object.assign(Error('云端已更新，稍后自动重试。'),{retry:true});
-const status=detail=>window.dispatchEvent(new CustomEvent('medstatus',{detail}));
+const status=detail=>window.dispatchEvent(new CustomEvent(current==='cases'?'casestatus':'medstatus',{detail}));
 const names=[scope];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const baseKey=m=>'medlearn.base.v1.'+m;
@@ -193,6 +193,12 @@ async function sync(){
   if(e.expired&& !current)document.getElementById('status').textContent=msg;
  }finally{running=false;if(again){again=false;schedule()}}
 }
+if(current==='cases'){
+ window.CaseSync={schedule};
+ window.addEventListener('online',sync);
+ sync();
+ return;
+}
 window.MedSync={scope,verifyOwner,modules,table,apiRequest:request,readLocal:read,selectFields:pick,
  active:()=>!!session(),email:()=>session()?.email,start,stop,sync,schedule};
 window.addEventListener('online',sync);
@@ -207,6 +213,13 @@ window.addEventListener('storage',e=>{
 });
 setInterval(()=>{if(!document.hidden)sync()},45000);
 if(current){
+ try{
+  if(localStorage.getItem('medlearn.session.v2.cases')){
+   const previous=document.createElement('script');
+   previous.src=document.currentScript.src;previous.dataset.course='cases';
+   document.head.append(previous);
+  }
+ }catch{}
  const entry=new URL('../'+scope+'/login/',document.currentScript.src);
  document.addEventListener('click',e=>{
   const link=e.target.closest?.('a[href]');
