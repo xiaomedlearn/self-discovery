@@ -1,7 +1,7 @@
 name: Learning site checks
 on:
   push:
-    branches: [main, 'fix/media-viewport-1222']
+    branches: [main, 'fix/media-review-1222']
     paths: ['kangfu/**', 'yingxiang/**', 'scripts/check-learning-sites.cjs', '.github/workflows/check-learning-sites.yml']
   workflow_dispatch:
 permissions:
