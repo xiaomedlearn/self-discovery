@@ -331,7 +331,7 @@ if(process.env.CHECK_VIEWER){
   if(document.querySelectorAll('article').length!==2||document.documentElement.scrollWidth>innerWidth)throw Error('layout');
   document.querySelector('.start').click();
   const vid=document.querySelector('video');
-  vid.onloadedmetadata=()=>{
+  vid.onloadeddata=()=>{
    if(!vid.videoWidth||!vid.duration)return;
    document.querySelector('article .controls button').click();
    if(vid.playbackRate!==0.5)return;
@@ -340,10 +340,41 @@ if(process.env.CHECK_VIEWER){
   };
  },0);
  </script>`;
- try{
-  fs.writeFileSync(file,read('media/index.html').replace('<script>',()=>setup+'<script>').replace('</body>',()=>check+'</body>'));
-  const dom=require('node:child_process').execFileSync('google-chrome',['--headless','--disable-gpu','--window-size=390,800','--virtual-time-budget=9000','--dump-dom','file://'+file],{encoding:'utf8',timeout:30000,maxBuffer:6000000,stdio:['ignore','pipe','pipe']});
-  assert(dom.includes('data-media="passed"'), 'Media fallback failed: '+dom.match(/<section id="lesson">[\s\S]{0,850}/)?.[0]);
-  console.log('Media fallback and playback controls passed');
- }finally{fs.rmSync(file,{force:true})}
+ async function checkMedia(){
+  const profile=fs.mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'study-chrome-'));
+  const delay=ms=>new Promise(r=>setTimeout(r,ms));
+  const browser=require('node:child_process').spawn('google-chrome',['--headless','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,'--window-size=390,800','about:blank'],{stdio:'ignore'});
+  let ws;
+  const timeout=setTimeout(()=>{browser.kill();throw Error('Media browser timeout')},30000);
+  try{
+   fs.writeFileSync(file,read('media/index.html').replace('<script>',()=>setup+'<script>').replace('</body>',()=>check+'</body>'));
+   while(!fs.existsSync(profile+'/DevToolsActivePort'))await delay(100);
+   const port=read(profile+'/DevToolsActivePort').split('\n')[0];
+   const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+   ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+   await require('node:events').once(ws,'open');
+   let id=0;
+   function call(method,params){
+    return new Promise((resolve,reject)=>{
+     const seq=++id;
+     ws.onmessage=e=>{const msg=JSON.parse(e.data);if(msg.id===seq)msg.error?reject(Error(msg.error.message)):resolve(msg.result)};
+     ws.send(JSON.stringify({id:seq,method,params}));
+    });
+   }
+   await call('Emulation.setDeviceMetricsOverride',{width:390,height:800,deviceScaleFactor:1,mobile:true});
+   await call('Page.navigate',{url:require('node:url').pathToFileURL(file).href});
+   let state;
+   for(let i=0;i<100;i++){
+    await delay(120);
+    state=(await call('Runtime.evaluate',{expression:`document.body?.dataset.media||document.querySelector('#lesson')?.innerText`})).result.value;
+    if(state==='passed')break;
+   }
+   assert.equal(state,'passed');
+   console.log('Media fallback and playback controls passed');
+  }finally{
+   clearTimeout(timeout);ws?.close();browser.kill();await delay(500);
+   fs.rmSync(file,{force:true});fs.rmSync(profile,{recursive:true,force:true,maxRetries:3});
+  }
+ }
+ checkMedia().catch(err=>{console.error(err);process.exitCode=1});
 }
