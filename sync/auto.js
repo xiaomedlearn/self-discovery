@@ -55,6 +55,8 @@ async function request(path,method='GET',body,token=''){
   if(r.status===401&&token){throw expired()}
   if(data?.error_code==='email_not_confirmed')throw Error('请先在邮箱完成验证。');
   if(path.includes('grant_type=refresh_token')&&r.status===400)throw expired();
+  if(path==='/auth/v1/verify')throw Error('验证码错误或已失效，请重新获取。');
+  if(path==='/auth/v1/otp')throw Error('短信发送失败，请检查号码或改用邮箱登录。');
   if(path.includes('/token'))throw Error('登录失败，请核对邮箱与密码。');
   throw Error('操作未完成，请核对账号或稍后重试。');
  }
@@ -88,7 +90,7 @@ function start(login){
  verifyOwner(user.id);
  if(owner!==user.id)names.forEach(m=>localStorage.removeItem(baseKey(m)));
  localStorage.setItem(ownerKey,user.id);
- localStorage.setItem(sessionKey,JSON.stringify({id:user.id,email:user.email,access_token,refresh_token,until:Date.now()+expires_in*1000}));
+ localStorage.setItem(sessionKey,JSON.stringify({id:user.id,email:user.email||("手机尾号 "+user.phone.slice(-4)),access_token,refresh_token,until:Date.now()+expires_in*1000}));
 }
 async function stop(){
  const s=session();
@@ -205,6 +207,39 @@ window.addEventListener('storage',e=>{
 });
 setInterval(()=>{if(!document.hidden)sync()},45000);
 if(current){
+ const entry=new URL('../'+scope+'/login/',document.currentScript.src);
+ document.addEventListener('click',e=>{
+  const link=e.target.closest?.('a[href]');
+  if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||
+     link.href!==entry.href||entry.origin!==location.origin||location.protocol==='file:'||
+     !document.createElement('dialog').showModal)return;
+  e.preventDefault();
+  const modal=document.createElement('dialog');
+  modal.setAttribute('aria-label','课程登录与同步');
+  const style=document.createElement('style');
+  style.textContent='dialog[data-course-sheet]::backdrop{background:rgba(9,25,44,.42);backdrop-filter:blur(9px)}';
+  modal.dataset.courseSheet='';
+  modal.style.cssText='padding:0;border:0;border-radius:26px;overflow:hidden;width:min(460px,94vw);height:min(690px,92vh);height:min(690px,92dvh);max-height:none;max-width:none;margin:auto;position:fixed;inset:0;background:#fff;box-shadow:0 28px 90px #00173145';
+  const close=document.createElement('button');
+  close.type='button';close.textContent='×';close.setAttribute('aria-label','关闭登录');
+  close.style.cssText='position:absolute;z-index:2;right:12px;top:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#e9eef6;color:#203850;cursor:pointer;font:26px/1 system-ui';
+  const frame=document.createElement('iframe');
+  frame.title='本课程账号';frame.src=entry.href+'?sheet';
+  frame.style.cssText='width:100%;height:100%;border:0;display:block';
+  const dismiss=ev=>{if(ev.origin===location.origin&&ev.source===frame.contentWindow&&ev.data==='course-close')modal.close()};
+  window.addEventListener('message',dismiss);
+  close.onclick=()=>modal.close();
+  const before=localStorage.getItem(modules[scope][0]);
+  const overflow=document.documentElement.style.overflow;
+  modal.onclose=()=>{
+   window.removeEventListener('message',dismiss);modal.remove();document.documentElement.style.overflow=overflow;
+   if(before!==localStorage.getItem(modules[scope][0]))location.reload();
+   else if(session())sync();
+   else document.querySelectorAll('[data-sync-state]').forEach(n=>n.remove());
+  };
+  modal.append(style,close,frame);document.body.append(modal);
+  modal.showModal();document.documentElement.style.overflow='hidden';
+ });
  window.addEventListener('medstatus',e=>{
   const link=document.querySelector('a[href*="/login/"]');
   if(!link)return;

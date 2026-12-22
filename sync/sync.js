@@ -3,7 +3,47 @@ const $=id=>document.getElementById(id);
 const {modules,table,apiRequest,readLocal,selectFields}=window.MedSync;
 const form=document.querySelector('form');
 const course=MedSync.scope;
-let login;
+let login,phoneMode=false,register=false,sent='',until=0;
+const identity=user=>user.email||('手机尾号 '+user.phone.slice(-4));
+if(window.parent!==window&&location.search==='?sheet'){
+ document.body.classList.add('embedded');
+ $('guest').onclick=e=>{e.preventDefault();parent.postMessage('course-close',location.origin)};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('course-close',location.origin)});
+}
+function countdown(){
+ const n=Math.max(0,Math.ceil((until-Date.now())/1000));
+ $('send').textContent=n?n+' 秒后重发':'获取验证码';
+ $('send').disabled=busy||n>0;
+}
+function switchMode(phone,create=false){
+ phoneMode=phone;register=create;
+ $('credentials').hidden=phone;$('sms').hidden=!phone;
+ $('mobile').setAttribute('aria-pressed',String(phone));$('mail').setAttribute('aria-pressed',String(!phone));
+ $('signup').hidden=phone;$('signup').textContent=create?'已有账号？返回登录':'没有账号？注册邮箱账号';
+ $('submit').textContent=phone?'验证并登录':create?'注册':'登录';
+ $('hint').textContent=create?'注册后请查收验证邮件，再返回此处登录。':'未勾选时仅在本窗口登录，可手动备份。';
+ $('password').autocomplete='section-'+course+' '+(create?'new-password':'current-password');
+ $('password').value='';$('password').type='password';$('eye').textContent='显示';
+ $('otp').value='';msg('');paint();
+}
+$('eye').onclick=()=>{const show=$('password').type==='password';$('password').type=show?'text':'password';$('eye').textContent=show?'隐藏':'显示'};
+$('signup').onclick=()=>switchMode(false,!register);
+$('mobile').onclick=()=>switchMode(true);
+$('mail').onclick=()=>switchMode(false);
+function number(){
+ const n=$('phone').value.replace(/[\s()-]/g,'');
+ if(/^1[3-9]\d{9}$/.test(n))return '+86'+n;
+ if(/^\+[1-9]\d{7,14}$/.test(n))return n;
+ throw Error('请填写 11 位大陆手机号，其他地区请加国际区号。');
+}
+$('send').onclick=()=>run(async()=>{
+ if(!phoneMode||Date.now()<until)return;
+ const phone=number();
+ await request('/auth/v1/otp','POST',{phone,channel:'sms',create_user:true});
+ sent=phone;until=Date.now()+60000;
+ const timer=setInterval(()=>{countdown();if(Date.now()>=until)clearInterval(timer)},1000);
+ msg('短信已发送，请输入验证码。');
+});
 let token='',remote=null,busy=false,ready=false,loaded=false;
 const msg=s=>$('status').textContent=s;
 const config=()=>modules[course];
@@ -23,15 +63,21 @@ function paint(){
  $('local').textContent='读取失败';
  const auto=MedSync.active();
  form.hidden=auto||!ready||!!token;
+ $('guest').hidden=auto||!!token;
+ $('more').hidden=!auto&&!token;$('logout').hidden=auto||!token;
+ if(!token&&!auto)$('more').open=false;
  $('panel').hidden=!auto&&!token;
  $('enable').hidden=auto;
  $('now').hidden=$('stop').hidden=!auto;
- $('account').textContent=auto?'自动同步 · '+MedSync.email():'已登录 · '+(login?.user.email||'');
+ $('account').textContent=auto?'自动同步 · '+MedSync.email():'已登录 · '+(login?identity(login.user):'');
  if(!auto)$('state').textContent='尚未开启自动同步';
  $('cloud').hidden=auto||!token;
  $('remote').textContent=loaded?(remote?summary(remote.payload):'暂无备份'):'请刷新';
  $('time').textContent=remote?new Date(remote.updated_at).toLocaleString('zh-CN'):'';
  for(const el of document.querySelectorAll('button,input,select'))el.disabled=busy;
+ for(const el of [$('email'),$('password')])el.disabled=busy||phoneMode;
+ for(const el of [$('phone'),$('otp')]){el.disabled=busy||!phoneMode;el.required=phoneMode}
+ countdown();
  $('restore').disabled=$('remove').disabled=busy||!loaded||!remote;
  $('upload').disabled=true;
  const p=pick(read());
@@ -76,14 +122,23 @@ async function refresh(){
 }
 form.onsubmit=e=>{
  e.preventDefault();
- const signup=e.submitter===$('signup');
  const body={email:$('email').value.trim(),password:$('password').value};
  $('password').value='';
  run(async()=>{
-  const result=await request(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',body);
+  let result;
+  if(phoneMode){
+   const phone=number(),code=$('otp').value.trim();
+   if(sent!==phone)throw Error('请先为当前手机号获取验证码。');
+   if(!/^\d{4,10}$/.test(code))throw Error('请检查短信验证码。');
+   result=await request('/auth/v1/verify','POST',{phone,token:code,type:'sms'});
+   $('otp').value='';
+  }else result=await request(register?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',body);
   if(!result.access_token){msg('请查收验证邮件，验证后回到此处登录。已注册可直接登录。');return}
   MedSync.verifyOwner(result.user.id);
-  login=result;token=result.access_token;$('who').textContent=result.user.email;
+  login=result;token=result.access_token;$('who').textContent=identity(result.user);
+  if($('keep').checked&&confirm('确认将本机「'+document.body.dataset.title+'」的进度与 '+identity(result.user)+' 合并，并保持登录？')){
+   MedSync.start(result);reset();msg('');await MedSync.sync();return;
+  }
   await refresh();
  });
 };
@@ -122,7 +177,7 @@ window.addEventListener('pagehide',reset);
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 $('enable').onclick=()=>run(async()=>{
- if(!confirm('仅将本机「'+document.body.dataset.title+'」的学习进度与 '+login.user.email+' 合并，并保持登录。请确认都是你自己的记录。'))return;
+ if(!confirm('仅将本机「'+document.body.dataset.title+'」的学习进度与 '+identity(login.user)+' 合并，并保持登录。请确认都是你自己的记录。'))return;
  MedSync.start(login);
  reset();msg('');await MedSync.sync();
 });
@@ -136,5 +191,11 @@ window.addEventListener('medstatus',e=>{ $('state').textContent=e.detail;paint()
 run(async()=>{
  ready=true;
  if(MedSync.active()){msg('');await MedSync.sync()}
- else{await request('/auth/v1/settings');msg('')}
+ else msg('')
 });
+
+request('/auth/v1/settings').then(settings=>{
+ if(settings?.external?.phone!==true)return;
+ $('methods').hidden=false;
+ if(!busy&&!token&&!MedSync.active()&&!register&&!$('email').value&&!$('password').value&&!form.contains(document.activeElement))switchMode(true);
+}).catch(()=>{});
