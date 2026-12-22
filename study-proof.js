@@ -192,41 +192,53 @@ try{
 }catch{}
 const style=document.createElement('style');
 style.textContent=`
-.studyDock{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0;color:inherit}
-.studyDock>a,.studyDock>button{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:6px;text-decoration:none;color:inherit;background:var(--card,#fff);border:1px solid #8198ac38;border-radius:17px;padding:14px;font:inherit;font-size:15px;cursor:pointer;text-align:left;min-width:0;margin:0}
-.studyDock>a:after{content:"›";font-size:20px;opacity:.6}
-.studyDock>button{grid-column:1/-1;background:linear-gradient(112deg,var(--start),var(--end));color:white;padding:17px 19px;width:100%;border:0}
-.studyDock b,.studyDock small{display:block}.studyDock small{font:13px/1.5 system-ui;opacity:.86;margin-top:4px}
-.studyDock>button b{font-size:18px}.studyDock i{display:block;width:100%;height:4px;border-radius:4px;background:#ffffff3b;margin-top:10px;overflow:hidden}
-.studyDock i:before{content:"";display:block;background:white;width:var(--completed);height:100%}
-.studyDock em{white-space:nowrap;background:#ffffff24;border-radius:30px;font:600 13px system-ui;padding:9px 12px}
-.studyDock>*:active{transform:scale(.99)}
-@media(max-width:355px){.studyDock>button,.studyDock>a{padding:11px}.studyDock em{padding:7px}}
+
+.studyDock{display:flex;align-items:center;gap:10px;margin:14px 0}
+.studyDock a,.practiceRow button{display:flex;align-items:center;justify-content:space-between;border:1px solid #8198ac40;border-radius:13px;padding:12px 14px;font:inherit;font-size:15px;text-decoration:none;color:inherit;background:transparent;cursor:pointer;min-height:46px}
+.studyDock a{flex:1;gap:4px}
+.studyDock a:after{content:"›";opacity:.7}
+.practiceRow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.practiceRow button:first-child{flex:1;gap:10px;flex-wrap:wrap}
+.practiceRow small{font-size:13px;opacity:.8}
+@media(max-width:355px){.studyDock a{padding:10px}}
 `;
 document.head.append(style);
 function refresh(){
- let dock=document.querySelector('.studyDock');
- if(!dock){
- const media=document.querySelector('a[href="./media/"]'),login=media?.nextElementSibling,btn=login?.nextElementSibling;
- if(!btn?.matches('[data-practice]')||!login.matches('a[href*="login"]'))return;
- dock=document.createElement('div');dock.className='studyDock';
- dock.style.cssText=rehab?'--start:#104742;--end:#117467':'--start:#162e55;--end:#31569b';
- media.before(dock);
- for(const a of [media,login]){a.removeAttribute('style');a.className='';a.replaceChildren(a.querySelector('b'))}
- btn.remove();dock.append(media,login);
+ const media=document.querySelector('a[href="./media/"]');
+ if(media&&!media.closest('.studyDock')){
+  const login=media.nextElementSibling,btn=login?.nextElementSibling;
+  if(btn?.matches('[data-practice]')&&login.matches('a[href*="login"]')){
+   const dock=document.createElement('div');dock.className='studyDock';
+   media.before(dock);
+   for(const a of [media,login]){
+    a.removeAttribute('style');a.className='';a.replaceChildren(a.querySelector('b'));
+   }
+   btn.remove();dock.append(media,login);
+  }
  }
- const done=all.filter(c=>answers[c.id]!=null).length,wrong=all.filter(c=>answers[c.id]!=null&&answers[c.id]!==c.key).length;
+ const title=document.querySelector('main h1');
+ if(title?.textContent.trim()!=='我的')return;
+ const main=title.closest('main');
+ const anchor=main.querySelector(rehab?'.statgrid':'.stack [data-act="page:notes"]');
+ if(!anchor)return;
+ let row=main.querySelector('.practiceRow');
+ if(!row){
+  main.querySelector('.actions [data-practice=""]')?.remove();
+  row=document.createElement('div');row.className='practiceRow';
+  row.innerHTML='<button type="button" data-practice=""><b>案例分析</b><small></small></button>';
+  if(rehab)anchor.after(row);else anchor.closest('.stack').before(row);
+ }
+ const done=all.filter(c=>answers[c.id]!=null).length;
+ const wrong=all.filter(c=>answers[c.id]!=null&&answers[c.id]!==c.key).length;
  const n=all.find(c=>answers[c.id]==null)||all.find(c=>answers[c.id]!==c.key);
  const mark=[done,wrong,n?.id].join('/');
- if(dock.dataset.mark===mark)return;
- dock.dataset.mark=mark;
- const previous=dock.querySelector('button');
- dock.insertAdjacentHTML('afterbegin','<button type="button" data-practice="'+(done&&n?n.id:'')+'"><span><b>案例分析</b><small>已练 '+done+' / '+all.length+'　待复习 '+wrong+'</small><i style="--completed:'+done/all.length*100+'%"></i></span><em>'+(done&&n?(done===all.length?'复习错题':'继续练习'):'案例目录')+' →</em></button>');
- if(previous){
-  const updated=dock.firstElementChild;
-  previous.dataset.practice=updated.dataset.practice;
-  previous.replaceChildren(...updated.childNodes);
-  updated.remove();
+ if(row.dataset.mark===mark)return;
+ row.dataset.mark=mark;
+ row.querySelector('small').textContent='已练 '+done+' / '+all.length+' · 待复习 '+wrong;
+ row.querySelector('.resume')?.remove();
+ if(done&&n){
+  const go=document.createElement('button');go.className='resume';go.type='button';
+  go.dataset.practice=n.id;go.textContent=done===all.length?'复习错题':'继续练习';row.append(go);
  }
 }
 new MutationObserver(refresh).observe(document.body,{subtree:true,childList:true});refresh();
@@ -295,9 +307,7 @@ window.addEventListener('storage',e=>{
 
 const legacy=new URL(location.href);
 if(legacy.searchParams.has('practice')){
- const id=legacy.searchParams.get('practice');
  legacy.searchParams.delete('practice');
  history.replaceState(history.state,'',legacy);
- openCase(id);
 }
 })();
