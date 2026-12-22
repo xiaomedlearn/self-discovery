@@ -1,0 +1,27 @@
+name: Media decoding audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'fix/media-review-1222']
+    paths: ['scripts/audit-media.py', '.github/workflows/media-audit.yml', 'yingxiang/assets-manifest.json', 'yingxiang/assets/**/*.b64*', 'kangfu/assets/**/*.b64.txt']
+permissions:
+  contents: read
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/audit-media.py
+            /kangfu/index.html
+            /kangfu/assets/
+            /yingxiang/assets-manifest.json
+            /yingxiang/assets/
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install --only-binary=:all: pillow==12.2.0 imageio-ffmpeg==0.6.0
+          "$RUNNER_TEMP/audit/bin/python" scripts/audit-media.py
