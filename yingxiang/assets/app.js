@@ -618,13 +618,15 @@ function bindVideos(root) {
   $$("[data-video]", root).forEach((wrap) => {
     const v = $("video", wrap), playBtn = $(".vplay", wrap), mainBtn = $(".vmain", wrap),
       seek = $("[data-vseek]", wrap), time = $("[data-vtime]", wrap), buf = $("[data-vbuf]", wrap);
-    const segStart = Number(wrap.dataset.start) || 0, segDur = Number(wrap.dataset.dur) || 0, segEnd = segStart + segDur;
+    const segStart = Number(wrap.dataset.start) || 0;
+    let segDur = Number(wrap.dataset.dur) || 0, segEnd = segStart + segDur;
     if (SLOW) v.preload = "none";
     seek.max = segDur; seek.disabled = !segDur;
     time.textContent = "0:00 / " + fmtTime(segDur);
     const toggle = () => {
       if (v.paused || v.ended) {
-        if (v.ended || v.currentTime < segStart || v.currentTime >= segEnd - 0.05) v.currentTime = segStart;
+        if(v.error)v.load();
+        if (v.ended || v.currentTime < segStart || (segDur && v.currentTime >= segEnd - 0.05)) v.currentTime = segStart;
         v.play().catch(() => toast("播放被浏览器拦截，请再点一次播放按钮"));
       } else v.pause();
     };
@@ -637,9 +639,16 @@ function bindVideos(root) {
     v.addEventListener("pause", () => { playBtn.style.display = "flex"; mainBtn.textContent = "▶"; mainBtn.setAttribute("aria-label", "播放视频"); buf.hidden = true; });
     v.addEventListener("waiting", () => { buf.hidden = false; });
     v.addEventListener("canplay", () => { buf.hidden = true; });
-    v.addEventListener("loadedmetadata", () => { if (v.currentTime < segStart) v.currentTime = segStart; });
+    v.addEventListener("loadedmetadata", () => {
+      if(Number.isFinite(v.duration) && v.duration>segStart){
+        segEnd=v.duration;segDur=segEnd-segStart;
+        seek.max=segDur;seek.disabled=false;
+        time.textContent=fmtTime(Math.max(0,v.currentTime-segStart))+" / "+fmtTime(segDur);
+      }
+      if(v.currentTime<segStart)v.currentTime=segStart;
+    });
     v.addEventListener("timeupdate", () => {
-      if (segDur && v.currentTime >= segEnd - 0.05 && !v.paused) { v.pause(); v.currentTime = segEnd; }
+      // Each deployed video is a standalone file. Let the browser emit ended.
       const rel = Math.min(segDur, Math.max(0, v.currentTime - segStart));
       seek.value = rel; time.textContent = fmtTime(rel) + " / " + fmtTime(segDur);
     });
@@ -752,6 +761,9 @@ function galleryHtml(items, gapLabel) {
 }
 const galleryData = {};
 const galleryIndex = {};
+function gallerySwipe(dx,dy) {
+  return Math.abs(dx)>=48 && Math.abs(dx)>Math.abs(dy)*1.5;
+}
 function bindGalleries(root) {
   $$("[data-gallery]", root).forEach((sec) => {
     const items = galleryData[sec.dataset.gallery];
@@ -771,6 +783,8 @@ function bindGalleries(root) {
       galleryIndex[gkey] = idx;
       const cur = items[idx];
       const cap = cur.media.maxW ? Math.min(cur.media.maxW, 760) : 760;
+      const previousVideo=$("video",stage);
+      if(previousVideo)previousVideo.pause();
       stage.innerHTML = '<figure class="media">' +
         (cur.kind === "image"
           ? '<button type="button" class="stage" data-galzoom aria-label="放大查看：' + esc(cur.media.caption) + '">' + atlMain(cur.media.src, cur.media.caption, cap) + '<span class="zoombadge" aria-hidden="true">⛶ 点图放大</span></button>'
@@ -799,7 +813,7 @@ function bindGalleries(root) {
       clearInterval(timer);
       if (playBtn) { playBtn.textContent = p ? "暂停" : "连续播放"; playBtn.setAttribute("aria-pressed", String(p)); }
       if (p) timer = setInterval(() => {
-        if (items[idx].kind === "video") { setPlaying(false); return; }
+        if (!sec.isConnected || items[idx].kind === "video") { setPlaying(false); return; }
         idx = (idx + 1) % items.length; draw();
       }, 1800);
     }
@@ -820,12 +834,18 @@ function bindGalleries(root) {
       draw();
       if (items[idx].kind === "image") zoomImage(items, idx, showPoint, (n) => { idx = n; draw(); });
     }));
-    let touchX = null;
-    stage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener("touchend", (e) => {
-      if (touchX == null) return;
-      const dx = e.changedTouches[0].clientX - touchX; touchX = null;
-      if (Math.abs(dx) < 48) return;
+    let swipe=null;
+    stage.addEventListener("touchstart",e=>{
+      swipe=null;
+      if(e.touches.length!==1 || e.target.closest("[data-video],input,video,a,select,textarea"))return;
+      const p=e.touches[0]; swipe={x:p.clientX,y:p.clientY};
+    },{passive:true});
+    stage.addEventListener("touchcancel",()=>{swipe=null},{passive:true});
+    stage.addEventListener("touchend",e=>{
+      const start=swipe;swipe=null;
+      if(!start||e.touches.length||!e.changedTouches.length)return;
+      const p=e.changedTouches[0],dx=p.clientX-start.x;
+      if(!gallerySwipe(dx,p.clientY-start.y))return;
       lastSwipeAt = Date.now();
       setPlaying(false);
       idx = dx < 0 ? Math.min(items.length - 1, idx + 1) : Math.max(0, idx - 1);
