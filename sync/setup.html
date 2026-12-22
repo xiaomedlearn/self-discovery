@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>初始化学习记录</title><link rel=stylesheet href="style.css">
+<main><a href="./">‹ 学习同步</a><h1>初始化学习记录</h1><p>仅项目管理员执行一次。新建一张学习表，限制登录者只能访问自己的记录。不删除现有表。若表已存在，请停止并核对。</p>
+<button id="copy" disabled>1　复制建表代码</button>
+<p><a href="https://supabase.com/dashboard/project/eginciezywvdsftnbbzv/sql/new" target="_blank" rel="noopener noreferrer">2　打开 Supabase SQL 编辑器 ↗</a></p>
+<p>确认是自己的项目，粘贴代码并核对，点 Run。看到 Success 后返回学习同步页。若出错，请保留报错文字。</p>
+<textarea readonly rows=12 aria-label="建表代码"></textarea>
+<script>
+const b=document.querySelector('button'),t=document.querySelector('textarea');
+fetch('setup.sql').then(r=>r.ok?r.text():Promise.reject()).then(s=>{t.value=s;b.disabled=false}).catch(()=>b.textContent='加载失败，请刷新');
+b.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);b.textContent='已复制，下一步打开编辑器'}catch{t.select();b.textContent='请长按选中的代码复制'}};
+</script></main></html>

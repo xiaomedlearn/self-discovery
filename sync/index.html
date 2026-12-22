@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学习同步 · 医学学习</title><link rel="stylesheet" href="style.css"><script defer src="sync.js"></script></head>
+<body><main><nav><a href="../kangfu/">循证康复</a><a href="../yingxiang/">影像智学</a><a href="../cases/">案例练习</a></nav>
+<h1>学习同步</h1><p>在原设备上传，在新设备登录同一账号后恢复。每次只同步所选课程，默认保存在本机。</p>
+<label>学习模块<select id="module"><option value="kangfu">循证康复</option><option value="yingxiang">影像智学</option><option value="cases">案例练习</option></select></label>
+<small id="fields"></small><section>本机记录<strong id="local"></strong></section>
+<p role="status" id="status"></p>
+<form hidden><label>邮箱<input type=email required autocomplete=username id=email></label><label>密码<input type=password required minlength=6 autocomplete=current-password id=password></label>
+<div class=row><button>登录</button><button class=alt id=signup>注册</button></div><small>首次注册请在邮箱验证后回到此处登录。离开此页需重新登录。</small></form>
+<section hidden id=cloud><small id=who></small><p>云端记录<strong id=remote></strong><small id=time></small></p>
+<div class=row><button id=upload>上传本机</button><button id=restore class=alt>恢复到本机</button></div>
+<div class=row><button id=refresh class=alt>刷新</button><button id=logout class=alt>退出登录</button></div><button id=remove class=del>删除本模块云端记录</button></section>
+<p><small>不上传笔记、量表记录、报告或影像文件。恢复会替换所列项目，其他内容保留。退出后本机记录仍在，请在个人设备使用。</small></p>
+</main></body></html>

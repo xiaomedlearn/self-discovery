@@ -7,11 +7,11 @@
 const all=JSON.parse(document.querySelector('#cases').textContent),root=document.querySelector('#root'),light=document.querySelector('#light');
 let group='全部',answers={};
 try{answers=JSON.parse(localStorage.getItem('clinical-cases-v1')||'{}')||{}}catch{}
-const letters='ABC',nav='<nav><a href="../yingxiang/">影像智学</a><a href="../kangfu/">循证康复</a></nav>';
+const letters='ABC',nav='<nav><a href="../yingxiang/">影像智学</a><a href="../kangfu/">循证康复</a><a href="../sync/?from=cases">学习同步</a></nav>';
 function list(){
  const done=all.filter(c=>Number.isInteger(answers[c.id])).length;
  const visible=all.filter(c=>group==='全部'||c.group===group||(group==='待复习'&&answers[c.id]!=null&&answers[c.id]!==c.key));
- root.innerHTML=nav+'<h1>影像与康复 · 案例练习</h1><p>读病史，找影像线索，再决定下一步。</p><div class="row"><small>模拟病史 · 真实参考图 · 仅供学习</small><b>已练 '+done+' / '+all.length+'</b></div><div class="filters">'+['全部',...new Set(all.map(c=>c.group)),'待复习'].map(g=>'<button class="'+(group===g?'active':'')+'" aria-pressed="'+(g===group)+'">'+g+'</button>').join('')+'</div><div class="grid">'+visible.map(c=>'<a class="box" href="#'+c.id+'"><span class="tag">0'+(all.indexOf(c)+1)+' / '+c.group+'</span><b>'+c.title+'</b><small>'+(answers[c.id]==null?'开始练习 →':answers[c.id]===c.key?'已答对 · 再练一次':'待复习 · 重新判断')+'</small></a>').join('')+'</div>'+(visible.length?'':'<p>暂无答错的案例。</p>')+'<p class="hint">只在本机浏览器保留每题最近一次选择。图像与病史分别用于教学，不代表同一患者。</p>';
+ root.innerHTML=nav+'<h1>影像与康复 · 案例练习</h1><p>读病史，找影像线索，再决定下一步。</p><div class="row"><small>模拟病史 · 真实参考图 · 仅供学习</small><b>已练 '+done+' / '+all.length+'</b></div><div class="filters">'+['全部',...new Set(all.map(c=>c.group)),'待复习'].map(g=>'<button class="'+(group===g?'active':'')+'" aria-pressed="'+(g===group)+'">'+g+'</button>').join('')+'</div><div class="grid">'+visible.map(c=>'<a class="box" href="#'+c.id+'"><span class="tag">0'+(all.indexOf(c)+1)+' / '+c.group+'</span><b>'+c.title+'</b><small>'+(answers[c.id]==null?'开始练习 →':answers[c.id]===c.key?'已答对 · 再练一次':'待复习 · 重新判断')+'</small></a>').join('')+'</div>'+(visible.length?'':'<p>暂无答错的案例。</p>')+'<p class="hint">默认在本机保存，可手动同步每题最近一次选择。图像与病史分别用于教学，不代表同一患者。</p>';
  root.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{group=b.textContent;list()});
 }
 async function photo(c,host){
