@@ -24,9 +24,23 @@ body:has(dialog[open]){overflow:hidden}
 .viewport img{cursor:zoom-in}.viewport.full img{cursor:zoom-out}
 dialog .controls{padding-top:env(safe-area-inset-top)}
 #mode{margin-bottom:12px}#mode button{flex:auto}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));align-items:start}
+.coach{margin:12px 0}.coach .cc{padding:12px 14px;background:#102c3c;color:#fff;border-radius:13px;display:flow-root}
+.cc b{font-size:13px;color:#9ce7db}.cc p{margin:7px 0 0;clear:both;font-size:17px;line-height:1.6}
+.coach .cc button{float:right;font-size:13px;background:#ffffff18;border-color:#ffffff36;color:white;padding:5px 10px}
+.coach .cc button[aria-pressed=false]{text-decoration:line-through}
+.coach details{border-bottom:1px solid #d9e6ec}.coach summary{cursor:pointer;padding:13px 0;font-weight:650;color:#125559}
+.coach .lines{max-height:226px;overflow:auto;overscroll-behavior:contain}
+.coach .lines button,.coach .answers button{width:100%;text-align:left;display:block;line-height:1.6;margin:5px 0;white-space:normal}
+.coach .lines [aria-current]{background:#e2f6ee;color:#095346;border-color:#61b7a5}
+.frame[hidden]{display:none}.frame button:disabled{opacity:.48}.frame{gap:5px}
+.stage video::cue{font-size:clamp(14px,3.9vw,20px);background:#051522dc;color:white}
+article:has(.coach){grid-column:1/-1}article:has(.coach) .stage{height:clamp(200px,48vw,455px)}
+@media(min-width:810px){article:has(.coach){display:grid;grid-template-columns:1.25fr 1fr;column-gap:20px;align-content:start}article:has(.coach)>*{grid-column:1}article:has(.coach) .coach{grid-column:2;grid-row:2/10;margin-top:0}article:has(.coach) .stage{height:315px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pair figure{margin:0;text-align:center;background:#0d202a;color:white;border-radius:8px;overflow:hidden}.pair canvas{display:block;width:100%}.pair figcaption{font-size:13px;padding:5px}.coach{min-width:0}
 </style></head><body><main>
 <nav><a href="../">‹ 返回影像智学</a></nav>
-<h1>图像与视频</h1><p class="sub">9 个主题 · 9 支外部视频 · 6 支站内对照视频 · 11 张图片　|　原始语言，中文观察提示</p>
+<h1>图像与视频</h1><p class="sub">9 个主题 · 4 支原声讲解配中文摘要字幕 · 11 支动态观察与逐层对照<br>字幕按原片整理，概括要点，非逐字翻译。点时间跳转，展开自测核对理解。</p>
 <div class="bar" id="topics" aria-label="选择主题"></div><section id="lesson"></section>
 <p class="sub">图像与视频来自 Wikimedia Commons，保留原作者与授权信息。视频点击后联网加载，部分网络或浏览器可能无法直接播放。不同素材来自不同病例，仅供学习。</p></main>
 <dialog aria-label="图片查看器"><div class="controls"><button id="zoom">原始尺寸</button><button id="close">关闭</button></div><div class="viewport" tabindex="0"><img alt=""></div></dialog>
@@ -164,7 +178,7 @@ const topics=[
  {
   "id": "echo",
   "n": "心脏超声",
-  "desc": "用同一切面比较正常心动与心包积液",
+  "desc": "辨认房室瓣，再对照心脏整体摆动",
   "media": [
    {
     "t": "心尖四腔心 · 解剖图",
@@ -458,6 +472,998 @@ const comparisons={
   }
  ]
 };
+const lessons={
+ "wrist": [
+  "腕管内受压的神经是哪一条？",
+  "正中神经",
+  "尺神经",
+  0,
+  "腕管内有正中神经和九条肌腱。小指感觉主要由尺神经支配，小指麻木时需要重新核对分布。",
+  [
+   [
+    0.0,
+    "腕管是腕部的一条狭窄通道。先找穿过它的正中神经。"
+   ],
+   [
+    8.0,
+    "正中神经在此受压，可能出现疼痛、麻木和针刺感。"
+   ],
+   [
+    16.0,
+    "看手指着色区，注意拇、食、中指和环指靠拇指的一半。"
+   ],
+   [
+    26.0,
+    "横断面上，腕骨围出弧形的底和两侧。"
+   ],
+   [
+    34.0,
+    "掌侧的腕横韧带像一座桥，构成腕管的顶。"
+   ],
+   [
+    44.0,
+    "九条屈肌腱与正中神经穿过这条通道。"
+   ],
+   [
+    55.0,
+    "对照手掌感觉图，追踪正中神经在指端的分布。"
+   ],
+   [
+    64.0,
+    "环指另一侧及小指主要由尺神经支配。"
+   ],
+   [
+    75.0,
+    "腕管空间有限，内容物肿胀时管内压力可能升高。"
+   ],
+   [
+    86.0,
+    "正中神经受到挤压，症状可出现在它支配的手指。"
+   ],
+   [
+    98.0,
+    "感觉异常可以表现为刺痛或针扎感。"
+   ],
+   [
+    108.0,
+    "扣纽扣、拿小物件等精细动作也可能变得困难。"
+   ],
+   [
+    118.0,
+    "严重时，拇指根部的大鱼际肌可能萎缩。"
+   ],
+   [
+    128.0,
+    "观察正中神经的运动分支与拇指肌群的关系。"
+   ],
+   [
+    139.0,
+    "再看掌皮支，它在进入腕管之前就已分出。"
+   ],
+   [
+    148.0,
+    "掌皮支从腕横韧带浅面经过，大鱼际表面感觉可保留。"
+   ],
+   [
+    158.0,
+    "记下症状出现的时段及相关活动。"
+   ],
+   [
+    167.0,
+    "反复用腕和夜间腕部姿势都值得在问诊时了解。"
+   ],
+   [
+    178.0,
+    "片中介绍相关因素，留意炎症与管内空间的关系。"
+   ],
+   [
+    192.0,
+    "进入查体部分。观察屈腕诱发试验的腕部位置。"
+   ],
+   [
+    205.0,
+    "注意诱发的麻木是否落在正中神经分布区。"
+   ],
+   [
+    212.0,
+    "叩击试验关注沿神经分布出现的异常感觉。"
+   ],
+   [
+    222.0,
+    "腕管压迫试验采用局部加压。单个试验不足以确诊。"
+   ],
+   [
+    234.0,
+    "处理思路包括减少诱发症状的动作并调整工作环境。"
+   ],
+   [
+    245.0,
+    "看键盘与手腕的相对高度，留意腕部是否持续弯曲。"
+   ],
+   [
+    256.0,
+    "片中展示腕部支具等保守处理方式。"
+   ],
+   [
+    265.0,
+    "对照手术示意图，找出被松解的腕横韧带。"
+   ],
+   [
+    276.0,
+    "回顾定位：腕管内正中神经受压，症状多见于桡侧手指。"
+   ],
+   [
+    287.0,
+    "暂停自测：哪一支神经绕开了腕管？"
+   ],
+   [
+    298.0,
+    "片尾 · 可展开下方自测，或回到 02:19 复习掌皮支。"
+   ]
+  ]
+ ],
+ "plexus": [
+  "研究直接测量了什么？",
+  "神经再生的长度",
+  "相邻体素的信号相关性",
+  1,
+  "研究比较了两组人的功能影像信号。组间差异不能直接预测个人肌力恢复。",
+  [
+   [
+    0.0,
+    "片头音乐 · 研究问题是臂丛损伤后大脑的运动网络如何变化。"
+   ],
+   [
+    12.0,
+    "看上肢所在位置，预想从颈部到手的神经路径。"
+   ],
+   [
+    24.0,
+    "交通事故、锐器伤等外伤都可能损伤臂丛。"
+   ],
+   [
+    39.0,
+    "臂丛由颈部及上胸部神经前支汇合而成。"
+   ],
+   [
+    49.0,
+    "这些神经参与上肢运动和感觉。"
+   ],
+   [
+    57.0,
+    "过度牵拉、撕裂或断裂会影响相应神经的功能。"
+   ],
+   [
+    70.0,
+    "大脑随学习或损伤发生改变的能力称为可塑性。"
+   ],
+   [
+    84.0,
+    "研究者关注神经移位术后的脑功能变化。"
+   ],
+   [
+    96.0,
+    "这些变化如何影响运动控制，仍有待研究。"
+   ],
+   [
+    104.0,
+    "NeuroMat 团队研究了臂丛神经根撕脱伤后的上肢功能。"
+   ],
+   [
+    115.0,
+    "受试者接受了肋间神经向肌皮神经的移位手术。"
+   ],
+   [
+    123.0,
+    "原有通路遭到破坏，初级运动皮层的运动控制可能重组。"
+   ],
+   [
+    135.0,
+    "研究问题转向重组的机制。"
+   ],
+   [
+    142.0,
+    "研究者用磁共振信号分析运动皮层相邻体素的功能相关性。"
+   ],
+   [
+    152.0,
+    "体素是三维图像中的小体积单元，可类比二维像素。"
+   ],
+   [
+    162.0,
+    "比较不同距离的体素，看信号变化有多同步。"
+   ],
+   [
+    175.0,
+    "重点看双侧运动皮层中与手臂和躯干相对应的区域。"
+   ],
+   [
+    186.0,
+    "损伤组的相关性随距离增加下降得更快。"
+   ],
+   [
+    192.0,
+    "对照组与损伤组年龄匹配。"
+   ],
+   [
+    196.0,
+    "研究还比较了患侧肱二头肌的收缩力量。"
+   ],
+   [
+    205.0,
+    "功能连接差异提示运动表征可能发生了变化。"
+   ],
+   [
+    216.0,
+    "这种信号差异不能直接等同于解剖结构变化。"
+   ],
+   [
+    225.0,
+    "研究帮助解释外周损伤与中枢运动控制的联系。"
+   ],
+   [
+    235.0,
+    "团队希望进一步理解脑可塑性及其对康复研究的意义。"
+   ],
+   [
+    249.0,
+    "片尾音乐 · 研究结果来自组间比较。"
+   ],
+   [
+    275.0,
+    "片尾 · 下方可查看论文，或回到 03:06 复习主要结果。"
+   ]
+  ]
+ ],
+ "dvt": [
+  "为什么血栓脱落后要关注肺循环？",
+  "栓子常经右心进入肺动脉",
+  "栓子常经左心进入肺静脉",
+  0,
+  "按下肢深静脉、下腔静脉、右心房、右心室、肺动脉的顺序追踪。回看 03:36。",
+  [
+   [
+    0.0,
+    "对照深浅两组静脉，看血液如何从肢体回到心脏。"
+   ],
+   [
+    12.0,
+    "深静脉内形成血栓，称为深静脉血栓形成，简称 DVT。"
+   ],
+   [
+    24.0,
+    "浅静脉和深静脉之间有交通支相连。"
+   ],
+   [
+    35.0,
+    "肌肉收缩挤压静脉，静脉瓣有助于防止血液倒流。"
+   ],
+   [
+    49.0,
+    "追踪回流方向：腔静脉汇入右心房。"
+   ],
+   [
+    56.0,
+    "血液从右心室进入肺动脉，再流向肺。"
+   ],
+   [
+    63.0,
+    "下肢是深静脉血栓的常见部位，其他部位也可能发生。"
+   ],
+   [
+    75.0,
+    "先复习正常止血。血管受损后，局部血管发生收缩。"
+   ],
+   [
+    88.0,
+    "血小板在受损处黏附，注意血管内皮的变化。"
+   ],
+   [
+    98.0,
+    "更多血小板被募集并聚集，形成初步的止血栓。"
+   ],
+   [
+    111.0,
+    "接下来是凝血级联反应，多种凝血因子依次激活。"
+   ],
+   [
+    125.0,
+    "注意图中前后两步之间的放大效应。"
+   ],
+   [
+    135.0,
+    "纤维蛋白原转变为纤维蛋白，形成网状结构。"
+   ],
+   [
+    146.0,
+    "纤维蛋白网加固血小板栓，这一阶段称为二期止血。"
+   ],
+   [
+    157.0,
+    "凝血系统也有制约机制，帮助限制血栓范围。"
+   ],
+   [
+    168.0,
+    "观察抗凝血酶与活化凝血因子的关系。"
+   ],
+   [
+    180.0,
+    "活化蛋白 C 参与调节凝血过程。"
+   ],
+   [
+    188.0,
+    "血栓增大，静脉回流可能受阻。"
+   ],
+   [
+    198.0,
+    "区分局部血栓和脱落后随血流移动的栓子。"
+   ],
+   [
+    207.0,
+    "当一部分血栓脱落时，沿静脉回流方向寻找它的去向。"
+   ],
+   [
+    216.0,
+    "看栓子经过右心房、右心室，再进入肺动脉。"
+   ],
+   [
+    227.0,
+    "肺动脉分支被阻塞会影响肺部血流，严重时可危及生命。"
+   ],
+   [
+    239.0,
+    "接下来的示意图展示存在右向左分流时的特殊路径。"
+   ],
+   [
+    250.0,
+    "如果栓子进入体循环，可能引起其他器官栓塞。"
+   ],
+   [
+    264.0,
+    "回到血栓形成的三个主要因素。"
+   ],
+   [
+    273.0,
+    "第一项是血流淤滞，观察静脉瓣附近的血流。"
+   ],
+   [
+    287.0,
+    "长时间不活动时，小腿肌肉泵的作用减弱。"
+   ],
+   [
+    299.0,
+    "注意血流减慢与局部凝血的联系。"
+   ],
+   [
+    313.0,
+    "第二项是血液高凝状态。"
+   ],
+   [
+    324.0,
+    "高凝倾向可以与遗传因素或后天因素有关。"
+   ],
+   [
+    336.0,
+    "片中以激素相关因素为例，解释凝血平衡的变化。"
+   ],
+   [
+    348.0,
+    "第三项是血管内皮损伤。"
+   ],
+   [
+    359.0,
+    "回顾三项因素：淤滞、高凝、内皮损伤。"
+   ],
+   [
+    368.0,
+    "留意单侧肢体肿胀、疼痛等表现，仅凭症状不能确诊。"
+   ],
+   [
+    380.0,
+    "若突发气促或胸痛，应立即寻求急救。"
+   ],
+   [
+    392.0,
+    "检查部分重点看静脉超声。检查顺序取决于临床概率。"
+   ],
+   [
+    404.0,
+    "D 二聚体升高并不特异，单凭阳性不能诊断血栓。"
+   ],
+   [
+    416.0,
+    "接下来区分抗凝、溶栓与取栓，三者适用情境不同。"
+   ],
+   [
+    430.0,
+    "溶栓或取栓仅适用于经评估的特定情况。"
+   ],
+   [
+    439.0,
+    "抗凝治疗需要结合出血风险，由医疗团队决定。"
+   ],
+   [
+    450.0,
+    "腔静脉滤器的使用有严格指征。"
+   ],
+   [
+    459.0,
+    "预防措施取决于个人风险。片中介绍活动和机械预防。"
+   ],
+   [
+    471.0,
+    "药物预防前还要评估出血风险。"
+   ],
+   [
+    480.0,
+    "回顾：血栓在哪里形成？哪些因素促成了它？"
+   ],
+   [
+    490.0,
+    "对照三因素，分别找出一个例子。"
+   ],
+   [
+    499.0,
+    "最后追踪一次从下肢到肺动脉的路径。"
+   ],
+   [
+    510.0,
+    "片尾 · 下方可核对 NICE 指南中的诊断流程。"
+   ]
+  ]
+ ],
+ "pleura": [
+  "立位胸片上，少量游离积液可能先改变哪里？",
+  "肺尖胸膜轮廓",
+  "肋膈角轮廓",
+  1,
+  "液体可在低处聚集，使原本锐利的肋膈角变钝。体位会改变分布，仰卧位表现可能不同。",
+  [
+   [
+    0.0,
+    "胸腔积液指过多液体积聚在胸膜腔内。"
+   ],
+   [
+    13.0,
+    "找出两层胸膜之间的潜在间隙。"
+   ],
+   [
+    22.0,
+    "壁层胸膜衬在胸壁内面，脏层胸膜覆盖肺表面。"
+   ],
+   [
+    33.0,
+    "少量液体起润滑作用，让两层胸膜随呼吸相对滑动。"
+   ],
+   [
+    46.0,
+    "胸膜液中有少量蛋白质，包括白蛋白。"
+   ],
+   [
+    57.0,
+    "观察毛细血管与胸膜腔之间的液体交换。"
+   ],
+   [
+    71.0,
+    "淋巴系统参与回收液体，维持动态平衡。"
+   ],
+   [
+    85.0,
+    "生成增多或回收减少都可能造成积液。"
+   ],
+   [
+    95.0,
+    "下面比较漏出、渗出和淋巴回流异常的机制。"
+   ],
+   [
+    104.0,
+    "漏出液的形成与静水压和胶体渗透压变化有关。"
+   ],
+   [
+    116.0,
+    "想象血管内压力把液体推向血管外。"
+   ],
+   [
+    126.0,
+    "心力衰竭可伴血管内静水压升高。"
+   ],
+   [
+    137.0,
+    "看箭头方向，液体从血管内向外移动。"
+   ],
+   [
+    146.0,
+    "血浆蛋白有助于维持胶体渗透压。"
+   ],
+   [
+    156.0,
+    "对照两侧溶质浓度，观察水分的移动。"
+   ],
+   [
+    166.0,
+    "血浆白蛋白减少时，维持血管内液体的作用减弱。"
+   ],
+   [
+    178.0,
+    "下面转到炎症导致的通透性改变。"
+   ],
+   [
+    188.0,
+    "血管壁通透性增加，更多蛋白等成分可以通过。"
+   ],
+   [
+    197.0,
+    "留意乳酸脱氢酶的缩写 LDH，后面分类会用到。"
+   ],
+   [
+    207.0,
+    "感染及自身免疫性疾病等都可能引起渗出性积液。"
+   ],
+   [
+    217.0,
+    "感染累及胸膜腔时，可能形成复杂性积液。"
+   ],
+   [
+    227.0,
+    "看分隔如何把液体分成多个包裹区域。"
+   ],
+   [
+    238.0,
+    "再看胸导管与乳糜胸的关系。"
+   ],
+   [
+    248.0,
+    "胸导管损伤可引起乳糜液漏入胸膜腔。"
+   ],
+   [
+    258.0,
+    "肿瘤也可能影响淋巴回流。"
+   ],
+   [
+    269.0,
+    "少量积液可无症状，也可能出现胸痛或气促。"
+   ],
+   [
+    281.0,
+    "查体关注叩诊音和呼吸音的左右差异。"
+   ],
+   [
+    293.0,
+    "触觉语颤是说话时可在胸壁触及的振动。"
+   ],
+   [
+    302.0,
+    "积液区域的语颤可减弱。注意受压肺的位置。"
+   ],
+   [
+    312.0,
+    "大量积液可使纵隔向对侧移位。"
+   ],
+   [
+    322.0,
+    "立位胸片先看左右肋膈角是否锐利。"
+   ],
+   [
+    333.0,
+    "仰卧位液体可向背侧铺开，表现与立位不同。"
+   ],
+   [
+    345.0,
+    "采集胸膜液有助于分析病因。"
+   ],
+   [
+    354.0,
+    "画面为穿刺原理示意，临床操作需由专业人员完成。"
+   ],
+   [
+    365.0,
+    "液体外观只能提供线索，分类还需实验室检查。"
+   ],
+   [
+    378.0,
+    "对照胸膜液和血清中的蛋白与 LDH。"
+   ],
+   [
+    389.0,
+    "Light 标准用于识别渗出液，三项中满足任意一项即可。"
+   ],
+   [
+    397.0,
+    "第一项看胸膜液与血清蛋白比值是否大于 0.5。"
+   ],
+   [
+    403.0,
+    "第二项看胸膜液与血清 LDH 比值是否大于 0.6。"
+   ],
+   [
+    409.0,
+    "第三项看胸膜液 LDH 是否超过血清正常上限的三分之二。"
+   ],
+   [
+    417.0,
+    "其他化验可补充病因线索。"
+   ],
+   [
+    426.0,
+    "处理取决于病因、积液性质及症状。"
+   ],
+   [
+    437.0,
+    "对照心衰相关积液和感染相关积液的处理思路。"
+   ],
+   [
+    449.0,
+    "复杂感染可能需要引流，具体方案由医疗团队判断。"
+   ],
+   [
+    460.0,
+    "脓胸指胸膜腔内出现脓液。"
+   ],
+   [
+    469.0,
+    "回顾两层胸膜、积液位置及肺受压的关系。"
+   ],
+   [
+    481.0,
+    "对照影像和胸膜液检查，分别回答位置与性质问题。"
+   ],
+   [
+    495.0,
+    "片尾 · 回到 05:22 对比立位与仰卧位胸片。"
+   ]
+  ]
+ ],
+ "achilles": [
+  "怎样减少两侧动作比较时的误差？",
+  "仅看检查者的手",
+  "同时看受压时刻和足部反应",
+  1,
+  "把两侧受压瞬间分别定格，再回放各自紧接着的足部运动。静止足位不能代替动态观察。",
+  [
+   [
+    0.0,
+    "先看画面左侧，挤压小腿时观察足尖方向。"
+   ],
+   [
+    3.2,
+    "再看画面右侧，对照两次挤压后的足部活动。"
+   ]
+  ]
+ ],
+ "shoulder": [
+  "追踪冈上肌时，用什么作参照？",
+  "肩胛骨与肱骨头",
+  "屏幕上沿",
+  0,
+  "先认骨性标志，再看红色结构与肱骨头的相对位置。动画没有显示术后组织耐受度。",
+  [
+   [
+    0.0,
+    "找到肩胛骨上方的红色结构，沿它向肱骨头追踪。"
+   ],
+   [
+    5.0,
+    "看红色结构经过肩峰下方的位置。"
+   ],
+   [
+    10.0,
+    "观察肱骨位置变化时，肌腱与骨面怎样相对移动。"
+   ],
+   [
+    15.0,
+    "回到相同视角，分辨视角改变和关节运动。"
+   ]
+  ]
+ ],
+ "echo1": [
+  "如何分辨瓣叶运动与心脏整体位移？",
+  "只看一个亮点",
+  "以邻近室壁为参照观察瓣叶",
+  1,
+  "把两帧停在瓣叶分开和靠拢时，对照瓣尖间距。检查切面是否稳定。",
+  [
+   [
+    0.0,
+    "循环观察房室瓣开合，暂停比较瓣尖间距。"
+   ]
+  ]
+ ],
+ "echo2": [
+  "判断整体摆动时，更合适的参照是什么？",
+  "心脏外侧较稳定的边界",
+  "随心脏活动的瓣尖",
+  0,
+  "把外侧边界与心脏轮廓放在同一帧比较。仅凭摆动不能判断是否存在心包填塞。",
+  [
+   [
+    0.0,
+    "看心脏周围暗区，再看整个心脏相对外缘的摆动。"
+   ]
+  ]
+ ],
+ "strength": [
+  "怎样对照负重行走中的躯干摆动？",
+  "对比相同步态阶段的肩线和骨盆",
+  "直接比较远近两帧的人物高度",
+  0,
+  "人物离镜头越近，看起来越大。优先对照相同支撑阶段的身体相对位置。",
+  [
+   [
+    0.0,
+    "先认壶铃所在侧，观察提起至站稳的过程。"
+   ],
+   [
+    5.0,
+    "从背面看肩线和骨盆，比较左右支撑时的变化。"
+   ],
+   [
+    10.0,
+    "转身会改变观察方向，把转身与直线步行分开。"
+   ],
+   [
+    15.0,
+    "从正面再次确认持铃手，比较两侧摆臂。"
+   ]
+  ]
+ ],
+ "knee-mri-cor": [
+  "怎样确认三角形低信号结构的连续性？",
+  "只截最亮的一层",
+  "前后滚动相邻层面",
+  1,
+  "先固定股骨髁和胫骨平台，再连续观察其间的半月板形态。",
+  [
+   [
+    0.0,
+    "从较前方的层面开始，先辨认髌骨。"
+   ],
+   [
+    4.0,
+    "股骨髁与胫骨平台逐渐清楚。目光移到关节间隙。"
+   ],
+   [
+    8.0,
+    "追踪关节间隙两侧的低信号三角形。"
+   ],
+   [
+    12.0,
+    "向后连续观察，在相邻层面复核轮廓。"
+   ]
+  ]
+ ],
+ "knee-mri-tra": [
+  "横断位上如何定位髌股关节？",
+  "先找髌骨与股骨滑车",
+  "只看腘窝血管",
+  0,
+  "在髌骨清楚的层面看其后方与股骨滑车的相对位置，再向两侧逐层核对。",
+  [
+   [
+    0.0,
+    "先看画面前方的髌骨，再找后方的股骨。"
+   ],
+   [
+    5.0,
+    "对照髌骨关节面和滑车沟。"
+   ],
+   [
+    10.0,
+    "层面向下变化，注意髌骨何时离开切面。"
+   ],
+   [
+    14.0,
+    "标记另一层，对照胫骨近端的形态。"
+   ]
+  ]
+ ],
+ "shoulder-us": [
+  "如何描述图中的亮点？",
+  "直接断定它是痛源",
+  "先描述相对肌腱和骨面的部位",
+  1,
+  "用标注找到肌腱和大结节，再描述强回声的位置。影像发现需要与临床表现核对。",
+  [
+   [
+    0.0,
+    "本例观察冈上肌腱钙化，先认图中英文标注。"
+   ],
+   [
+    4.0,
+    "Supraspinatus tendon 指冈上肌腱。"
+   ],
+   [
+    8.0,
+    "Greater tubercle 指肱骨大结节，沿骨面找肌腱附着处。"
+   ],
+   [
+    12.0,
+    "回放并定位强回声与肌腱的相对位置。"
+   ]
+  ]
+ ],
+ "shoulder-us-impingement": [
+  "动态观察需要保留哪组参照？",
+  "肩峰、肱骨大结节与其间软组织",
+  "只有画面深度尺",
+  0,
+  "在相邻帧追踪骨性标志与软组织的相对运动，留意探头切面变化。",
+  [
+   [
+    0.0,
+    "这是动态扫查，先找两个骨性标志。"
+   ],
+   [
+    4.0,
+    "Acromion 是肩峰，Greater tubercle 是肱骨大结节。"
+   ],
+   [
+    8.0,
+    "放慢速度观察两处标志之间的软组织。"
+   ],
+   [
+    11.0,
+    "比较运动前后，注意探头移动对图像的影响。"
+   ]
+  ]
+ ],
+ "lung-us-how": [
+  "比较呼吸前后时，应该先固定什么？",
+  "屏幕上最亮的一点",
+  "可重复辨认的膈肌轮廓",
+  1,
+  "先辨认膈肌，再对照含气肺边界随呼吸的移动。这段展示动态解剖，不能单独确认积液。",
+  [
+   [
+    0.0,
+    "沿弧形亮线寻找膈肌，确定观察区域。"
+   ],
+   [
+    4.0,
+    "看吸气时含气肺边缘如何向下移动。"
+   ],
+   [
+    8.0,
+    "对照呼吸前后，留意深部图像的变化。"
+   ],
+   [
+    11.0,
+    "回放时追踪同一处边界，区分运动和伪影。"
+   ]
+  ]
+ ],
+ "cardiac-tamponade-us": [
+  "这段视频直接展示哪种变化？",
+  "下腔静脉管径随呼吸的变化",
+  "心包积液的精确体积",
+  0,
+  "沿同一位置比较管径。单独的下腔静脉表现无法确诊心包填塞。",
+  [
+   [
+    0.0,
+    "这是下腔静脉长轴，沿暗色管腔辨认两侧管壁。"
+   ],
+   [
+    4.0,
+    "选一个固定位置，观察两侧管壁间距。"
+   ],
+   [
+    8.0,
+    "对照几个呼吸时刻，本例管径变化较小。"
+   ],
+   [
+    11.0,
+    "返回开头复核，注意观察切面是否一致。"
+   ]
+  ]
+ ]
+};
+function guide(a,m,key,local,tools,mount){
+ const [question,one,two,right,why,cues]=lessons[key];
+ const long=cues.length>10;
+ const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ const panel=document.createElement('div');
+ panel.className='coach';
+ panel.innerHTML='<div class="cc"><button type="button" aria-pressed="true" aria-label="显示中文讲解">中文开</button><b></b><p></p></div><div class="controls frame"></div><details><summary></summary><div class="lines"></div></details><details><summary>随堂自测 · 1 题</summary><strong></strong><div class="answers"></div><p role="status"></p></details>';
+ tools.after(panel);
+ const find=s=>panel.querySelector(s),cc=find('.cc p'),toggle=find('.cc button');
+ const name=long?'中文摘要字幕':local?'站内观察':'动态观察';
+ find('summary').textContent=(long?'分段讲解':'观察步骤')+' · '+cues.length+' 段';
+ find('strong').textContent=question;
+ let current=-1,video,pending=null,track;
+ function action(parent,text,fn){
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;find(parent).append(b);return b;
+ }
+ function jump(t){
+  if(!video?.isConnected||!video.readyState){
+   pending=t;
+   if(!video?.isConnected)mount();
+  }else{video.currentTime=t;sync(t)}
+ }
+ const rows=cues.map(([t,text])=>action('.lines',clock(t)+'　'+text,()=>jump(t)));
+ function sync(t){
+  const i=Math.max(0,cues.findLastIndex(x=>x[0]<=t));
+  if(i===current)return;
+  rows[current]?.removeAttribute('aria-current');current=i;
+  rows[i].setAttribute('aria-current','true');
+  find('.cc b').textContent=name+' · '+clock(cues[i][0]);
+  cc.textContent=cues[i][1];
+ }
+ sync(0);
+ toggle.onclick=()=>{
+  cc.hidden=!cc.hidden;toggle.textContent=cc.hidden?'中文关':'中文开';
+  toggle.setAttribute('aria-pressed',String(!cc.hidden));
+  if(track)track.mode=cc.hidden?'disabled':'showing';
+ };
+ for(const [i,value] of [one,two].entries()){
+  action('.answers',value,()=>{
+   const answer=find('[role=status]');
+   answer.textContent=(i===right?'答对了。':'再想一想。')+why;
+   answer.style.color=i===right?'#076553':'#8b4109';
+   [...find('.answers').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  });
+ }
+ const frame=find('.frame');
+ if(long){
+  const picks={
+   wrist:[[26,'腕管横断面'],[139,'掌皮支'],[192,'查体']],
+   dvt:[[216,'栓子去向'],[264,'三因素'],[392,'检查']],
+   plexus:[[115,'神经移位'],[142,'研究方法'],[186,'组间差异']],
+   pleura:[[104,'漏出液'],[322,'胸片对照'],[389,'分类标准']]
+  };
+  for(const [t,title] of picks[key])action('.frame',clock(t)+' '+title,()=>jump(t));
+ }else{
+  let mark;
+  const pair=document.createElement('div');
+  pair.className='pair';
+  frame.after(pair);
+  const snap=letter=>{
+   if(video.readyState<2||video.seeking)return;
+   video.pause();
+   const cell=document.createElement('figure'),canvas=document.createElement('canvas'),legend=document.createElement('figcaption');
+   canvas.width=Math.min(1100,video.videoWidth);
+   canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);
+   canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+   legend.textContent=letter+' · '+video.currentTime.toFixed(2)+' 秒';
+   cell.append(canvas,legend);
+   if(letter==='A')pair.replaceChildren(cell);
+   else if(pair.children.length===2)pair.lastElementChild.replaceWith(cell);
+   else pair.append(cell);
+   return true;
+  };
+  for(const dir of [-1,1])action('.frame',dir<0?'−0.1 秒':'+0.1 秒',()=>{
+   video.pause();jump(Math.min(video.duration-.001,Math.max(0,video.currentTime+dir*.1)));
+  });
+  action('.frame','截取 A',()=>{if(!snap('A'))return;compare.disabled=false;mark=video.currentTime;back.disabled=false;back.textContent='回 A · '+mark.toFixed(1)+' 秒'});
+  const compare=action('.frame','截取 B',()=>snap('B'));compare.disabled=true;
+  const back=action('.frame','回 A',()=>{video.pause();jump(mark)});back.disabled=true;
+  const hint=document.createElement('small');
+  hint.textContent='暂停截取 A，移动进度后截取 B，并排比较两帧。';
+  frame.append(hint);
+  frame.hidden=true;
+ }
+ return v=>{
+  video=v;track=null;sync(pending??0);
+  if(!long){
+   frame.hidden=true;frame.nextElementSibling.replaceChildren();
+   for(const b of [...frame.querySelectorAll('button')].slice(3))b.disabled=true;
+  }
+  v.addEventListener('loadedmetadata',()=>{
+   if(v!==video||!v.isConnected)return;
+   if(pending!==null){v.currentTime=pending;pending=null}
+   if(!long)frame.hidden=false;
+   if(!local&&window.VTTCue&&Number.isFinite(v.duration)){
+    track=v.addTextTrack('subtitles',name,'zh-CN');
+    cues.forEach(([start,line],i)=>{
+     const end=Math.min(cues[i+1]?.[0]??v.duration,v.duration);
+     if(start<end){const cue=new VTTCue(start,end,line);cue.line=1;track.addCue(cue)}
+    });
+    track.mode=cc.hidden?'disabled':'showing';
+   }
+  });
+  for(const event of ['timeupdate','seeking','seeked','play'])v.addEventListener(event,()=>{if(video===v)sync(v.currentTime)});
+ };
+}
+
 const overlay=$('dialog'),pane=$('.viewport');
 $('#close').onclick=()=>overlay.close();
 $('#zoom').onclick=()=>{
@@ -477,7 +1483,7 @@ function show(local=false){
  $('#lesson').innerHTML='<h2>'+g.n+' · '+g.desc+'</h2><div class="cards"></div><aside><b>对照阅读</b>'+g.refs.map(r=>link(...r)).join('')+'</aside>';
  const extra=comparisons[g.id];
  if(extra){
-  $('#lesson').insertAdjacentHTML('afterbegin','<div class="controls" id="mode"><button aria-pressed="'+!local+'">主题图视频</button><button aria-pressed="'+local+'">站内对照 · '+extra.length+'</button></div><small>'+(local?'独立示例，病例和切面可能不同。点播时从本站加载 MP4。':'外部素材加载慢时，可切换到站内对照。')+'</small>');
+  $('#lesson').insertAdjacentHTML('afterbegin','<div class="controls" id="mode"><button aria-pressed="'+!local+'">主题图视频</button><button aria-pressed="'+local+'">站内对照 · '+extra.length+'</button></div><small>'+(local?'独立示例，病例和切面可能不同。点播时从本站加载 MP4。':'点击站内对照，可逐段观察并标记画面。')+'</small>');
   $('#mode').firstChild.onclick=()=>{if(local)show(false)};
   $('#mode').lastChild.onclick=()=>{if(!local)show(true)};
  }
@@ -490,6 +1496,13 @@ function show(local=false){
   const stage=a.querySelector('.stage'),tools=a.querySelector('.controls');
   function button(parent,text,fn){
    const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b;
+  }
+  const key=m.id||(g.id==='echo'?'echo'+g.media.indexOf(m):g.id);
+  const attach=video?guide(a,m,key,local,tools,mount):null;
+  if(video&&lessons[key][5].length>10){
+   const by=document.createElement('small');
+   by.textContent='中文摘要改编自 '+m.a+' 原片 · CC BY-SA 4.0';
+   a.append(by);
   }
   let timer,controller,blob,current;
   function stop(){
@@ -529,7 +1542,7 @@ function show(local=false){
     const v=current=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-label',m.t);
     v.onerror=fail;v.onwaiting=waiting;v.oncanplay=v.onplaying=ready;
     v.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()});
-    stage.append(v);
+    stage.append(v);attach(v);
     function start(url){
      v.src=url;
      v.play().catch(()=>{if(current!==v)return;if(v.error)fail();else if(v.readyState>=3)ready()});
@@ -556,7 +1569,7 @@ function show(local=false){
      const update=()=>b.setAttribute('aria-pressed',String(v.playbackRate===rate));v.addEventListener('ratechange',update);update();
     }
     button(tools,'回看 3 秒',()=>{if(v.readyState)v.currentTime=Math.max(0,v.currentTime-3)});
-    const repeat=button(tools,'循环',()=>{v.loop=!v.loop;repeat.setAttribute('aria-pressed',String(v.loop))});repeat.setAttribute('aria-pressed','false');
+    const repeat=button(tools,'循环',()=>{v.loop=!v.loop;repeat.setAttribute('aria-pressed',String(v.loop))});v.loop=!local&&g.id==='echo';repeat.setAttribute('aria-pressed',String(v.loop));
    }else{
     const im=current=new Image();im.alt=m.t;im.onerror=fail;im.decoding='async';
     im.onload=()=>{ready();stage.replaceChildren(im);button(tools,'放大查看',open);stage.onclick=open;stage.style.cursor='zoom-in'};
@@ -564,6 +1577,7 @@ function show(local=false){
     im.src=m.url;
    }
   }
+  if(video&&lessons[key][5].length>10)a.querySelector('h3').title='原声配中文摘要字幕';
   if(video)button(stage,local?'▶ 播放站内视频':'▶ 播放 · '+m.len,mount).className='start';else mount();
  }
 }
