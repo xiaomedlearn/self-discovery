@@ -214,3 +214,35 @@ if(process.env.CHECK_VIEWER){
     console.log('Rehab controls passed');
   }finally{fs.unlinkSync(page)}
 }
+
+const casePage=read('cases/index.html');
+const series=JSON.parse(casePage.split('id="cases">')[1].split('</script>')[0]);
+new vm.Script(casePage.split('<script>')[1].split('</script>')[0]);
+checkIds(series,'clinical cases');
+for(const c of series){
+  assert(ctx.DATA.entries.some(e=>e.id===c.article),c.id);
+  assert(diseases.some(d=>d.name===c.name&&d.gallery.some(g=>g.media.src.includes('/'+c.src+'.'))),c.id);
+  assert(manifest['full/'+c.src+'.webp']?.files.includes('full/'+c.src+'.webp.b64'),c.id);
+  assert(c.options.length===3&&c.options[c.key]&&c.why&&c.next&&c.url.startsWith('https://'),c.id);
+  assert(app.includes(JSON.stringify(c.id)+':'+JSON.stringify('disease-'+c.name)),c.id);
+  assert(html.includes(JSON.stringify(c.article)+':'+JSON.stringify(c.id)),c.id);
+}
+if(process.env.CHECK_VIEWER){
+ const file=require('node:path').resolve('case-test.html');
+ const smoke=()=>{
+   for(const c of all){
+     history.replaceState(null,'','#'+c.id);render();
+     const bs=root.querySelectorAll('.choices button');
+     bs[(c.key+1)%3].click();
+     if(!root.querySelector('.wrong'))throw Error(c.id);
+     bs[c.key].click();
+     if(!root.querySelector('.right')||!root.querySelector('.result a'))throw Error(c.id);
+   }
+   list();document.body.textContent='CASES_OK';
+ };
+ try{
+   fs.writeFileSync(file,casePage.replace('photo(c,root.querySelector(\'.photo\'));','').replace('</body>',()=>'<script>('+smoke.toString()+')()</script></body>'));
+   const dom=require('node:child_process').execFileSync('google-chrome',['--headless','--disable-gpu','--window-size=390,800','--dump-dom','file://'+file],{encoding:'utf8',timeout:24000,stdio:['ignore','pipe','pipe']});
+   assert(dom.includes('<body>CASES_OK</body>'),'case interaction');
+ }finally{fs.unlinkSync(file)}
+}
