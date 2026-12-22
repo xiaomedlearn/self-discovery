@@ -213,13 +213,6 @@ window.addEventListener('storage',e=>{
 });
 setInterval(()=>{if(!document.hidden)sync()},45000);
 if(current){
- try{
-  if(localStorage.getItem('medlearn.session.v2.cases')){
-   const previous=document.createElement('script');
-   previous.src=document.currentScript.src;previous.dataset.course='cases';
-   document.head.append(previous);
-  }
- }catch{}
  const entry=new URL('../'+scope+'/login/',document.currentScript.src);
  document.addEventListener('click',e=>{
   const link=e.target.closest?.('a[href]');

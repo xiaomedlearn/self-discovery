@@ -223,6 +223,8 @@ for(const src of [app,html]){
  assert(src.includes('data-practice=""'));
  assert(!src.includes('../cases/'));
 }
+assert(!html.includes('../yingxiang/')&&!app.includes('../kangfu/'));
+assert([html,app].every(src=>src.includes('href="./media/')&&!src.includes('href="../media/')));
 checkIds(series,'clinical cases');
 for(const c of series){
   assert(ctx.DATA.entries.some(e=>e.id===c.article),c.id);
@@ -241,6 +243,8 @@ if(process.env.CHECK_VIEWER){
   const original=location.href;
   for(const c of all){
    root.querySelector('[data-to="'+c.id+'"]').click();
+   const related=root.querySelector('.foot a').getAttribute('href');
+   if(related!==(rehab?'#/article/'+c.article:'./?case='+c.id))throw Error('cross-site link');
    const bs=root.querySelectorAll('.choices button');
    bs[(c.key+1)%3].click();
    if(!root.querySelector('.wrong'))throw Error(c.id);
@@ -249,15 +253,20 @@ if(process.env.CHECK_VIEWER){
    root.querySelector('nav button').click();
   }
   if(location.href!==original||!root.textContent.includes('已练 8 / 8'))throw Error('progress or navigation');
+  if(answerKey!=='clinical-cases-v2.'+(rehab?'kangfu':'yingxiang'))throw Error('answer scope');
+  if(localStorage.getItem('clinical-cases-v1')!=='{}'||localStorage.getItem('clinical-cases-v2.'+(rehab?'yingxiang':'kangfu'))!==null)throw Error('shared data');
   shadow.getElementById('exit').click();
   if(sheet.open)throw Error('cannot exit');
   document.body.textContent='CASES_OK';
  };
  try{
-   const code=casePage.replace("photo(c,root.querySelector('.photo'));",'').replace('const legacy=new URL',()=> '('+smoke.toString()+')();const legacy=new URL');
-   fs.writeFileSync(file,'<!doctype html><meta charset="utf-8"><body><button data-practice="">案例分析</button><script>'+code+'</script></body>');
+   for(const site of ['kangfu','yingxiang']){
+   const code=casePage.replace("location.pathname.includes('/kangfu/')",String(site==='kangfu')).replace("photo(c,root.querySelector('.photo'));",'').replace('const legacy=new URL',()=> '('+smoke.toString()+')();const legacy=new URL');
+   fs.writeFileSync(file,'<!doctype html><meta charset="utf-8"><body><button data-practice="">案例分析</button><script>localStorage.clear();localStorage.setItem("clinical-cases-v1","{}");'+code+'</script></body>');
    const dom=require('node:child_process').execFileSync('google-chrome',['--headless','--disable-gpu','--window-size=390,800','--dump-dom','file://'+file],{encoding:'utf8',timeout:24000,stdio:['ignore','pipe','pipe']});
-   assert(dom.includes('<body>CASES_OK</body>'),'case interaction');
+   assert(dom.includes('<body>CASES_OK</body>'),'case interaction '+site);
+   console.log('Independent cases passed',site);
+   }
  }finally{fs.unlinkSync(file)}
 }
 

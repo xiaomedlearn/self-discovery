@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<title>循证康复 · 图像与视频</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#152f40;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:20px 16px 44px}
+nav,.bar,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px}nav{justify-content:space-between}
+a{color:#00685f;text-underline-offset:4px}nav a,.bar a{text-decoration:none;font-weight:650}
+h1{margin:24px 0 0;font-size:clamp(26px,4vw,36px)}p{margin:6px 0 12px}small,.sub{color:#506774;font-size:14px}
+.bar{margin:20px 0;gap:7px}.bar a,button{font:inherit;font-size:14px;cursor:pointer;border-radius:10px;border:1px solid #d2dfe4;background:white;color:#174553;padding:9px 13px}
+.bar a[aria-current],button[aria-pressed=true],button.start{color:white;background:#08665e;border-color:transparent}
+h2{margin:16px 0;font-size:21px}h3{font-size:18px;margin:0 0 10px}.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+article,aside{padding:16px;background:white;border:1px solid #dae5e9;border-radius:18px;min-width:0}
+.stage{background:#0d202a;display:grid;place-items:center;width:100%;border:0;border-radius:12px;overflow:hidden;padding:0;grid-template:100%/100%;min-height:210px;height:clamp(226px,31vw,350px);color:white}
+.stage img,.stage video{display:block;width:100%;height:100%;min-height:0;object-fit:contain;grid-area:1/1}
+.stage:has(video){grid-template:100%/100%}.stage img{background:#0b1922}.start{font-size:16px;padding:13px 18px}
+.controls{margin-top:8px}.controls button{padding:7px 10px}article small{display:block;margin:9px 0;overflow-wrap:anywhere}
+aside{margin-top:16px}aside a{display:block;padding:5px 0}dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#081923;color:white}
+dialog[open]{display:flex;flex-direction:column}dialog .controls{justify-content:center;margin:10px}.viewport{flex:1;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain}.viewport img{margin:auto;flex:none;max-width:100%;max-height:100%;object-fit:contain}.viewport.full img{max-width:none;max-height:none}
+.warning{color:#8d390a;background:#fff7ea;padding:10px;border-radius:8px}
+body:has(dialog[open]){overflow:hidden}
+.stage{position:relative}.stage .notice{position:absolute;top:8px;left:8px;background:#102431dc;border-radius:8px;padding:5px 9px;color:white;font-size:14px;pointer-events:none}
+.controls:empty{display:none}.controls button{min-height:44px}
+.viewport img{cursor:zoom-in}.viewport.full img{cursor:zoom-out}
+dialog .controls{padding-top:env(safe-area-inset-top)}
+#mode{margin-bottom:12px}#mode button{flex:auto}
+</style></head><body><main>
+<nav><a href="../">‹ 返回循证康复</a></nav>
+<h1>图像与视频</h1><p class="sub">9 个主题 · 9 支外部视频 · 6 支站内对照视频 · 11 张图片　|　原始语言，中文观察提示</p>
+<div class="bar" id="topics" aria-label="选择主题"></div><section id="lesson"></section>
+<p class="sub">图像与视频来自 Wikimedia Commons，保留原作者与授权信息。视频点击后联网加载，部分网络或浏览器可能无法直接播放。不同素材来自不同病例，仅供学习。</p></main>
+<dialog aria-label="图片查看器"><div class="controls"><button id="zoom">原始尺寸</button><button id="close">关闭</button></div><div class="viewport" tabindex="0"><img alt=""></div></dialog>
+<script>
+const topics=[
+ {
+  "id": "knee",
+  "n": "膝关节",
+  "desc": "先认结构，再读矢状位 MRI",
+  "media": [
+   {
+    "t": "前交叉韧带撕裂示意图",
+    "h": "沿股骨和胫骨之间寻找韧带走行，画中的断裂位置只代表一种示例。",
+    "a": "BruceBlaus",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Anterior_Cruciate_Ligament_Tear.jpg",
+    "dim": "490 × 768",
+    "lic": "CC BY-SA 4.0",
+    "mb": "157 KB",
+    "len": ""
+   },
+   {
+    "t": "前交叉韧带断裂 · T1 MRI",
+    "h": "从髁间窝定位，再与示意图比较。不能用这一张图评价术后移植物。",
+    "a": "Hellerhoff",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/MRT_VKB-Riss_T1.jpg",
+    "dim": "1,160 × 1,420",
+    "lic": "CC BY-SA 3.0",
+    "mb": "207 KB",
+    "len": ""
+   }
+  ],
+  "refs": [
+   [
+    "ESSR 膝 MRI 建议",
+    "https://pubmed.ncbi.nlm.nih.gov/38536461/"
+   ],
+   [
+    "AI 辅助阅片研究",
+    "https://pubmed.ncbi.nlm.nih.gov/40293511/"
+   ],
+   [
+    "剑桥大学医院 · 膝部练习视频",
+    "https://www.cuh.nhs.uk/our-services/physiotherapy-outpatients/outpatient-physio-resources/resources/knee/early-knee-exercises/"
+   ],
+   [
+    "北京清华长庚医院 · 关节炎康复",
+    "https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202206/t20220629_2754585.html"
+   ]
+  ]
+ },
+ {
+  "id": "achilles",
+  "n": "跟腱",
+  "desc": "对照标注图与小腿挤压试验",
+  "media": [
+   {
+    "t": "左侧跟腱断裂 · 法文标注",
+    "h": "先确认标示的位置。不同病例的外观和断端间距不能直接比较。",
+    "a": "Grook Da Oger",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Rupture_tendon_achil%C3%A9en_l%C3%A9gende.jpg",
+    "dim": "1,305 × 1,057",
+    "lic": "CC BY-SA 3.0",
+    "mb": "324 KB",
+    "len": ""
+   },
+   {
+    "t": "小腿挤压试验 · 阳性示例",
+    "h": "观察小腿受压后足部的反应。仅供学习临床检查，术后不要自行挤压测试。",
+    "a": "Doc James",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/CalfSqueezeTest.webm",
+    "dim": "1,080 × 1,214",
+    "lic": "CC BY-SA 4.0",
+    "mb": "2.99 MB",
+    "len": "6.6 s"
+   }
+  ],
+  "refs": [
+   [
+    "临床查体与漏诊",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4655731/"
+   ],
+   [
+    "超声评估与断端测量",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11109999/"
+   ]
+  ]
+ },
+ {
+  "id": "shoulder",
+  "n": "肩袖",
+  "desc": "把运动中的冈上肌与超声长轴对应起来",
+  "media": [
+   {
+    "t": "肩关节运动与冈上肌",
+    "h": "先看肱骨相对肩胛骨的运动，再追踪冈上肌。动画不能作为术后活动处方。",
+    "a": "Young Lae Moon",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Shoulder_motion_with_rotator_cuff_%28supraspinatus%29.webm",
+    "dim": "640 × 480",
+    "lic": "CC BY 3.0",
+    "mb": "3.67 MB",
+    "len": "18 s"
+   },
+   {
+    "t": "冈上肌腱纵切超声",
+    "h": "沿肌腱长轴找到肌腱与骨皮质的交界。",
+    "a": "RSatUSZ · 苏黎世大学医院",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Longitudinal_US_supraspinatus.jpg",
+    "dim": "1,554 × 934",
+    "lic": "CC BY-SA 4.0",
+    "mb": "188 KB",
+    "len": ""
+   },
+   {
+    "t": "肩袖全层撕裂超声",
+    "h": "对照上一图观察肌腱连续性。两幅图的探头位置和患者不同，不能当成治疗前后对比。",
+    "a": "Mme Mim",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Full_thickness_rotator_cuff_tear_ultrasound.jpg",
+    "dim": "1,008 × 218",
+    "lic": "CC BY-SA 3.0",
+    "mb": "54 KB",
+    "len": ""
+   }
+  ],
+  "refs": [
+   [
+    "ACR 急性肩痛影像建议",
+    "https://pubmed.ncbi.nlm.nih.gov/40409888/"
+   ],
+   [
+    "肩袖肌腱病指南 · 非术后",
+    "https://pubmed.ncbi.nlm.nih.gov/40165544/"
+   ]
+  ]
+ },
+ {
+  "id": "echo",
+  "n": "心脏超声",
+  "desc": "用同一切面比较正常心动与心包积液",
+  "media": [
+   {
+    "t": "心尖四腔心 · 解剖图",
+    "h": "先定位心尖与房室瓣，再分别辨认左右心房和心室。",
+    "a": "Patrick J. Lynch / C. Carl Jaffe",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Heart_apical_4c_anatomy.jpg",
+    "dim": "1,556 × 2,100",
+    "lic": "CC BY 2.5",
+    "mb": "1.52 MB",
+    "len": ""
+   },
+   {
+    "t": "四腔心切面 · 正常示例",
+    "h": "打开循环播放，跟踪房室瓣在一个心动周期中的开闭。",
+    "a": "CardioNetworks · Vdbilt",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/A4C_normal_%28CardioNetworks_ECHOpedia%29.webm",
+    "dim": "624 × 480",
+    "lic": "CC BY-SA 3.0",
+    "mb": "281 KB",
+    "len": "1.0 s"
+   },
+   {
+    "t": "心包积液 · 心脏摆动",
+    "h": "先看心脏周围的液性暗区，再看心脏整体的摆动。判断有无压塞需要结合血流动力学。",
+    "a": "CardioNetworks · Vdbilt",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Swingingheart_%28CardioNetworks_ECHOpedia%29.webm",
+    "dim": "694 × 480",
+    "lic": "CC BY-SA 3.0",
+    "mb": "360 KB",
+    "len": "3.6 s"
+   }
+  ],
+  "refs": [
+   [
+    "欧洲心脏病学会 · 心包压塞",
+    "https://www.escardio.org/communities/councils/cardiology-practice/scientific-documents-and-publications/ejournal/volume-15/Cardiac-tamponade-a-clinical-challenge/"
+   ]
+  ]
+ },
+ {
+  "id": "pleura",
+  "n": "胸腔积液",
+  "desc": "从胸片上的分布理解胸膜腔",
+  "media": [
+   {
+    "t": "单侧胸腔积液",
+    "h": "对照两侧肋膈角，留意下肺野密度的差别。",
+    "a": "Sara Nabih",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Unilateral_Pleural_Effusion.jpg",
+    "dim": "1,692 × 1,476",
+    "lic": "CC BY-SA 4.0",
+    "mb": "989 KB",
+    "len": ""
+   },
+   {
+    "t": "大量左侧胸腔积液",
+    "h": "原图病例有肺癌病史。对比胸廓两侧透亮度，不凭单张胸片推断病因。",
+    "a": "James Heilman, MD",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Massive_Effusion2008.jpg",
+    "dim": "2,552 × 2,154",
+    "lic": "CC BY-SA 3.0",
+    "mb": "335 KB",
+    "len": ""
+   },
+   {
+    "t": "胸腔积液机制 · 英文讲解",
+    "h": "重点看液体积聚的位置，复习胸膜腔与肺实质的空间关系。",
+    "a": "Osmosis",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Pleural_effusion.webm",
+    "dim": "1,920 × 1,080",
+    "lic": "CC BY-SA 4.0",
+    "mb": "53.77 MB",
+    "len": "8 min 37 s"
+   }
+  ],
+  "refs": [
+   [
+    "英国胸科学会胸膜疾病指南",
+    "https://thorax.bmj.com/content/early/2023/08/08/thorax-2023-220304"
+   ]
+  ]
+ },
+ {
+  "id": "dvt",
+  "n": "深静脉血栓",
+  "desc": "从静脉定位到检查局限",
+  "media": [
+   {
+    "t": "股静脉血栓 · 超声",
+    "h": "先识别血管，再看标注。静态图片无法重现完整加压过程。",
+    "a": "James Heilman, MD",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/DVTInGroinNoCompresible.png",
+    "dim": "674 × 636",
+    "lic": "CC BY-SA 4.0",
+    "mb": "299 KB",
+    "len": ""
+   },
+   {
+    "t": "深静脉血栓 · 英文讲解",
+    "h": "区分血栓形成与栓子脱落。诊断路径请对照指南。",
+    "a": "Osmosis",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Deep_vein_thrombosis.webm",
+    "dim": "1,920 × 1,080",
+    "lic": "CC BY-SA 4.0",
+    "mb": "59.99 MB",
+    "len": "8 min 52 s"
+   }
+  ],
+  "refs": [
+   [
+    "NICE NG158",
+    "https://www.nice.org.uk/guidance/NG158/chapter/recommendations"
+   ],
+   [
+    "静脉血栓诊断综述",
+    "https://pubmed.ncbi.nlm.nih.gov/40500082/"
+   ]
+  ]
+ },
+ {
+  "id": "wrist",
+  "n": "腕管",
+  "desc": "先找正中神经，再看受压机制",
+  "media": [
+   {
+    "t": "腕管横断解剖",
+    "h": "找出屈肌支持带、正中神经与屈肌腱的相对位置。",
+    "a": "OpenStax College",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/815_The_Carpal_Tunnel.jpg",
+    "dim": "639 × 553",
+    "lic": "CC BY 3.0",
+    "mb": "122 KB",
+    "len": ""
+   },
+   {
+    "t": "腕管综合征 · 英文讲解",
+    "h": "把神经走行和症状分布对应起来，留意腕部与近端神经病变的区别。",
+    "a": "Osmosis",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Carpal_tunnel_syndrome.webm",
+    "dim": "1,812 × 1,018",
+    "lic": "CC BY-SA 4.0",
+    "mb": "34.52 MB",
+    "len": "5 min 28 s"
+   }
+  ],
+  "refs": [
+   [
+    "AAOS 腕管综合征指南",
+    "https://www.aaos.org/globalassets/quality-and-practice-resources/carpal-tunnel/carpal-tunnel-2024/cts-cpg.pdf"
+   ]
+  ]
+ },
+ {
+  "id": "plexus",
+  "n": "臂丛神经",
+  "desc": "从周围神经损伤看脑功能连接",
+  "media": [
+   {
+    "t": "臂丛损伤与运动皮层 · 研究短片",
+    "h": "先区分神经损伤部位与研究测量的脑区。群体研究结果不能预测个人的功能恢复。",
+    "a": "RIDC NeuroMat · Giulia Ebohon",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Plexobraquial_final.webm",
+    "dim": "1,920 × 1,080",
+    "lic": "CC BY-SA 4.0",
+    "mb": "78.36 MB",
+    "len": "5 min 11 s"
+   }
+  ],
+  "refs": [
+   [
+    "对应原始研究",
+    "https://pubmed.ncbi.nlm.nih.gov/27547727/"
+   ]
+  ]
+ },
+ {
+  "id": "strength",
+  "n": "抗阻训练",
+  "desc": "比较支撑条件和负重位置",
+  "media": [
+   {
+    "t": "臀桥 · 髋部动作示意",
+    "h": "观察足、骨盆和躯干的相对位置，和站立负重时的支撑条件比较。",
+    "a": "Everkinetic",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Bridge-1.png",
+    "dim": "900 × 444",
+    "lic": "CC BY-SA 3.0",
+    "mb": "34 KB",
+    "len": ""
+   },
+   {
+    "t": "单侧壶铃负重行走",
+    "h": "观察负重侧、非负重侧的躯干摆动与步幅。示范面向一般体能训练。",
+    "a": "Taco Fleur · Cavemantraining",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Kettlebell_Farmer_Walks.webm",
+    "dim": "640 × 480",
+    "lic": "CC BY-SA 4.0",
+    "mb": "2.82 MB",
+    "len": "20 s"
+   }
+  ],
+  "refs": [
+   [
+    "ACSM 健康成人抗阻训练立场声明 · 2026",
+    "https://pubmed.ncbi.nlm.nih.gov/41843416/"
+   ]
+  ]
+ }
+];
+const $=s=>document.querySelector(s);
+const link=(title,href)=>'<a target="_blank" rel="noopener noreferrer" href="'+href+'">'+title+' ↗</a>';
+const comparisons={
+ "knee": [
+  {
+   "id": "knee-mri-cor",
+   "t": "膝关节MRI冠状位压脂逐层",
+   "h": "冠状位T2压脂逐层看半月板与侧副韧带",
+   "a": "Ptrump16",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Knee_MRI_t2_tse_fs_cor_320.ogg",
+   "files": [
+    "vid/knee-mri-cor.mp4.b64"
+   ],
+   "bytes": 761024
+  },
+  {
+   "id": "knee-mri-tra",
+   "t": "膝关节MRI横断位压脂逐层",
+   "h": "横断位PD压脂逐层看髌骨与股骨滑车对合",
+   "a": "Ptrump16",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Knee_MRI_pd_tse_fs_tra_320.ogg",
+   "files": [
+    "vid/knee-mri-tra.mp4.b64"
+   ],
+   "bytes": 686201
+  }
+ ],
+ "shoulder": [
+  {
+   "id": "shoulder-us",
+   "t": "肩袖超声：冈上肌腱钙化",
+   "h": "长轴超声标注冈上肌腱、钙化灶与肱骨大结节",
+   "a": "Riley D, Kaufman M, Ward T, Acevedo Y, Guerra R, Folorunsho A",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emergency-department-diagnosis-of-supraspinatus-tendon-calcification-and-shoulder-impingement-2036-7902-5-2-S1.ogv",
+   "files": [
+    "vid/shoulder-us.mp4.b64"
+   ],
+   "bytes": 1282254
+  },
+  {
+   "id": "shoulder-us-impingement",
+   "t": "肩部超声：肩峰下撞击动态评估",
+   "h": "超声：冈上肌腱长轴动态评估肩峰下撞击（原文补充视频 2，含英文标注）",
+   "a": "Riley D, Kaufman M, Ward T, Acevedo Y, Guerra R, Folorunsho A",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emergency-department-diagnosis-of-supraspinatus-tendon-calcification-and-shoulder-impingement-2036-7902-5-2-S2.ogv",
+   "files": [
+    "vid/shoulder-us-impingement.mp4.b64"
+   ],
+   "bytes": 542470
+  }
+ ],
+ "pleura": [
+  {
+   "id": "lung-us-how",
+   "t": "肺超声：肋膈角与肺滑动",
+   "h": "左肋膈角吸气时肺向下滑动，含气肺形成镜面伪影",
+   "a": "Gargani L, Volpicelli G",
+   "lic": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:How-I-do-it-Lung-ultrasound-1476-7120-12-25-S3.ogv",
+   "files": [
+    "vid/lung-us-how.mp4.b64"
+   ],
+   "bytes": 1570534
+  }
+ ],
+ "echo": [
+  {
+   "id": "cardiac-tamponade-us",
+   "t": "下腔静脉超声：心包填塞时扩张不塌陷",
+   "h": "超声：心包填塞患者下腔静脉增宽、随呼吸变化极小",
+   "a": "Ben Smith",
+   "lic": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:UltrasoundCardiacTamponade.webm",
+   "files": [
+    "vid/cardiac-tamponade-us.mp4.b64"
+   ],
+   "bytes": 771794
+  }
+ ]
+};
+const overlay=$('dialog'),pane=$('.viewport');
+$('#close').onclick=()=>overlay.close();
+$('#zoom').onclick=()=>{
+ const full=pane.classList.toggle('full');
+ $('#zoom').textContent=full?'适应屏幕':'原始尺寸';
+ pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
+};
+pane.querySelector('img').onclick=()=>$('#zoom').click();
+overlay.onclose=()=>pane.querySelector('img').removeAttribute('src');
+let clean=[];
+function show(local=false){
+ clean.splice(0).forEach(stop=>stop());
+ if(overlay.open)overlay.close();
+ document.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});
+ const g=topics.find(t=>t.id===location.hash.slice(1))||topics[0];
+ $('#topics').innerHTML=topics.map(t=>'<a href="#'+t.id+'" '+(t===g?'aria-current="page"':'')+'>'+t.n+'</a>').join('');
+ $('#lesson').innerHTML='<h2>'+g.n+' · '+g.desc+'</h2><div class="cards"></div><aside><b>对照阅读</b>'+g.refs.map(r=>link(...r)).join('')+'</aside>';
+ const extra=comparisons[g.id];
+ if(extra){
+  $('#lesson').insertAdjacentHTML('afterbegin','<div class="controls" id="mode"><button aria-pressed="'+!local+'">主题图视频</button><button aria-pressed="'+local+'">站内对照 · '+extra.length+'</button></div><small>'+(local?'独立示例，病例和切面可能不同。点播时从本站加载 MP4。':'外部素材加载慢时，可切换到站内对照。')+'</small>');
+  $('#mode').firstChild.onclick=()=>{if(local)show(false)};
+  $('#mode').lastChild.onclick=()=>{if(!local)show(true)};
+ }
+ for(const m of local?extra:g.media){
+  const a=document.createElement('article'),video=local||!!m.len;
+  const source=m.page||'https://commons.wikimedia.org/wiki/File:'+m.url.split('/').pop();
+  const license='https://creativecommons.org/licenses/'+(m.lic.includes('SA')?'by-sa/':'by/')+m.lic.split(' ').pop()+'/';
+  a.innerHTML='<h3>'+m.t+'</h3><div class="stage"></div><div class="controls"></div><small>'+(local?'站内 MP4 · 传输约 '+(m.bytes*4/3/1e6).toFixed(1)+' MB':(video?'视频 · '+m.len+' · ':'图片 · ')+m.dim+' 像素 · '+m.mb)+'</small><p>'+m.h+'</p><small>'+m.a+' · '+link(m.lic,license)+'</small>'+link('原始出处',source)+(local?'':'　'+link(video?'视频文件':'原图',m.url));
+  $('.cards').append(a);
+  const stage=a.querySelector('.stage'),tools=a.querySelector('.controls');
+  function button(parent,text,fn){
+   const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b;
+  }
+  let timer,controller,blob,current;
+  function stop(){
+   clearTimeout(timer);
+   controller?.abort();
+   if(current){
+    current.onerror=current.onload=current.onwaiting=current.onplaying=current.oncanplay=null;
+    if(video){current.pause();current.removeAttribute('src');current.load()}
+    else current.removeAttribute('src');
+    current=null;
+   }
+   if(blob)URL.revokeObjectURL(blob);
+   blob=null;stage.onclick=null;stage.style.cursor='';
+  }
+  clean.push(stop);
+  function fail(){
+   if(!a.isConnected)return;
+   stop();stage.replaceChildren();tools.replaceChildren();
+   button(stage,'加载失败 · 重试',mount);
+   tools.innerHTML='<span class="warning" role="status">请检查网络或浏览器格式支持。</span>';
+   if(extra&&!local)button(tools,'看站内对照',()=>show(true));
+  }
+  function mount(){
+   stop();stage.replaceChildren();tools.replaceChildren();
+   const note=document.createElement('span');note.className='notice';note.setAttribute('role','status');
+   function ready(){clearTimeout(timer);note.remove();tools.querySelector('.retry')?.remove()}
+   function waiting(){
+    if(note.isConnected)return;
+    note.textContent=video?'视频缓冲中…':'图片加载中…';stage.append(note);
+    timer=setTimeout(()=>{
+     note.textContent='加载较慢，仍在尝试…';
+     button(tools,'重新加载',mount).className='retry';
+    },9000);
+   }
+   waiting();
+   if(video){
+    const v=current=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-label',m.t);
+    v.onerror=fail;v.onwaiting=waiting;v.oncanplay=v.onplaying=ready;
+    v.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()});
+    stage.append(v);
+    function start(url){
+     v.src=url;
+     v.play().catch(()=>{if(current!==v)return;if(v.error)fail();else if(v.readyState>=3)ready()});
+    }
+    if(local){
+     controller=new AbortController();
+     const signal=controller.signal;
+     (async()=>{
+      let encoded='';
+      for(const f of m.files){
+       const res=await fetch('../../yingxiang/assets/'+f,{signal});
+       if(!res.ok)throw Error('HTTP '+res.status);
+       encoded+=await res.text();
+      }
+      if(signal.aborted)return;
+      const raw=atob(encoded);
+      if(raw.length!==m.bytes)throw Error('Incomplete video');
+      blob=URL.createObjectURL(new Blob([Uint8Array.from(raw,c=>c.charCodeAt(0))],{type:'video/mp4'}));
+      start(blob);
+     })().catch(()=>{if(!signal.aborted)fail()});
+    }else start(m.url);
+    for(const rate of [0.5,0.75,1]){
+     const b=button(tools,rate+'×',()=>{v.playbackRate=rate;v.defaultPlaybackRate=rate});
+     const update=()=>b.setAttribute('aria-pressed',String(v.playbackRate===rate));v.addEventListener('ratechange',update);update();
+    }
+    button(tools,'回看 3 秒',()=>{if(v.readyState)v.currentTime=Math.max(0,v.currentTime-3)});
+    const repeat=button(tools,'循环',()=>{v.loop=!v.loop;repeat.setAttribute('aria-pressed',String(v.loop))});repeat.setAttribute('aria-pressed','false');
+   }else{
+    const im=current=new Image();im.alt=m.t;im.onerror=fail;im.decoding='async';
+    im.onload=()=>{ready();stage.replaceChildren(im);button(tools,'放大查看',open);stage.onclick=open;stage.style.cursor='zoom-in'};
+    function open(){pane.classList.remove('full');$('#zoom').textContent='原始尺寸';const big=pane.querySelector('img');big.src=im.src;big.alt=m.t;overlay.showModal();pane.scrollTo(0,0)}
+    im.src=m.url;
+   }
+  }
+  if(video)button(stage,local?'▶ 播放站内视频':'▶ 播放 · '+m.len,mount).className='start';else mount();
+ }
+}
+window.addEventListener('hashchange',()=>show());show();
+</script></body></html>
