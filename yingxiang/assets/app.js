@@ -12,7 +12,7 @@ const stem = (p) => p.split("/").pop().replace(/\.[^.]+$/, "");
 const CONN = navigator.connection || {};
 const SLOW = !!(CONN.saveData || /^(slow-)?2g$|^3g$/.test(CONN.effectiveType || "") || (CONN.downlink && CONN.downlink < 1.2));
 const POSTER_KEEP = {"aortic-echo":1,"aortic-flap":1,"aortic-tee":1,"bronchoscopy":1,"carotid-doppler":1,"carotid-duplex":1,"course-abdomen":1,"course-cardio":1,"course-chest":1,"course-head":1,"course-lower":1,"course-spine":1,"course-upper":1,"fetal-us":1,"gallbladder-us":1,"gyne-scan":1,"hcm-echo":1,"pneumothorax-us":1,"teaching-overview":1,"thyroid-elasto":1,"ct-rotation":1,"lowdose-hrct":1,"standard-hrct":1,"head-mri-t2":1,"brain-7t-axial":1,"brain-cta-spot":1,"sinus-bone":1,"sinus-soft":1,"sinus-sag":1,"molar-microct":1,"eye-us":1,"temporal-anatomy":1,"carotid-plaque":1,"thorax-lung":1,"thorax-media":1,"lung-us-how":1,"mammo-3d":1,"coronary-dissection":1,"cardiac-mri-flow":1,"barium-swallow":1,"liver-ceus":1,"kidney-us":1,"kidney-mra":1,"knee-mri-cor":1,"knee-mri-tra":1,"lumbar-mri-t2":1,"shoulder-us":1};
-function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261221m"; }
+function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261222sync2"; }
 const SPR = (() => {
   const m = window.__SPRITE__;
   if (!m) return null;
@@ -198,7 +198,7 @@ document.addEventListener("error", (e) => {
   im.dataset.retry = String(n + 1);
   setTimeout(() => { im.src = src + "?r=" + (n + 1); }, 1000 * (n + 1));
 }, true);
-const VIDSEG = {"course-head":[1,0,17.958],"course-chest":[1,17.958,17.958],"course-cardio":[1,35.917,17.958],"course-abdomen":[1,53.875,17.958],"course-spine":[1,71.833,17.958],"course-upper":[2,0,17.958],"course-lower":[2,17.958,17.958],"teaching-overview":[2,35.917,32.266],"carotid-duplex":[2,68.183,21.205],"gallbladder-us":[3,0,12.166],"gyne-scan":[3,12.166,17.605],"pneumothorax-us":[3,29.771,10.77],"aortic-echo":[4,0,21.2],"aortic-flap":[4,21.2,16.517],"aortic-tee":[4,37.717,18.09],"bronchoscopy":[4,55.807,21.121],"carotid-doppler":[5,0,13.48],"fetal-us":[5,13.48,15.8],"hcm-echo-hd":[5,29.28,12.145],"thyroid-elasto":[5,41.426,14.307],"ct-rotation":[0,0,18.36],"lowdose-hrct":[0,0,17.32],"standard-hrct":[0,0,16.96],"head-mri-t2":[0,0,16.60],"brain-7t-axial":[0,0,16.44],"brain-cta-spot":[0,0,16.44],"sinus-bone":[0,0,16.40],"sinus-soft":[0,0,15.80],"sinus-sag":[0,0,16.80],"molar-microct":[0,0,19.16],"eye-us":[0,0,17.40],"temporal-anatomy":[0,0,16.00],"carotid-plaque":[0,0,17.00],"thorax-lung":[0,0,15.56],"thorax-media":[0,0,15.68],"lung-us-how":[0,0,14.32],"mammo-3d":[0,0,15.52],"coronary-dissection":[0,0,16.32],"cardiac-mri-flow":[0,0,17.60],"barium-swallow":[0,0,16.20],"liver-ceus":[0,0,16.48],"kidney-us":[0,0,16.52],"kidney-mra":[0,0,17.72],"knee-mri-cor":[0,0,15.92],"knee-mri-tra":[0,0,17.28],"lumbar-mri-t2":[0,0,17.04],"shoulder-us":[0,0,15.68]}; const vidSeg = (p) => [0, 0, (VIDSEG[stem(p)] || [0, 0, 0])[2]]; const vidUrl = (p) => "assets/vid/" + stem(p) + ".mp4";
+const VIDSEG = {"course-head":[1,0,17.958],"course-chest":[1,17.958,17.958],"course-cardio":[1,35.917,17.958],"course-abdomen":[1,53.875,17.958],"course-spine":[1,71.833,17.958],"course-upper":[2,0,17.958],"course-lower":[2,17.958,17.958],"teaching-overview":[2,35.917,32.266],"carotid-duplex":[2,68.183,21.205],"gallbladder-us":[3,0,12.166],"gyne-scan":[3,12.166,17.605],"pneumothorax-us":[3,29.771,10.77],"aortic-echo":[4,0,21.2],"aortic-flap":[4,21.2,16.517],"aortic-tee":[4,37.717,18.09],"bronchoscopy":[4,55.807,21.121],"carotid-doppler":[5,0,13.48],"fetal-us":[5,13.48,15.8],"hcm-echo-hd":[5,29.28,12.145],"thyroid-elasto":[5,41.426,14.307],"ct-rotation":[0,0,18.36],"lowdose-hrct":[0,0,17.32],"standard-hrct":[0,0,16.96],"head-mri-t2":[0,0,16.6],"brain-7t-axial":[0,0,16.44],"brain-cta-spot":[0,0,16.44],"sinus-bone":[0,0,16.4],"sinus-soft":[0,0,15.8],"sinus-sag":[0,0,16.8],"molar-microct":[0,0,19.16],"eye-us":[0,0,17.4],"temporal-anatomy":[0,0,16.0],"carotid-plaque":[0,0,17.0],"thorax-lung":[0,0,15.56],"thorax-media":[0,0,15.68],"lung-us-how":[0,0,14.32],"mammo-3d":[0,0,15.52],"coronary-dissection":[0,0,16.32],"cardiac-mri-flow":[0,0,17.6],"barium-swallow":[0,0,16.2],"liver-ceus":[0,0,16.48],"kidney-us":[0,0,16.52],"kidney-mra":[0,0,17.72],"knee-mri-cor":[0,0,15.92],"knee-mri-tra":[0,0,17.28],"lumbar-mri-t2":[0,0,17.04],"shoulder-us":[0,0,15.68],"sinus-ct-annotated":[0,0,15.73],"realtime-mri-thorax":[0,0,14.84],"retinal-detachment-us":[0,0,15.81],"thyroid-3d-us":[0,0,16.86],"pneumothorax-us-s1":[0,0,15.94],"pneumothorax-ct":[0,0,15.35],"pneumothorax-us-s3":[0,0,15.77],"cardiac-tamponade-us":[0,0,14.59],"gallbladder-ceus":[0,0,15.31],"renal-artery-angio":[0,0,15.81],"fetal-movements-3d":[0,0,15.81],"shoulder-us-impingement":[0,0,14.72],"brain-mra-rotate":[0,0,16.32],"ivc-obstruction-echo":[0,0,14.25],"brain-7t-coronal":[0,0,18.59],"bicuspid-aortic-valve":[0,0,19.09],"hydrocele-us":[0,0,15.6],"fetal-spine-3d-us":[0,0,17.28],"tibialis-hernia-us":[0,0,14.21]}; const vidSeg = (p) => [0, 0, (VIDSEG[stem(p)] || [0, 0, 0])[2]]; const vidUrl = (p) => "assets/vid/" + stem(p) + ".mp4";
 const byId = (arr, id) => arr.find((x) => x.id === id);
 let ALL_WORDS = [];
 
@@ -1097,42 +1097,42 @@ const CHAPTERS = [
     outcomes: ["能查常用影像英语术语的读音与报告例句", "能用影像计算器完成测量与分级计分", "能按作者、许可、出处核查每项媒体的来源"] },
 ];
 const CH_SECTIONS = ["正常解剖与断层", "检查方法与正常表现", "基本病变与征象", "疾病", "鉴别诊断", "测量标准与报告模板", "习题与背诵"];
-/* 视频库：全部 47 支真实视频逐支归章（海报为自身抽帧，播放有中文旁白与同步字幕）；
+/* 视频库：58 支真实视频 + 8 支影像巡览逐支归章（巡览为静态影像+旁白字幕，单独计数、不混入真实视频；海报为自身抽帧，播放有中文旁白与同步字幕）；
    每支标注作者/许可/出处/所属章-节/学习要点。仍缺合规源的节见视频课堂页缺口清单，不凑数。 */
 const VIDEO_LIB = [
-  { ch: 1, stem: "teaching-overview", title: "影像部位总览教学视频", cap: "九个部位真实影像巡览，字幕标注每处要认的结构", artist: "Wikimedia Commons 开放许可影像汇编", license: "见各部位条目图注", page: "" },
-  { ch: 2, stem: "course-head", title: "头颈与脑血管讲解视频", cap: "颅脑与脑血管真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 1, stem: "teaching-overview", tour: 1, title: "影像部位总览教学视频", cap: "九个部位真实影像巡览，字幕标注每处要认的结构", artist: "Wikimedia Commons 开放许可影像汇编", license: "见各部位条目图注", page: "" },
+  { ch: 2, stem: "course-head", tour: 1, title: "头颈与脑血管讲解视频", cap: "颅脑与脑血管真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
   { ch: 4, stem: "carotid-doppler", title: "颈总动脉多普勒超声", cap: "颈总动脉长轴与脉冲多普勒波形，取样角度约 58°", artist: "Stolz LA 等", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4380375/" },
   { ch: 4, stem: "carotid-duplex", title: "颈动脉双功超声（枕动脉变异）", cap: "右颈内动脉双功超声，平行双腔样血流与夹层鉴别，配中文旁白字幕", artist: "Premi E 等", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8579073/" },
   { ch: 4, stem: "thyroid-elasto", title: "甲状腺结节剪切波弹性成像", cap: "甲状腺结节剪切波弹性成像真实超声", artist: "Slapa R 等", license: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:Shear-Wave-Elastography-May-Add-a-New-Dimension-to-Ultrasound-Evaluation-of-Thyroid-Nodules-Case-657147.f1.ogv" },
-  { ch: 5, stem: "course-chest", title: "胸部与肺血管讲解视频", cap: "胸部真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 5, stem: "course-chest", tour: 1, title: "胸部与肺血管讲解视频", cap: "胸部真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
   { ch: 5, stem: "pneumothorax-us", title: "气胸肺部超声", cap: "气胸的肺滑动与 B 线征象真实肺部超声", artist: "Volpicelli G 等", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Unusual-new-signs-of-pneumothorax-at-lung-ultrasound-2036-7902-5-10-S2.ogv" },
   { ch: 5, stem: "bronchoscopy", title: "支气管镜：右支气管树", cap: "真实支气管镜节选，原片 640×426 按接近原始尺寸显示", artist: "Pulmonary Department Evaggelsimos Hospital, Athens", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Right_Bronchial_Tree.ogv" },
-  { ch: 6, stem: "course-cardio", title: "心脏与主动脉讲解视频", cap: "心脏与主动脉真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 6, stem: "course-cardio", tour: 1, title: "心脏与主动脉讲解视频", cap: "心脏与主动脉真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
   { ch: 6, stem: "aortic-flap", title: "主动脉夹层内膜片 CT 电影", cap: "急性主动脉夹层内膜片随心动周期运动", artist: "Yang S 等", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Abdominal-Aortic-Intimal-Flap-Motion-Characterization-in-Acute-Aortic-Dissection-Assessed-with-pone.0087664.s001.ogv" },
   { ch: 6, stem: "aortic-echo", title: "主动脉夹层床旁超声", cap: "胸骨旁长轴见主动脉根部内膜片摆动，配中文旁白字幕", artist: "Londono S 等", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13349002/" },
   { ch: 6, stem: "aortic-tee", title: "主动脉夹层经食管超声", cap: "Stanford A 型夹层环形内膜片，配中文旁白字幕", artist: "Pan H, Sun W", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8317293/" },
   { ch: 6, stem: "hcm-echo-hd", title: "梗阻性肥厚型心肌病超声心动图", cap: "二尖瓣收缩期前向运动与左室流出道梗阻", artist: "Llamedo MC 等", license: "CC BY 4.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810265/" },
-  { ch: 7, stem: "course-abdomen", title: "腹部讲解视频", cap: "腹部真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 7, stem: "course-abdomen", tour: 1, title: "腹部讲解视频", cap: "腹部真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
   { ch: 7, stem: "gallbladder-us", title: "胆囊扫查超声", cap: "胆囊真实超声扫查", artist: "AhmedAlElg", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Gallbladder_Ultrasound.webm" },
   { ch: 8, stem: "gyne-scan", title: "经阴道妇科盆腔扫查", cap: "评估宫颈、子宫与附件，配中文旁白字幕", artist: "Pérez Vidal JR 等", license: "CC BY-NC 3.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304445/" },
   { ch: 8, stem: "fetal-us", title: "孕 30 周胎儿四维超声", cap: "产科四维超声，已裁切去除文字叠加", artist: "Wolfgang Moroder", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Fetal_yawning_4D_ultrasound_ecografia_4D_Dr._Wolfgang_Moroder.theora.ogv" },
-  { ch: 9, stem: "course-spine", title: "脊柱讲解视频", cap: "脊柱真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
-  { ch: 9, stem: "course-upper", title: "上肢讲解视频", cap: "上肢真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
-  { ch: 9, stem: "course-lower", title: "下肢讲解视频", cap: "下肢真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 9, stem: "course-spine", tour: 1, title: "脊柱讲解视频", cap: "脊柱真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 9, stem: "course-upper", tour: 1, title: "上肢讲解视频", cap: "上肢真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 9, stem: "course-lower", tour: 1, title: "下肢讲解视频", cap: "下肢真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
   { ch: 1, sec: 2, stem: "ct-rotation", title: "CT机架旋转：成像原理实拍", angle: "检查操作", cap: "打开外壳的CT机架高速旋转，球管与探测器相对绕人体采集投影", points: "机架旋转采集、多角度投影、断层重建", artist: "Hellerhoff mit R. Markwitz", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:CT-Rotation.ogv" },
-  { ch: 1, sec: 2, stem: "lowdose-hrct", title: "低剂量高分辨率胸部CT（肺窗）", angle: "典型征象读片", cap: "低剂量HRCT肺窗逐层扫描，与标准剂量对照看噪声", points: "低剂量噪声、肺纹理、合理最低剂量", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Low_dose_high_resolution_chest_CT_(HRCT).ogg" },
+  { ch: 5, sec: 2, stem: "lowdose-hrct", title: "低剂量高分辨率胸部CT（肺窗）", angle: "典型征象读片", cap: "低剂量HRCT肺窗逐层扫描，与标准剂量对照看噪声", points: "低剂量噪声、肺纹理、合理最低剂量", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Low_dose_high_resolution_chest_CT_(HRCT).ogg" },
   { ch: 1, sec: 2, stem: "standard-hrct", title: "标准剂量高分辨率胸部CT（肺窗）", angle: "典型征象读片", cap: "标准剂量HRCT肺窗逐层扫描，图像更细腻", points: "剂量与噪声权衡、结节边缘、肺纹理", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Standard_dose_high_resolution_chest_CT_(HRCT).ogg" },
   { ch: 2, sec: 2, stem: "head-mri-t2", title: "头颅MRI矢状位T2逐层", angle: "正常解剖断层对照", cap: "矢状位T2从一侧扫到另一侧，脑脊液呈高信号", points: "中线结构、垂体、胼胝体、脑干小脑", artist: "Mikael Voss", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Head_MRI,_sagittal_plane,_T%E2%82%82_weighted.webm" },
-  { ch: 2, sec: 2, stem: "brain-7t-axial", title: "7T离体人脑MRI轴位逐层", angle: "正常解剖断层对照", cap: "离体标本超高分辨率轴位像，灰白质界限清晰（科研影像）", points: "灰白质、脑回追踪、科研与临床分辨率差别", artist: "Edlow BL 等（Massachusetts General Hospital）", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:7_Tesla_MRI_of_the_ex_vivo_human_brain_at_100_micron_resolution_(100_micron_MRI_acquired_FA25_axial).webm" },
-  { ch: 2, sec: 2, stem: "brain-cta-spot", title: "脑出血CTA点征动态三维重建", angle: "典型征象读片", cap: "去骨三维MIP动态显示血肿内点征出现", points: "点征、造影剂外溢、血肿扩大风险", artist: "Chakraborty S, Alhazzaa M, Wasserman J, Sun Y, Stotts G, Hogan M, Demchuk A, Aviv R, Dowlatshahi D", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Dynamic-Characterization-of-the-CT-Angiographic-Spot-Sign-pone.0090431.s002.ogv" },
+  { ch: 2, sec: 1, stem: "brain-7t-axial", title: "7T离体人脑MRI轴位逐层", angle: "正常解剖断层对照", cap: "离体标本超高分辨率轴位像，灰白质界限清晰（科研影像）", points: "灰白质、脑回追踪、科研与临床分辨率差别", artist: "Edlow BL 等（Massachusetts General Hospital）", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:7_Tesla_MRI_of_the_ex_vivo_human_brain_at_100_micron_resolution_(100_micron_MRI_acquired_FA25_axial).webm" },
+  { ch: 2, sec: 2, stem: "brain-cta-spot", title: "脑出血CTA点征动态三维重建", angle: "典型征象读片", cap: "去骨三维MIP动态显示血肿内点征出现", points: "点征、对比剂外溢、血肿扩大风险", artist: "Chakraborty S, Alhazzaa M, Wasserman J, Sun Y, Stotts G, Hogan M, Demchuk A, Aviv R, Dowlatshahi D", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Dynamic-Characterization-of-the-CT-Angiographic-Spot-Sign-pone.0090431.s002.ogv" },
   { ch: 3, sec: 2, stem: "sinus-bone", title: "鼻窦CT冠状位骨窗逐层", angle: "正常解剖断层对照", cap: "冠状位骨窗逐层看额窦、筛窦、上颌窦骨壁与窦口", points: "骨壁、窦口引流、正常含气窦腔", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:CT_Paranasal_Sinuses_Coronal_MPR_Bone_Window.ogg" },
   { ch: 3, sec: 2, stem: "sinus-soft", title: "鼻窦CT冠状位软组织窗逐层", angle: "正常解剖断层对照", cap: "同一鼻窦CT软组织窗，看黏膜、眼眶与颅内结构", points: "双窗对照、黏膜增厚、眼眶内容", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:CT_Paranasal_Sinuses_Coronal_MPR_Soft_Tissue_Window.ogg" },
   { ch: 3, sec: 2, stem: "sinus-sag", title: "鼻窦CT矢状位重组逐层", angle: "正常解剖断层对照", cap: "矢状位看额窦、蝶窦前后关系与引流道", points: "额窦引流道、蝶窦与垂体距离", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:SINUS-HQ-2.5-SAGITTAL.ogg" },
   { ch: 3, sec: 2, stem: "molar-microct", title: "下颌磨牙显微CT三维重建", angle: "正常解剖断层对照", cap: "离体第二磨牙显微CT三维旋转，牙冠牙根形态完整", points: "牙釉质、根管、全景片与锥形束CT定位", artist: "Marco Ottobelli", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Lower_Molar_MicroCT_3D_Rendering.webm" },
   { ch: 3, sec: 2, stem: "eye-us", title: "眼部超声：玻璃体膜状回声", angle: "典型征象读片", cap: "玻璃体内膜状回声随眼球运动摆动，警惕视网膜脱离", points: "视网膜脱离线索、眼后段超声", artist: "Ben Smith", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:UOTW_12_-_Ultrasound_of_the_Week_1.webm" },
   { ch: 3, sec: 2, stem: "temporal-anatomy", title: "颞骨三维解剖模型旋转", angle: "正常解剖断层对照", cap: "颞骨3D模型360°旋转，建立乳突岩部鳞部空间方位", points: "颞骨分区、读颞骨CT的解剖地图", artist: "Anatomy Standard 团队", license: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:Temporal_bones_by_Anatomy_Standard.webm" },
-  { ch: 4, sec: 2, stem: "carotid-plaque", title: "颈动脉斑块超声（虚线标注）", angle: "典型征象读片", cap: "长轴超声虚线圈出管壁斑块，观察回声强弱", points: "斑块回声、稳定性、狭窄程度报告", artist: "Kanber B, Hartshorne T, Horsfield M, Naylor A, Robinson T, Ramnarine K", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Dynamic-variations-in-the-ultrasound-greyscale-median-of-carotid-artery-plaques-1476-7120-11-21-S1.ogv" },
+  { ch: 4, sec: 4, stem: "carotid-plaque", title: "颈动脉斑块超声（虚线标注）", angle: "典型征象读片", cap: "长轴超声虚线圈出管壁斑块，观察回声强弱", points: "斑块回声、稳定性、狭窄程度报告", artist: "Kanber B, Hartshorne T, Horsfield M, Naylor A, Robinson T, Ramnarine K", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Dynamic-variations-in-the-ultrasound-greyscale-median-of-carotid-artery-plaques-1476-7120-11-21-S1.ogv" },
   { ch: 5, sec: 2, stem: "thorax-lung", title: "胸部CT肺窗逐层（正常）", angle: "正常解剖断层对照", cap: "5mm肺窗从肺尖到膈肌逐层追踪气道与肺纹理", points: "肺窗阅读、小结节寻找、不跳层", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:CT-Thorax-5.0-B70f-HD.ogg" },
   { ch: 5, sec: 2, stem: "thorax-media", title: "胸部CT纵隔窗逐层（正常）", angle: "正常解剖断层对照", cap: "同一胸部CT纵隔窗，心脏大血管与纵隔层次显现", points: "纵隔窗、淋巴结、胸腔积液", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:CT-Thorax-5.0-B31f-HD.ogg" },
   { ch: 5, sec: 2, stem: "lung-us-how", title: "肺超声：肋膈角与肺滑动", angle: "检查操作", cap: "左肋膈角吸气时肺向下滑动，含气肺形成镜面伪影", points: "肺滑动征、气胸排除、镜面伪影", artist: "Gargani L, Volpicelli G", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:How-I-do-it-Lung-ultrasound-1476-7120-12-25-S3.ogv" },
@@ -1146,8 +1146,31 @@ const VIDEO_LIB = [
   { ch: 9, sec: 2, stem: "knee-mri-cor", title: "膝关节MRI冠状位压脂逐层", angle: "正常解剖断层对照", cap: "冠状位T2压脂逐层看半月板与侧副韧带", points: "半月板体部、压脂液体高信号", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Knee_MRI_t2_tse_fs_cor_320.ogg" },
   { ch: 9, sec: 2, stem: "knee-mri-tra", title: "膝关节MRI横断位压脂逐层", angle: "正常解剖断层对照", cap: "横断位PD压脂逐层看髌骨与股骨滑车对合", points: "髌股关节、髌骨软骨、三方位对照", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Knee_MRI_pd_tse_fs_tra_320.ogg" },
   { ch: 9, sec: 2, stem: "lumbar-mri-t2", title: "腰椎MRI矢状位T2（退变术后）", angle: "典型征象读片", cap: "退变并椎板切除术后腰椎矢状位T2逐层", points: "椎间盘脱水退变、椎管、责任节段", artist: "Ptrump16", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:SAG.-T2-FRFSE-L-SPINE.ogg" },
-  { ch: 9, sec: 2, stem: "shoulder-us", title: "肩袖超声：冈上肌腱钙化", angle: "典型征象读片", cap: "长轴超声标注冈上肌腱、钙化灶与肱骨大结节", points: "钙化强回声伴声影、动态滑动", artist: "Riley D, Kaufman M, Ward T, Acevedo Y, Guerra R, Folorunsho A", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Emergency-department-diagnosis-of-supraspinatus-tendon-calcification-and-shoulder-impingement-2036-7902-5-2-S1.ogv" },
+  { ch: 9, sec: 4, stem: "shoulder-us", title: "肩袖超声：冈上肌腱钙化", angle: "典型征象读片", cap: "长轴超声标注冈上肌腱、钙化灶与肱骨大结节", points: "钙化强回声伴声影、动态滑动", artist: "Riley D, Kaufman M, Ward T, Acevedo Y, Guerra R, Folorunsho A", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Emergency-department-diagnosis-of-supraspinatus-tendon-calcification-and-shoulder-impingement-2036-7902-5-2-S1.ogv" },
+  { ch: 1, sec: 2, stem: "realtime-mri-thorax", title: "实时 MRI 胸部动态成像", angle: "检查操作", cap: "实时 MRI：胸部冠状位动态成像（空间分辨 2 mm、时间分辨 50 ms），心跳与呼吸运动连续显示", points: "实时 MRI 不靠心电门控拼接，单次采集直接看运动；与常规门控电影 MRI 对比，理解时间分辨与空间分辨的取舍。", artist: "Biomedizinische NMR Forschungs GmbH", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Real-time_MRI_-_Thorax.ogv" },
+  { ch: 2, sec: 2, stem: "brain-mra-rotate", title: "颅脑 MRI 与 MRA 三维旋转", angle: "正常解剖断层对照", cap: " MRI/MRA：75 岁女性颅脑容积成像旋转显示（站内慢放）", points: "容积数据可任意平面重组：旋转中分清脑实质、脑室与颅内动脉走行，理解 MRA 最大密度投影为何会把重叠血管叠在一起。", artist: "Suyash Dwivedi", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Brain+MRA_75Yrs_Female_(1).webm" },
+  { ch: 2, sec: 1, stem: "brain-7t-coronal", title: "7T 超高分辨颅脑 MRI 冠状位逐层", angle: "正常解剖断层对照", cap: " MRI：离体人脑标本 7T 超高分辨（100 μm）冠状位逐层滚动（站内加速；标本影像，非活体检查）", points: "冠状位从额极逐层向后：认侧脑室前角、基底核、内囊、海马与小脑；与轴位逐层对照，建立三维断层感。", artist: "Edlow BL, Mareyam A 等（Massachusetts General Hospital）", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:7_Tesla_MRI_of_the_ex_vivo_human_brain_at_100_micron_resolution_(100_micron_MRI_acquired_FA25_coronal).webm" },
+  { ch: 3, sec: 4, stem: "retinal-detachment-us", title: "眼部超声：视网膜脱离", angle: "典型征象读片", cap: "眼部超声：玻璃体内膜状回声随眼球运动摆动，附着于视盘", points: "视网膜脱离膜回声连于视盘、呈 V 形；与玻璃体后脱离（不连视盘、活动度大）鉴别。", artist: "Tinss", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Ultrasound_of_retinal_detachment.webm" },
+  { ch: 3, sec: 2, stem: "sinus-ct-annotated", title: "鼻窦 CT 标注读片（轴位/冠状位/矢状位）", angle: "正常解剖断层对照", cap: " CT：鼻窦三平面标注读片，逐结构指出鼻窦与鼻腔结构（作者本人检查影像）", points: "三平面互证定位同一结构；先认正常窦腔含气与黏膜，再判炎症增厚与窦口引流。", artist: "Wilfredo Rodríguez (Wilfredor)", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:PARANASAL_SINUS_CT_%C2%B7_ANNOTATED_VIDEO.webm" },
+  { ch: 4, sec: 4, stem: "thyroid-3d-us", title: "甲状腺结节三维能量多普勒超声", angle: "典型征象读片", cap: "超声：甲状腺 Hürthle 细胞腺瘤三维能量多普勒容积渲染旋转（原文补充视频 1）", points: "三维容积看结节整体血供分布；常规判读仍以二维特征 TI-RADS 计分为准，三维为辅助。", artist: "Slapa R, Jakubowski W, Slowinska-Srzednicka J, Szopinski K", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Advantages-and-disadvantages-of-3D-ultrasound-of-thyroid-nodules-including-thin-slice-volume-1756-6614-4-1-S1.ogv" },
+  { ch: 5, sec: 4, stem: "pneumothorax-ct", title: "气胸 CT 逐层", angle: "典型征象读片", cap: " CT：气胸轴位逐层，胸膜腔气体与肺组织受压", points: "气胸量以肺门水平肺缘与胸壁距离评估；张力性气胸看纵隔移位与膈肌下压。", artist: "Hg6996", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:PneumothoraxImCT.webm" },
+  { ch: 5, sec: 4, stem: "pneumothorax-us-s1", title: "肺超声气胸征象：双肺点", angle: "典型征象读片", cap: "肺超声：双肺点征——扫查两侧交替出现肺滑动与无滑动（原文补充视频 1）", points: "肺点是气胸特异征象；双肺点提示气胸范围与残余肺组织交界，扫查须逐肋间系统进行。", artist: "Volpicelli G, Boero E, Stefanone V, Storti E", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Unusual-new-signs-of-pneumothorax-at-lung-ultrasound-2036-7902-5-10-S1.ogv" },
+  { ch: 5, sec: 4, stem: "pneumothorax-us-s3", title: "肺超声液气胸征象：水肺点", angle: "典型征象读片", cap: "肺超声：液气胸水肺点——无回声积液与无滑动 A 线型肺组织交界（原文补充视频 3）", points: "液气胸同时有积液无回声区与气胸无滑动区；与单纯胸腔积液的肺滑动保留相鉴别。", artist: "Volpicelli G, Boero E, Stefanone V, Storti E", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Unusual-new-signs-of-pneumothorax-at-lung-ultrasound-2036-7902-5-10-S3.ogv" },
+  { ch: 6, sec: 4, stem: "cardiac-tamponade-us", title: "下腔静脉超声：心包填塞时扩张不塌陷", angle: "典型征象读片", cap: "超声：心包填塞患者下腔静脉增宽、随呼吸变化极小", points: "下腔静脉增宽且吸气塌陷率低提示右心房压升高；结合心包积液与心腔塌陷判填塞。", artist: "Ben Smith", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:UltrasoundCardiacTamponade.webm" },
+  { ch: 6, sec: 4, stem: "bicuspid-aortic-valve", title: "二叶式主动脉瓣超声心动图", angle: "典型征象读片", cap: "超声心动图：二叶式主动脉瓣彩色多普勒（站内慢放）", points: "收缩期瓣口呈鱼嘴样开放、瓣叶数目为二：二叶式主动脉瓣常合并升主动脉扩张，报告须同查主动脉根部与升主动脉内径。", artist: "CardioNetworks ECHOpedia（AMC Amsterdam）", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Bicuspid_aortic_valve_E00336_(CardioNetworks_ECHOpedia).webm" },
+  { ch: 6, sec: 4, stem: "ivc-obstruction-echo", title: "下腔静脉梗阻超声心动图", angle: "典型征象读片", cap: "超声心动图：下腔静脉梗阻病例（站内慢放）", points: "下腔静脉扩张且呼吸变异消失提示右心负荷或回流梗阻：与心包填塞、右心衰竭的下腔静脉表现对照判读。", artist: "CardioNetworks ECHOpedia（AMC Amsterdam）", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Obstruction_of_vena_cava_inferior_E00900_(CardioNetworks_ECHOpedia).webm" },
+  { ch: 7, sec: 4, stem: "gallbladder-ceus", title: "胆囊病变超声造影（CEUS）", angle: "典型征象读片", cap: "超声造影：胆囊病变注射后 12–38 秒低机械指数造影，病变强化过程（原文补充视频）", points: "CEUS 看胆囊壁完整性与病变强化时相；壁中断与不均匀高增强提示恶性，需与胆囊炎鉴别。", artist: "Reiser M, Oehmen F, Walter H, Busing M", license: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:Contrast-Enhanced-Ultrasound-of-a-Gallbladder-Lesion-in-a-Patient-with-a-History-of-Renal-Cell-and-538534.f1.ogv" },
+  { ch: 8, sec: 2, stem: "renal-artery-angio", title: "肾动脉造影（DSA）", angle: "检查操作", cap: " DSA：肾动脉造影，导管选择性显影肾动脉及分支", points: "DSA 为肾动脉狭窄金标准；逐支看主干与段动脉狭窄、纤维肌性发育不良串珠征。", artist: "DEXi", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Renal_artery_angiography.ogv" },
+  { ch: 8, sec: 2, stem: "fetal-movements-3d", title: "胎儿三维超声动态（孕 12 周）", angle: "检查操作", cap: "超声：孕 12 周+3 天胎儿三维容积动态成像（Voluson E8 容积模式，节选）", points: "三维容积看胎儿体表形态与活动；产科超声与妇科盆腔扫查目的不同，结构筛查以二维切面为准。", artist: "Wolfgang Moroder", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Fetal_movements_3D_Ultrasound_Dr._Wolfgang_Moroder.theora.ogv" },
+  { ch: 8, sec: 4, stem: "hydrocele-us", title: "腹股沟阴囊鞘膜积液超声", angle: "典型征象读片", cap: "超声：腹股沟阴囊鞘膜积液彩色多普勒扫查（开放获取期刊补充视频）", points: "鞘膜积液为睾丸周围无回声液性区：与腹股沟斜疝（肠管蠕动、与腹腔相通）鉴别，张力大时同查睾丸血流防漏诊扭转。", artist: "Jain S, Singh R, Singh S 等", license: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:Abdominoscrotal-Hydrocele-with-Intestinal-Malrotation-A-Rare-Association-354514.f1.ogv" },
+  { ch: 9, sec: 1, stem: "fetal-spine-3d-us", title: "胎儿脊柱三维超声（孕 19 周）", angle: "正常解剖断层对照", cap: "超声：孕 19 周胎儿脊柱三维容积渲染旋转显示", points: "三维容积渲染看脊柱连续性与椎体排列：脊柱裂筛查靠横切面椎弓闭合与矢状面皮肤完整性，三维只作辅助。", artist: "Wolfgang Moroder", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Fetal_spine_19_weeks_Dr_Wolfgang_Moroder.theora.ogv" },
+  { ch: 9, sec: 4, stem: "shoulder-us-impingement", title: "肩部超声：肩峰下撞击动态评估", angle: "检查操作", cap: "超声：冈上肌腱长轴动态评估肩峰下撞击（原文补充视频 2，含英文标注）", points: "外展上举时动态看肌腱在肩峰下滑行受阻与滑囊增厚；动态评估是肌骨超声相对 MRI 的优势。", artist: "Riley D, Kaufman M, Ward T, Acevedo Y, Guerra R, Folorunsho A", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Emergency-department-diagnosis-of-supraspinatus-tendon-calcification-and-shoulder-impingement-2036-7902-5-2-S2.ogv" },
+  { ch: 9, sec: 4, stem: "tibialis-hernia-us", title: "胫骨前肌肌疝动态超声", angle: "检查操作", cap: "超声：胫骨前肌肌疝动态扫查（开放获取期刊补充视频）", points: "肌疝靠动态检查：肌肉收缩时肌腹经筋膜缺损向外膨出，静息可完全消失；静态影像阴性不能排除。", artist: "Artul S, Habib G", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:The-importance-of-dynamic-ultrasound-in-the-diagnosis-of-tibialis-anterior-muscle-herniation-s13089-014-0014-0-S1.ogv" },
 ];
+const realVideoCount = () => VIDEO_LIB.filter((v) => !v.tour).length;
+const tourVideoCount = () => VIDEO_LIB.filter((v) => v.tour).length;
+const vidCountText = (list) => { const r = list.filter((v) => !v.tour).length, t = list.filter((v) => v.tour).length; return "真实视频 " + r + " 支" + (t ? " · 影像巡览 " + t + " 支" : ""); };
+const vidNo = (v) => v.ch + "." + (v.sec || 2) + "." + (VIDEO_LIB.filter((x) => x.ch === v.ch && (x.sec || 2) === (v.sec || 2)).indexOf(v) + 1);
 VIDEO_LIB.sort((a, b) => a.ch - b.ch);
 function chOfDisease(d) {
   if (d.topic === "颅脑影像专题") return 2;
@@ -1208,7 +1231,7 @@ function chapterItems(n) {
     add(1, "成像原理与检查方法总论", "X 线 · CT · MRI · 超声 · DSA 各自看什么", "page:ch1:principle", "ch1-principle");
     add(1, "解剖方位与切面基础", "词书：解剖方位 · 影像描述 · 影像技术与物理", "page:learn:basics", "ch1-basics");
     add(2, "适应证、禁忌与检查选择", "先定临床问题，再选模态与期相/序列", "page:ch1:indication", "ch1-indication");
-    add(2, "造影剂与辐射安全", "碘/钆造影注意 · 辐射防护三原则", "page:ch1:safety", "ch1-safety");
+    add(2, "对比剂与辐射安全", "碘/钆造影注意 · 辐射防护三原则", "page:ch1:safety", "ch1-safety");
     add(2, "窗宽窗位模拟", "真实 CT 练脑窗 · 肺窗 · 纵隔窗 · 骨窗", "page:window", "ch1-window");
     add(3, "通用阅片顺序", "核对信息 → 全局 → 逐层追踪 → 对侧对比 → 盲区复查", "page:ch1:reading", "ch1-reading");
     add(3, "异常征象速查", D.diseases.length + " 种疾病关键征象按专题背诵", "page:learn:signs", "ch1-signs");
@@ -1254,7 +1277,7 @@ function chapterProgress(n) {
 function videoCardHtml(v, no) {
   return '<figure class="media" style="margin:12px 0">' +
     videoHtml({ src: "assets/" + v.stem + ".mp4", poster: "assets/posters/" + v.stem + ".jpg", caption: v.title }, v.title) +
-    '<figcaption><span class="role">' + esc(no) + " · 第" + v.ch + "章." + (v.sec || 2) + "节视频" + (v.angle ? " · " + esc(v.angle) : "") + "</span>" +
+    '<figcaption><span class="role">' + esc(no) + " · 第" + v.ch + "章." + (v.sec || 2) + "节" + (v.tour ? "影像巡览（静态影像+旁白字幕，非真实教学视频）" : "真实视频") + (v.angle ? " · " + esc(v.angle) : "") + "</span>" +
     '<span class="cap">' + esc(v.title) + "：" + esc(v.cap) + "</span>" +
     (v.points ? '<span style="display:block;margin-top:4px"><b>学习要点：</b>' + esc(v.points) + "</span>" : "") +
     '<span class="src">作者 ' + esc(v.artist) + " · 许可 " + esc(v.license) +
@@ -1262,23 +1285,23 @@ function videoCardHtml(v, no) {
     "</span></figcaption></figure>";
 }
 function chaptersView() {
-  const totalVideos = VIDEO_LIB.length;
+  const totalVideos = realVideoCount();
   return detailShell("教材章节目录",
     '<p class="small dim" style="margin:0;line-height:1.8">按教材顺序学：第一章总论打基础，再按系统逐章推进，附录放医学英语、计算器与信源核查。每章固定顺序：正常解剖与断层 → 检查方法与正常表现 → 基本病变与征象 → 疾病 → 鉴别诊断 → 测量标准与报告模板 → 习题与背诵。可以跳读，不锁死。</p>' +
     '<div class="stack" style="margin-top:16px">' +
     CHAPTERS.map((c) => {
       const p = chapterProgress(c.n);
-      const vids = VIDEO_LIB.filter((v) => v.ch === c.n).length;
+      const vids = VIDEO_LIB.filter((v) => v.ch === c.n);
       return '<button type="button" class="card" style="width:100%;text-align:left;padding:16px" data-open="page:chapter:' + c.n + '" aria-label="第' + c.n + "章 " + esc(c.title) + '">' +
         '<span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-weight:800;font-size:17px">' +
-        (c.n === 10 ? esc(c.title) : "第" + c.n + "章 " + esc(c.title)) + '</span><span class="small dim" style="flex-shrink:0">' + p.total + " 条 · 视频 " + vids + " 支</span></span>" +
+        (c.n === 10 ? esc(c.title) : "第" + c.n + "章 " + esc(c.title)) + '</span><span class="small dim" style="flex-shrink:0">' + p.total + " 条 · " + vidCountText(vids) + "</span></span>" +
         '<span style="display:block;margin-top:6px;line-height:1.7;font-size:14px"><b style="color:var(--accent)">学习目标：</b>' + esc(c.goal) + "</span>" +
         '<span class="small dim" style="display:block;margin-top:2px;line-height:1.7">' + esc(c.sub) + "</span>" +
         '<span style="display:block;height:6px;border-radius:999px;background:var(--surface-alt);margin-top:10px;overflow:hidden"><span style="display:block;height:100%;width:' + p.pct + '%;background:var(--accent)"></span></span>' +
         '<span class="tiny dim" style="display:block;margin-top:4px">已学 ' + p.learned + " / " + p.total + "（" + p.pct + "%）</span></button>";
     }).join("") + "</div>" +
-    '<button type="button" class="btn block" style="margin-top:16px" data-open="page:videos" aria-label="全部视频课堂">▶ 全部视频课堂（' + totalVideos + " 支 · 逐章归位）</button>" +
-    '<p class="tiny dim" style="margin-top:12px;line-height:1.7">视频如实统计：全站共 ' + totalVideos + " 支真实视频，每章多支（每支有中文旁白与同步字幕，海报为自身抽帧，作者/许可/出处逐支标注）。仍缺合规源的节见视频课堂页缺口清单，宁缺毋滥不凑数。</p>");
+    '<button type="button" class="btn block" style="margin-top:16px" data-open="page:videos" aria-label="全部视频课堂">▶ 全部视频课堂（真实视频 ' + totalVideos + " 支 + 影像巡览 " + tourVideoCount() + " 支 · 逐章归位）</button>" +
+    '<p class="tiny dim" style="margin-top:12px;line-height:1.7">视频如实统计：全站共 ' + totalVideos + " 支真实视频，另有 " + tourVideoCount() + " 支影像巡览（静态影像+旁白字幕，单独计数、不混入真实视频），每章多支（每支有中文旁白与同步字幕，海报为自身抽帧，作者/许可/出处逐支标注）。仍缺合规源的节见视频课堂页缺口清单，宁缺毋滥不凑数。</p>");
 }
 function chapterGoalHtml(c, secs, vids) {
   const atlasN = secs[0] ? secs[0].items.length : 0;
@@ -1290,7 +1313,7 @@ function chapterGoalHtml(c, secs, vids) {
     '<ul style="margin:10px 0 0;padding-left:20px;line-height:1.9;font-size:14px">' +
     c.outcomes.map((o) => "<li>" + esc(o) + "</li>").join("") + "</ul>" +
     '<p class="small dim" style="margin:10px 0 0;line-height:1.8">前置章节：' + esc(c.prereq) +
-    " · 本章视频 " + vids.length + " 支 · 图谱/课程 " + atlasN + " 条" +
+    " · 本章" + vidCountText(vids) + " · 图谱/课程 " + atlasN + " 条" +
     (diseaseN ? " · 疾病 " + diseaseN + " 种" : "") + (tplN ? " · 报告模板 " + tplN + " 个" : "") +
     " · 习题中心共 " + D.quiz.length + " 题（按专题练，按章题组待补）</p></section>";
 }
@@ -1308,11 +1331,12 @@ function chapterView(n) {
   secs.forEach((s) => {
     h += '<h3 style="margin:24px 0 8px;font-size:18px;font-weight:800">' + n + "." + s.no + " " + esc(s.title) +
       ' <span class="small dim" style="font-weight:400">' + s.items.length + " 条</span></h3>";
-    if (s.no === 2) {
-      h += vids.length
-        ? '<p class="small dim" style="margin:0;line-height:1.7">本节视频课堂 ' + vids.length + " 支，点播放即可看（有声音与字幕/旁白）：</p>" +
-          vids.map((v, i) => videoCardHtml(v, n + ".2." + (i + 1))).join("")
-        : '<p class="empty" style="text-align:left">本章暂无合规对题视频（缺口如实标注，不以无关视频凑数）；先学下方检查方法条目与图文课程。</p>';
+    const secVids = vids.filter((v) => (v.sec || 2) === s.no);
+    if (secVids.length) {
+      h += '<p class="small dim" style="margin:0;line-height:1.7">本节视频课堂（' + vidCountText(secVids) + "），点播放即可看（有声音与字幕/旁白）：</p>" +
+        secVids.map((v) => videoCardHtml(v, vidNo(v))).join("");
+    } else if (s.no === 2 && !vids.length) {
+      h += '<p class="empty" style="text-align:left">本章暂无合规对题视频（缺口如实标注，不以无关视频凑数）；先学下方检查方法条目与图文课程。</p>';
     }
     h += '<div class="stack">' + s.items.map((it, i) =>
       '<button type="button" class="row" data-open="' + esc(it.open) + '" aria-label="' + n + "." + s.no + "." + (i + 1) + " " + esc(it.title) + '">' +
@@ -1332,13 +1356,13 @@ function chapterView(n) {
 }
 function videosView() {
   return detailShell("全部视频课堂",
-    '<p class="small dim" style="margin:0;line-height:1.8">全站共 ' + VIDEO_LIB.length + " 支真实视频，按教材章节顺序排列，每章多支、关键节多角度（正常解剖断层对照 / 检查操作 / 典型征象读片），全部可见可播，有中文旁白与同步字幕，海报为自身抽帧，作者/许可/出处逐支标注。同一支不跨章重复计数。</p>" +
+    '<p class="small dim" style="margin:0;line-height:1.8">全站共 ' + realVideoCount() + " 支真实视频，另有 " + tourVideoCount() + " 支影像巡览（静态影像+旁白字幕，单独计数、不混入真实视频），按教材章节顺序排列，每章多支、关键节多角度（正常解剖断层对照 / 检查操作 / 典型征象读片），全部可见可播，有中文旁白与同步字幕，海报为自身抽帧，作者/许可/出处逐支标注。同一支不跨章重复计数。原版另有 20 支章节影像巡览未并入网站版，真实视频 58 支与原版一致，巡览缺口在此明示、不混入真实视频计数。</p>" +
     CHAPTERS.filter((c) => c.n <= 9).map((c) => {
       const vids = VIDEO_LIB.filter((v) => v.ch === c.n);
       return '<h3 style="margin:24px 0 4px;font-size:18px;font-weight:800">第' + c.n + "章 " + esc(c.title) +
-        ' <span class="small dim" style="font-weight:400">' + vids.length + " 支</span></h3>" +
+        ' <span class="small dim" style="font-weight:400">' + vidCountText(vids) + "</span></h3>" +
         '<p class="small dim" style="margin:0;line-height:1.7">学习目标：' + esc(c.goal) + "</p>" +
-        (vids.length ? vids.map((v, i) => videoCardHtml(v, c.n + ".2." + (i + 1))).join("")
+        (vids.length ? vids.map((v) => videoCardHtml(v, vidNo(v))).join("")
           : '<p class="empty" style="text-align:left">本章暂无合规对题视频，缺口待补，不凑数。</p>');
     }).join("") +
     '<section class="card" style="margin-top:28px;padding:16px" aria-label="视频缺口清单"><h3 style="margin:0;font-size:17px;font-weight:800">缺口清单 · 仍缺合规源的节（待补，不凑数）</h3>' +
@@ -1352,8 +1376,8 @@ function videosView() {
 }
 const CH1_TEXT = {
   principle: ["1.1 成像原理与检查方法总论", "X 线靠不同组织对射线的衰减差成像，适合骨骼、胸部与腹部平片初筛；CT 用多角度 X 线投影重建断层，密度分辨率高，急诊出血、骨折与肺部细节首选；MRI 靠氢质子在磁场中的弛豫信号成像，软组织对比最好，无电离辐射，适合脑、脊髓、关节与盆腔；超声靠声波反射实时成像，无辐射、可床旁与动态观察，适合腹部、妇产、心脏与浅表器官；DSA 是血管造影减影技术，用于血管狭窄、动脉瘤与介入治疗引导。选检查先问临床问题：看骨、看软组织、看血流还是看功能，再选模态。"],
-  indication: ["1.2 适应证、禁忌与检查选择", "CT 增强与血管成像需评估肾功能与碘造影剂过敏史；MRI 需排查体内金属植入物、起搏器与幽闭恐惧，钆造影剂在重度肾功能不全时慎用；超声无绝对禁忌，但肠气与肥胖会影响腹部显像；X 线与 CT 对孕妇与儿童要严格掌握指征并做好防护。检查选择顺序：能回答临床问题的最简检查优先，急诊先排除危及生命病变（如脑出血、主动脉夹层、肺栓塞），再考虑精细定性。"],
-  safety: ["1.3 造影剂与辐射安全", "碘造影剂常见不良反应为过敏样反应与造影剂相关急性肾损伤，检查前后水化、核对肾功能与用药（如二甲双胍）按现行指南执行；钆造影剂总体安全，肾源性系统性纤维化风险主要见于重度肾功能不全使用高风险制剂时。辐射防护三原则：正当化（检查收益大于风险）、最优化（剂量尽可能低且保证诊断质量）、剂量限值（职业与公众）。儿童与孕妇遵循 ALARA 原则，优先超声与 MRI。"],
+  indication: ["1.2 适应证、禁忌与检查选择", "CT 增强与血管成像需评估肾功能与碘对比剂过敏史；MRI 需排查体内金属植入物、起搏器与幽闭恐惧，钆对比剂在重度肾功能不全时慎用；超声无绝对禁忌，但肠气与肥胖会影响腹部显像；X 线与 CT 对孕妇与儿童要严格掌握指征并做好防护。检查选择顺序：能回答临床问题的最简检查优先，急诊先排除危及生命病变（如脑出血、主动脉夹层、肺栓塞），再考虑精细定性。"],
+  safety: ["1.3 对比剂与辐射安全", "碘对比剂常见不良反应为过敏样反应与对比剂相关急性肾损伤，检查前后水化、核对肾功能与用药（如二甲双胍）按现行指南执行；钆对比剂总体安全，肾源性系统性纤维化风险主要见于重度肾功能不全使用高风险制剂时。辐射防护三原则：正当化（检查收益大于风险）、最优化（剂量尽可能低且保证诊断质量）、剂量限值（职业与公众）。儿童与孕妇遵循 ALARA 原则，优先超声与 MRI。"],
   reading: ["1.4 通用阅片顺序", "第一步核对患者信息、检查部位、侧别标记与图像完整性；第二步全局扫视，了解解剖结构与明显异常；第三步逐层/逐序列追踪每个器官与血管走行，不跳层；第四步左右对比与相邻层面对比，区分真病变、正常变异与伪影；第五步复查盲区（肺尖、膈下、颅底、骨盆边缘等）；第六步结合临床与实验室资料形成印象，并写明部位、大小、密度或信号、强化特点与周围结构关系。"],
 };
 function ch1TextView(key) {
@@ -1415,7 +1439,7 @@ function homeView() {
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
     '</div></div><div class="wrap">' +
-    '<a href="../yingxiang/login/" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　登录与同步 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
+    '<a href="../sync/?from=yingxiang" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　自动同步与备份 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
     '<section class="card cinehub" aria-label="动态影像精读"><b>动态影像精读</b><div class="cinegrid"><a href="?cine=aorta">门控 CTA<small>跟踪内膜片</small></a><a href="?cine=thyroid">剪切波成像<small>对照弹性图</small></a><a href="?cine=lung">床旁肺超声<small>辨认特殊征象</small></a><a href="?cine=hcm">心脏超声<small>辨认瓣叶运动</small></a></div></section>' +
     '<section class="card daily" aria-label="每日影像"><p style="margin:0;font-size:14px;font-weight:700;color:var(--accent)">每日影像 · 今日推荐</p>' +
     '<div class="daily-flex"><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:24px;font-weight:800">' + esc(daily.name) + "</h2>" +
@@ -1427,9 +1451,9 @@ function homeView() {
     '<section class="card" style="margin-top:24px" aria-label="教材章节目录"><h2 style="margin:0;font-size:18px;font-weight:800">教材章节目录 · 按顺序学</h2>' +
     '<p class="small dim" style="margin:4px 0 0;line-height:1.7">第一章总论 → 按系统分章（头颈颅脑 → 颌面耳颞口腔 → 颈部 → 胸部乳腺 → 心血管 → 腹部消化 → 泌尿生殖盆腔 → 脊柱骨肌）→ 附录。每章：正常解剖 → 检查方法 → 基本病变 → 疾病 → 鉴别 → 报告模板 → 习题背诵。可以跳读。</p>' +
     '<div class="stack" style="margin-top:12px">' + CHAPTERS.map((c) => '<button type="button" class="row" data-open="page:chapter:' + c.n + '" aria-label="第' + c.n + "章 " + esc(c.title) + "，学习目标：" + esc(c.goal) + '">' +
-      '<span class="main"><span class="t">' + (c.n === 10 ? esc(c.title) : "第" + c.n + "章 " + esc(c.title)) + ' <span class="small dim" style="font-weight:400">视频 ' + VIDEO_LIB.filter((v) => v.ch === c.n).length + " 支</span></span>" +
+      '<span class="main"><span class="t">' + (c.n === 10 ? esc(c.title) : "第" + c.n + "章 " + esc(c.title)) + ' <span class="small dim" style="font-weight:400">' + vidCountText(VIDEO_LIB.filter((v) => v.ch === c.n)) + "</span></span>" +
       '<span class="s">' + esc(c.goal) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") + "</div>" +
-    '<button type="button" class="btn block" style="margin-top:12px" data-open="page:videos" aria-label="全部视频课堂">▶ 全部视频课堂（' + VIDEO_LIB.length + " 支 · 逐章归位）</button></section>" +
+    '<button type="button" class="btn block" style="margin-top:12px" data-open="page:videos" aria-label="全部视频课堂">▶ 全部视频课堂（真实视频 ' + realVideoCount() + " 支 + 影像巡览 " + tourVideoCount() + " 支 · 逐章归位）</button></section>" +
     '<div class="quick">' + quick.map(([label, icon, act]) =>
       '<button type="button" data-act="' + act + '" aria-label="' + label + '"><span class="ic" aria-hidden="true">' + icon + "</span>" + label + "</button>").join("") + "</div>" +
     '<div class="home2"><div class="card" style="padding:0;overflow:hidden">' +
@@ -1511,7 +1535,7 @@ function anatomyView() {
           '<span class="tiny" style="display:block;color:var(--accent);margin-top:4px">翻开目录 →</span></button>';
       }).join("") + "</div>";
   } else {
-    body = '<p class="small dim" style="margin-top:12px;line-height:1.7">图文课程 ' + D.counts.courses + " 节 · 真实影像 " + D.mediaCount.images + " 张 · 真实视频 " + VIDEO_LIB.length + " 支，出处许可见图注；分步播放自动朗读（中文为设备语音）。</p>" +
+    body = '<p class="small dim" style="margin-top:12px;line-height:1.7">图文课程 ' + D.counts.courses + " 节 · 真实影像 " + D.mediaCount.images + " 张 · 真实视频 " + realVideoCount() + " 支（另有影像巡览 " + tourVideoCount() + " 支），出处许可见图注；分步播放自动朗读（中文为设备语音）。</p>" +
       overviewVideoHtml() +
       [...new Set(D.courses.map((c) => c.group))].map((g) =>
         '<h2 class="sec">' + esc(g) + '</h2><div class="stack">' +
@@ -2602,7 +2626,7 @@ function aboutView() {
       "影像断层目录 " + D.counts.catalog + " 条（CT / X线 / 磁共振 / DSA / 超声）、疾病库 " + D.counts.diseases +
       " 条（全身总览 10 专题）、报告模板 " + D.counts.templates + " 个、解剖图谱 " + D.counts.atlas + " 个结构、图文课程 " +
       D.counts.courses + " 节、医学英语 " + D.counts.words + " 词、习题 " + D.counts.quiz + " 道、真实影像 " + D.mediaCount.images +
-      " 张、真实视频 " + VIDEO_LIB.length + " 支、影像计算器 127 项、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
+      " 张、真实视频 " + realVideoCount() + " 支（另有影像巡览 " + tourVideoCount() + " 支，单独计数）、影像计算器 127 项、真实3D骨骼肌肉模型（634 个命名结构）。每张影像图注标注来源、作者与许可。") +
     infoBlock("保存说明",
       "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，可自动同步部分学习记录；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入。报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
     infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
