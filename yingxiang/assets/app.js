@@ -430,7 +430,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261222media";
+    s.src = CHUNKS[name] + "?v=20261222review";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1415,7 +1415,7 @@ function homeView() {
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
     '</div></div><div class="wrap">' +
-    '<section class="card cinehub" aria-label="动态影像精读"><b>动态影像精读</b><div class="cinegrid"><a href="?cine=aorta">门控 CTA<small>跟踪内膜片</small></a><a href="?cine=thyroid">剪切波成像<small>对照弹性图</small></a><a href="?cine=lung">床旁肺超声<small>辨认特殊征象</small></a></div></section>' +
+    '<section class="card cinehub" aria-label="动态影像精读"><b>动态影像精读</b><div class="cinegrid"><a href="?cine=aorta">门控 CTA<small>跟踪内膜片</small></a><a href="?cine=thyroid">剪切波成像<small>对照弹性图</small></a><a href="?cine=lung">床旁肺超声<small>辨认特殊征象</small></a><a href="?cine=hcm">心脏超声<small>辨认瓣叶运动</small></a></div></section>' +
     '<section class="card daily" aria-label="每日影像"><p style="margin:0;font-size:14px;font-weight:700;color:var(--accent)">每日影像 · 今日推荐</p>' +
     '<div class="daily-flex"><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:24px;font-weight:800">' + esc(daily.name) + "</h2>" +
     '<p class="small dim" style="line-height:1.7;margin:8px 0 0"><b style="color:var(--text)">典型征象：</b>' + esc(daily.keySign.split("；")[0]) + "。</p>" +
@@ -2081,6 +2081,7 @@ function diseaseDetailView(id) {
     caseBlock +
     recallBlock("关键征象（背诵）", "主要模态：" + disease.modalities + "。" + disease.keySign + "。") +
     recallBlock("鉴别诊断（背诵）", disease.differential + "。") +
+    (id==="disease-肥厚型心肌病" ? infoBlock("读片顺序与来源", '先看超声分图和动态瓣叶，再看心脏 MRI。最后一张为 Fabry 病鉴别对照。各图来自不同病例，请勿拼成同一患者的检查结论。<p><a href="https://academic.oup.com/eurheartj/article/44/37/3503/7246608" target="_blank" rel="noopener noreferrer">ESC 心肌病指南 · 第 7.1 节 ↗</a></p>') : "") +
     lumbarLinks(id) + (disease.standard ? infoBlock("参考标准与证据边界" + (disease.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[disease.standardStatus] + "）" : ""), esc(disease.standard)) : "") +
     infoBlock("关联目录", '<div class="chips">' +
       relatedCatalog.map((c) => '<button type="button" class="chip" data-open="catalog:' + esc(c.id) + '">' + esc(c.title) + "</button>").join("") +
@@ -3272,7 +3273,7 @@ function loadModel3d(host) {
 }
 /* 初始化 */
 $$("#tabbar button[data-tab]").forEach((b) => b.addEventListener("click", () => goTab(b.dataset.tab)));
-const cineOptions=new Map([["lung",["气胸","pneumothorax-us"]],["aorta",["主动脉夹层","aortic-flap"]],["thyroid",["甲状腺结节","thyroid-elasto"]]]);
+const cineOptions=new Map([["hcm",["肥厚型心肌病","hcm-echo-hd"]],["lung",["气胸","pneumothorax-us"]],["aorta",["主动脉夹层","aortic-flap"]],["thyroid",["甲状腺结节","thyroid-elasto"]]]);
 const cineStart=cineOptions.get(new URLSearchParams(location.search).get("cine"));
 const lumbarStart = new URLSearchParams(location.search).get("lumbar");
 if(cineStart)open({kind:"disease",id:"disease-"+cineStart[0]});
