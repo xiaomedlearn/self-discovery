@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>循证康复 · 登录与同步</title><link rel="stylesheet" href="../../sync/style.css?v=5">
-<script defer src="../../sync/auto.js?v=7" data-login="kangfu"></script><script defer src="../../sync/sync.js?v=5"></script></head>
+<script defer src="../../sync/auto.js?v=8" data-login="kangfu"></script><script defer src="../../sync/sync.js?v=5"></script></head>
 <body data-title="循证康复" style="--accent:#06705e;--wash:#e3f5ec"><main>
 <nav><a href="../">← 返回循证康复</a><small>账号与同步</small></nav>
-<span class="mark"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h5l3-8 3 16 3-8h4"/></svg></span><h1>循证康复</h1><p class="intro">仅同步打卡、收藏和已读记录。</p>
-<p role="status" id="status"></p>
+<span class="mark"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h5l3-8 3 16 3-8h4"/></svg></span><h1>循证康复</h1><p class="intro">基础同步包含打卡、收藏和已读记录。</p>
+<small>开启自动同步后，可单独选择个人云备份。清除网站数据前请确认已同步的项目。</small><p role="status" id="status"></p>
 <form hidden>
 <div id="methods" hidden><button type="button" id="mobile">短信登录</button><button type="button" id="mail">邮箱登录</button></div>
 <div id="sms" hidden>
@@ -27,6 +27,7 @@
 </section>
 <details id="more" hidden><summary>本机记录与手动备份</summary><section>本机记录<strong id="local"></strong><small id="fields"></small></section><section hidden id=cloud><small id=who></small><p>云端记录<strong id=remote></strong><small id=time></small></p>
 <div class=row><button id=upload>上传本机</button><button id=restore class=alt>恢复到本机</button></div>
-<div class=row><button id=refresh class=alt>刷新</button></div><button id=remove class=del>删除本模块云端记录</button></section>
-<p><small>不上传笔记、量表记录、报告或影像文件。手动恢复会替换所列项目，其他内容保留。退出后本机记录仍在，请在个人设备使用。</small></p>
+<div class=row><button id=refresh class=alt>刷新</button></div><button id=remove class=del>删除云端基础进度</button></section>
+<p><small>手动备份仅含基础进度，个人云备份需在自动同步中单独开启。手动恢复会替换所列项目，其他内容保留。退出后本机记录仍在，请在个人设备使用。</small></p>
 </details><button id=logout class="alt" hidden>退出登录</button></main></body></html>
+

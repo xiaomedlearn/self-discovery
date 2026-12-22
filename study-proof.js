@@ -250,7 +250,7 @@ const letters='ABC',nav='';
 function list(){
  const done=all.filter(c=>Number.isInteger(answers[c.id])).length;
  const visible=all.filter(c=>group==='全部'||(group==='未练习'&&answers[c.id]==null)||c.group===group||(group==='待复习'&&answers[c.id]!=null&&answers[c.id]!==c.key));
- root.innerHTML=nav+'<h1>案例分析</h1><p>'+(rehab?'结合病史和功能表现，判断下一步。':'观察参考图，结合病史找出判断依据。')+'</p><div class="row"><small>模拟病史 · 真实参考图 · 仅供学习</small><b>已练 '+done+' / '+all.length+'</b></div><div class="filters">'+['全部','未练习',...new Set(all.map(c=>c.group)),'待复习'].map(g=>'<button class="'+(group===g?'active':'')+'" aria-pressed="'+(g===group)+'">'+g+'</button>').join('')+'</div><div class="grid">'+visible.map(c=>'<button class="box" data-to="'+c.id+'"><span class="tag">0'+(all.indexOf(c)+1)+' / '+c.group+'</span><b>'+c.title+'</b><small>'+(answers[c.id]==null?'开始练习 →':answers[c.id]===c.key?'已答对 · 再练一次':'待复习 · 重新判断')+'</small></button>').join('')+'</div>'+(visible.length?'':(group==='未练习'?'<p>全部练完了。</p>':'<p>暂无答错的案例。</p>'))+'<p class="hint">答题记录只保存在本机本站，每题保留最近一次选择。图像与病史分别用于教学，不代表同一患者。</p>';
+ root.innerHTML=nav+'<h1>案例分析</h1><p>'+(rehab?'结合病史和功能表现，判断下一步。':'观察参考图，结合病史找出判断依据。')+'</p><div class="row"><small>模拟病史 · 真实参考图 · 仅供学习</small><b>已练 '+done+' / '+all.length+'</b></div><div class="filters">'+['全部','未练习',...new Set(all.map(c=>c.group)),'待复习'].map(g=>'<button class="'+(group===g?'active':'')+'" aria-pressed="'+(g===group)+'">'+g+'</button>').join('')+'</div><div class="grid">'+visible.map(c=>'<button class="box" data-to="'+c.id+'"><span class="tag">0'+(all.indexOf(c)+1)+' / '+c.group+'</span><b>'+c.title+'</b><small>'+(answers[c.id]==null?'开始练习 →':answers[c.id]===c.key?'已答对 · 再练一次':'待复习 · 重新判断')+'</small></button>').join('')+'</div>'+(visible.length?'':(group==='未练习'?'<p>全部练完了。</p>':'<p>暂无答错的案例。</p>'))+'<p class="hint">答题默认保存在本机，可在学习同步中开启个人资料备份，每题保留最近一次选择。图像与病史分别用于教学，不代表同一患者。</p>';
  root.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{group=b.textContent;list()});
 }
 let mode='fit';
@@ -295,7 +295,7 @@ function render(){
  photo(c,root.querySelector('.photo'));
  const buttons=root.querySelectorAll('.choices button');
  buttons.forEach((b,j)=>b.onclick=()=>{
-  answers[c.id]=j;try{localStorage.setItem(answerKey,JSON.stringify(answers))}catch{}
+  answers[c.id]=j;try{localStorage.setItem(answerKey,JSON.stringify(answers));window.MedSync?.schedule()}catch{}
   refresh();buttons.forEach((el,n)=>{el.className=n===c.key?'right':j===n?'wrong':'';el.setAttribute('aria-pressed',String(n===j))});
   shadow.getElementById('feedback').innerHTML='<div class="result"><b>'+(j===c.key?'答对了':'你选了 '+letters[j]+'，建议再想一想')+' · 参考答案 '+letters[c.key]+'</b><p>'+c.why+'</p><h2>下一步怎么做</h2><p>'+c.next+'</p><a target="_blank" rel="noopener" href="'+c.url+'">'+c.label+' ↗</a></div>'+(window.studyProof?.(c.article)||'');
  });
@@ -311,3 +311,4 @@ if(legacy.searchParams.has('practice')){
  history.replaceState(history.state,'',legacy);
 }
 })();
+

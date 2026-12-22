@@ -44,7 +44,7 @@ function read(m){
 async function request(path,method='GET',body,token=''){
  const headers={apikey:key,'Content-Type':'application/json'};
  if(token)headers.Authorization='Bearer '+token;
- if(path.startsWith(table)&&method!=='GET')headers.Prefer='return=representation';
+ if((path.startsWith(table)||path.startsWith(extraTable))&&method!=='GET')headers.Prefer='return=representation';
  const r=await fetch(api+path,{method,headers,body:JSON.stringify(body),signal:AbortSignal.timeout(15000),cache:'no-store'});
  const raw=await r.text();
  let data;try{data=raw?JSON.parse(raw):null}catch{throw Error('服务返回异常，请稍后重试。')}
@@ -77,7 +77,203 @@ const status=detail=>window.dispatchEvent(new CustomEvent(current==='cases'?'cas
 const names=[scope];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const baseKey=m=>'medlearn.base.v1.'+m;
+// Extra data is never uploaded until the owner opts in for this browser and course.
+const extraTable='/rest/v1/medlearn_personal_v1';
+const caseKey='clinical-cases-v2.'+scope;
+const profileKey='medlearn.profile.v1.'+scope;
+const groups=scope==='kangfu'?[scope,'kangfu_scales']:[scope];
+const scales=m=>m==='kangfu_scales';
+const caption=m=>scales(m)?'个人量表':'个人资料';
+const opt=m=>'medlearn.opt.v1.'+m;
+const extraBase=m=>'medlearn.snapshot.v1.'+m;
+const enabled=(m,s)=>!!s&&localStorage.getItem(opt(m))===s.id;
+const localJSON=k=>JSON.parse(localStorage.getItem(k)||'{}');
+const hasPersonal=()=>Object.keys(localJSON(caseKey)).length||Object.keys(localJSON(profileKey)).length||
+ ['notes','plans','records','wordList'].some(k=>read(scope)[k]?.length);
+function cleanExtra(m,p){
+ check(p&&typeof p==='object'&&!Array.isArray(p));
+ const out={};
+ const str=(x,n=1000)=>{check(typeof x==='string'&&x.length<=n);return x};
+ const arr=x=>{check(Array.isArray(x));return x};
+ if(scales(m)){
+  out.records=arr(p.records??[]).map(x=>{
+   check(typeof x?.scaleId==='string'&&Number.isFinite(x.total)&&Number.isFinite(x.at));
+   return {id:str(x.id),scaleId:str(x.scaleId),name:str(x.name??''),abbr:str(x.abbr??''),total:x.total,
+    unit:str(x.unit??''),max:Number.isFinite(x.max)?x.max:null,interp:str(x.interp??'',3000),detail:str(x.detail??'',5000),at:x.at};
+  });
+  if(out.records.length>500)throw Error('合并后超过 500 条量表记录，请先导出整理。');
+  return out;
+ }
+ out.answers=pick(p.answers??{},'cases');
+ out.profile={};
+ for(const k of ['nickname','major','grade'])if(p.profile?.[k])out.profile[k]=str(p.profile[k],60);
+ if(m==='yingxiang'){
+  out.notes=arr(p.notes??[]).map(x=>{
+   check(Number.isFinite(x.createdAt));
+   return {title:str(x.title,2000),body:str(x.body,1000000),link:str(x.link??'',2000),createdAt:x.createdAt};
+  });
+  out.plans=arr(p.plans??[]).map(x=>({title:str(x.title,4000),date:str(x.date??''),done:!!x.done}));
+  out.wordList=arr(p.wordList??[]).map(x=>str(x,200));
+  for(const k of ['wordLevel','wordDue']){
+   out[k]=Object.create(null);
+   for(const [id,n] of Object.entries(p[k]??{})){
+    check(!Object.hasOwn(Object.prototype,id)&&Number.isFinite(n));out[k][id]=n;
+   }
+  }
+ }
+ return out;
+}
+function localExtra(m){
+ return cleanExtra(m,{...read(scope),answers:localJSON(caseKey),profile:localJSON(profileKey)});
+}
+function mergeExtra(m,base,left,right){
+ const result={};
+ for(const k of Object.keys(left)){
+  const list=Array.isArray(left[k]);
+  function index(a){
+   if(!list)return new Map(Object.entries(a));
+   const map=new Map();
+   for(const x of a){
+    const key=k==='records'?x.id:k==='plans'?JSON.stringify([x.title,x.date]):JSON.stringify(x);
+    let id=key,i=0;
+    while(map.has(id))id=key+'#'+(++i);
+    map.set(id,x);
+   }
+   return map;
+  }
+  const [b,l,r]=[base,left,right].map(o=>index(o[k]));
+  const merged=new Map();
+  for(const id of new Set([...l.keys(),...r.keys()])){
+   const a=b.get(id),x=l.get(id),y=r.get(id);
+   const v=same(x,a)?y:same(y,a)||same(x,y)?x:x??y;
+   if(v!==undefined)merged.set(id,v);
+  }
+  result[k]=list?[...merged.values()]:Object.fromEntries(merged);
+  if(k==='records')result[k].sort((a,b)=>a.at-b.at);
+  if(k==='notes')result[k].sort((a,b)=>b.createdAt-a.createdAt);
+ }
+ return cleanExtra(m,result);
+}
+function writeExtra(m,p){
+ const store=read(scope),{answers,profile,...fields}=p;
+ if(scales(m)){
+  const notes=new Map((store.records||[]).map(x=>[x.id,x.note]));
+  fields.records=fields.records.map(x=>({...x,note:notes.get(x.id)||''}));
+ }
+ const write=(key,data)=>{
+  const oldValue=localStorage.getItem(key),newValue=JSON.stringify(data);
+  if(oldValue===newValue)return;
+  localStorage.setItem(key,newValue);
+  window.dispatchEvent(new StorageEvent('storage',{key,newValue,oldValue}));
+ };
+ if(Object.keys(fields).length)write(modules[scope][0],{...store,v:1,...fields});
+ if(!scales(m)){write(caseKey,answers);write(profileKey,profile)}
+}
+async function extraSync(m,s){
+ const verify=()=>{ensure(s);if(!enabled(m,s)||localStorage.getItem(ownerKey)!==s.id)throw conflict()};
+ verify();
+ const path=extraTable+'?module=eq.'+m;
+ const rows=await request(path+'&select=revision,payload','GET',undefined,s.access_token);
+ verify();check(Array.isArray(rows)&&rows.length<=1);
+ const row=rows[0],saved=localJSON(extraBase(m));
+ if(saved.id&&saved.id!==s.id)throw Error('账号不匹配，已暂停个人同步。');
+ if(!row&&saved.revision){
+  localStorage.removeItem(opt(m));localStorage.removeItem(extraBase(m));
+  throw Error('云端'+caption(m)+'已移除，已暂停。需要重新备份时请手动开启。');
+ }
+ const local=localExtra(m),remote=cleanExtra(m,row?.payload??{});
+ let revision=row?.revision;
+ if(row)check(/^[a-f0-9-]{36}$/.test(revision));
+ const payload=mergeExtra(m,cleanExtra(m,saved.payload??{}),local,remote);
+ if(!same(remote,payload)){
+  if(new Blob([JSON.stringify(payload)]).size>2000000)throw Error(caption(m)+'超过 2 MB，请先导出整理。');
+  const updated=await request(row?path+'&revision=eq.'+revision:extraTable,row?'PATCH':'POST',row?{payload}:{module:m,payload},s.access_token);
+  verify();if(updated?.length!==1)throw conflict();
+  revision=updated[0].revision;check(/^[a-f0-9-]{36}$/.test(revision));
+ }
+ if(!same(local,localExtra(m)))throw conflict();
+ if(!same(local,payload))writeExtra(m,payload);
+ if(revision)localStorage.setItem(extraBase(m),JSON.stringify({id:s.id,revision,payload}));
+}
+function setupExtra(){
+ const panel=document.getElementById('panel');
+ if(!panel||scope==='cases')return;
+ const box=document.createElement('div');
+ box.hidden=true;
+ const details=scope==='kangfu'?'昵称、专业、年级和案例答题':'昵称、专业、年级、案例答题、笔记、学习计划与单词复习';
+ box.innerHTML='<hr><strong>个人云备份</strong><small>仅限本人设备。换机或清除网站数据后，用原账号重新开启相应项目即可合并恢复。退出仍保留本机内容。请勿填写患者信息。</small>';
+ panel.append(box);
+ for(const m of groups){
+  const desc=scales(m)?'仅限本人自测，包含量表名称、分数、结果明细和时间。备注与未完成的草稿只留本机。':details+'。';
+  const part=document.createElement('div');
+  part.innerHTML='<p><b>'+caption(m)+'</b></p><small>'+desc+'</small><button type="button" class="alt"></button>';
+  box.append(part);
+  const toggle=part.querySelector('button');
+  const edit=document.createElement('div');
+  if(!scales(m)){
+   for(const [k,label] of [['nickname','昵称'],['major','专业'],['grade','年级']]){
+    const field=document.createElement('label');field.textContent=label+'（选填）';
+    const input=document.createElement('input');input.maxLength=60;input.name=k;input.autocomplete='off';
+    field.append(input);edit.append(field);
+   }
+   const save=document.createElement('button');save.type='button';save.textContent='保存个人资料';
+   save.onclick=()=>{
+    if(!enabled(m,session()))return;
+    try{
+     const data={};
+     for(const input of edit.querySelectorAll('input'))if(input.value.trim())data[input.name]=input.value.trim();
+     localStorage.setItem(profileKey,JSON.stringify(data));edit.dataset.dirty='';sync();
+    }catch{status('本机保存失败，请检查存储空间。')}
+   };
+   edit.oninput=()=>edit.dataset.dirty='yes';edit.append(save);part.append(edit);
+  }
+  const erase=document.createElement('button');
+  erase.type='button';erase.className='text';erase.textContent='删除云端'+caption(m)+'副本';
+  part.append(erase);
+  erase.onclick=async()=>{
+   const s=session();if(!s||enabled(m,s))return;
+   if(!confirm('仅删除 '+s.email+' 的本课程云端'+caption(m)+'，保留本机内容。请先暂停其他设备的同项同步。删除后无法从云端恢复，确定继续？'))return;
+   try{
+    const remove=async()=>{
+     ensure(s);await renew(s);
+     const url=extraTable+'?module=eq.'+m;
+     const rows=await request(url+'&select=revision','GET',undefined,s.access_token);
+     ensure(s);if(enabled(m,s))throw conflict();
+     if(rows.length){
+      const rev=rows[0].revision;check(/^[a-f0-9-]{36}$/.test(rev));
+      const deleted=await request(url+'&revision=eq.'+rev+'&select=revision','DELETE',undefined,s.access_token);
+      ensure(s);if(deleted.length!==1)throw conflict();
+     }
+     localStorage.removeItem(extraBase(m));status('云端'+caption(m)+'已清除，本机记录保留。');
+    };
+    await (navigator.locks?navigator.locks.request(sessionKey,remove):remove());
+   }catch{status('删除未确认，请刷新并核对账号后重试。')}
+  };
+  function paint(){
+   const s=session(),on=enabled(m,s);
+   box.hidden=!s;edit.hidden=!on;erase.hidden=on;
+   toggle.textContent=(on?'暂停同步 · ':'开启并恢复 · ')+caption(m);
+   if(!s)edit.dataset.dirty='';
+   if(on&&!edit.dataset.dirty)for(const input of edit.querySelectorAll('input'))input.value=localJSON(profileKey)[input.name]||'';
+  }
+  toggle.onclick=()=>{
+   const s=session();if(!s)return;
+   if(enabled(m,s)){
+    localStorage.removeItem(opt(m));status('已暂停'+caption(m)+'，已有云端副本保留。');
+   }else{
+    if(!confirm('将本机与 '+s.email+' 的记录双向合并，并在此设备持续同步。范围包括'+desc+'请确认全部为本人信息，且不含患者或他人资料。'))return;
+    localStorage.setItem(opt(m),s.id);sync();
+   }
+   paint();
+  };
+  window.addEventListener('medstatus',paint);paint();
+ }
+}
+
 function verifyOwner(id){
+ if(scope!=='cases'&&localStorage.getItem(ownerKey)&&localStorage.getItem(ownerKey)!==id&&hasPersonal())
+  throw Error('本机有其他账号的个人记录，请使用独立浏览器。');
+
  const owner=localStorage.getItem(ownerKey);
  if(owner&&owner!==id&&names.some(m=>Object.values(pick(read(m),m)).some(x=>typeof x==='number'||Object.keys(x).length)))
   throw Error('此浏览器保留了其他账号的学习记录，请使用独立浏览器或个人资料。');
@@ -88,17 +284,19 @@ function start(login){
  if(session())throw Error('此浏览器已登录，请刷新页面。');
  const owner=localStorage.getItem(ownerKey);
  verifyOwner(user.id);
+ if(owner!==user.id)groups.forEach(m=>{localStorage.removeItem(opt(m));localStorage.removeItem(extraBase(m))});
  if(owner!==user.id)names.forEach(m=>localStorage.removeItem(baseKey(m)));
  localStorage.setItem(ownerKey,user.id);
  localStorage.setItem(sessionKey,JSON.stringify({id:user.id,email:user.email||("手机尾号 "+user.phone.slice(-4)),access_token,refresh_token,until:Date.now()+expires_in*1000}));
 }
 async function stop(){
  const s=session();
+ groups.forEach(m=>localStorage.removeItem(opt(m)));
  localStorage.removeItem(sessionKey);
  if(s)await request('/auth/v1/logout?scope=local','POST',undefined,s.access_token).catch(()=>{});
 }
 function ensure(s){
- if(session()?.refresh_token!==s.refresh_token)throw Error('登录状态已变化，请刷新。');
+ if(session()?.id!==s.id||session()?.refresh_token!==s.refresh_token)throw Error('登录状态已变化，请刷新。');
 }
 async function renew(s){
  if(s.until>Date.now()+90000)return s;
@@ -156,11 +354,13 @@ async function reconcile(m,row,s){
 let timer,running=false,again=false;
 function schedule(){
  if(!session())return;
+ status(navigator.onLine?'本机已保存，等待同步…':'离线中，联网后同步。');
  clearTimeout(timer);timer=setTimeout(sync,1100);
 }
 async function cycle(){
  let s=session();if(!s)return;
  try{
+  if(localStorage.getItem(ownerKey)!==s.id)throw Error('请重新登录以确认本机记录归属。');
   await renew(s);
   const rows=await request(table+'?module=eq.'+scope+'&select=module,payload,updated_at,revision','GET',undefined,s.access_token);
   check(Array.isArray(rows)&&rows.length<=1&&rows.every(row=>row.module===scope));
@@ -170,7 +370,10 @@ async function cycle(){
    catch(e){if(e.expired)throw e;error=e}
   }
   if(error)throw error;
-  status('已同步 · '+new Date().toLocaleTimeString('zh-CN'));
+  const active=scope==='cases'?[]:groups.filter(m=>enabled(m,s));
+  for(const m of active)await extraSync(m,s);
+  ensure(s);
+  status('已同步 · 基础进度'+active.map(m=>'、'+caption(m)).join('')+' · '+new Date().toLocaleTimeString('zh-CN'));
  }catch(e){
   if(e.expired&&session()?.refresh_token===s.refresh_token)localStorage.removeItem(sessionKey);
   throw e;
@@ -188,6 +391,7 @@ async function sync(){
    catch(e){if(!e.retry||i===2)throw e}
   }
  }catch(e){
+  if(e.name==='QuotaExceededError'){status('本机空间不足，未完成同步，请先导出备份。');return}
   const msg=e instanceof TypeError||e.name==='TimeoutError'?'连接失败，进度保存在本机，稍后重试。':e.message;
   status(msg);
   if(e.expired&& !current)document.getElementById('status').textContent=msg;
@@ -209,10 +413,24 @@ window.addEventListener('storage',e=>{
   const old=JSON.parse(e.oldValue||'null');
   if(old?.id!==session()?.id)location.reload();
  }
- if(names.some(m=>modules[m][0]===e.key)&&e.isTrusted)schedule();
+ if(e.isTrusted&&[modules[scope][0],caseKey,profileKey,...groups.map(opt)].includes(e.key))schedule();
 });
 setInterval(()=>{if(!document.hidden)sync()},45000);
+if(login)setupExtra();
 if(current){
+ if(scope==='kangfu'){
+  function clarify(){
+   const on=enabled('kangfu_scales',session());
+   const note=on?'个人量表已开启同步，备注和草稿只保存在本机。':'量表默认只保存在本机，可在学习同步中单独开启个人量表备份。';
+   for(const el of document.querySelectorAll('main .foot,main .sec p')){
+    for(const node of el.childNodes)if(node.nodeType===3){
+     const updated=node.data.replace(/量表记录仅本机保存[^。]*。|填写草稿与保存的记录只存在这台设备的浏览器里[^。]*。|量表记录不上传[^。]*。/,note);
+     if(updated!==node.data)node.data=updated;
+    }
+   }
+  }
+  new MutationObserver(clarify).observe(document.body,{subtree:true,childList:true});clarify();
+ }
  const entry=new URL('../'+scope+'/login/',document.currentScript.src);
  document.addEventListener('click',e=>{
   const link=e.target.closest?.('a[href]');
@@ -260,3 +478,4 @@ if(current){
  sync();
 }
 })();
+
