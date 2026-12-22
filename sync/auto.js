@@ -1,6 +1,9 @@
 (() => {
 'use strict';
-const current=document.currentScript.dataset.course;
+const {course:current,login}=document.currentScript.dataset;
+const scope=current||login;
+if(!['kangfu','yingxiang','cases'].includes(scope))return;
+try{localStorage.removeItem('medlearn.session.v1')}catch{}
 const api='https://eginciezywvdsftnbbzv.supabase.co';
 const key='sb_publishable_l4twhtWmwnA6xYPx9t16oQ_cqBPH8SH';
 const table='/rest/v1/medlearn_progress_v1';
@@ -57,14 +60,19 @@ async function request(path,method='GET',body,token=''){
  }
  return data;
 }
-const sessionKey='medlearn.session.v1', ownerKey='medlearn.owner.v1';
+const sessionKey='medlearn.session.v2.'+scope, ownerKey='medlearn.owner.v2.'+scope;
+try{
+ const previous=localStorage.getItem('medlearn.owner.v1');
+ if(previous&&!localStorage.getItem(ownerKey)&&localStorage.getItem('medlearn.base.v1.'+scope))
+  localStorage.setItem(ownerKey,previous);
+}catch{}
 function session(){
  try{return JSON.parse(localStorage.getItem(sessionKey)||'null')}catch{return null}
 }
 const expired=()=>Object.assign(Error('登录已过期，请重新登录。'),{expired:true});
 const conflict=()=>Object.assign(Error('云端已更新，稍后自动重试。'),{retry:true});
 const status=detail=>window.dispatchEvent(new CustomEvent('medstatus',{detail}));
-const names=Object.keys(modules);
+const names=[scope];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const baseKey=m=>'medlearn.base.v1.'+m;
 function verifyOwner(id){
@@ -152,15 +160,15 @@ async function cycle(){
  let s=session();if(!s)return;
  try{
   await renew(s);
-  const rows=await request(table+'?select=module,payload,updated_at,revision','GET',undefined,s.access_token);
-  check(Array.isArray(rows)&&rows.length<=3);
+  const rows=await request(table+'?module=eq.'+scope+'&select=module,payload,updated_at,revision','GET',undefined,s.access_token);
+  check(Array.isArray(rows)&&rows.length<=1&&rows.every(row=>row.module===scope));
   let error;
   for(const m of names){
    try{await reconcile(m,rows.find(r=>r.module===m),s)}
    catch(e){if(e.expired)throw e;error=e}
   }
   if(error)throw error;
-  status('三门课程已同步 · '+new Date().toLocaleTimeString('zh-CN'));
+  status('已同步 · '+new Date().toLocaleTimeString('zh-CN'));
  }catch(e){
   if(e.expired&&session()?.refresh_token===s.refresh_token)localStorage.removeItem(sessionKey);
   throw e;
@@ -183,7 +191,7 @@ async function sync(){
   if(e.expired&& !current)document.getElementById('status').textContent=msg;
  }finally{running=false;if(again){again=false;schedule()}}
 }
-window.MedSync={verifyOwner,modules,table,apiRequest:request,readLocal:read,selectFields:pick,
+window.MedSync={scope,verifyOwner,modules,table,apiRequest:request,readLocal:read,selectFields:pick,
  active:()=>!!session(),email:()=>session()?.email,start,stop,sync,schedule};
 window.addEventListener('online',sync);
 window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
@@ -198,7 +206,7 @@ window.addEventListener('storage',e=>{
 setInterval(()=>{if(!document.hidden)sync()},45000);
 if(current){
  window.addEventListener('medstatus',e=>{
-  const link=document.querySelector('a[href*="../sync/"]');
+  const link=document.querySelector('a[href*="/login/"]');
   if(!link)return;
   let info=link.querySelector('[data-sync-state]');
   if(!info){

@@ -1,20 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>学习同步 · 医学学习</title><link rel="stylesheet" href="style.css"><script defer src="auto.js?v=3"></script><script defer src="sync.js?v=3"></script></head>
-<body><main><nav><a href="../kangfu/">循证康复</a><a href="../yingxiang/">影像智学</a><a href="../cases/">案例练习</a></nav>
-<h1>学习同步</h1><p>手机和电脑登录同一账号，分别开启自动同步。不开启时仍可手动备份。</p>
-<section id="panel" hidden>
-<strong id="account"></strong><p id="state" role="status"></p>
-<small>三门课程一起同步。打卡、收藏、错题和进度会合并，首次合并时同一案例答案以本机为准。仅在个人设备开启。切换设备前请确认显示“已同步”。关闭并退出后可重新登录使用手动备份。</small>
-<button id="enable">保持登录并开启自动同步</button>
-<div class="row"><button id="now">立即同步</button><button class="alt" id="stop">关闭并退出</button></div>
-</section>
-<p></p><label>学习模块<select id="module"><option value="kangfu">循证康复</option><option value="yingxiang">影像智学</option><option value="cases">案例练习</option></select></label>
-<small id="fields"></small><section>本机记录<strong id="local"></strong></section>
-<p role="status" id="status"></p>
-<form hidden><label>邮箱<input type=email required autocomplete=username id=email></label><label>密码<input type=password required minlength=6 autocomplete=current-password id=password></label>
-<div class=row><button>登录</button><button class=alt id=signup>注册</button></div><small>首次注册请在邮箱验证后回到此处登录。开启自动同步后在此浏览器保持登录。</small></form>
-<section hidden id=cloud><small id=who></small><p>云端记录<strong id=remote></strong><small id=time></small></p>
-<div class=row><button id=upload>上传本机</button><button id=restore class=alt>恢复到本机</button></div>
-<div class=row><button id=refresh class=alt>刷新</button><button id=logout class=alt>退出登录</button></div><button id=remove class=del>删除本模块云端记录</button></section>
-<p><small>不上传笔记、量表记录、报告或影像文件。手动恢复会替换所列项目，其他内容保留。退出后本机记录仍在，请在个人设备使用。</small></p>
-</main></body></html>
+<title>选择课程登录</title><link rel="stylesheet" href="style.css?v=4"></head>
+<body style="--accent:#174756;--wash:#e6f3f5"><main><a href="../">← 返回首页</a><h1 style="margin-top:32px">选择课程登录</h1><p>各课程分别登录，单独同步学习记录。</p><a class="choice" style="--accent:#06705e" href="../kangfu/login/"><span class="mark"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h5l3-8 3 16 3-8h4"/></svg></span>循证康复<span>登录 →</span></a><a class="choice" style="--accent:#2857b6" href="../yingxiang/login/"><span class="mark"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0"/></svg></span>影像智学<span>登录 →</span></a><a class="choice" style="--accent:#7740a0" href="../cases/login/"><span class="mark"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 5-6"/></svg></span>案例练习<span>登录 →</span></a></main>
+<script>
+try{localStorage.removeItem('medlearn.session.v1')}catch{}
+const course=new URLSearchParams(location.search).get('from');
+if(['kangfu','yingxiang','cases'].includes(course))location.replace('../'+course+'/login/');
+</script></body></html>

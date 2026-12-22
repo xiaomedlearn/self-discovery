@@ -1415,7 +1415,7 @@ function homeView() {
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
     '</div></div><div class="wrap">' +
-    '<a href="../sync/?from=yingxiang" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　自动同步与备份 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
+    '<a href="../yingxiang/login/" class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0"><b>学习同步</b>　登录与同步 →</a><a href="../cases/" class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:inherit;margin:12px 0"><b>影像与康复 · 案例练习</b><span class="chip">8 例 →</span></a>' +
     '<section class="card cinehub" aria-label="动态影像精读"><b>动态影像精读</b><div class="cinegrid"><a href="?cine=aorta">门控 CTA<small>跟踪内膜片</small></a><a href="?cine=thyroid">剪切波成像<small>对照弹性图</small></a><a href="?cine=lung">床旁肺超声<small>辨认特殊征象</small></a><a href="?cine=hcm">心脏超声<small>辨认瓣叶运动</small></a></div></section>' +
     '<section class="card daily" aria-label="每日影像"><p style="margin:0;font-size:14px;font-weight:700;color:var(--accent)">每日影像 · 今日推荐</p>' +
     '<div class="daily-flex"><div style="flex:1;min-width:0"><h2 style="margin:0;font-size:24px;font-weight:800">' + esc(daily.name) + "</h2>" +

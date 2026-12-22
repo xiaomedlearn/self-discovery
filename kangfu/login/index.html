@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>循证康复 · 登录与同步</title><link rel="stylesheet" href="../../sync/style.css?v=4">
+<script defer src="../../sync/auto.js?v=4" data-login="kangfu"></script><script defer src="../../sync/sync.js?v=4"></script></head>
+<body data-title="循证康复" style="--accent:#06705e;--wash:#e3f5ec"><main>
+<nav><a href="../">← 返回循证康复</a><small>账号与同步</small></nav>
+<span class="mark"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h5l3-8 3 16 3-8h4"/></svg></span><h1>循证康复</h1><p>仅同步打卡、收藏和已读记录。登录后不会自动登录其他课程。</p>
+<p role="status" id="status"></p>
+<form hidden><label>邮箱<input type=email required autocomplete="section-kangfu username" id=email></label><label>密码<input type=password required minlength=6 autocomplete="section-kangfu current-password" id=password></label>
+<div class=row><button>登录</button><button class=alt id=signup>注册</button></div><small>已有学习账号可直接登录。首次注册后请验证邮箱，再回到本页登录。</small></form>
+<section id="panel" hidden>
+<strong id="account"></strong><p id="state" role="status"></p>
+<small>仅合并循证康复的记录。请仅在个人设备开启。切换设备前请确认显示“已同步”。关闭并退出后可重新登录使用手动备份。</small>
+<button id="enable">保持登录并开启自动同步</button>
+<div class="row"><button id="now">立即同步</button><button class="alt" id="stop">关闭并退出</button></div>
+</section>
+<section>本机记录<strong id="local"></strong><small id="fields"></small></section><section hidden id=cloud><small id=who></small><p>云端记录<strong id=remote></strong><small id=time></small></p>
+<div class=row><button id=upload>上传本机</button><button id=restore class=alt>恢复到本机</button></div>
+<div class=row><button id=refresh class=alt>刷新</button><button id=logout class=alt>退出登录</button></div><button id=remove class=del>删除本模块云端记录</button></section>
+<p><small>不上传笔记、量表记录、报告或影像文件。手动恢复会替换所列项目，其他内容保留。退出后本机记录仍在，请在个人设备使用。</small></p>
+</main></body></html>

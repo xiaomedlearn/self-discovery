@@ -425,7 +425,7 @@ body.lblock{overflow:hidden}
 .dailyrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px}
 .dailyrow+.dailyrow{border-top:1px solid var(--border)}
 </style>
-<script defer src="../sync/auto.js?v=3" data-course="kangfu"></script></head>
+<script defer src="../sync/auto.js?v=4" data-course="kangfu"></script></head>
 <body>
 <div id="app"><main class="wrap skl" aria-hidden="true"><div class="bar" style="width:56%;height:34px"></div><div class="bar" style="width:72%;height:18px;margin-top:10px"></div><div class="bar" style="height:48px;border-radius:999px;margin-top:18px"></div><div class="bar" style="height:92px;margin-top:22px"></div><div class="bar" style="height:150px;margin-top:14px"></div><p class="sub" style="margin-top:16px">正在加载…网络较慢时请稍候，内容马上就来。</p></main></div>
 <nav class="bottomnav" aria-label="主导航"><div class="in" id="bottomnav"><button type="button" class="on">首页</button><button type="button">资料库</button><button type="button">量表</button><button type="button">我的</button></div></nav>
@@ -926,7 +926,7 @@ function chapterCatalogHTML(){
 function homeHTML(){
  var h='<main class="wrap"><h1>今天想查什么？</h1><p class="sub">循证康复 · 十章教材顺序 · 每日一条 · '+totalVideoCount()+' 支真实示范视频（公开学习版，记录保存在本机）</p>';
  h+='<form class="searchbar" id="homeSearch">'+icon("search",20)+'<input id="homeQ" aria-label="搜索病种、量表、康复技术" placeholder="搜索病种、量表、康复技术"><button class="btn" type="submit">搜索</button></form>';
- h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../sync/?from=kangfu"><b>学习同步</b>　自动同步与备份 →</a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../cases/"><b>影像与康复 · 案例练习</b>　8 例 →</a>';
+ h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../kangfu/login/"><b>学习同步</b>　登录与同步 →</a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="../cases/"><b>影像与康复 · 案例练习</b>　8 例 →</a>';
  h+=storeWarnHTML()+dailyCardHTML();
  h+='<div class="statgrid">'
    +'<button type="button" class="card statcard" data-go="#/me"><span class="n">'+readCount()+'<span style="font-size:13px;color:var(--dim)">/'+ENTRIES.length+'</span></span><span class="l">已学条目</span></button>'
@@ -1570,7 +1570,7 @@ function bindScale(s){
 /* ---------- 我的：打卡 / 收藏 / 已读 / 量表记录 / 备份 ---------- */
 function syncCenterHTML(){
  var onSite=/\.github\.io$/.test(location.hostname);
- var syncUrl=onSite?"../sync/?from=kangfu":"https://xiaomedlearn.github.io/self-discovery/sync/?from=kangfu";
+ var syncUrl=onSite?"../kangfu/login/":"https://xiaomedlearn.github.io/self-discovery/kangfu/login/";
  var casesUrl=onSite?"../cases/":"https://xiaomedlearn.github.io/self-discovery/cases/";
  var h='<h2>同步中心</h2><section class="sec" style="margin-top:0">';
  h+='<p><strong>版本清单</strong>：同步版 20261222b · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频 '+totalVideoCount()+' 支 · 每日一条。原版、链接版与 GitHub 网站版内容一致，媒体存放方式不同。</p>';
@@ -1578,7 +1578,7 @@ function syncCenterHTML(){
  h+='<p style="margin-top:8px"><strong>云同步</strong>：登录后可把打卡、收藏与已读同步到云端，换手机登录同一账号恢复；量表记录不上传，用下方备份文件搬运。'
    +(onSite?'网站版登录后自动同步，点下方入口管理账号与备份。':'云同步页读取的是网站版同一浏览器的记录；链接版的记录请先导出备份，在网站版导入后再上传云端。')
    +'</p>';
- h+='<div class="actions"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+syncUrl+'">打开云同步</a>'
+ h+='<div class="actions"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+syncUrl+'">登录与同步</a>'
    +'<a class="btn-ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="'+casesUrl+'">影像与康复案例练习</a></div>';
  h+='</section>';
  return h;

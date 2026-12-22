@@ -1,22 +1,21 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const {modules,table,apiRequest,readLocal,selectFields}=window.MedSync;
-const form=document.querySelector('form'),menu=$('module');
-const requested=new URLSearchParams(location.search).get('from');
-if(Object.hasOwn(modules,requested))menu.value=requested;
+const form=document.querySelector('form');
+const course=MedSync.scope;
 let login;
 let token='',remote=null,busy=false,ready=false,loaded=false;
 const msg=s=>$('status').textContent=s;
-const config=()=>modules[menu.value];
-const pick=data=>selectFields(data,menu.value);
-const read=()=>readLocal(menu.value);
+const config=()=>modules[course];
+const pick=data=>selectFields(data,course);
+const read=()=>readLocal(course);
 function check(ok){if(!ok)throw Error('云端记录格式异常。')}
 function counts(p){
- if(menu.value==='cases')return [Object.keys(p).length];
+ if(course==='cases')return [Object.keys(p).length];
  return Object.values(p).map(x=>Object.keys(x).length);
 }
 function summary(p){
- if(menu.value==='cases')return '已答 '+counts(p)[0]+' 题';
+ if(course==='cases')return '已答 '+counts(p)[0]+' 题';
  return config()[1].split('、').map((n,i)=>n+' '+counts(p)[i]).join(' · ');
 }
 function paint(){
@@ -27,8 +26,8 @@ function paint(){
  $('panel').hidden=!auto&&!token;
  $('enable').hidden=auto;
  $('now').hidden=$('stop').hidden=!auto;
- $('account').textContent=auto?'自动同步 · '+MedSync.email():'自动同步未开启';
- if(!auto)$('state').textContent='';
+ $('account').textContent=auto?'自动同步 · '+MedSync.email():'已登录 · '+(login?.user.email||'');
+ if(!auto)$('state').textContent='尚未开启自动同步';
  $('cloud').hidden=auto||!token;
  $('remote').textContent=loaded?(remote?summary(remote.payload):'暂无备份'):'请刷新';
  $('time').textContent=remote?new Date(remote.updated_at).toLocaleString('zh-CN'):'';
@@ -58,7 +57,7 @@ async function request(path,method,body){
  try{return await apiRequest(path,method,body,token)}
  catch(e){if(e.expired)reset();throw e}
 }
-const filter=()=>'?module=eq.'+menu.value;
+const filter=()=>'?module=eq.'+course;
 async function refresh(){
  remote=null;loaded=false;
  if(token){
@@ -88,7 +87,6 @@ form.onsubmit=e=>{
   await refresh();
  });
 };
-menu.onchange=()=>{remote=null;loaded=false;run(refresh)};
 $('refresh').onclick=()=>run(refresh);
 $('logout').onclick=()=>run(async()=>{
  try{await request('/auth/v1/logout?scope=local','POST');msg('已退出，本机记录保留。')}
@@ -97,11 +95,11 @@ $('logout').onclick=()=>run(async()=>{
 function change(remove){
  const payload=pick(read());
  if(!loaded||(!remove&&!counts(payload).some(Boolean)))return;
- const label=menu.selectedOptions[0].textContent;
+ const label=document.body.dataset.title;
  if(!confirm((remove?'删除云端的':remote?'用本机记录替换云端的':'上传本机的')+label+'记录？\n账号：'+$('who').textContent+'\n'+config()[1]))return;
  const path=remote?table+filter()+'&revision=eq.'+remote.revision:table;
  const method=remove?'DELETE':remote?'PATCH':'POST';
- const body=remove?undefined:remote?{payload}:{module:menu.value,payload};
+ const body=remove?undefined:remote?{payload}:{module:course,payload};
  loaded=false;
  run(async()=>{
   const rows=await request(path,method,body);
@@ -117,14 +115,14 @@ $('restore').onclick=()=>run(async()=>{
  if(remote?.revision!==old)throw Error('云端已变化，请核对新记录。');
  const local=read();
  if(!confirm('用云端记录替换本机的'+config()[1]+'？\n'+summary(pick(local))+' → '+summary(remote.payload))){msg('已取消');return}
- localStorage.setItem(config()[0],JSON.stringify(menu.value==='cases'?remote.payload:{...local,v:1,...remote.payload}));
+ localStorage.setItem(config()[0],JSON.stringify(course==='cases'?remote.payload:{...local,v:1,...remote.payload}));
  msg('已恢复。请从上方入口重新进入课程。');
 });
 window.addEventListener('pagehide',reset);
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 $('enable').onclick=()=>run(async()=>{
- if(!confirm('将本浏览器三门课程的学习进度与 '+login.user.email+' 合并，并保持登录。请确认都是你自己的记录。'))return;
+ if(!confirm('仅将本机「'+document.body.dataset.title+'」的学习进度与 '+login.user.email+' 合并，并保持登录。请确认都是你自己的记录。'))return;
  MedSync.start(login);
  reset();msg('');await MedSync.sync();
 });

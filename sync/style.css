@@ -1,1 +1,19 @@
 *{box-sizing:border-box}body{margin:auto;background:#f2f6fa;color:#132d44;font:16px/1.65 system-ui,sans-serif}main{max-width:540px;margin:auto;padding:28px 18px}nav,.row{display:flex;gap:10px;justify-content:space-between;align-items:center}a{color:#076864;text-decoration:none;font-weight:600}h1{letter-spacing:-1px;margin:28px 0 4px}p{margin:12px 0;color:#455d70}section,form{padding:20px;border:1px solid #dce5eb;border-radius:22px;background:white;margin-top:16px}input,button,select,textarea{font:inherit;border-radius:12px;width:100%;padding:11px;border:1px solid #ccd9e2;background:white;color:inherit;margin:5px 0 12px}button{background:#00685f;color:white;border:0;font-weight:650;cursor:pointer}button.alt{color:#115d59;background:#e5f4f1}button:disabled{opacity:.5;cursor:default}small{color:#526578}#status{color:#905017;overflow-wrap:any}#who{overflow-wrap:any}button.del{background:white;color:#963638;font-size:14px;margin:0}strong{display:block;font-size:19px}
+
+body{background:linear-gradient(160deg,var(--wash),#f7f9fb 420px) fixed;min-height:100vh}
+main{max-width:490px;padding:clamp(18px,5vw,42px) 20px}
+a,button.alt{color:var(--accent)}button,.mark{background:var(--accent)}
+button.alt,.mark.light{background:var(--wash)}
+.mark{display:grid;place-items:center;border-radius:16px;width:52px;height:52px;color:white;margin:30px 0 12px}
+h1{font-size:30px;margin:0}p{margin:6px 0 14px}
+section,form{box-shadow:0 8px 32px #20375508;margin:14px 0}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#account, #local{overflow-wrap:anywhere;font-size:16px}
+#status:empty{display:none}
+#state{color:var(--accent)}label{font-size:14px;font-weight:600}
+input{font:400 16px/1.6 system-ui;background:#fafbfd}
+nav{font-size:14px}nav small{color:#475769}
+.choice{display:flex;align-items:center;gap:14px;padding:16px;background:white;border:1px solid #e4e9ed;border-radius:18px;margin:12px 0}
+.choice .mark{margin:0;width:42px;height:42px;border-radius:13px}
+.choice span:last-child{margin-left:auto}
+[hidden]{display:none!important}
