@@ -1184,7 +1184,7 @@
   var dirty = false;
   function markDirty(){ dirty = true; }
   window.addEventListener("beforeunload", function(ev){
-    if (dirty && (entries.length || bodyWeights.length || meals.length || sleepLogs.length || perfLogs.length)){ ev.preventDefault(); ev.returnValue = ""; }
+    if (dirty){ ev.preventDefault(); ev.returnValue = ""; }
   });
   var selectedExercise = "深蹲";
   var filterExercise = "全部";
@@ -1269,6 +1269,7 @@
     });
     return best;
   }
+  function validDate(ds){ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(ds||""))) return false; var d=new Date(ds+"T00:00:00"); return !isNaN(d) && d.getFullYear()===Number(ds.slice(0,4)) && d.getMonth()+1===Number(ds.slice(5,7)) && d.getDate()===Number(ds.slice(8,10)); }
   function mondayOf(dateStr){
     var d = new Date(dateStr+"T00:00:00");
     var day = (d.getDay()+6)%7;
@@ -1572,7 +1573,7 @@
         rpe=$("fRpe").value?parseFloat($("fRpe").value):null;
     if (!isNaN(w)&&w>0&&!isNaN(r)&&r>=1){
       var v=est1RM({weight:w,reps:r,rpe:rpe});
-      $("liveEstimate").textContent="估算 1RM ≈ "+fmt(v)+" kg · 单组容量 "+fmt(w*r)+" kg";
+      $("liveEstimate").textContent="估算 1RM ≈ "+fmt(v)+" kg · 单组容量 "+fmt(w*r)+" kg"+(r>12?"（次数超过 12，估算误差较大，仅供参考）":"");
     } else {
       $("liveEstimate").textContent="填重量和次数，这里预览估算 1RM";
     }
@@ -1647,7 +1648,7 @@
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
   }
   $("exportBtn").addEventListener("click", function(){
-    if (!entries.length && !bodyWeights.length && !meals.length && !sleepLogs.length && !perfLogs.length){ toast("还没有记录可导出"); return; }
+    if (!entries.length && !bodyWeights.length && !meals.length && !sleepLogs.length && !perfLogs.length && !bodyHeight && !profile.kcalGoal && !profile.proteinGoal && !profile.weekGoal && !profile.sleepGoal && !profile.currentPlan){ toast("还没有记录可导出"); return; }
     var data={ app:"iron-log", version:2, exportedAt:new Date().toISOString(),
                entries:entries.map(function(e){ var c={}; for (var k in e) if (k!=="_pr") c[k]=e[k]; return c; }),
                bodyWeights:bodyWeights, bodyHeight:bodyHeight,
@@ -1681,13 +1682,13 @@
         var existing={}; entries.forEach(function(e){ existing[e.id]=1; });
         var added=0, skipped=0;
         list.forEach(function(raw){
-          if (!raw || typeof raw.exercise!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(String(raw.date||""))) return;
+          if (!raw || typeof raw.exercise!=="string" || !validDate(raw.date)) return;
           var e={ id:Number(raw.id)||(Date.now()+added), date:String(raw.date).slice(0,10),
                   exercise:String(raw.exercise).slice(0,30),
                   weight:Math.max(0,parseFloat(raw.weight)||0),
-                  reps:Math.max(1,parseInt(raw.reps,10)||1),
-                  sets:Math.max(1,parseInt(raw.sets,10)||1),
-                  rpe:raw.rpe?parseFloat(raw.rpe):null,
+                  reps:Math.min(100,Math.max(1,parseInt(raw.reps,10)||1)),
+                  sets:Math.min(30,Math.max(1,parseInt(raw.sets,10)||1)),
+                  rpe:(parseFloat(raw.rpe)>=6&&parseFloat(raw.rpe)<=10)?parseFloat(raw.rpe):null,
                   note:raw.note?String(raw.note).slice(0,80):"",
                   muscle:raw.muscle?String(raw.muscle).slice(0,10):null };
           if (existing[e.id]){ skipped++; return; }
@@ -1697,7 +1698,7 @@
         if (Array.isArray(data.bodyWeights)){
           var existingB={}; bodyWeights.forEach(function(b){ existingB[b.id]=1; });
           data.bodyWeights.forEach(function(raw){
-            if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(String(raw.date||"")) || !(parseFloat(raw.weight)>0)) return;
+            if (!raw || !validDate(raw.date) || !(parseFloat(raw.weight)>0)) return;
             var b={ id:Number(raw.id)||(Date.now()+addedBody), date:String(raw.date).slice(0,10),
                     weight:parseFloat(raw.weight),
                     bodyFat:(parseFloat(raw.bodyFat)>=2&&parseFloat(raw.bodyFat)<=70)?parseFloat(raw.bodyFat):null };
@@ -1708,7 +1709,7 @@
         if (data && parseFloat(data.bodyHeight)>=100 && parseFloat(data.bodyHeight)<=250){
           bodyHeight=parseFloat(data.bodyHeight); $("bHeight").value=bodyHeight; liveBmi();
         }
-        var addedNew=importNewData(data);
+        var impNew=importNewData(data); var addedNew=impNew.added; skipped+=impNew.skipped;
         if (added||addedBody||addedNew) markDirty();
         refreshChips(); renderAll();
         toast("导入完成：新增 "+(added+addedBody+addedNew)+" 条（训练 "+added+"、体重 "+addedBody+"、饮食/睡眠/表现 "+addedNew+"），跳过重复 "+skipped+" 条");
@@ -1856,7 +1857,11 @@
     }
     $("pctGrid").innerHTML=tbl(pcts.slice(0,half))+tbl(pcts.slice(half));
     var ramp=[[0,"空杆",8],[40,"40%",5],[60,"60%",3],[75,"75%",2],[85,"85%",1],[92.5,"92.5%",1]];
-    var rows=ramp.filter(function(r){ return r[0]===0 || round25(rm*r[0]/100)<rm; }).map(function(r){
+    var seenW={};
+    var rows=ramp.filter(function(r){
+      var w0=r[0]===0?20:round25(rm*r[0]/100);
+      if (w0>=rm||seenW[w0]) return false; seenW[w0]=1; return true;
+    }).map(function(r){
       var w=r[0]===0?20:round25(rm*r[0]/100);
       return '<tr><td>'+r[1]+'</td><td class="num"><strong>'+fmt(w)+'</strong> kg × '+r[2]+'</td></tr>';
     }).join("");
@@ -1957,13 +1962,13 @@
   var SLOTS = ["早午","练前","练后","晚餐","夜宵","加餐"];
   var FOODS = [
     ["米饭","🍚","1碗约200g熟饭",260,5,"#fdf6e3"],["面条","🍜","1碗约250g熟面",380,12,"#fdf1e7"],
-    ["燕麦","🌾","80g干燕麦",285,10,"#f7f3df"],["面包","🍞","2片约60g",160,6,"#fdf3e0"],
+    ["燕麦","🌾","80g干燕麦",300,12,"#f7f3df"],["面包","🍞","2片约60g",160,6,"#fdf3e0"],
     ["贝果","🥯","1个约100g",270,10,"#fdf1e7"],["红薯","🍠","1个约200g",170,3,"#fdeee7"],
     ["鸡蛋","🥚","1个",70,6,"#fdf8dd"],["牛奶","🥛","250ml",150,8,"#e8f3fb"],
     ["酸奶","🥣","希腊酸奶170g",130,17,"#eef0fb"],["蛋白粉","🥤","1勺约30g",120,24,"#eef0fb"],
-    ["鸡胸","🍗","约150g熟",165,33,"#fdecec"],["牛肉","🥩","约150g熟瘦牛",255,30,"#fdecec"],
-    ["鱼","🐟","约150g熟",180,28,"#e8f3fb"],["虾","🦐","约150g熟",150,27,"#fdecec"],
-    ["豆腐","⬜","约200g北豆腐",120,12,"#eef7e4"],["蔬菜","🥦","约200g",80,3,"#eef7e4"],
+    ["鸡胸","🍗","约150g熟",250,46,"#fdecec"],["牛肉","🥩","约150g熟瘦牛",270,40,"#fdecec"],
+    ["鱼","🐟","约150g熟白鱼",165,30,"#e8f3fb"],["虾","🦐","约150g熟",150,36,"#fdecec"],
+    ["豆腐","⬜","约200g北豆腐",230,24,"#eef7e4"],["蔬菜","🥦","约200g少油",60,3,"#eef7e4"],
     ["水果","🍎","1个约200g",90,1,"#fdeef2"],["香蕉","🍌","1根约120g",105,1,"#fdf8dd"],
     ["坚果","🥜","约15g一小把",90,3,"#f7efe4"],["饭团","🍙","1个约120g",180,4,"#eef7e4"]
   ];
@@ -1994,9 +1999,9 @@
     return sleepLogs.slice().sort(function(a,b){return a.date<b.date?-1:1;})[sleepLogs.length-1];
   }
   function weekSessionDates(){
-    var mon=mondayOf(todayStr()), set={};
-    entries.forEach(function(e){ if (e.date>=mon) set[e.date]=1; });
-    perfLogs.forEach(function(x){ if (x.date>=mon) set[x.date]=1; });
+    var mon=mondayOf(todayStr()), td=todayStr(), set={};
+    entries.forEach(function(e){ if (e.date>=mon&&e.date<=td) set[e.date]=1; });
+    perfLogs.forEach(function(x){ if (x.date>=mon&&x.date<=td) set[x.date]=1; });
     return Object.keys(set);
   }
   function setRing(id, pctId, pct, circ){
@@ -2025,7 +2030,7 @@
     var wk=weekSessionDates().length;
     var trainPct=profile.weekGoal?wk/profile.weekGoal*100:null;
     var sl=latestSleep();
-    var sleepPct=(sl&&profile.sleepGoal)?Math.min(100,sl.hours/profile.sleepGoal*100):null;
+    var sleepPct=(sl&&profile.sleepGoal&&(sl.date===today||sl.date===dateAdd(today,-1)))?Math.min(100,sl.hours/profile.sleepGoal*100):null;
     setRing("ringTrain","pctTrain",trainPct,314.2);
     setRing("ringDiet","pctDiet",kcalPct,232.5);
     setRing("ringSleep","pctSleep",sleepPct,150.8);
@@ -2095,7 +2100,7 @@
     $("weekSegs").innerHTML=segs;
 
     var lastByMuscle={};
-    entries.forEach(function(e){ var m=muscleOf(e); if (!lastByMuscle[m]||e.date>lastByMuscle[m]) lastByMuscle[m]=e.date; });
+    entries.forEach(function(e){ if (e.date>today) return; var m=muscleOf(e); if (!lastByMuscle[m]||e.date>lastByMuscle[m]) lastByMuscle[m]=e.date; });
     $("muscleGrid").innerHTML=MUSCLES.map(function(m){
       var d=lastByMuscle[m];
       var isToday=d===today;
@@ -2104,7 +2109,8 @@
     }).join("");
 
     var sessionDates={};
-    entries.forEach(function(e){ sessionDates[e.date]=1; });
+    entries.forEach(function(e){ if (e.date<=today) sessionDates[e.date]=1; });
+    perfLogs.forEach(function(x){ if (x.date<=today) sessionDates[x.date]=1; });
     var dates=Object.keys(sessionDates).sort();
     if (dates.length){
       var last=dates[dates.length-1];
@@ -2136,6 +2142,7 @@
       $("bodyCardMeta").textContent=(bodyHeight?bodyHeight+"cm":"")+(lean?" · 去脂 "+fmt(lean)+"kg":"");
       var cutoff=dateAdd(today,-30);
       var recent=sorted.filter(function(b){return b.date>=cutoff;});
+      if (recent.length<2) recent=sorted;
       $("bodySpark").innerHTML=sparkSVG(recent.map(function(b){return b.weight;}),"#b9e62e",220,54);
     } else {
       $("latestFat").textContent="—"; $("latestFat").classList.add("is-empty"); $("bodyCardMeta").textContent=bodyHeight?bodyHeight+"cm":"";
@@ -2144,8 +2151,8 @@
     }
 
     var typeDates={};
-    entries.forEach(function(e){ (typeDates["力量"]=typeDates["力量"]||{})[e.date]=1; });
-    perfLogs.forEach(function(x){ (typeDates[x.type||"力量"]=typeDates[x.type||"力量"]||{})[x.date]=1; });
+    entries.forEach(function(e){ if (e.date<=today) (typeDates["力量"]=typeDates["力量"]||{})[e.date]=1; });
+    perfLogs.forEach(function(x){ if (x.date<=today) (typeDates[x.type||"力量"]=typeDates[x.type||"力量"]||{})[x.date]=1; });
     var typeColors={"力量":"#e0524d","游泳":"#5aa9e6","排球":"#f5a623","步行":"#9b6dd6","跑步":"#58b368","骑行":"#3fb6b2","其他":"#a9ad9c"};
     var types=Object.keys(typeDates).map(function(t){return {t:t,n:Object.keys(typeDates[t]).length};})
       .sort(function(a,b){return b.n-a.n;});
@@ -2242,7 +2249,7 @@
       var t=dietTotals(list);
       html+='<div class="meal-group"><h3>'+slot+'<span>'+fmt(t.kcal)+' 千卡 · 蛋白 '+fmt(t.protein)+'g</span></h3><div class="meal-list">'
         + list.map(function(m){
-          return '<div class="meal-row" data-mid="'+m.id+'"><span class="em">'+(m.emoji||"🍽")+'</span>'
+          return '<div class="meal-row" data-mid="'+m.id+'"><span class="em">'+esc(m.emoji||"🍽")+'</span>'
             +'<div class="main"><div class="name">'+esc(m.name)+'</div><div class="meta">'
             +(m.unit?esc(m.unit)+" · ":"")+fmt(m.kcal*m.qty)+' 千卡 · '+fmt(Math.round(m.protein*m.qty*10)/10)+'g 蛋白</div></div>'
             +'<button class="qty-btn" type="button" data-mact="minus" aria-label="减少一份">−</button>'
@@ -2331,7 +2338,7 @@
     $("trendNote").textContent=names[trendMetric]+" 最新 "+fmt(vals[vals.length-1])
       +"，较首次 "+(vals[vals.length-1]-vals[0]>=0?"+":"")+fmt(vals[vals.length-1]-vals[0])
       +"（"+pts[0].date+" → "+pts[pts.length-1].date+"）"
-      +"；绿色虚线为 7 次均线。";
+      +(pts.length>=3?"；绿色虚线为 7 次均线。":"");
   }
 
   function fmtDuration(min){
@@ -2340,9 +2347,9 @@
     return Math.floor(totalSec/60)+":"+pad(totalSec%60);
   }
   function renderStatsNew(){
-    var dates={};
-    entries.forEach(function(e){dates[e.date]=1;});
-    perfLogs.forEach(function(x){dates[x.date]=1;});
+    var dates={}, td0=todayStr();
+    entries.forEach(function(e){if(e.date<=td0)dates[e.date]=1;});
+    perfLogs.forEach(function(x){if(x.date<=td0)dates[x.date]=1;});
     var all=Object.keys(dates).sort();
     var last=all.length?all[all.length-1]:null;
     if (!last){
@@ -2389,14 +2396,14 @@
     else if (statsPeriod==="month") from=today.slice(0,8)+"01";
     else from=dateAdd(today,-29);
     var periodDates={};
-    entries.forEach(function(e){ if (e.date>=from) periodDates[e.date]=1; });
-    perfLogs.forEach(function(x){ if (x.date>=from) periodDates[x.date]=1; });
-    var pPerf=perfLogs.filter(function(x){return x.date>=from;});
+    entries.forEach(function(e){ if (e.date>=from&&e.date<=today) periodDates[e.date]=1; });
+    perfLogs.forEach(function(x){ if (x.date>=from&&x.date<=today) periodDates[x.date]=1; });
+    var pPerf=perfLogs.filter(function(x){return x.date>=from&&x.date<=today;});
     var durMin=pPerf.reduce(function(a,x){return a+(x.durationMin||0);},0);
     var kcal=pPerf.reduce(function(a,x){return a+(x.activeKcal||0);},0);
     var hrList=pPerf.filter(function(x){return x.avgHr;});
     var avgHr=hrList.length?hrList.reduce(function(a,x){return a+x.avgHr;},0)/hrList.length:null;
-    var pEntries=entries.filter(function(e){return e.date>=from;});
+    var pEntries=entries.filter(function(e){return e.date>=from&&e.date<=today;});
     var pVol=0,pSets=0; pEntries.forEach(function(e){pVol+=volume(e);pSets+=e.sets;});
     $("perCount").textContent=Object.keys(periodDates).length;
     $("perCountK").textContent=statsPeriod==="week"?"本周训练":(statsPeriod==="month"?"本月训练":"近30天训练");
@@ -2428,13 +2435,17 @@
   }
 
   function importNewData(data){
-    var added=0;
-    if (!data||typeof data!=="object") return 0;
+    var added=0, skippedNew=0;
+    if (!data||typeof data!=="object") return {added:0,skipped:0};
     if (Array.isArray(data.meals)){
-      var seen={}; meals.forEach(function(m){seen[m.id]=1;});
+      var seen={};
+      function mealKey(m){ return m.id?("id:"+m.id):("k:"+m.date+"|"+m.slot+"|"+m.name+"|"+m.kcal+"|"+m.qty); }
+      meals.forEach(function(m){ seen[mealKey(m)]=1; seen[mealKey({date:m.date,slot:m.slot,name:m.name,kcal:m.kcal,qty:m.qty})]=1; });
       data.meals.forEach(function(raw){
-        if (!raw||!/^\d{4}-\d{2}-\d{2}$/.test(String(raw.date||""))||!raw.name||seen[raw.id]) return;
-        seen[raw.id]=1;
+        if (!raw||!validDate(raw.date)||!raw.name) return;
+        var key=mealKey({id:raw.id,date:String(raw.date).slice(0,10),slot:SLOTS.indexOf(raw.slot)>=0?raw.slot:"加餐",name:String(raw.name).slice(0,30),kcal:Math.max(0,parseFloat(raw.kcal)||0),qty:Math.max(0.5,parseFloat(raw.qty)||1)});
+        if (seen[key]){ skippedNew++; return; }
+        seen[key]=1; seen[mealKey({date:String(raw.date).slice(0,10),slot:SLOTS.indexOf(raw.slot)>=0?raw.slot:"加餐",name:String(raw.name).slice(0,30),kcal:Math.max(0,parseFloat(raw.kcal)||0),qty:Math.max(0.5,parseFloat(raw.qty)||1)})]=1;
         meals.push({id:Number(raw.id)||Date.now()+added,date:String(raw.date).slice(0,10),
           slot:SLOTS.indexOf(raw.slot)>=0?raw.slot:"加餐",name:String(raw.name).slice(0,30),
           unit:raw.unit?String(raw.unit).slice(0,30):"",emoji:raw.emoji?String(raw.emoji).slice(0,4):"🍽",
@@ -2446,7 +2457,8 @@
     if (Array.isArray(data.sleepLogs)){
       var seenS={}; sleepLogs.forEach(function(x){seenS[x.date]=1;});
       data.sleepLogs.forEach(function(raw){
-        if (!raw||!/^\d{4}-\d{2}-\d{2}$/.test(String(raw.date||""))||!(parseFloat(raw.hours)>0)||seenS[raw.date]) return;
+        if (!raw||!validDate(raw.date)||!(parseFloat(raw.hours)>0&&parseFloat(raw.hours)<=24)) return;
+        if (seenS[raw.date]){ skippedNew++; return; }
         seenS[raw.date]=1;
         sleepLogs.push({date:String(raw.date).slice(0,10),hours:parseFloat(raw.hours),
           bed:raw.bed?String(raw.bed).slice(0,5):"",wake:raw.wake?String(raw.wake).slice(0,5):""});
@@ -2456,9 +2468,10 @@
     if (Array.isArray(data.perfLogs)){
       var seenP={}; perfLogs.forEach(function(x){seenP[x.date]=1;});
       data.perfLogs.forEach(function(raw){
-        if (!raw||!/^\d{4}-\d{2}-\d{2}$/.test(String(raw.date||""))||seenP[raw.date]) return;
+        if (!raw||!validDate(raw.date)) return;
+        if (seenP[raw.date]){ skippedNew++; return; }
         seenP[raw.date]=1;
-        function num(v){ var n=parseFloat(v); return isNaN(n)?null:n; }
+        function num(v){ var n=parseFloat(v); return (isNaN(n)||n<0)?null:n; }
         perfLogs.push({date:String(raw.date).slice(0,10),type:raw.type?String(raw.type).slice(0,10):"力量",
           muscles:raw.muscles?String(raw.muscles).slice(0,30):"",
           durationMin:num(raw.durationMin),activeKcal:num(raw.activeKcal),totalKcal:num(raw.totalKcal),
@@ -2467,17 +2480,17 @@
       });
     }
     if (data.profile&&typeof data.profile==="object"){
-      if (parseFloat(data.profile.kcalGoal)>0) profile.kcalGoal=parseFloat(data.profile.kcalGoal);
-      if (parseFloat(data.profile.proteinGoal)>0) profile.proteinGoal=parseFloat(data.profile.proteinGoal);
-      if (parseInt(data.profile.weekGoal,10)>0) profile.weekGoal=Math.min(7,parseInt(data.profile.weekGoal,10));
-      if (parseFloat(data.profile.sleepGoal)>=4&&parseFloat(data.profile.sleepGoal)<=12) profile.sleepGoal=parseFloat(data.profile.sleepGoal);
-      if (data.profile.goalType) profile.goalType=String(data.profile.goalType).slice(0,6);
+      if (!profile.kcalGoal && parseFloat(data.profile.kcalGoal)>0) profile.kcalGoal=parseFloat(data.profile.kcalGoal);
+      if (!profile.proteinGoal && parseFloat(data.profile.proteinGoal)>0) profile.proteinGoal=parseFloat(data.profile.proteinGoal);
+      if (!profile.weekGoal && parseInt(data.profile.weekGoal,10)>0) profile.weekGoal=Math.min(7,parseInt(data.profile.weekGoal,10));
+      if (!profile.sleepGoal && parseFloat(data.profile.sleepGoal)>=4&&parseFloat(data.profile.sleepGoal)<=12) profile.sleepGoal=parseFloat(data.profile.sleepGoal);
+      if (!profile.goalType && data.profile.goalType) profile.goalType=String(data.profile.goalType).slice(0,6);
       if (data.profile.sex==="male"||data.profile.sex==="female") profile.sex=data.profile.sex;
       if (parseFloat(data.profile.age)>=10&&parseFloat(data.profile.age)<=100) profile.age=parseFloat(data.profile.age);
       if (parseFloat(data.profile.activity)>=1.2&&parseFloat(data.profile.activity)<=1.9) profile.activity=parseFloat(data.profile.activity);
-      if (data.profile.currentPlan) profile.currentPlan=String(data.profile.currentPlan).slice(0,40);
+      if (!profile.currentPlan && data.profile.currentPlan) profile.currentPlan=String(data.profile.currentPlan).slice(0,40);
     }
-    return added;
+    return {added:added,skipped:skippedNew};
   }
 
   function initNew(){
@@ -2485,7 +2498,7 @@
     $("foodGrid").innerHTML=FOODS.map(function(f,i){
       return '<button type="button" class="food" data-food="'+i+'" style="background:'+f[5]+'" aria-label="加入'+f[0]+'">'
         +'<div class="em">'+f[1]+'</div><div class="fn">'+f[0]+'</div>'
-        +'<div class="fm">约'+f[3]+'千卡·'+f[4]+'g/份</div></button>';
+        +'<div class="fm">'+f[2]+'</div><div class="fm">约'+f[3]+'千卡·蛋白'+f[4]+'g</div></button>';
     }).join("");
     $("foodGrid").querySelectorAll("[data-food]").forEach(function(btn){
       btn.addEventListener("click",function(){
@@ -2539,7 +2552,7 @@
       ev.preventDefault();
       var name=$("cfName").value.trim();
       var kcal=parseFloat($("cfKcal").value), protein=parseFloat($("cfProtein").value), qty=parseFloat($("cfQty").value);
-      if (!name||isNaN(kcal)||isNaN(protein)){ toast("名称、热量、蛋白都要填"); return; }
+      if (!name||isNaN(kcal)||isNaN(protein)||kcal<0||protein<0){ toast("名称、热量、蛋白都要填且不小于 0"); return; }
       if (isNaN(qty)||qty<0.5) qty=1;
       if (editingMealId!==null){
         var m=meals.filter(function(x){return x.id===editingMealId;})[0];
@@ -2557,12 +2570,16 @@
       var y=dateAdd(todayStr(),-1);
       var list=meals.filter(function(m){return m.date===y;});
       if (!list.length){ toast("昨天没有饮食记录可复制"); return; }
+      var copied=0;
       list.forEach(function(m,i){
+        var dup=todayMeals().some(function(x){return x.slot===m.slot&&x.name===m.name&&x.kcal===m.kcal&&x.qty===m.qty;});
+        if (dup) return;
         meals.push({id:Date.now()+i*7+Math.floor(Math.random()*100),date:todayStr(),slot:m.slot,
           name:m.name,emoji:m.emoji,unit:m.unit,kcal:m.kcal,protein:m.protein,qty:m.qty});
+        copied++;
       });
-      markDirty(); renderAll();
-      toast("已复制昨天 "+list.length+" 条饮食到今天");
+      if (copied) markDirty(); renderAll();
+      toast(copied?("已复制昨天 "+copied+" 条饮食到今天"):"今天已有相同的饮食，没有重复复制");
     });
     $("sleepForm").addEventListener("submit",function(ev){
       ev.preventDefault();
@@ -2603,6 +2620,10 @@
     $("goalToggleBtn2").addEventListener("click",openGoalSheet);
     $("weekPct").addEventListener("click",function(){ if (!profile.weekGoal) openGoalSheet(); });
     var pendingEstimate=null;
+    ["goalSex","goalAge","goalWeight","goalHeight","goalActivity","goalType"].forEach(function(id){
+      $(id).addEventListener("input",function(){ if(pendingEstimate){ pendingEstimate=null; $("applyEstimateBtn").classList.add("hidden"); $("estimateOut").textContent="资料改了，重新点「帮我估算」再确认保存。"; } });
+      $(id).addEventListener("change",function(){ if(pendingEstimate){ pendingEstimate=null; $("applyEstimateBtn").classList.add("hidden"); $("estimateOut").textContent="资料改了，重新点「帮我估算」再确认保存。"; } });
+    });
     $("estimateBtn").addEventListener("click",function(){
       var sex=$("goalSex").value, age=parseFloat($("goalAge").value),
           weight=parseFloat($("goalWeight").value), height=parseFloat($("goalHeight").value)||bodyHeight,
@@ -2712,6 +2733,8 @@
       entries=[]; bodyWeights=[]; meals=[]; sleepLogs=[]; perfLogs=[];
       profile={kcalGoal:null,proteinGoal:null,weekGoal:null,sleepGoal:null,goalType:""};
       bodyHeight=null; $("bHeight").value=""; editingId=null; editingMealId=null;
+      $("goalSex").value=""; $("goalAge").value=""; $("goalWeight").value=""; $("goalActivity").value="";
+      $("estimateOut").textContent=""; $("applyEstimateBtn").classList.add("hidden");
       this.classList.remove("armed"); this.textContent="清空全部数据";
       dirty=false; refreshChips(); renderAll();
       toast("已清空全部数据，目标和档案也已清除，回到未设置");
