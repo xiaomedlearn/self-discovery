@@ -446,7 +446,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261222review";
+    s.src = CHUNKS[name] + (name==="quiz"?"?v=20261223d":"?v=20261222review");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -2553,7 +2553,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261221m";
+      sc.src = "assets/calculators.js?v=20261223d";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
