@@ -7,7 +7,7 @@
    优化：拦截时立即移除 src 避免无效 404 请求；限并发队列（可见图优先、海报低优先）；
    失败自动重试；弱网减小预加载距离与并发；带版本号便于缓存更新。 */
 (function(){
-var VER="20261223a";
+var VER="20261223b";
 var conn=navigator.connection||{};
 var SLOW=!!conn.saveData||conn.effectiveType==="slow-2g"||conn.effectiveType==="2g"||conn.effectiveType==="3g"||(conn.downlink>0&&conn.downlink<1.5);
 var MAXC=SLOW?2:4,running=0,queue=[],cache={};
@@ -1031,11 +1031,11 @@ function dailyHistoryHTML(){
 /* ---------- 资料库 ---------- */
 var libState={cat:"all",group:"",q:"",visible:PAGE,filter:"all"};
 function searchEntries(q){
- q=q.trim().toLowerCase();if(!q)return ENTRIES.slice();
- var terms=[q];Object.keys(SYN).forEach(function(k){if(q.indexOf(k.toLowerCase())>=0)terms=terms.concat(SYN[k].map(function(x){return x.toLowerCase()}))});
+ q=q.normalize("NFKC").trim().toLowerCase();if(!q)return ENTRIES.slice();
+ var aliases={"acl":"前交叉韧带","pcl":"后交叉韧带","stroke":"脑卒中","copd":"慢性阻塞性肺疾病","parkinson":"帕金森","tka":"全膝关节置换","tha":"全髋关节置换","sci":"脊髓损伤","tbi":"脑外伤"};var terms=[q];if(Object.prototype.hasOwnProperty.call(aliases,q))terms.push(aliases[q]);Object.keys(SYN).forEach(function(k){if(q.indexOf(k.toLowerCase())>=0)terms=terms.concat(SYN[k].map(function(x){return x.toLowerCase()}))});
  return ENTRIES.filter(function(e){
    var hay=(e.title+" "+e.keywords.join(" ")+" "+e.specialty+" "+e.body+" "+e.tech+" "+e.summary).toLowerCase();
-   return terms.some(function(t){return hay.indexOf(t)>=0})||q.split(/\s+/).every(function(t){return hay.indexOf(t)>=0});
+   return terms.some(function(t){return hay.indexOf(t)>=0||!!normSearch(t)&&normSearch(hay).includes(normSearch(t))})||q.split(/\s+/).every(function(t){return hay.indexOf(t)>=0});
  });
 }
 function currentLibList(){var list=searchEntries(libState.q).slice().sort(function(a,b){return (CH_PLACE[a.id]?CH_PLACE[a.id].flat:999)-(CH_PLACE[b.id]?CH_PLACE[b.id].flat:999)});if(libState.cat!=="all"&&libState.group)list=list.filter(function(e){return e[libState.cat]===libState.group});
@@ -1399,7 +1399,7 @@ function loadFullScales(){
    return r.json();
   }).then(function(arr){
    if(!Array.isArray(arr)||arr.length!==SCALES.length)throw new Error("量表数据不完整，请重试");
-   var map={};arr.forEach(function(s){map[s.id]=s});
+   var map=Object.create(null);arr.forEach(function(s){if(!s||!s.id||map[s.id])throw Error("量表编号重复或缺失");map[s.id]=s});if(SCALES.some(function(s){return !map[s.id]||map[s.id].name!==s.name}))throw Error("量表目录与详情版本不一致，请刷新");
    fullScaleById=map;return map;
   }).catch(function(err){
    if(n<2)return new Promise(function(res){setTimeout(res,800*(n+1))}).then(function(){return attempt(n+1)});
@@ -1596,7 +1596,7 @@ function syncCenterHTML(){
  var syncUrl=onSite?"../kangfu/login/":"https://xiaomedlearn.github.io/self-discovery/kangfu/login/";
 
  var h='<h2>同步中心</h2><section class="sec" style="margin-top:0">';
- h+='<p><strong>版本清单</strong>：同步版 20261223a · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频 '+totalVideoCount()+' 支 · 每日一条。原版、链接版与 GitHub 网站版内容一致，媒体存放方式不同。</p>';
+ h+='<p><strong>版本清单</strong>：同步版 20261223b · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频 '+totalVideoCount()+' 支 · 每日一条。原版、链接版与 GitHub 网站版内容一致，媒体存放方式不同。</p>';
  h+='<p style="margin-top:8px"><strong>本机数据</strong>：打卡 '+STORE.checkins.length+' 天 · 已读 '+readCount()+' 条 · 收藏条目 '+STORE.favEntries.length+' · 收藏量表 '+STORE.favScales.length+' · 量表记录 '+STORE.records.length+' 条。记录先保存在这台设备的浏览器里。</p>';
  h+='<p style="margin-top:8px"><strong>云同步</strong>：登录后可把打卡、收藏与已读同步到云端，换手机登录同一账号恢复；量表记录不上传，用下方备份文件搬运。'
    +(onSite?'网站版登录后自动同步，点下方入口管理账号与备份。':'云同步页读取的是网站版同一浏览器的记录；链接版的记录请先导出备份，在网站版导入后再上传云端。')
@@ -1747,7 +1747,7 @@ function render(scrollTop){
  var r=parseHash();var app=document.getElementById("app");var active="home";
  if(r.path==="/"||r.path===""){
    app.innerHTML=homeHTML();active="home";
-   var f=document.getElementById("homeSearch");
+   var f=document.getElementById("homeSearch");if(f&&!document.getElementById("rehabGuide"))f.insertAdjacentHTML("afterend",'<details id="rehabGuide" class="card" style="padding:12px;margin:12px 0"><summary style="cursor:pointer">康复评估 · 怎样记录一个可复查的目标？</summary><p>从本人希望恢复的日常活动出发。比如“独立走到楼下商店”，记录路线、距离、辅助器具、需要的帮助和休息次数。复评时尽量保持条件一致，条件变化要单独注明。</p><p>量表分数只是记录的一部分。先核对适用人群、版本和计分方向，再结合实际活动表现解读。</p><a href="https://www.who.int/news-room/fact-sheets/detail/rehabilitation" target="_blank" rel="noopener noreferrer">延伸阅读 · 世界卫生组织《康复》</a></details>');
    f.addEventListener("submit",function(e){e.preventDefault();var q=document.getElementById("homeQ").value.trim();
      if(!q)return;
      var sq=SCALES.filter(function(s){return (s.name+" "+s.abbr).toLowerCase().indexOf(q.toLowerCase())>=0});

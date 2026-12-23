@@ -1525,7 +1525,7 @@ function imagingView() {
 }
 function catalogListHtml() {
   const q = (S._catQuery || "").trim();
-  const items = D.catalog.filter((c) => c.modality === S.modality && c.title.includes(q));
+  const items = D.catalog.filter((c) => c.modality === S.modality && matchStudy(c.title,q));
   if (!items.length) return '<div style="margin-top:16px"><div class="empty">没有匹配的条目，换个关键词试试。</div></div>';
   const groups = [...new Set(items.map((i) => i.group))];
   return groups.map((g) => '<h2 class="sec">' + esc(g) + '</h2><div class="grid2">' +
@@ -1597,7 +1597,7 @@ function templateListHtml() {
   const groups = [...new Set(D.templates.filter((t) => t.modality === S.tplMod).map((t) => t.group))];
   let any = false;
   for (const g of groups) {
-    const items = D.templates.filter((t) => t.modality === S.tplMod && t.group === g && t.title.includes(q));
+    const items = D.templates.filter((t) => t.modality === S.tplMod && t.group === g && matchStudy(t.title,q));
     if (!items.length) continue;
     any = true;
     h += '<h2 class="sec">' + esc(g) + ' <span class="more">' + items.length + ' 个</span></h2><div class="grid2">' +
@@ -1939,6 +1939,13 @@ function prepareSearch() {
   toast("正在准备搜索内容，弱网请稍等…");
   ensureChunks(all).then(() => openSearch()).catch(() => toast("搜索内容加载失败，请检查网络后重试"));
 }
+function searchKey(value) {
+  return String(value??"").normalize("NFKC").toLowerCase().replace(/[\s_·/‐‑–—-]+/g,"");
+}
+function matchStudy(text,query) {
+  const key=searchKey(text);
+  return query.normalize("NFKC").trim().split(/\s+/).every(term=>{const part=searchKey(term);return part?key.includes(part):text.includes(term)});
+}
 function openSearch() {
   const ov = document.createElement("div");
   ov.className = "searchov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "全局搜索");
@@ -1949,29 +1956,29 @@ function openSearch() {
   document.body.appendChild(ov);
   document.body.style.overflow = "hidden";
   const input = $("[data-searchinput]", ov), body = $("[data-searchbody]", ov);
-  const close = () => { ov.remove(); document.body.style.overflow = ""; };
+  const previous=document.activeElement; const onKey=e=>{if(e.key==="Escape")close()}; const close=()=>{document.removeEventListener("keydown",onKey);ov.remove();document.body.style.overflow="";previous?.focus()};document.addEventListener("keydown",onKey);
   $("[data-searchclose]", ov).addEventListener("click", close);
   function draw() {
     const q = input.value.trim().toLowerCase();
     if (!q) {
-      body.innerHTML = '<div style="margin-top:20px"><div class="empty">输入关键词，跨影像目录、解剖、报告模板、疾病和医学英语搜索。</div></div>';
+      body.innerHTML = '<div style="margin-top:20px"><div class="empty">可用空格组合关键词，如“颅脑 CT”。支持全角字母和连字符。</div><div class="card" style="padding:16px;margin-top:12px"><b>MRI 安全 · 检查前要说明什么？</b><p>提前告知检查人员体内的植入物、电子装置或可能残留的金属异物。如有植入物资料卡，请带上，便于核对型号和扫描条件。不要自行判断能否进入磁体间。</p><a href="https://www.radiologyinfo.org/en/info/safety-mr" target="_blank" rel="noopener noreferrer">RadiologyInfo · MRI 安全说明（英文）</a></div></div>';
       return;
     }
     const hits = [];
-    D.catalog.filter((c) => (c.title + c.group + c.modality).toLowerCase().includes(q)).slice(0, 12)
+    D.catalog.filter((c) => matchStudy(c.title + c.group + c.modality,q)).slice(0, 12)
       .forEach((c) => hits.push({ label: c.title, sub: "影像目录 · " + c.modality + " · " + c.group, open: "catalog:" + c.id, pv: c.preview }));
-    D.diseases.filter((d) => (d.name + d.topic + (d.en || "")).toLowerCase().includes(q)).slice(0, 12)
+    D.diseases.filter((d) => matchStudy(d.name + d.topic + (d.en || ""),q)).slice(0, 12)
       .forEach((d) => hits.push({ label: d.name, sub: "疾病库 · " + d.topic + (d.en ? " · " + d.en : ""), open: "disease:" + d.id, pv: d.preview }));
-    D.templates.filter((t) => (t.title + t.group).toLowerCase().includes(q)).slice(0, 8)
+    D.templates.filter((t) => matchStudy(t.title + t.group,q)).slice(0, 8)
       .forEach((t) => hits.push({ label: t.title, sub: "报告模板 · " + t.modality + " · " + t.group, open: "template:" + t.id }));
-    D.atlasEntries.filter((a) => a.title.toLowerCase().includes(q)).slice(0, 8)
+    D.atlasEntries.filter((a) => matchStudy(a.title,q)).slice(0, 8)
       .forEach((a) => hits.push({ label: a.title, sub: "解剖图谱 · " + a.region, open: "atlas:" + a.id, pv: a.media && a.media.kind === "image" ? { src: a.media.media.src, caption: a.media.media.caption } : null }));
-    D.courses.filter((c) => c.title.toLowerCase().includes(q)).slice(0, 6)
+    D.courses.filter((c) => matchStudy(c.title,q)).slice(0, 6)
       .forEach((c) => hits.push({ label: c.title, sub: "图文课程 · " + c.group, open: "course:" + c.id, pv: c.preview }));
-    ALL_WORDS.filter((w) => w.en.toLowerCase().includes(q) || w.zh.includes(input.value.trim()) || w.abbr.toLowerCase() === q).slice(0, 8)
+    ALL_WORDS.filter((w) => matchStudy([w.en,w.zh,w.abbr].join(" "),q)).slice(0, 8)
       .forEach((w) => hits.push({ label: w.en + " " + w.zh, sub: "医学英语 · 《" + w.book + "》", open: "wordbook:" + (D.wordBooks.find((b) => b.title === w.book) || {}).id + ":" + w.id }));
     body.innerHTML = hits.length
-      ? '<p class="small dim" style="margin:16px 0 0" role="status">找到 ' + hits.length + ' 条结果</p><div class="stack" style="margin-top:10px">' +
+      ? '<p class="small dim" style="margin:16px 0 0" role="status">分组展示 ' + hits.length + ' 条结果 · 可增加关键词缩小范围</p><div class="stack" style="margin-top:10px">' +
         hits.map((h) => '<button type="button" class="row" data-searchopen="' + esc(h.open) + '" aria-label="' + esc(h.label) + '">' +
           (h.pv ? '<span class="ph" style="width:64px;height:56px">' + previewHtml(h.pv) + "</span>" : "") +
           '<span class="main"><span class="t">' + esc(h.label) + '</span><span class="s">' + esc(h.sub) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") + "</div>"
