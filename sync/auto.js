@@ -81,12 +81,17 @@ const baseKey=m=>'medlearn.base.v1.'+m;
 const extraTable='/rest/v1/medlearn_personal_v1';
 const caseKey='clinical-cases-v2.'+scope;
 const profileKey='medlearn.profile.v1.'+scope;
-const groups=scope==='kangfu'?[scope,'kangfu_scales']:[scope];
+const groups=scope==='kangfu'?[scope,'kangfu_scales','kangfu_notes']:[scope];
 const scales=m=>m==='kangfu_scales';
-const caption=m=>scales(m)?'个人量表':'个人资料';
+const remarks=m=>m==='kangfu_notes';
+const caption=m=>remarks(m)?'量表备注':scales(m)?'个人量表':'个人资料';
 const opt=m=>'medlearn.opt.v1.'+m;
 const extraBase=m=>'medlearn.snapshot.v1.'+m;
-const enabled=(m,s)=>!!s&&localStorage.getItem(opt(m))===s.id;
+const enabled=(m,s)=>!!s&&localStorage.getItem(opt(m))===s.id&&(!remarks(m)||localStorage.getItem(opt('kangfu_scales'))===s.id);
+function pauseGroup(m){
+ localStorage.removeItem(opt(m));
+ if(scales(m))localStorage.removeItem(opt('kangfu_notes'));
+}
 const localJSON=k=>JSON.parse(localStorage.getItem(k)||'{}');
 const hasPersonal=()=>Object.keys(localJSON(caseKey)).length||Object.keys(localJSON(profileKey)).length||
  ['notes','plans','records','wordList'].some(k=>read(scope)[k]?.length);
@@ -95,6 +100,16 @@ function cleanExtra(m,p){
  const out={};
  const str=(x,n=1000)=>{check(typeof x==='string'&&x.length<=n);return x};
  const arr=x=>{check(Array.isArray(x));return x};
+ if(remarks(m)){
+  const values=p.remarks??{};
+  check(values&&typeof values==='object'&&!Array.isArray(values));
+  out.remarks=Object.create(null);
+  for(const [id,note] of Object.entries(values)){
+   check(id.length>0&&id.length<=1000&&!Object.hasOwn(Object.prototype,id));
+   if(note!=='')out.remarks[id]=str(note,200);
+  }
+  return out;
+ }
  if(scales(m)){
   out.records=arr(p.records??[]).map(x=>{
    check(typeof x?.scaleId==='string'&&Number.isFinite(x.total)&&Number.isFinite(x.at));
@@ -124,6 +139,10 @@ function cleanExtra(m,p){
  return out;
 }
 function localExtra(m){
+ if(remarks(m)){
+  const records=read(scope).records||[];
+  return cleanExtra(m,{remarks:Object.fromEntries(records.filter(x=>x.note).map(x=>[x.id,x.note]))});
+ }
  return cleanExtra(m,{...read(scope),answers:localJSON(caseKey),profile:localJSON(profileKey)});
 }
 function mergeExtra(m,base,left,right){
@@ -156,6 +175,10 @@ function mergeExtra(m,base,left,right){
 }
 function writeExtra(m,p){
  const store=read(scope),{answers,profile,...fields}=p;
+ if(remarks(m)){
+  fields.records=(store.records||[]).map(x=>({...x,note:fields.remarks[x.id]??''}));
+  delete fields.remarks;
+ }
  if(scales(m)){
   const notes=new Map((store.records||[]).map(x=>[x.id,x.note]));
   fields.records=fields.records.map(x=>({...x,note:notes.get(x.id)||''}));
@@ -167,7 +190,7 @@ function writeExtra(m,p){
   window.dispatchEvent(new StorageEvent('storage',{key,newValue,oldValue}));
  };
  if(Object.keys(fields).length)write(modules[scope][0],{...store,v:1,...fields});
- if(!scales(m)){write(caseKey,answers);write(profileKey,profile)}
+ if(!scales(m)&&!remarks(m)){write(caseKey,answers);write(profileKey,profile)}
 }
 async function extraSync(m,s){
  const verify=()=>{ensure(s);if(!enabled(m,s)||localStorage.getItem(ownerKey)!==s.id)throw conflict()};
@@ -178,13 +201,22 @@ async function extraSync(m,s){
  const row=rows[0],saved=localJSON(extraBase(m));
  if(saved.id&&saved.id!==s.id)throw Error('账号不匹配，已暂停个人同步。');
  if(!row&&saved.revision){
-  localStorage.removeItem(opt(m));localStorage.removeItem(extraBase(m));
+  pauseGroup(m);localStorage.removeItem(extraBase(m));
   throw Error('云端'+caption(m)+'已移除，已暂停。需要重新备份时请手动开启。');
  }
  const local=localExtra(m),remote=cleanExtra(m,row?.payload??{});
  let revision=row?.revision;
  if(row)check(/^[a-f0-9-]{36}$/.test(revision));
  const payload=mergeExtra(m,cleanExtra(m,saved.payload??{}),local,remote);
+ if(remarks(m)){
+  const ids=new Set((read(scope).records||[]).map(x=>x.id));
+  for(const id of Object.keys(payload.remarks)){
+   if(!ids.has(id)){
+    if(!Object.hasOwn(saved.payload?.remarks||{},id))throw Error('有备注尚未匹配到量表，请稍后重试。');
+    delete payload.remarks[id];
+   }
+  }
+ }
  if(!same(remote,payload)){
   if(new Blob([JSON.stringify(payload)]).size>2000000)throw Error(caption(m)+'超过 2 MB，请先导出整理。');
   const updated=await request(row?path+'&revision=eq.'+revision:extraTable,row?'PATCH':'POST',row?{payload}:{module:m,payload},s.access_token);
@@ -202,15 +234,30 @@ function setupExtra(){
  box.hidden=true;
  const details=scope==='kangfu'?'昵称、专业、年级和案例答题':'昵称、专业、年级、案例答题、笔记、学习计划与单词复习';
  box.innerHTML='<hr><strong>个人云备份</strong><small>仅限本人设备。换机或清除网站数据后，用原账号重新开启相应项目即可合并恢复。退出仍保留本机内容。请勿填写患者信息。</small>';
+ const all=document.createElement('button'),info=document.createElement('small');
+ all.type='button';all.id='syncAll';all.textContent='全部同步';
+ const included='基础进度、'+details+(scope==='kangfu'?'、个人量表和已保存的量表备注':'');
+ info.textContent='本站同步范围包括'+included+'。'+(scope==='kangfu'?'未完成的草稿仅保存在本机。':'影像文件与报告草稿不上传。');
+ box.append(info,all);
  panel.append(box);
+ all.onclick=()=>{
+  const s=session();if(!s)return;
+  if(!groups.every(m=>enabled(m,s))){
+   if(!confirm('将本机与 '+s.email+' 的本站记录合并，并持续同步已有及今后保存的'+included+'。请确认仅含本人资料，不含患者或他人信息。'))return;
+   if(session()?.id!==s.id)return;
+   try{for(const m of groups)localStorage.setItem(opt(m),s.id)}
+   catch{status('存储空间不足，未能开启全部项目。');return}
+  }
+  status('正在核对本站同步项目…');sync();
+ };
  for(const m of groups){
-  const desc=scales(m)?'仅限本人自测，包含量表名称、分数、结果明细和时间。备注与未完成的草稿只留本机。':details+'。';
+  const desc=remarks(m)?'包含已保存和今后保存的备注，开启时一并启用个人量表。请勿上传患者或他人的信息。':scales(m)?'仅限本人自测，含名称、分数、结果明细和时间。暂停时也会暂停备注同步。':details+'。';
   const part=document.createElement('div');
   part.innerHTML='<p><b>'+caption(m)+'</b></p><small>'+desc+'</small><button type="button" class="alt"></button>';
   box.append(part);
   const toggle=part.querySelector('button');
   const edit=document.createElement('div');
-  if(!scales(m)){
+  if(!scales(m)&&!remarks(m)){
    for(const [k,label] of [['nickname','昵称'],['major','专业'],['grade','年级']]){
     const field=document.createElement('label');field.textContent=label+'（选填）';
     const input=document.createElement('input');input.maxLength=60;input.name=k;input.autocomplete='off';
@@ -232,10 +279,15 @@ function setupExtra(){
   part.append(erase);
   erase.onclick=async()=>{
    const s=session();if(!s||enabled(m,s))return;
+   if(scales(m)&&localStorage.getItem(extraBase('kangfu_notes'))){status('请先删除云端量表备注副本，再删除个人量表。');return}
    if(!confirm('仅删除 '+s.email+' 的本课程云端'+caption(m)+'，保留本机内容。请先暂停其他设备的同项同步。删除后无法从云端恢复，确定继续？'))return;
    try{
     const remove=async()=>{
      ensure(s);await renew(s);
+     if(scales(m)){
+      const notes=await request(extraTable+'?module=eq.kangfu_notes&select=revision','GET',undefined,s.access_token);
+      if(notes.length){status('请先删除云端量表备注副本，再删除个人量表。');return}
+     }
      const url=extraTable+'?module=eq.'+m;
      const rows=await request(url+'&select=revision','GET',undefined,s.access_token);
      ensure(s);if(enabled(m,s))throw conflict();
@@ -259,9 +311,11 @@ function setupExtra(){
   toggle.onclick=()=>{
    const s=session();if(!s)return;
    if(enabled(m,s)){
-    localStorage.removeItem(opt(m));status('已暂停'+caption(m)+'，已有云端副本保留。');
+    pauseGroup(m);status('已暂停'+caption(m)+'，已有云端副本保留。');
    }else{
     if(!confirm('将本机与 '+s.email+' 的记录双向合并，并在此设备持续同步。范围包括'+desc+'请确认全部为本人信息，且不含患者或他人资料。'))return;
+    if(session()?.id!==s.id)return;
+    if(remarks(m))localStorage.setItem(opt('kangfu_scales'),s.id);
     localStorage.setItem(opt(m),s.id);sync();
    }
    paint();
@@ -373,6 +427,7 @@ async function cycle(){
   const active=scope==='cases'?[]:groups.filter(m=>enabled(m,s));
   for(const m of active)await extraSync(m,s);
   ensure(s);
+  if(again){status('有新修改，等待同步…');return}
   status('已同步 · 基础进度'+active.map(m=>'、'+caption(m)).join('')+' · '+new Date().toLocaleTimeString('zh-CN'));
  }catch(e){
   if(e.expired&&session()?.refresh_token===s.refresh_token)localStorage.removeItem(sessionKey);
@@ -421,14 +476,24 @@ if(current){
  if(scope==='kangfu'){
   function clarify(){
    const on=enabled('kangfu_scales',session());
-   const note=on?'个人量表已开启同步，备注和草稿只保存在本机。':'量表默认只保存在本机，可在学习同步中单独开启个人量表备份。';
+   const withNotes=enabled('kangfu_notes',session());
+   const note=withNotes?'个人量表及备注已开启同步，未完成的草稿只留本机。':on?'个人量表已开启同步，备注和草稿只保存在本机。':'量表默认只保存在本机，可在学习同步中单独开启个人量表备份。';
+   const section=document.getElementById('exportBackup')?.closest('section');
+   if(section){
+    const title=section.previousElementSibling,desc=section.querySelector('p');
+    if(title?.tagName==='H2'&&title.textContent!=='本机备份与恢复')title.textContent='本机备份与恢复';
+    const hint=note+' 换设备前请核对上方已同步项目，并导出本机备份。导入会与现有记录合并。';
+    if(desc&&desc.textContent!==hint)desc.textContent=hint;
+   }
    for(const el of document.querySelectorAll('main .foot,main .sec p')){
     for(const node of el.childNodes)if(node.nodeType===3){
-     const updated=node.data.replace(/量表记录仅本机保存[^。]*。|填写草稿与保存的记录只存在这台设备的浏览器里[^。]*。|量表记录不上传[^。]*。/,note);
+     const updated=node.data.replace(/个人量表及备注已开启同步，未完成的草稿只留本机。|个人量表已开启同步，备注和草稿只保存在本机。|量表默认只保存在本机，可在学习同步中单独开启个人量表备份。|量表记录仅本机保存[^。]*。|填写草稿与保存的记录只存在这台设备的浏览器里[^。]*。|量表记录不上传[^。]*。/,note);
      if(updated!==node.data)node.data=updated;
     }
    }
   }
+  window.addEventListener('medstatus',clarify);
+  window.addEventListener('storage',clarify);
   new MutationObserver(clarify).observe(document.body,{subtree:true,childList:true});clarify();
  }
  const entry=new URL('../'+scope+'/login/',document.currentScript.src);
