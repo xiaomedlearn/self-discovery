@@ -237,7 +237,7 @@ function setupExtra(){
  const all=document.createElement('button'),info=document.createElement('small');
  all.type='button';all.id='syncAll';all.textContent='全部同步';
  const included='基础进度、'+details+(scope==='kangfu'?'、个人量表和已保存的量表备注':'');
- info.textContent='本站同步范围包括'+included+'。'+(scope==='kangfu'?'草稿仅存本机。点「保存本次记录」后，量表结果和备注才会按设置同步。':'影像文件与报告草稿不上传。');
+ info.textContent='本站同步范围包括'+included+'。'+(scope==='kangfu'?'量表草稿仅存本机。点「保存本次记录」后，结果和备注才会按设置同步。':'影像文件不上传。报告草稿只在当前页面保留，请在离开前复制或下载。');
  box.append(info,all);
  panel.append(box);
  all.onclick=()=>{
@@ -473,6 +473,45 @@ window.addEventListener('storage',e=>{
 setInterval(()=>{if(!document.hidden)sync()},45000);
 if(login)setupExtra();
 if(current){
+ if(scope==='yingxiang'){
+  const sources=new WeakMap();
+  function clarifyImaging(){
+   const account=session(),personal=enabled(scope,account);
+   const basic=account?'已开启基础进度同步。':'基础进度保存在本机，未开启自动同步。';
+   const extra=personal?'已开启个人资料同步，包含笔记、学习计划、案例答题和单词复习。':'笔记、学习计划、案例答题和单词复习仅存本机。可在首页「学习同步」中开启个人资料同步。';
+   const detail=personal?'已开启个人资料同步。换设备前，请在「学习同步」确认个人资料已同步。':'当前仅存本机。需要跨设备使用时，请在首页「学习同步」中开启个人资料同步。';
+   const texts=[
+    ['保存笔记到本机',personal?'保存笔记':'保存笔记到本机'],
+    ['打卡、收藏、笔记、计划、进度、错题都保存在这台手机里，关掉重开还在。',basic+extra],
+    ['默认本机保存，可在首页自动同步部分学习记录。换手机、换浏览器或清浏览器数据（清缓存/网站数据）后会丢失；先导出备份文件，换机后导入即可恢复。','换设备或清除网站数据前，请确认所需项目已同步，并导出本机学习记录。导入会替换本机学习记录。报告草稿不包含在备份中，请在离开前复制或下载。'],
+    ['笔记保存在这台手机里，关掉重开还在；换手机或清浏览器数据会丢失，重要笔记可点「导出全部笔记」下载留底。',detail+'重要笔记可通过「导出全部笔记」另存。'],
+    ['计划保存在这台手机里，关掉重开还在。',detail],
+    ['收藏保存在这台手机里，关掉重开还在。',account?'收藏已开启自动同步。':'收藏仅存本机。可在首页「学习同步」开启自动同步。'],
+    ['清单与复习进度保存在这台手机里，关掉重开接着背。',detail],
+    ['生成今日推荐，记录保存在这台手机里。','生成今日推荐。'+basic],
+    ['保存在这台手机，关掉重开还在',account?'已开启打卡同步':'打卡仅存本机'],
+    ['草稿仅在本次打开期间保留，不保存在手机里（避免患者信息落盘），需要留存请复制或下载。','报告草稿仅在当前页面保留，不保存到本机或云端。离开前请复制或下载。'],
+    ['打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，可自动同步部分学习记录；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入。',basic+extra],
+    ['得分与错题已保存在这台手机里，错题在「错题复习」里巩固。','得分保存在本机。'+(account?'错题已开启同步。':'错题仅存本机。')+'可到「错题复习」巩固。']
+   ];
+   for(const el of document.querySelectorAll('#app [data-notesave],#app [data-newnotesave],#app .infoblock > .body,#app .card-sm,#app .topbar p,#app .small.dim,#app .tiny.dim,#app [aria-label="本机记录备份"] p')){
+    for(const node of el.childNodes){
+     if(node.nodeType!==3)continue;
+     const source=sources.get(node)??node.data;
+     if(el.matches('.infoblock > .body')&&!source.startsWith('这是可分享链接的网站版'))continue;
+     const match=texts.find(([before])=>source.includes(before));
+     if(!match)continue;
+     const updated=source.replace(match[0],match[1]);
+     if(updated!==node.data){sources.set(node,source);node.data=updated}
+    }
+   }
+  }
+  window.addEventListener('medstatus',clarifyImaging);
+  window.addEventListener('storage',clarifyImaging);
+  const root=document.getElementById('app');
+  if(root)new MutationObserver(clarifyImaging).observe(root,{childList:true,subtree:true});
+  clarifyImaging();
+ }
  if(scope==='kangfu'){
   const originals=new WeakMap();
   function clarify(){
@@ -503,6 +542,7 @@ if(current){
     for(const node of el.childNodes)if(node.nodeType===3){
      const source=originals.get(node)??node.data;
      const updated=source
+      .replace('打卡、收藏、已读与量表记录保存在这台设备的浏览器里，可选自动同步学习进度，量表记录不上云。',(account?'已开启基础进度同步。':'未开启基础进度自动同步。')+note)
       .replace('公开学习版，记录保存在本机','公开学习版，可选云同步')
       .replace(/打卡、收藏、已学与量表记录默认保存在本机[^。]*。/,note+draft)
       .replace(/填写草稿与保存的记录只存在这台设备的浏览器里[^。]*。/,draft+'如需换设备继续填写，请在「我的」导出备份。')
