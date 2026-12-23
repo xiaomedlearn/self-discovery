@@ -237,7 +237,7 @@ function setupExtra(){
  const all=document.createElement('button'),info=document.createElement('small');
  all.type='button';all.id='syncAll';all.textContent='全部同步';
  const included='基础进度、'+details+(scope==='kangfu'?'、个人量表和已保存的量表备注':'');
- info.textContent='本站同步范围包括'+included+'。'+(scope==='kangfu'?'未完成的草稿仅保存在本机。':'影像文件与报告草稿不上传。');
+ info.textContent='本站同步范围包括'+included+'。'+(scope==='kangfu'?'草稿仅存本机。点「保存本次记录」后，量表结果和备注才会按设置同步。':'影像文件与报告草稿不上传。');
  box.append(info,all);
  panel.append(box);
  all.onclick=()=>{
@@ -474,21 +474,40 @@ setInterval(()=>{if(!document.hidden)sync()},45000);
 if(login)setupExtra();
 if(current){
  if(scope==='kangfu'){
+  const originals=new WeakMap();
   function clarify(){
-   const on=enabled('kangfu_scales',session());
-   const withNotes=enabled('kangfu_notes',session());
-   const note=withNotes?'个人量表及备注已开启同步，未完成的草稿只留本机。':on?'个人量表已开启同步，备注和草稿只保存在本机。':'量表默认只保存在本机，可在学习同步中单独开启个人量表备份。';
+   const account=session();
+   const on=enabled('kangfu_scales',account),withNotes=enabled('kangfu_notes',account);
+   const note=withNotes?'已开启量表记录和备注同步。':on?'已开启量表记录同步，备注仅存本机。':'量表记录和备注仅存本机。可在「登录与同步」中开启同步。';
+   const draft='填写草稿只存本机，不会同步到云端。';
+   const put=(el,text)=>{if(el&&el.textContent!==text)el.textContent=text};
    const section=document.getElementById('exportBackup')?.closest('section');
    if(section){
-    const title=section.previousElementSibling,desc=section.querySelector('p');
-    if(title?.tagName==='H2'&&title.textContent!=='本机备份与恢复')title.textContent='本机备份与恢复';
-    const hint=note+' 换设备前请核对上方已同步项目，并导出本机备份。导入会与现有记录合并。';
-    if(desc&&desc.textContent!==hint)desc.textContent=hint;
+    const title=section.previousElementSibling;
+    if(title?.tagName==='H2')put(title,'本机备份与恢复');
+    put(section.querySelector('p'),draft+'换设备或清除网站数据前，如需保留草稿，请先导出备份。导入时会合并记录，同一量表的草稿以导入文件为准。');
    }
-   for(const el of document.querySelectorAll('main .foot,main .sec p')){
+   const input=document.getElementById('recordNote');
+   if(input){
+    let hint=document.getElementById('scaleSaveHint');
+    if(!hint){
+     hint=document.createElement('p');hint.id='scaleSaveHint';hint.className='sub';
+     hint.style.cssText='margin:8px 0;font-size:14px;line-height:1.6';
+     input.after(hint);input.setAttribute('aria-describedby',hint.id);
+    }
+    put(hint,'备注不随草稿保存，请点「保存本次记录」。'+note);
+    const notice=document.getElementById('copyNotice');
+    if(notice?.textContent.startsWith('已保存到本机记录，可在'))put(notice,on?'已保存到本机。请在「我的」查看同步结果。':'已保存到本机，可在「我的」导出备份。');
+   }
+   for(const el of document.querySelectorAll('main .foot,main .sec p,main > .sub')){
     for(const node of el.childNodes)if(node.nodeType===3){
-     const updated=node.data.replace(/个人量表及备注已开启同步，未完成的草稿只留本机。|个人量表已开启同步，备注和草稿只保存在本机。|量表默认只保存在本机，可在学习同步中单独开启个人量表备份。|量表记录仅本机保存[^。]*。|填写草稿与保存的记录只存在这台设备的浏览器里[^。]*。|量表记录不上传[^。]*。/,note);
-     if(updated!==node.data)node.data=updated;
+     const source=originals.get(node)??node.data;
+     const updated=source
+      .replace('公开学习版，记录保存在本机','公开学习版，可选云同步')
+      .replace(/打卡、收藏、已学与量表记录默认保存在本机[^。]*。/,note+draft)
+      .replace(/填写草稿与保存的记录只存在这台设备的浏览器里[^。]*。/,draft+'如需换设备继续填写，请在「我的」导出备份。')
+      .replace(/：登录后可把打卡、收藏与已读同步到云端，换手机登录同一账号恢复；量表记录不上传[^。]*。(?:网站版登录后自动同步，点下方入口管理账号与备份。)?/,'　'+note+(on?'换设备前，请确认下方「已同步」列出了所需项目。':''));
+     if(updated!==node.data){originals.set(node,source);node.data=updated}
     }
    }
   }
