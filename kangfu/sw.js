@@ -27,7 +27,7 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  var isMedia = /\.b64\.txt$/.test(url.pathname);
+  var isMedia = /\.b64\.txt(\.p\d+)?$/.test(url.pathname);
   if (/\/assets\/scales\.json$/.test(url.pathname)) {
     /* 量表数据：网络优先保证最新，失败/超时回退缓存（弱网也能算分） */
     e.respondWith(

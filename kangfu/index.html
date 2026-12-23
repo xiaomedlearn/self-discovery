@@ -29,10 +29,11 @@ function enqueue(prio,run){
 function mime(p){
  return /\.mp4$/i.test(p)?"video/mp4":(/\.webp$/i.test(p)?"image/webp":(/\.png$/i.test(p)?"image/png":"image/jpeg"));
 }
+var PARTS={"videos/pulse-oximeter-video.mp4": 3, "videos/ot-evaluation.mp4": 2, "videos/music-therapy.mp4": 3, "videos/exercise-bikes.mp4": 3, "videos/ecmo-mobilization.mp4": 3, "videos/cpr-aed.mp4": 3, "videos/artful-dementia.mp4": 4};
 function fetchB64(p,attempt){
- return fetch("assets/"+p+".b64.txt?v="+VER).then(function(r){
-  if(!r.ok)throw new Error(r.status);return r.text();
- }).then(function(t){
+ var n=PARTS[p],urls=[],i;
+ if(n){for(i=1;i<=n;i++)urls.push("assets/"+p+".b64.txt.p"+i+"?v="+VER)}else urls.push("assets/"+p+".b64.txt?v="+VER);
+ return Promise.all(urls.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})})).then(function(ts){return ts.join("")}).then(function(t){
   var bin=atob(t.replace(/\s/g,"")),u=new Uint8Array(bin.length),i;
   for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   return URL.createObjectURL(new Blob([u],{type:mime(p)}));
