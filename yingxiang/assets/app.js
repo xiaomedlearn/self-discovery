@@ -1108,7 +1108,7 @@ const CHAPTERS = [
     goal: "学完能三方位读膝关节 MRI、矢状位读腰椎，并看肩袖超声。",
     prereq: "第一章总论",
     outcomes: ["能在膝 MRI 冠状位看半月板、横断位看髌股关节", "能解释压脂像上液体高信号的意义", "能在腰椎矢状位 T2 判断椎间盘退变与椎管情况", "能识别冈上肌腱钙化灶的超声强回声伴声影"] },
-  { n: 10, title: "附录", sub: "医学英语 · 影像计算器 · 信源核查",
+  { n: 10, title: "附录", sub: "附录A 医学英语 · 附录B 影像计算器 · 附录C 信源核查",
     goal: "学完能查医学英语术语、用计算器做测量分级，并核查信源许可。",
     prereq: "无，可随时查阅",
     outcomes: ["能查常用影像英语术语的读音与报告例句", "能用影像计算器完成测量与分级计分", "能按作者、许可、出处核查每项媒体的来源"] },
@@ -1267,7 +1267,7 @@ function chapterItems(n) {
     add(2, "影像工具箱", "计算器 · DICOM · 窗宽窗位 · 3D 解剖", "page:tools", "app-tools");
     add(3, "信源核查与可信度", "指南版本 · 适用范围 · 媒体许可逐项标注", "page:sources", "app-sources");
     add(3, "关于与使用说明", "保存方式 · 备份导出 · 学习声明", "page:about", "app-about");
-    secs[0].title = "医学英语"; secs[1].title = "影像计算器与工具"; secs[2].title = "信源核查";
+    secs[0].title = "附录A · 医学英语"; secs[1].title = "附录B · 影像计算器与工具"; secs[2].title = "附录C · 信源核查";
     return secs.filter((s) => s.items.length);
   }
   D.atlasEntries.filter((a) => chOfAtlas(a) === n).forEach((a) =>
@@ -1304,7 +1304,7 @@ function videoCardHtml(v, no) {
 function chaptersView() {
   const totalVideos = realVideoCount();
   return detailShell("教材章节目录",
-    '<p class="small dim" style="margin:0;line-height:1.8">按教材顺序学：第一章总论打基础，再按系统逐章推进，附录放医学英语、计算器与信源核查。每章固定顺序：正常解剖与断层 → 检查方法与正常表现 → 基本病变与征象 → 疾病 → 鉴别诊断 → 测量标准与报告模板 → 习题与背诵。可以跳读，不锁死。</p>' +
+    '<p class="small dim" style="margin:0;line-height:1.8">按教材顺序学：第一章总论打基础，再按系统逐章推进，附录A放医学英语、附录B放计算器与工具、附录C放信源核查。每章固定顺序：正常解剖与断层 → 检查方法与正常表现 → 基本病变与征象 → 疾病 → 鉴别诊断 → 测量标准与报告模板 → 习题与背诵。可以跳读，不锁死。</p>' +
     '<div class="stack" style="margin-top:16px">' +
     CHAPTERS.map((c) => {
       const p = chapterProgress(c.n);
@@ -1467,7 +1467,7 @@ function homeView() {
     '<button type="button" class="btn block" style="margin-top:16px" data-open="disease:' + esc(daily.id) + '">开始学习 →</button></section>' +
     checkinCard() +
     '<section class="card" style="margin-top:24px" aria-label="教材章节目录"><h2 style="margin:0;font-size:18px;font-weight:800">教材章节目录 · 按顺序学</h2>' +
-    '<p class="small dim" style="margin:4px 0 0;line-height:1.7">第一章总论 → 按系统分章（头颈颅脑 → 颌面耳颞口腔 → 颈部 → 胸部乳腺 → 心血管 → 腹部消化 → 泌尿生殖盆腔 → 脊柱骨肌）→ 附录。每章：正常解剖 → 检查方法 → 基本病变 → 疾病 → 鉴别 → 报告模板 → 习题背诵。可以跳读。</p>' +
+    '<p class="small dim" style="margin:4px 0 0;line-height:1.7">第一章总论 → 按系统分章（头颈颅脑 → 颌面耳颞口腔 → 颈部 → 胸部乳腺 → 心血管 → 腹部消化 → 泌尿生殖盆腔 → 脊柱骨肌）→ 附录A/B/C。每章：正常解剖 → 检查方法 → 基本病变 → 疾病 → 鉴别 → 报告模板 → 习题背诵。可以跳读。</p>' +
     '<div class="stack" style="margin-top:12px">' + CHAPTERS.map((c) => '<button type="button" class="row" data-open="page:chapter:' + c.n + '" aria-label="第' + c.n + "章 " + esc(c.title) + "，学习目标：" + esc(c.goal) + '">' +
       '<span class="main"><span class="t">' + (c.n === 10 ? esc(c.title) : "第" + c.n + "章 " + esc(c.title)) + ' <span class="small dim" style="font-weight:400">' + vidCountText(VIDEO_LIB.filter((v) => v.ch === c.n)) + "</span></span>" +
       '<span class="s">' + esc(c.goal) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>').join("") + "</div>" +
@@ -3305,7 +3305,7 @@ function loadModel3d(host) {
   if (!modelScriptPromise) {
     modelScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "assets/3d.js";
+      s.src = "assets/3d.js?v=20261223a";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
