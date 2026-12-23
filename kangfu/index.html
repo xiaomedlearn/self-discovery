@@ -7,7 +7,7 @@
    优化：拦截时立即移除 src 避免无效 404 请求；限并发队列（可见图优先、海报低优先）；
    失败自动重试；弱网减小预加载距离与并发；带版本号便于缓存更新。 */
 (function(){
-var VER="20261222b";
+var VER="20261223a";
 var conn=navigator.connection||{};
 var SLOW=!!conn.saveData||conn.effectiveType==="slow-2g"||conn.effectiveType==="2g"||conn.effectiveType==="3g"||(conn.downlink>0&&conn.downlink<1.5);
 var MAXC=SLOW?2:4,running=0,queue=[],cache={};
@@ -440,7 +440,7 @@ body.lblock{overflow:hidden}
 .dailyrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px}
 .dailyrow+.dailyrow{border-top:1px solid var(--border)}
 </style>
-<script defer src="../sync/auto.js?v=7" data-course="kangfu"></script><script src="../study-proof.js?v=4" defer></script><style>
+<script defer src="../sync/auto.js?v=8" data-course="kangfu"></script><script src="../study-proof.js?v=4" defer></script><style>
 .med-proof{border:1px solid #79aca555;background:rgba(112,170,168,.09);color:inherit;border-radius:14px;text-align:left;margin:12px 0;padding:12px 14px;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
 .med-proof summary{cursor:pointer;font-weight:650;list-style:revert}
 .med-proof summary:before{content:"文献对照";display:inline-block;font-size:12px;margin-right:8px;opacity:.8}
@@ -966,7 +966,7 @@ function homeHTML(){
    +'<button type="button" class="card toolcard" data-go="#/article/std09"><span class="ic">'+icon("book",26)+'</span><span><span class="t" style="font-weight:600;display:block">第一次使用？</span><span class="d" style="font-size:12px;color:var(--dim);display:block;margin-top:2px">从第一章 1.1 ICF 框架开始</span></span></button></div>';
  var cats=[["specialty","按专科查"],["body","按部位查"],["tech","按技术查"]];
  cats.forEach(function(c){h+='<h2>'+c[1]+'</h2><div class="chips">'+GROUPS[c[0]].map(function(g){return '<button type="button" class="chip" data-go="#/library?cat='+c[0]+'&group='+encodeURIComponent(g)+'">'+esc(g)+'<span class="n">'+countGroup(c[0],g)+'</span></button>'}).join("")+'</div>'});
- h+='<p class="foot">同步版 2026-12-22 · 十章 '+ENTRIES.length+' 条 · '+totalVideoCount()+' 支真实视频 · 每日一条。本页为公开学习版：可查阅全部资料库与量表计算，不含患者档案与 SOAP 记录。打卡、收藏、已学与量表记录默认保存在本机，可在首页自动同步学习进度，量表记录仅本机保存；换手机或清浏览器数据会丢失，可在「我的」里导出/导入备份。<br>内容为康复专业教育与临床辅助参考，不能替代临床判断；涉及参数时给出原则与常见范围，具体方案按评估与医嘱调整。</p></main>';
+ h+='<p class="foot">同步版 2026-12-23 · 十章 '+ENTRIES.length+' 条 · '+totalVideoCount()+' 支真实视频 · 每日一条。本页为公开学习版：可查阅全部资料库与量表计算，不含患者档案与 SOAP 记录。打卡、收藏、已学与量表记录默认保存在本机，可在首页自动同步学习进度，量表记录仅本机保存；换手机或清浏览器数据会丢失，可在「我的」里导出/导入备份。<br>内容为康复专业教育与临床辅助参考，不能替代临床判断；涉及参数时给出原则与常见范围，具体方案按评估与医嘱调整。</p></main>';
  return h;
 }
 function chapterHTML(ci){
@@ -1596,7 +1596,7 @@ function syncCenterHTML(){
  var syncUrl=onSite?"../kangfu/login/":"https://xiaomedlearn.github.io/self-discovery/kangfu/login/";
 
  var h='<h2>同步中心</h2><section class="sec" style="margin-top:0">';
- h+='<p><strong>版本清单</strong>：同步版 20261222b · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频 '+totalVideoCount()+' 支 · 每日一条。原版、链接版与 GitHub 网站版内容一致，媒体存放方式不同。</p>';
+ h+='<p><strong>版本清单</strong>：同步版 20261223a · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频 '+totalVideoCount()+' 支 · 每日一条。原版、链接版与 GitHub 网站版内容一致，媒体存放方式不同。</p>';
  h+='<p style="margin-top:8px"><strong>本机数据</strong>：打卡 '+STORE.checkins.length+' 天 · 已读 '+readCount()+' 条 · 收藏条目 '+STORE.favEntries.length+' · 收藏量表 '+STORE.favScales.length+' · 量表记录 '+STORE.records.length+' 条。记录先保存在这台设备的浏览器里。</p>';
  h+='<p style="margin-top:8px"><strong>云同步</strong>：登录后可把打卡、收藏与已读同步到云端，换手机登录同一账号恢复；量表记录不上传，用下方备份文件搬运。'
    +(onSite?'网站版登录后自动同步，点下方入口管理账号与备份。':'云同步页读取的是网站版同一浏览器的记录；链接版的记录请先导出备份，在网站版导入后再上传云端。')
