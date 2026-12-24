@@ -41,6 +41,7 @@ function fetchB64(p,attempt){
   if(attempt>=2)throw err;
   return new Promise(function(res){setTimeout(res,700*(attempt+1))}).then(function(){return fetchB64(p,attempt+1)});
  });
+}
 function load(p,prio){
  if(cache[p])return cache[p];
  cache[p]=enqueue(prio||1,function(){return fetchB64(p,0)});
