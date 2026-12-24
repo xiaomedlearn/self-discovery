@@ -129,3 +129,13 @@
 - q-disease-90、106、q-mod-17 核改，q-disease-2、58、60、65 各仅修改一项复用选项。相关课程、术语和独立病例未完成核验。
 - real-776、777 已实看 thumb 与 full，左侧多普勒、右侧灰阶。右图测量标值分别 7.3 mm、0.365 cm。已核对[研究出处](https://pubmed.ncbi.nlm.nih.gov/41081877/)，[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13061786/)图注未能完整读取，分组、箭头、许可及线上各显示状态待核，暂按可见征象说明。未找到完成授权和医学核对的替代。待核 real-213、365、586、226、229、614、77、344、345 及 appendix-us-graded、testicular-torsion-pocus 两支视频的实际画面、音轨、字幕和时段。
 - 续核 tpl-CT-下腹部CT、tpl-CT-全腹部CT、tpl-CT-肝胆胰脾CT。下一批先查 disease-气胸、disease-肺水肿、disease-心肌梗死、disease-心包积液及相关检查、模板和题解。前批未核项保留。
+
+## 2026-12-25 第七批 · med09
+
+- disease-气胸、tpl-X线-胸部正位X线、q-rep-36。修正创伤后疑张力性气胸的紧急处理条件、肺点和滑动征的局限，取消强填压缩百分比。[NICE NG39](https://www.nice.org.uk/guidance/ng39/chapter/recommendations)、[BTS](https://thorax.bmj.com/content/early/2023/08/08/thorax-2023-220304)、[肺点研究](https://pubmed.ncbi.nlm.nih.gov/11126253/)、[肺超声](https://pmc.ncbi.nlm.nih.gov/articles/PMC8411676/)。
+- disease-肺水肿。分清胸片与超声 B 线，纠正负压性水肿限于单侧的说法。[EACVI](https://pmc.ncbi.nlm.nih.gov/articles/PMC11032195/)、[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7607415/)、[负压性水肿](https://pmc.ncbi.nlm.nih.gov/articles/PMC3168351/)。
+- disease-心肌梗死、course-心脏MRI基础 的强化分布与口诀。补急诊心电图及再灌注优先，区分心肌损伤与梗死。[ESC 2023](https://academic.oup.com/ehjacc/article/13/1/55/7280662)、[通用定义](https://doi.org/10.1093/eurheartj/ehy462)、[淀粉样变](https://pmc.ncbi.nlm.nih.gov/articles/PMC6071321/)。
+- disease-心包积液、超声-心脏超声、tpl-超声-心脏超声 的积液部分。纠正右心塌陷时相、CT 定性与分级误用。[ESC 2025](https://academic.oup.com/eurheartj/article/46/40/3952/8234483)、[超声](https://pmc.ncbi.nlm.nih.gov/articles/PMC5401877/)、[多模态](https://pmc.ncbi.nlm.nih.gov/articles/PMC13856755/)。
+- q-disease-41、47、51 各只改一项复用选项。实看 real-101、356、357、358 的 thumb、full，对照 [Amier 等图 2](https://doi.org/10.1371/journal.pone.0344442.g002)。合图及 A、C、B 裁图，修正黄箭头指向微血管阻塞及电影静帧局限。线上详情、放大及许可复核待做。另实看 med08 全身目录封面正常显示。
+- real-17、355、587、26、290、553、12、465、593 待核。pneumothorax-us、pneumothorax-ct、pneumothorax-us-s1、pneumothorax-us-s3 仅修订教学文字，画面、出处、关键时段、音轨与字幕未核。未确认替代素材。前批待核项继续保留。
+- 下批从 disease-冠状动脉自发夹层、disease-颈动脉夹层、disease-心肌炎、disease-感染性心内膜炎及相关检查、模板、病例和题解开始。
