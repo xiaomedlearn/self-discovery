@@ -455,7 +455,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + (["atlas","catalog","diseases","courses","templates","quiz"].includes(name) ? "?v=20261224c-med04" : "?v=20261224c");
+    s.src = CHUNKS[name] + (["atlas","catalog","diseases","courses","templates","quiz"].includes(name) ? "?v=20261224c-med05" : "?v=20261224c");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);

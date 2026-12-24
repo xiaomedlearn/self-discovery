@@ -73,3 +73,20 @@
 - 查看 real-35、330、331 的 thumb 与 full，核对[作者说明与许可](https://commons.wikimedia.org/wiki/File:Dens_media_sign_mit_Mediainfarkt_-_CCT_001.jpg)（Hellerhoff，CC BY-SA 3.0）。同一病例，左图鞍上池附近见左大脑中动脉高密度，右图约 7 小时后见供血区低密度。侧别据作者说明，图内无独立左右标记。已修正“同一检查”、基底核层面误标及以移位方向鉴别出血的说法。原始 JPEG 逐像素比对、线上预览/详情/放大仍待核。
 - 待核 real-760、761、34、442、583、40、443、584、20、445、552 的出处和各显示状态。视频画面、音轨、字幕及关键时间段本批未核。前批未闭环项保留。
 - 下一批优先 disease-脑静脉窦血栓形成、disease-脑膜炎、disease-单纯疱疹病毒性脑炎、disease-脑脓肿、disease-结核性脑膜炎，再对照相关检查、课程、模板、题库与内嵌摘要。
+
+## 2026-12-24 第四批 · med05
+
+基线 bf925b76。以下为急症正文初核与修改，旧批次待核项保留。
+
+- disease-脑静脉窦血栓形成、磁共振-颅内MRV、tpl-CT-颅内静脉CTV、tpl-磁共振-颅内MRV。平扫不能排除，TOF 断流可为伪影，强调孤立皮质静脉血栓漏诊风险，去除单凭再通决定抗凝疗程的暗示。参照[加拿大卒中最佳实践 2024](https://www.strokebestpractices.ca/-/media/1-stroke-best-practices/cerebral-venous-thrombosis-2024/csbpr7-cerebral-venous-thrombosis-module-final-eng-2024.pdf)和[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804428/)。
+- disease-脑膜炎。疑急性细菌性脑膜炎时按风险选择腰穿前影像，避免延误抗菌治疗。参照[NICE NG240](https://www.nice.org.uk/guidance/ng240/chapter/Recommendations)、[WHO 2025](https://iris.who.int/bitstream/handle/10665/381006/9789240108042-eng.pdf)和[神经重症 MRI](https://pmc.ncbi.nlm.nih.gov/articles/PMC6707490/)。
+- disease-单纯疱疹病毒性脑炎。脑电图不能单独确定病原，补充早期 PCR 阴性复检条件和经验性治疗时机。参照[IDSA](https://academic.oup.com/cid/article/47/3/303/313455)及[病毒感染综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC9485684/)。
+- disease-脑脓肿。修正单凭扩散受限鉴别肿瘤及按数目推断来源的说法。参照[ESCMID](https://pubmed.ncbi.nlm.nih.gov/37648062/)和[Hartmann 等原始研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC7974430/)。
+- disease-结核性脑膜炎。影像征象可不完整，单次阴性不能排除，核酸与培养结合。参照[国际指南](https://pmc.ncbi.nlm.nih.gov/articles/mid/EMS209041/)及[结核影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC4448708/)。
+- q-disease-3、6、132 和 q-mod-38 核改题目或解释。q-disease-11、19、22、24、73、125 各只改一个复用选项。index.html 已同步以上除结核性脑膜炎外的四条现有内嵌摘要。模板为教学示例。
+
+### 媒体及后续
+
+- 实看 real-48、446、590 的 thumb 和 full，分别核对[导管旁脓肿原文图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC2639569/)和[多序列拼图出处](https://commons.wikimedia.org/wiki/File:Ausgedehnte_Hirnabszesse_-_verschiedene_Wichtungen_in_der_MRT_3M_-_MR_-_001.jpg)。48 右顶叶小环形强化灶与脑室扩大，侧别据原文，删除该单图无法显示的 DWI 描述。446 是 590 的上排第三格，非独立病例。两者的序列及 CC BY-SA 4.0 许可与 Hellerhoff 原说明相符。无独立左右标记，按画面位置描述。48 的许可版本待独立核对，必要时可选 590 替代一般脓肿示例，不能替代导管病例。
+- 线上预览、详情及放大交互未核。real-734、735、81、609、1225、818、819、1012、1013 及相关视频画面、音轨、字幕和时间段待核。待核关联项包括 tpl-CT-颅脑CT增强、tpl-磁共振-颅脑MRI增强、course-颅脑MRI序列 的感染相关内容和题库其他引用。
+- 下一批急腹症从 disease-急性肠系膜缺血、disease-肠梗阻、disease-肠套叠、disease-急性胰腺炎、disease-异位妊娠及相应检查、模板、题解开始。
