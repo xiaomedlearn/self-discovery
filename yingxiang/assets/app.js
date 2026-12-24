@@ -21,6 +21,8 @@ const SPR = (() => {
   const parse = (str) => str.split(";").map((r) => r.split(",").map(Number));
   return { idx, t: parse(m.t), f: parse(m.f) };
 })();
+// Three legacy standalone images differ from their verified sheet panels.
+function useSheetOnly(st){return st==="real-412" || st==="real-532" || st==="real-533"}
 function spriteRect(st, kind) {
   if (!SPR || SPR.idx[st] == null) return null;
   return (kind === "f" ? SPR.f : SPR.t)[SPR.idx[st]];
@@ -76,7 +78,7 @@ function drawSprite(el) {
       if(!res.ok)throw Error("image "+res.status);
       return blobToImage(new Blob([Uint8Array.from(atob(await res.text()),c=>c.charCodeAt(0))],{type:"image/webp"}));
     };
-    if(el.closest(".zpan")&&kind==="f"&&!retry){
+    if(!useSheetOnly(st)&&el.closest(".zpan")&&kind==="f"&&!retry){
       try{
         const original=await fallback("assets/full/"+encodeURIComponent(st)+".webp");
         el.width=original.naturalWidth;el.height=original.naturalHeight;
@@ -89,6 +91,10 @@ function drawSprite(el) {
       if(kind==="t")ctx.drawImage(bmp,0,0,r[3],r[4]);
       else ctx.drawImage(bmp,r[1],r[2],r[3],r[4],0,0,r[3],r[4]);
     }catch{
+      if(useSheetOnly(st)){
+        const sheet=await fallback(sheetUrl("f",r[0],0).split("?")[0]);
+        ctx.drawImage(sheet,r[1],r[2],r[3],r[4],0,0,r[3],r[4]);return;
+      }
       const bmp=await fallback("assets/"+(kind==="t"?"thumb/":"full/")+encodeURIComponent(st)+".webp");
       ctx.drawImage(bmp,0,0,r[3],r[4]);
     }
@@ -125,7 +131,9 @@ function preloadSprite(p) {
   if (r) loadSheet(sheetUrl("f", r[0], 0)).catch(() => {});
 }
 function spriteCanvas(p, kind, cls, fit, alt, style, extra, eager) {
-  const st = stem(p), r = spriteRect(st, kind);
+  const st = stem(p);
+  if(useSheetOnly(st))kind="f";
+  const r = spriteRect(st, kind);
   if (!r) return '<img class="' + cls + '" src="' + imgUrl(p) + '" alt="' + esc(alt) + '" decoding="async" style="object-fit:' + (fit || "cover") + (style ? ";" + style : "") + '"' + (extra ? " " + extra : "") + ">";
   return '<canvas class="' + cls + '" width="' + r[3] + '" height="' + r[4] + '" data-sprite="' + kind + ":" + esc(st) + '"' +
     (eager ? ' data-eager="1"' : "") + ' role="img" aria-label="' + esc(alt) + '" style="object-fit:' + (fit || "cover") +
@@ -447,7 +455,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + (name==="atlas" ? "?v=20261224c-atlas87" : "?v=20261224c");
+    s.src = CHUNKS[name] + (["atlas","catalog","diseases"].includes(name) ? "?v=20261224c-review1" : "?v=20261224c");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -879,6 +887,7 @@ function enlargeVideo(wrap) {
 /* ---------- 多图画廊 ---------- */
 let gallerySeq = 0;
 function galleryHtml(items, gapLabel) {
+  items=items.map((g,i)=>({...g,role:g.role||g.media?.role||("影像 "+(i+1)),point:g.point||g.media?.point||""}));
   if (!items.length) return gapLabel ? '<p class="empty" style="text-align:left;margin-bottom:12px">' + esc(gapLabel) + "</p>" : "";
   const gid = "gal" + (++gallerySeq);
   const imgCount = items.filter((g) => g.kind === "image").length;
@@ -2327,9 +2336,9 @@ function atlasDetailView(id) {
   ).join("") : (m ? '<p class="small" style="margin:0 0 8px;font-weight:700;color:var(--accent)">预览对应：' + esc(m.look) + "</p>" +
     '<figure class="media">' + (m.kind === "image"
       ? '<button type="button" class="stage" data-atlaszoom aria-label="放大查看：' + esc(m.media.caption) + '">' + atlMain(m.media.src, m.media.caption, 0) + '<span class="zoombadge" aria-hidden="true">⛶ 点图放大</span></button>'
-      : videoHtml(m.media)) + mediaCaption(m.media, m.kind, "", 0, 0, "") + "</figure>" : "") +
+      : videoHtml(m.media)) + mediaCaption(m.media, m.kind, m.media.role || "", 0, 0, "") + "</figure>" : "") +
     '<p class="small dim" style="margin-top:12px">' + esc(entry.region) + "解剖图谱 · 第 " + entry.chapter + " 章 · 第 " + entry.index + " 张图解" +
-    (m ? "（真实影像）" : "（暂无合规真实影像）") + "</p>";
+    (m?.media?.role==="解剖标本照片" ? "（解剖标本照片）" : m ? "（真实影像）" : "（暂无合规真实影像）") + "</p>";
   const body = '<div class="detailgrid"><div class="sticky">' + left + "</div><div>" +
     (entry.en ? infoBlock("英文名与侧别", esc(entry.en) + (entry.side ? " · 侧别：" + esc(entry.side) : "")) : "") + recallBlock("结构要点（背诵）", entry.points) +
     infoBlock("影像对应关系", esc(entry.imaging), entry.imaging) +
