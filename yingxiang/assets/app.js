@@ -447,7 +447,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + (name==="atlas" ? "?v=20261224c-bones1" : "?v=20261224c");
+    s.src = CHUNKS[name] + (name==="atlas" ? "?v=20261224c-atlas87" : "?v=20261224c");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -2313,15 +2313,15 @@ function diseaseDetailView(id) {
   return detailShell(disease.name, body, favLearnBtns(disease.id));
 }
 function atlasPair(entry) {
-  return [entry.media.media,entry.comparison].map((m,i)=>({
-    media:{...m,direct:D.atlasPhotos[m.src]},kind:"image",role:i?"全身骨显像":"骨架标本实拍"
+  return [entry.media.media,entry.comparison].filter(Boolean).map((m,i)=>({
+    media:{...m,direct:D.atlasPhotos[m.src]},kind:"image",role:m.role || (i?"全身骨显像":"骨架标本实拍")
   }));
 }
 function atlasDetailView(id) {
   const entry = byId(D.atlasEntries, id);
   if (!entry) return detailShell("条目不存在", '<div class="empty">该图解不存在。</div>');
   const m = entry.media;
-  const left = entry.comparison ? atlasPair(entry).map(({media,role},i)=>
+  const left = D.atlasPhotos?.[m?.media?.src] ? atlasPair(entry).map(({media,role},i)=>
     '<figure class="media"><button type="button" class="stage" data-atlas-pair="'+i+'" aria-label="放大查看：'+role+'"><img class="main" style="background:#f8f8f8" src="'+media.direct+'" alt="'+esc(media.caption)+'"><span class="zoombadge">⛶ 点图放大</span></button>'+
     mediaCaption(media,"image",role,0,0,"")+'<a class="chip" target="_blank" rel="noopener noreferrer" href="'+media.licenseURL+'">查看许可条款 ↗</a></figure>'
   ).join("") : (m ? '<p class="small" style="margin:0 0 8px;font-weight:700;color:var(--accent)">预览对应：' + esc(m.look) + "</p>" +
@@ -3522,7 +3522,7 @@ function bindView() {
   /* 图谱放大 */
   root.querySelectorAll("[data-atlas-pair]").forEach(btn=>btn.addEventListener("click",()=>{
     const entry=byId(D.atlasEntries,S.stack[S.stack.length-1].id);
-    if(entry?.comparison)zoomImage(atlasPair(entry),Number(btn.dataset.atlasPair),false,()=>{});
+    if(D.atlasPhotos?.[entry?.media?.media?.src])zoomImage(atlasPair(entry),Number(btn.dataset.atlasPair),false,()=>{});
   }));
   const atlasZoom = $("[data-atlaszoom]", root);
   if (atlasZoom) atlasZoom.addEventListener("click", () => {
