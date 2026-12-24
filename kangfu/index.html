@@ -104,7 +104,10 @@ function fixBg(el){
  el.style.backgroundImage="none";
  load(k,1).then(function(u){if(el.dataset.packbg===k)el.style.backgroundImage="url("+u+")"}).catch(function(){el.dataset.failed=k});
 }
-document.addEventListener("pointerdown",function(e){
+document.addEventListener("click",function(e){
+ if(e.target.closest && e.target.closest("video[data-pack]:not(.vidwrap video)"))e.target.dispatchEvent(new Event("packplay",{bubbles:true}));
+},true);
+document.addEventListener("packplay",function(e){
  var wrap=e.target&&e.target.closest?e.target.closest(".vidwrap"):null;
  var v=wrap?wrap.querySelector("video[data-pack]"):(e.target&&e.target.closest?e.target.closest("video[data-pack]"):null);
  if(v&&!v.getAttribute("src")&&!v.dataset.packloading){
@@ -1267,7 +1270,7 @@ function bindArticle(e){
    if(wrap.classList.contains("expanded")){pushed=false;setExpanded(false,true)}
   });
   function playVideo(){
-   if(!v.getAttribute("src"))return; /* 无 src 时由部署加载器在 pointerdown 阶段接管加载与播放 */
+   if(!v.getAttribute("src")){v.dispatchEvent(new Event("packplay",{bubbles:true}));return}
    if(failed){failed=false;try{v.load()}catch(err){}}
    if(label&&v.paused)label.textContent="加载中…";
    var pr=v.play&&v.play();
