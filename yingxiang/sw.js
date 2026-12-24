@@ -2,8 +2,8 @@
    仓库中图片/视频/音频/模型以 base64 文本（*.b64）存放，
    本脚本拦截 assets/ 请求，流式解码还原为原始二进制返回，
    并支持 Range 请求（视频/音频拖动与 iOS 播放）。 */
-var CACHE = "yx-assets-v1";
-var SHELL = "yx-shell-v14";
+var CACHE = "yx-assets-20261224b";
+var SHELL = "yx-shell-20261224b";
 var TYPES = {
   webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png",
   mp4: "video/mp4", mp3: "audio/mpeg", glb: "model/gltf-binary", svg: "image/svg+xml"
@@ -14,7 +14,7 @@ self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return /^yx-shell-v\d+$/.test(k) && k !== SHELL; })
+      return Promise.all(keys.filter(function (k) { return /^yx-(shell|assets)-/.test(k) && k !== SHELL && k !== CACHE; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
