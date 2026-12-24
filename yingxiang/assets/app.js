@@ -455,7 +455,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + (["atlas","catalog","diseases","courses","templates","quiz"].includes(name) ? "?v=20261224c-med06" : "?v=20261224c");
+    s.src = CHUNKS[name] + (["atlas","catalog","diseases","courses","templates","quiz"].includes(name) ? "?v=20261224c-med07" : "?v=20261224c");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1718,7 +1718,8 @@ function anatomyView() {
     body = '<p class="small dim" style="margin-top:12px;line-height:1.7">解剖结构共 ' + D.counts.atlas + " 个命名条目，按部位学习正常结构与影像对应关系；平面图仅作辅助，真实空间关系请看真实3D解剖。</p>" +
       '<p class="small dim" style="line-height:1.7">目录和疾病共 ' + total + " 条，每条有 1–9 项影像。多面板合图按一项计。</p>" +
       '<div class="grid2" style="margin-top:12px">' + D.atlas.map((r, i) => {
-        const pv = D.regionPreviews[r.name];
+        const pv = D.regionPreviews[r.name] ||
+          (r.name === "全身" ? D.atlasEntries.find(e => e.id === "atlas-全身-1")?.media?.media : null);
         return '<button type="button" class="regioncard" data-open="page:atlas-region:' + esc(r.name) + '" aria-label="' + esc(r.name) + '解剖图谱">' +
           '<span class="tiny dim" style="letter-spacing:.15em">' + String(i + 1).padStart(2, "0") + " / ANATOMY</span>" +
           '<span class="ph">' + (pv ? atlBox(pv.src, "t", "contain", pv.caption) : "") + "</span>" +

@@ -112,3 +112,8 @@
 - [real-926、927](https://pmc.ncbi.nlm.nih.gov/articles/PMC13871313/) 矢状位重组，926 红箭头为原图疑似闭塞区，927 红箭头为腹腔干。单图无法独立验证闭塞范围。 [810](https://pmc.ncbi.nlm.nih.gov/articles/PMC4955411/) 为儿童小肠套叠横切面，[467](https://commons.wikimedia.org/wiki/File:Akute_exsudative_Pankreatitis_-_CT_axial.jpg) 显示胰周积液，不凭单层定坏死。
 - 待核 real-811、13、575、22、354、548，相关视频画面、音轨、字幕及关键时段未核。前批未闭环项保留。关联待查 tpl-超声-胃肠超声、tpl-DSA-肠系膜动脉造影、tpl-CT-上腹部CT、胰腺假性囊肿相关题解与模板其余字段。
 - 下一批从 disease-阑尾炎、disease-急性胆囊炎、disease-卵巢囊肿蒂扭转、disease-睾丸扭转及相应检查、模板、病例与题解开始。
+
+## 2026-12-25 图谱总目录专项 · med07
+
+- 全身分区封面原未配置，已补齐 regionPreviews 的第 8 个分区，复用 atlas-全身-1 的内嵌骨架实拍。已查看内嵌图并对照[作者原图说明](https://commons.wikimedia.org/wiki/File:Homo_sapiens_skeleton.jpg)。保留作者、许可和来源。旧数据缺封面时从该条目读取同一张图。
+- 已验证新旧两套数据均可生成含图片的总目录卡片。上版已检查下一层骨架与骨显像预览、详情及放大切换。图谱正文和骨显像医学复核仍待完成。下一批急症起点沿用 med06。
