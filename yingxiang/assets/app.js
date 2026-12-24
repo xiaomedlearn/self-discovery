@@ -3520,7 +3520,7 @@ function bindView() {
     if (ct && ct.preview) zoomImage([{ media: ct.preview, kind: "image", role: "窗宽窗位模拟", point: "" }], 0, false, () => {});
   });
   /* 图谱放大 */
-  $("[data-atlas-pair]",root).forEach(btn=>btn.addEventListener("click",()=>{
+  root.querySelectorAll("[data-atlas-pair]").forEach(btn=>btn.addEventListener("click",()=>{
     const entry=byId(D.atlasEntries,S.stack[S.stack.length-1].id);
     if(entry?.comparison)zoomImage(atlasPair(entry),Number(btn.dataset.atlasPair),false,()=>{});
   }));
