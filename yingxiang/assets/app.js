@@ -132,6 +132,7 @@ function spriteCanvas(p, kind, cls, fit, alt, style, extra, eager) {
     (style ? ";" + style : "") + '"' + (extra ? " " + extra : "") + "></canvas>";
 }
 function atlBox(p, kind, fit, alt, wrapStyle, eager) {
+  if (D.atlasPhotos?.[p]) return '<img class="atlimg" style="object-fit:contain;background:#fff" src="'+D.atlasPhotos[p]+'" alt="'+esc(alt)+'">';
   /* 内容图一律用全图（f），不再因弱网判定降级成缩略图导致模糊；缩略图只用于列表小预览 */
   const eff = kind === "f" ? "f" : "t";
   let el;
@@ -446,7 +447,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261224c";
+    s.src = CHUNKS[name] + (name==="atlas" ? "?v=20261224c-bones1" : "?v=20261224c");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -2311,11 +2312,19 @@ function diseaseDetailView(id) {
     '<p class="tiny dim" style="margin-top:16px;line-height:1.7">' + DISCLAIMER + "</p></div></div>";
   return detailShell(disease.name, body, favLearnBtns(disease.id));
 }
+function atlasPair(entry) {
+  return [entry.media.media,entry.comparison].map((m,i)=>({
+    media:{...m,direct:D.atlasPhotos[m.src]},kind:"image",role:i?"全身骨显像":"骨架标本实拍"
+  }));
+}
 function atlasDetailView(id) {
   const entry = byId(D.atlasEntries, id);
   if (!entry) return detailShell("条目不存在", '<div class="empty">该图解不存在。</div>');
   const m = entry.media;
-  const left = (m ? '<p class="small" style="margin:0 0 8px;font-weight:700;color:var(--accent)">预览对应：' + esc(m.look) + "</p>" +
+  const left = entry.comparison ? atlasPair(entry).map(({media,role},i)=>
+    '<figure class="media"><button type="button" class="stage" data-atlas-pair="'+i+'" aria-label="放大查看：'+role+'"><img class="main" style="background:#f8f8f8" src="'+media.direct+'" alt="'+esc(media.caption)+'"><span class="zoombadge">⛶ 点图放大</span></button>'+
+    mediaCaption(media,"image",role,0,0,"")+'<a class="chip" target="_blank" rel="noopener noreferrer" href="'+media.licenseURL+'">查看许可条款 ↗</a></figure>'
+  ).join("") : (m ? '<p class="small" style="margin:0 0 8px;font-weight:700;color:var(--accent)">预览对应：' + esc(m.look) + "</p>" +
     '<figure class="media">' + (m.kind === "image"
       ? '<button type="button" class="stage" data-atlaszoom aria-label="放大查看：' + esc(m.media.caption) + '">' + atlMain(m.media.src, m.media.caption, 0) + '<span class="zoombadge" aria-hidden="true">⛶ 点图放大</span></button>'
       : videoHtml(m.media)) + mediaCaption(m.media, m.kind, "", 0, 0, "") + "</figure>" : "") +
@@ -2550,7 +2559,7 @@ function pageView(page) {
     return detailShell(region + "解剖图谱",
       '<p class="small dim" style="margin:0">' + (meta ? meta.chapters : "") + " 章 · " + entries.length + ' 张图解，全部可打开。</p><div class="grid2" style="margin-top:12px">' +
       entries.map((a) => '<button type="button" class="entrycard" data-open="atlas:' + esc(a.id) + '" aria-label="' + esc(a.title) + '">' +
-        '<span class="ph" style="height:96px">' + (a.media
+        '<span class="ph" style="height:96px">' + (a.comparison ? '<span style="display:grid;grid-template-columns:30% 70%;grid-template-rows:100%;height:100%;background:white">'+atlasPair(a).map(({media,role})=>'<img src="'+media.direct+'" style="object-fit:contain;min-width:0;min-height:0" alt="'+role+'">').join("")+'</span>' : a.media
           ? atlBox(a.media.kind === "video" ? a.media.media.poster : a.media.media.src, "t", "contain", a.media.media.caption) +
             (a.media.kind === "video" ? '<span class="playbadge" aria-hidden="true">▶</span>' : "")
           : '<span style="display:flex;height:100%;align-items:center;justify-content:center;background:#2b1518;color:rgba(255,255,255,.85);font-size:12px">暂无合规真实预览图</span>') + "</span>" +
@@ -3511,6 +3520,10 @@ function bindView() {
     if (ct && ct.preview) zoomImage([{ media: ct.preview, kind: "image", role: "窗宽窗位模拟", point: "" }], 0, false, () => {});
   });
   /* 图谱放大 */
+  $("[data-atlas-pair]",root).forEach(btn=>btn.addEventListener("click",()=>{
+    const entry=byId(D.atlasEntries,S.stack[S.stack.length-1].id);
+    if(entry?.comparison)zoomImage(atlasPair(entry),Number(btn.dataset.atlasPair),false,()=>{});
+  }));
   const atlasZoom = $("[data-atlaszoom]", root);
   if (atlasZoom) atlasZoom.addEventListener("click", () => {
     const detail = S.stack[S.stack.length - 1];
