@@ -614,7 +614,7 @@ function mediaCaption(m, kind, role, idx, total, point) {
 }
 function videoHtml(m, label) {
   const seg = vidSeg(m.src);
-  return '<div class="vwrap" data-video data-lesson="' + esc(stem(m.src)) + '" data-start="' + seg[1] + '" data-dur="' + seg[2] + '"><div style="position:relative"><video src="' + vidUrl(m.src) + '"' + (m.poster ? ' poster="' + imgUrl(m.poster) + '"' : "") +
+  return '<div class="vwrap" data-video data-start="' + seg[1] + '" data-dur="' + seg[2] + '"><div style="position:relative"><video src="' + vidUrl(m.src) + '"' + (m.poster ? ' poster="' + imgUrl(m.poster) + '"' : "") +
     ' playsinline preload="none" aria-label="' + esc(label || m.caption) + '"></video>' +
     '<button type="button" class="vplay" data-vtoggle aria-label="点击播放"><span aria-hidden="true">▶</span></button>' +
     '<span class="vbuf" data-vbuf hidden>缓冲中…</span></div>' +
@@ -743,7 +743,7 @@ const READING_CUES = {
  ]
 };
 function bindReadingCaptions(wrap,v){
-  const cues=READING_CUES[wrap.dataset.lesson];
+  const cues=READING_CUES[stem(v.getAttribute("src")||"")];
   if(!cues || wrap.querySelector("[data-reading]"))return;
   const line=document.createElement("div");
   line.dataset.reading="";
