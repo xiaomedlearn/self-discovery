@@ -455,7 +455,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + (["atlas","catalog","diseases"].includes(name) ? "?v=20261224c-review1" : "?v=20261224c");
+    s.src = CHUNKS[name] + (["atlas","catalog","diseases"].includes(name) ? "?v=20261224c-review2" : "?v=20261224c");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1716,7 +1716,7 @@ function anatomyView() {
   } else if (S.anaTab === "atlas") {
     const total = D.counts.catalog + D.counts.diseases;
     body = '<p class="small dim" style="margin-top:12px;line-height:1.7">解剖结构共 ' + D.counts.atlas + " 个命名条目，按部位学习正常结构与影像对应关系；平面图仅作辅助，真实空间关系请看真实3D解剖。</p>" +
-      '<p class="small dim" style="line-height:1.7">图片覆盖如实统计（目录+疾病 ' + total + " 条）：每条均配本条目真实影像多图（2–9 项），不借其他条目图片凑数；单图/多面板条目在详情页明确标注。</p>" +
+      '<p class="small dim" style="line-height:1.7">目录和疾病共 ' + total + " 条，每条有 1–9 项影像。多面板合图按一项计。</p>" +
       '<div class="grid2" style="margin-top:12px">' + D.atlas.map((r, i) => {
         const pv = D.regionPreviews[r.name];
         return '<button type="button" class="regioncard" data-open="page:atlas-region:' + esc(r.name) + '" aria-label="' + esc(r.name) + '解剖图谱">' +
