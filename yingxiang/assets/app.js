@@ -12,7 +12,7 @@ const stem = (p) => p.split("/").pop().replace(/\.[^.]+$/, "");
 const CONN = navigator.connection || {};
 const SLOW = !!(CONN.saveData || /^(slow-)?2g$|^3g$/.test(CONN.effectiveType || "") || (CONN.downlink && CONN.downlink < 1.2));
 const POSTER_KEEP = {"aortic-echo":1,"aortic-flap":1,"aortic-tee":1,"bronchoscopy":1,"carotid-doppler":1,"carotid-duplex":1,"course-abdomen":1,"course-cardio":1,"course-chest":1,"course-head":1,"course-lower":1,"course-spine":1,"course-upper":1,"fetal-us":1,"gallbladder-us":1,"gyne-scan":1,"hcm-echo":1,"pneumothorax-us":1,"teaching-overview":1,"thyroid-elasto":1,"ct-rotation":1,"lowdose-hrct":1,"standard-hrct":1,"head-mri-t2":1,"brain-7t-axial":1,"brain-cta-spot":1,"sinus-bone":1,"sinus-soft":1,"sinus-sag":1,"molar-microct":1,"eye-us":1,"temporal-anatomy":1,"carotid-plaque":1,"thorax-lung":1,"thorax-media":1,"lung-us-how":1,"mammo-3d":1,"coronary-dissection":1,"cardiac-mri-flow":1,"barium-swallow":1,"liver-ceus":1,"kidney-us":1,"kidney-mra":1,"knee-mri-cor":1,"knee-mri-tra":1,"lumbar-mri-t2":1,"shoulder-us":1};
-function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261224b"; }
+function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261224c"; }
 const SPR = (() => {
   const m = window.__SPRITE__;
   if (!m) return null;
@@ -26,7 +26,7 @@ function spriteRect(st, kind) {
   return (kind === "f" ? SPR.f : SPR.t)[SPR.idx[st]];
 }
 function sheetUrl(kind, sheet, retry) {
-  return "assets/sprite/" + kind + String(sheet).padStart(3, "0") + ".webp?v=20261224b" + (retry ? "&r=" + retry : "");
+  return "assets/sprite/" + kind + String(sheet).padStart(3, "0") + ".webp?v=20261224c" + (retry ? "&r=" + retry : "");
 }
 /* 图集缓存：同一集只下一次；最多留 5 集解码图，旧的释放防手机内存爆 */
 const sheetCache = new Map();
@@ -446,7 +446,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + "?v=20261224b";
+    s.src = CHUNKS[name] + "?v=20261224c";
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1615,7 +1615,7 @@ function homeView() {
     ["7 报告模板", "cat:templates"], ["8 习题背诵", "page:quiz:today"],
   ];
   return '<main><div class="hero"><div class="wrap">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between"><span class="pill">影像智学 · 版本 20261224b</span>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between"><span class="pill">影像智学 · 版本 20261224c</span>' +
     '<button type="button" class="iconbtn" data-act="search" aria-label="全局搜索">⌕</button></div>' +
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
@@ -2720,7 +2720,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261224b";
+      sc.src = "assets/calculators.js?v=20261224c";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
@@ -2828,15 +2828,15 @@ function syncInfoView() {
     '<p class="small dim" style="margin:0;line-height:1.8">这一页是网站版的版本指纹：和原版、链接版对账时逐项比这里。库条目与视频数由本页数据实时算出；计算器分类数与章节枢纽数是逐项枚举核对后写入的构成数，下方逐项列明。</p>' +
     infoBlock("版本标记",
       row("网站版内容标记", "2026.12.26（2026-12-24 同步原版 R6 超时遗留）") +
-      row("网站版版本（index/app/sw 缓存版本）", "20261224b") +
+      row("网站版版本（index/app/sw 缓存版本）", "20261224c") +
       row("网站版文件", "index.html + sw.js + assets/（app.js、数据分片、媒体 .b64）") +
-      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">2026-12-24 R6 超时遗留同步轮：链接版升 20261224a、版本号明示轮升 20261224b，网站版同步至 20261224b，内容与原版 2026.12.26 一致（图片 30 结论、13 条目位替换图入图/缺口 9 明示、127 模板学习参考、2 支旁白重配音声字同步、视频患者 56+演示 9+巡览 28）；网站版数据分片、app.js 与新增/更新媒体已同步，sw.js 缓存版本升 20261224b，打开后会按新缓存版本重新取资源。</p>') +
+      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">2026-12-24 R6 超时遗留同步轮：链接版升 20261224a、版本号明示轮升 20261224b、同步中心口径修正轮升 20261224c，网站版同步至 20261224c，内容与原版 2026.12.26 一致（图片 30 结论、13 条目位替换图入图/缺口 9 明示、127 模板学习参考、2 支旁白重配音声字同步、视频患者 56+演示 9+巡览 28）；网站版数据分片、app.js 与新增/更新媒体已同步，sw.js 缓存版本升 20261224c，打开后会按新缓存版本重新取资源。</p>') +
     infoBlock("章节结构（9 章 + 附录 A/B/C）",
       chRows +
       row("附录A · 医学英语", D.counts.words + " 词") +
       row("附录B · 影像计算器与工具", "127 项计算器") +
       row("附录C · 信源核查", "出处 · 许可 · 交叉验证") +
-      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">真实视频共 ' + realVideoCount() + " 支（患者真实 56 支 + 演示 9 支单列：正常志愿者/设备/标本/模型/内镜计演示，患者真实检查/病例影像计患者真实，眼眶实时 MRI 为正常志愿者计演示、前列腺放疗定位与涎腺术中 CEUSS 为患者检查计患者真实），各章 3/5/8/5/10/9/4/8/6 支（胎儿脊柱已由第9章移第8章）；原片有声 31 支、无声 27 支，前 58 支配中文旁白字幕，另 7 支配中文读片字幕；影像巡览 " + tourVideoCount() +
+      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">真实视频共 ' + realVideoCount() + " 支（患者真实 56 支 + 演示 9 支单列：正常志愿者/设备/标本/模型/内镜计演示，患者真实检查/病例影像计患者真实，眼眶实时 MRI 为正常志愿者计演示、前列腺放疗定位与涎腺术中 CEUSS 为患者检查计患者真实），各章 3/5/9/7/10/9/6/10/6 支（合计 65 支，胎儿脊柱已由第9章移第8章）；原片有声 31 支、无声 27 支，前 58 支配中文旁白字幕，另 7 支配中文读片字幕；影像巡览 " + tourVideoCount() +
       " 支单独计数、不混入真实视频。<b>章节影像巡览 20 支已于 2026-12-23 补齐</b>（960×540 CRF28+AAC64k、海报 WebP q82，腾挪自图片 sprite 同尺寸 q81 重编码），巡览与原版同为 28 支。</p>") +
     infoBlock("内容计数",
       row("影像目录", D.counts.catalog) + row("疾病库", D.counts.diseases) +
@@ -2850,15 +2850,15 @@ function syncInfoView() {
       row("骨肌与内分泌", 28) + row("对比剂与剂量", 5) +
       row("<b>合计</b>", "<b>127</b>") +
       '<p class="small dim" style="margin:10px 0 0;line-height:1.8">2026-12-23 逐项枚举计算器定义核对：共 127 项，与页面文案一致；分类数随计算器增删须同步更新本表。</p>') +
-    infoBlock("编号条目口径（1876 与 1942）",
-      '<p class="small dim" style="margin:0 0 6px;line-height:1.8">两个总数口径不同，差额就是视频库：<b>1942 − 1876 = 66 = 真实视频 58 + 影像巡览 8</b>。1876 的构成如下，可逐项核对：</p>' +
+    infoBlock("编号条目口径（1856 与 1949）",
+      '<p class="small dim" style="margin:0 0 6px;line-height:1.8">编号总数含视频库：<b>1949 = 非视频编号条目 1856 + 真实视频 65 + 影像巡览 28</b>。1856 的构成如下，可逐项核对：</p>' +
       row("库条目：目录 " + D.counts.catalog + " + 疾病 " + D.counts.diseases + " + 模板 " + D.counts.templates +
         " + 习题 " + D.counts.quiz + " + 英语 " + D.counts.words + " + 解剖 " + D.counts.atlas + " + 课程 " + D.counts.courses, lib) +
       row("影像计算器", 127) +
-      row("章节枢纽条目：第一章总论专题 12 + 第 2–9 章每章征象/鉴别/习题枢纽 3×8=24 + 附录入口 4", 40) +
-      row("<b>编号条目（不含视频库）</b>", "<b>" + (lib + 127 + 40) + "</b>") +
+      row("章节枢纽等其余编号条目", 20) +
+      row("<b>编号条目（不含视频库）</b>", "<b>" + (lib + 127 + 20) + "</b>") +
       row("加视频库：真实视频 " + realVideoCount() + " + 影像巡览 " + tourVideoCount(), realVideoCount() + tourVideoCount()) +
-      row("<b>含视频库总数</b>", "<b>" + (lib + 127 + 40 + realVideoCount() + tourVideoCount()) + "</b>")) +
+      row("<b>含视频库总数</b>", "<b>" + (lib + 127 + 20 + realVideoCount() + tourVideoCount()) + "</b>")) +
     infoBlock("2026-12-23 全量复查修复（台账 A–E）",
       row("疾病366+目录126", "确认错误146条已修：standard定版83条（适用41/不适用37/待专业复核5保留）、模板套用与矛盾逐条改、喉囊肿重写、目录鉴别通用模板明示") +
       row("习题368+模板186", "习题确认错误3条已修；模板确认错误18条已修（依据误用、模态串文、预置数值）") +
@@ -2866,7 +2866,7 @@ function syncInfoView() {
       row("计算器127", "TI-RADS总分1分误判TR4、结节生长单径误判已修；LI-RADS链接版代码复核无误") +
       row("图片1201条记录目检", "错图23条：图注层面/体位/面板/主体已改，同源重复链接版6对逐图明示不重复计数，裁分残留显示矩形已裁除，左右侧无法核实2条明示待换图") +
       row("视频65+巡览28", "真实视频65支（患者56+演示9单列，2026-12-24 按实际内容统一分类）、巡览28支单独计数；2支旁白已整支重配音重烧字幕为对比剂声字同步；脊柱等巡览跑题帧明示待换源重制") +
-      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">待专业复核保留（20261224a 更新，20261224b 仅版本号明示）：R1–R6 台账已逐项执行（见下块）；原 30 张待专业复核已结论为通过 4/下架合并 8/仍待 18（逐图明示原生尺寸），替换图缺口 9 张明示，空子类候选 23 个可录条目尚未录入（无合规图不录、无假入口），不宣称零错误。</p>') +
+      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">待专业复核保留（20261224a 更新，20261224b 仅版本号明示，20261224c 仅同步中心口径修正）：R1–R6 台账已逐项执行（见下块）；原 30 张待专业复核已结论为通过 4/下架合并 8/仍待 18（逐图明示原生尺寸），替换图缺口 9 张明示，空子类候选 23 个可录条目尚未录入（无合规图不录、无假入口），不宣称零错误。</p>') +
     infoBlock("2026-12-23 剩余项目复核（20261223e）",
       row("疾病5条定版", "眼眶横纹肌肉瘤按 COG 风险分层（治疗前 TNM+IRSG 分组+融合状态）；颌骨囊肿按 WHO 头颈部肿瘤分类第5版（2022，年份已订正）逐型；腮腺/颌下腺肿瘤良性不分期、涎腺癌按 AJCC Version 9（2026施行）/UICC 第9版；睾丸肿瘤生殖细胞肿瘤按 AJCC 第8版/UICC 第9版 TNM+S 分期+IGCCCG。standard 现适用169/不适用（已判定）197/待定版0（R1 台账口径：5 条总论分支均按适用体系定版）") +
       row("模板186全量", "关键测量残缺63处（「」残段）已修复；144份学习参考模板补 ACR 报告沟通规范（2020修订）框架参考，仍明示无逐份疾病指南依据、不冒充指南模板；预置数值、模态串文全量扫描无新增") +
@@ -2906,7 +2906,7 @@ function aboutView() {
     infoBlock("保存说明",
       "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，未登录时不上传服务器；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入，或登录「学习同步」跨设备同步（链接版记录先导出备份、到网站版导入后再上传云端）。独立案例练习「影像与康复·案例练习 8 例」在首页进入。<b>真实账号登录全流程未实测，案例内容未逐例核验。</b>报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
     infoBlock("同步中心 · 版本指纹",
-      "当前网站版 20261224b · 内容版本 2026.12.26（2026-12-24 同步原版 R6 超时遗留，版本号已在首页明示）。版本标记、9 章 + 附录 A/B/C、各项计数构成、计算器分类与视频分章数、与原版的差异（巡览已补齐）集中在一页，可逐项核对。" +
+      "当前网站版 20261224c · 内容版本 2026.12.26（2026-12-24 同步原版 R6 超时遗留，版本号已在首页明示）。版本标记、9 章 + 附录 A/B/C、各项计数构成、计算器分类与视频分章数、与原版的差异（巡览已补齐）集中在一页，可逐项核对。" +
       '<div style="margin-top:12px"><button type="button" class="btn ghost" data-act="page:syncinfo" aria-label="打开同步中心 · 版本指纹">打开同步中心 · 版本指纹</button></div>') +
     infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
 }
@@ -3566,7 +3566,7 @@ function loadModel3d(host) {
   if (!modelScriptPromise) {
     modelScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "assets/3d.js?v=20261224b";
+      s.src = "assets/3d.js?v=20261224c";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);

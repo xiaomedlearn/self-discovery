@@ -2,8 +2,8 @@
    仓库中图片/视频/音频/模型以 base64 文本（*.b64）存放，
    本脚本拦截 assets/ 请求，流式解码还原为原始二进制返回，
    并支持 Range 请求（视频/音频拖动与 iOS 播放）。 */
-var CACHE = "yx-assets-20261224b";
-var SHELL = "yx-shell-20261224b";
+var CACHE = "yx-assets-20261224c";
+var SHELL = "yx-shell-20261224c";
 var TYPES = {
   webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png",
   mp4: "video/mp4", mp3: "audio/mpeg", glb: "model/gltf-binary", svg: "image/svg+xml"
