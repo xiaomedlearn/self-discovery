@@ -22,3 +22,32 @@
 | course-腰椎MRI | 初核形态分类、口诀、圆锥及病例步骤，复核 Modic 表述 | [命名法](https://pubmed.ncbi.nlm.nih.gov/24768732/) [Modic](https://pubmed.ncbi.nlm.nih.gov/31446492/) [腰椎病例](https://commons.wikimedia.org/wiki/File:Bandscheibenvorfall_LWS.jpg) |
 
 待核包括颈椎 C5–C6 图的序列（仅有上传者标注），腰椎课程各图实际展示和全站音视频。下批优先核对 disease-肺栓塞、disease-主动脉夹层及相关检查、题解和模板，随后继续急症清单。未发现新问题不等于验证完成。
+
+## 2026-12-24 第二批 · med03
+
+已从 main 的 46535d63 回读首批记录、脊柱 1–11 及腰椎 MRI 课程。以下为本批增量，尚未全量复核。
+
+| 模块 | ID | 初核范围 |
+|---|---|---|
+| 疾病与共用病例正文 | disease-肺栓塞、disease-腹主动脉瘤、disease-穿透性主动脉溃疡、disease-主动脉壁内血肿、disease-主动脉夹层、disease-主动脉瘤 | 急慢性栓塞、右室增大与临床风险、急性主动脉综合征、不同节段量径及干预界值 |
+| 检查 | CT-肺动脉CTA、CT-胸腹主动脉CTA | 检查选择、图像受限、伪影、分支及灌注 |
+| 报告 | tpl-CT-肺动脉CTA、tpl-CT-胸腹主动脉CTA、tpl-CT-主动脉CTA | 限定阴性结论，删除虚设阴性修饰符及无关测量要求，未覆盖结构不可默认正常 |
+| 课程 | course-肺动脉CTA、course-胸主动脉CTA | 急慢性鉴别、超声和 CT 区分、传统 Stanford B 型可累及弓部、量径边界 |
+| 题解 | q-disease-61、q-disease-75、q-mod-2、q-mod-19、q-rep-34 | 核对题干、正确选项及理由，保留原正确答案索引 |
+| 仅修正干扰项 | q-disease-40、q-disease-46、q-disease-91、q-disease-99、q-disease-102 | 其余选项及各自主题尚未核完 |
+
+### 对照来源
+
+- 肺栓塞检查选择与风险分层见 [NICE NG158](https://www.nice.org.uk/guidance/ng158/chapter/recommendations) 和 [2026 AHA/ACC 成人肺栓塞指南](https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism)。
+- 分级、修饰符及成像陷阱见 [PE-RADS v2026 原文](https://journal.chestnet.org/article/S0012-3692%2826%2900867-6/fulltext) 和 [2025 多学会 CTA 共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC13376148/)。
+- 主动脉分型、测量与急症参照 [ACC/AHA 2022 指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC9876736/)、[急性主动脉综合征影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC5949592/) 和 [SVS 腹主动脉瘤资料](https://vascular.org/node/87)。
+
+### 媒体与续查
+
+实际查看了以下 7 个编号的站内 thumb 和 full 文件，并对照原始出处说明。裁图按文件计，不等于独立病例。尚未完成线上拼图渲染和放大交互核验。
+
+- real-98、363、364 同属[原文图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13221805/)。A、C 为轴位，B 为冠状位。分支延伸范围依据原文，小图无法独立核定。real-570 为[另一病例](https://commons.wikimedia.org/wiki/File:RVstraininPE.png)。
+- real-02 [星号指右肾动脉受累](https://commons.wikimedia.org/wiki/File:AoDiss_CT_ARenalis.jpg)，real-462 [创伤性 B 型夹层冠状位裁图](https://commons.wikimedia.org/wiki/File:Descending_%28Type_B_Stanford%29_Aortic_Dissection.PNG)，real-657 [升主动脉夹层](https://commons.wikimedia.org/wiki/File:DissectionCT.png)。
+- 盘点补充：13 本词书共 546 条，病例教学正文复用疾病字段，另有 8 个病例入口映射。app.js 中 VIDEO_LIB 共 93 项，SOURCE_RECORDS 共 12 项。目录图库 331 项、疾病图库 838 项、课程分步媒体 123 项，均为引用次数，未跨模块去重。图谱另有 87 条主媒体及对照图等。上述数量不计为核验通过。
+- 视频 aortic-flap、aortic-echo、aortic-tee 的画面、声音、时间段和字幕均待核，另查 course-cardio、course-chest。待核关联项包括 tpl-CT-胸部CT增强、两份 DSA 模板、经食管超声检查、肺血管图谱、慢性血栓栓塞性肺高压及词书。首批未核项保留。
+- 下一批正文从 disease-脑梗死、disease-脑出血、disease-蛛网膜下腔出血、disease-硬膜外血肿、disease-硬膜下血肿及相应检查和题解开始。
