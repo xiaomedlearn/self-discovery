@@ -614,7 +614,7 @@ function mediaCaption(m, kind, role, idx, total, point) {
 }
 function videoHtml(m, label) {
   const seg = vidSeg(m.src);
-  return '<div class="vwrap" data-video data-start="' + seg[1] + '" data-dur="' + seg[2] + '"><div style="position:relative"><video src="' + vidUrl(m.src) + '"' + (m.poster ? ' poster="' + imgUrl(m.poster) + '"' : "") +
+  return '<div class="vwrap" data-video data-lesson="' + esc(stem(m.src)) + '" data-start="' + seg[1] + '" data-dur="' + seg[2] + '"><div style="position:relative"><video src="' + vidUrl(m.src) + '"' + (m.poster ? ' poster="' + imgUrl(m.poster) + '"' : "") +
     ' playsinline preload="none" aria-label="' + esc(label || m.caption) + '"></video>' +
     '<button type="button" class="vplay" data-vtoggle aria-label="点击播放"><span aria-hidden="true">▶</span></button>' +
     '<span class="vbuf" data-vbuf hidden>缓冲中…</span></div>' +
@@ -630,10 +630,146 @@ function fmtTime(s) {
   if (!isFinite(s) || s < 0) return "0:00";
   return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 }
+const READING_CUES = {
+ "orbit-realtime-mri": [
+  [
+   0,
+   "眼眶实时 MRI · 正常志愿者，矢状位"
+  ],
+  [
+   3,
+   "先找到眼球，再沿眼球下缘向后看。"
+  ],
+  [
+   6,
+   "对照眼球转动前后，下直肌的走行有何变化？"
+  ]
+ ],
+ "neck-pocus-ludwig": [
+  [
+   0,
+   "颌下区床旁超声 · 先看浅层组织的纹理。"
+  ],
+  [
+   3,
+   "扫查切面改变时，跟踪暗区的位置和形状。"
+  ]
+ ],
+ "salivary-ceuss": [
+  [
+   0,
+   "术中涎腺造影 · 左侧灰阶，右侧造影。"
+  ],
+  [
+   2.5,
+   "对照左侧结构，观察右侧亮点逐渐增多。"
+  ],
+  [
+   5,
+   "注意亮区的分布如何随扫查范围改变。"
+  ]
+ ],
+ "pancreas-ch-eus": [
+  [
+   0,
+   "胰腺超声内镜 · 先找胰体的低回声病灶。"
+  ],
+  [
+   4,
+   "彩色信号显示血流，注意它与病灶的位置关系。"
+  ],
+  [
+   8,
+   "进入双幅对照，左侧灰阶，右侧造影。"
+  ],
+  [
+   13,
+   "先对齐两侧病灶的轮廓，再看内部。"
+  ],
+  [
+   18,
+   "观察右侧亮线分隔出的多个小暗区。"
+  ],
+  [
+   24,
+   "对照原文描述的蜂窝样结构，留意分隔的形态。"
+  ],
+  [
+   30,
+   "比较不同时刻亮区和暗区的分布。"
+  ],
+  [
+   35,
+   "这是超声内镜图像，画面时间从片段开头计。"
+  ]
+ ],
+ "prostate-trus-localization": [
+  [
+   0,
+   "放疗定位演示 · 主图为示意图，右上角为超声。"
+  ],
+  [
+   4,
+   "先在示意图中找到探头和前列腺。"
+  ],
+  [
+   8,
+   "转看右上角，观察凝胶流动形成的动态信号。"
+  ],
+  [
+   12,
+   "对照示意图，追踪前列腺部尿道的走行。"
+  ]
+ ],
+ "testicular-torsion-pocus": [
+  [
+   0,
+   "精索横断面 · 留意漩涡样走行及彩色血流。"
+  ]
+ ],
+ "appendix-us-graded": [
+  [
+   0,
+   "阑尾超声 · 分级加压扫查。"
+  ],
+  [
+   4,
+   "先定位浅层组织，再跟踪深部的管状结构。"
+  ],
+  [
+   8,
+   "比较加压前后管腔形状，留意周围肠管活动。"
+  ]
+ ]
+};
+function bindReadingCaptions(wrap,v){
+  const cues=READING_CUES[wrap.dataset.lesson];
+  if(!cues || wrap.querySelector("[data-reading]"))return;
+  const line=document.createElement("div");
+  line.dataset.reading="";
+  line.style.cssText="color:#fff;background:#101923;padding:8px 12px;font-size:15px;line-height:1.5;text-align:center;flex:none;overflow-wrap:anywhere";
+  const bar=wrap.querySelector(".vbar");
+  bar.before(line);
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="vbtn";btn.textContent="中文字幕";
+  btn.setAttribute("aria-pressed","true");
+  btn.setAttribute("aria-label","中文读片字幕");
+  bar.append(btn);
+  function paint(){
+    const t=v.currentTime||0;
+    let i=0;
+    while(i+1<cues.length && t>=cues[i+1][0])i++;
+    if(line.textContent!==cues[i][1])line.textContent=cues[i][1];
+  }
+  btn.onclick=()=>{line.hidden=!line.hidden;btn.setAttribute("aria-pressed",String(!line.hidden));btn.textContent=line.hidden?"开启字幕":"中文字幕";paint()};
+  for(const event of ["loadedmetadata","timeupdate","seeking","seeked","play","ended"])v.addEventListener(event,paint);
+  paint();
+}
 function bindVideos(root) {
   $$("[data-video]", root).forEach((wrap) => {
     const v = $("video", wrap), playBtn = $(".vplay", wrap), mainBtn = $(".vmain", wrap),
       seek = $("[data-vseek]", wrap), time = $("[data-vtime]", wrap), buf = $("[data-vbuf]", wrap);
+    bindReadingCaptions(wrap,v);
     const segStart = Number(wrap.dataset.start) || 0;
     let segDur = Number(wrap.dataset.dur) || 0, segEnd = segStart + segDur;
     if (SLOW) v.preload = "none";
@@ -1203,13 +1339,13 @@ const VIDEO_LIB = [
   {"ch":9,"sec":4,"stem":"ch9-spine","tour":1,"poster":"assets/posters/ch9-spine.webp","title":"脊柱读片：退变与骨折（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；逐节段、椎管与神经根、骨折分型（复查明示：含前臂骨折与肩袖帧、与脊柱主题无关，重制前勿据该段学习）","points":"逐节段、椎管与神经根、骨折分型（复查明示：含前臂骨折与肩袖帧、与脊柱主题无关，重制前勿据该段学习）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
   {"ch":9,"sec":1,"stem":"ch9-joints","tour":1,"poster":"assets/posters/ch9-joints.webp","title":"膝肩关节解剖与损伤（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；半月板韧带、肩袖与关节力线（复查明示：含踝关节与前臂帧、与膝肩主题无关）","points":"半月板韧带、肩袖与关节力线（复查明示：含踝关节与前臂帧、与膝肩主题无关）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
   {"ch":9,"sec":4,"stem":"ch9-hand-foot","tour":1,"poster":"assets/posters/ch9-hand-foot.webp","title":"手腕足踝与骨病变（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；骨龄、骨肿瘤、代谢性骨病（复查明示：含下颌骨骨折、前臂骨折与腰椎 DXA 帧、与手腕足踝主题无关）","points":"骨龄、骨肿瘤、代谢性骨病（复查明示：含下颌骨骨折、前臂骨折与腰椎 DXA 帧、与手腕足踝主题无关）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
-  {"ch":3,"sec":1,"stem":"orbit-realtime-mri","angle":"正常解剖动态","title":"眼眶实时 MRI：下直肌运动（正常志愿者）","cap":"实时 MRI 矢状位观察眼球运动与下直肌作用，正常志愿者演示、非疾病影像（非患者影像：正常志愿者演示，单列计数）；原片无声、无中文旁白字幕","points":"眼球上转/下转时下直肌长度与眼眶内容物动态；与静态轴/冠状位对照认眼外肌。","artist":"Alexander R. Engelmann 等","license":"CC BY","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13108105/"},
-  {"ch":4,"sec":4,"stem":"neck-pocus-ludwig","angle":"典型征象读片","title":"颈部 POCUS：Ludwig 咽峡炎深颈感染","cap":"颌下颈部床旁超声：鹅卵石征、皮下积液、肿大淋巴结与脓肿；原片无声、无中文旁白字幕","points":"深颈间隙感染超声征象与气道受压红旗；与单纯淋巴结炎鉴别。","artist":"Joshua M Perez-Cruet、Summer Ghaith、Bryan Cortez、John L Kendall、Timothy J Batchelor","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13140020/"},
-  {"ch":4,"sec":2,"stem":"salivary-ceuss","angle":"检查方法演示","title":"腮腺/颌下腺 CEUS 涎腺内镜（术中）","cap":"术中对比增强超声涎腺内镜（CEUSS）：微泡显示腺体渗透；患者术中检查、计患者真实，非常规诊断扫查；原片无声、无中文旁白字幕","points":"干燥综合征唾液腺功能评估的术中 CEUS 表现；常规腮腺诊断扫查仍缺合规源。","artist":"K Hakki Karagozoglu、Anissa Mahraoui、Joseph C J Bot 等","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10298935/"},
-  {"ch":7,"sec":4,"stem":"pancreas-ch-eus","angle":"典型征象读片","title":"胰腺实性假乳头状瘤 CH-EUS 蜂窝巢征","cap":"对比增强谐波超声内镜（CH-EUS，非经腹胰腺超声）动脉/静脉期：蜂窝巢征；节选 40 秒，原片音频、无中文旁白字幕","points":"胰腺体部低回声肿块 CH-EUS 强化方式与蜂窝巢征；与胰腺神经内分泌肿瘤鉴别。","artist":"Weigang Gu、Justin Ryan L Tan、Hang Bin Jin、Quifeng Lou、Ka Shing Cheung、Jianfeng Yang、Xiaofeng Zhang","license":"CC BY","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11286345/"},
-  {"ch":8,"sec":2,"stem":"prostate-trus-localization","angle":"检查方法演示","title":"经直肠超声前列腺尿道定位（患者放疗定位）","cap":"经直肠超声下凝胶流动定位前列腺尿道，含示意图与超声小窗；患者放疗定位检查、计患者真实，非常规诊断扫查；原片音频、无中文旁白字幕","points":"TRUS 定位前列腺尿道的原理与操作；常规前列腺诊断扫查仍缺合规源。","artist":"Nicola J Nasser、Jonathan Klein、Eyal Fenig、Abed Agbarya","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8215297/"},
-  {"ch":8,"sec":4,"stem":"testicular-torsion-pocus","angle":"典型征象读片","title":"睾丸扭转 POCUS：精索漩涡征（血流尚存）","cap":"床旁超声示精索漩涡征，睾丸血流尚存仍可为扭转；原片无声、无中文旁白字幕","points":"漩涡征为扭转直接征象；血流存在不能排除扭转，与附睾炎鉴别。","artist":"Eric Scheier","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11044926/"},
-  {"ch":7,"sec":4,"stem":"appendix-us-graded","angle":"检查方法演示","title":"阑尾超声分级加压扫查","cap":"疑似急性阑尾炎分级加压超声扫查动态；原片音频、无中文旁白字幕","points":"分级加压寻找不可压缩盲管状阑尾；与肠管蠕动鉴别。","artist":"Sergio Miravent、Carmen J. Bermejo、Carolina A. Guerreiro、Magda M. Silva、Manuel D. Lobo、Rui P. Almeida","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13616442/"},
+  {"ch":3,"sec":1,"stem":"orbit-realtime-mri","angle":"正常解剖动态","title":"眼眶实时 MRI：下直肌运动（正常志愿者）","cap":"实时 MRI 矢状位观察眼球运动与下直肌作用，正常志愿者演示、非疾病影像（非患者影像：正常志愿者演示，单列计数）；原片无声、配中文读片字幕，无中文配音，字幕为画面提示","points":"眼球上转/下转时下直肌长度与眼眶内容物动态；与静态轴/冠状位对照认眼外肌。","artist":"Alexander R. Engelmann 等","license":"CC BY","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13108105/"},
+  {"ch":4,"sec":4,"stem":"neck-pocus-ludwig","angle":"典型征象读片","title":"颈部 POCUS：Ludwig 咽峡炎深颈感染","cap":"颌下颈部床旁超声：鹅卵石征、皮下积液、肿大淋巴结与脓肿；原片无声、配中文读片字幕，无中文配音，字幕为画面提示","points":"深颈间隙感染超声征象与气道受压红旗；与单纯淋巴结炎鉴别。","artist":"Joshua M Perez-Cruet、Summer Ghaith、Bryan Cortez、John L Kendall、Timothy J Batchelor","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13140020/"},
+  {"ch":4,"sec":2,"stem":"salivary-ceuss","angle":"检查方法演示","title":"腮腺/颌下腺 CEUS 涎腺内镜（术中）","cap":"术中对比增强超声涎腺内镜（CEUSS）：微泡显示腺体渗透；患者术中检查、计患者真实，非常规诊断扫查；原片无声、配中文读片字幕，无中文配音，字幕为画面提示","points":"干燥综合征唾液腺功能评估的术中 CEUS 表现；常规腮腺诊断扫查仍缺合规源。","artist":"K Hakki Karagozoglu、Anissa Mahraoui、Joseph C J Bot 等","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10298935/"},
+  {"ch":7,"sec":4,"stem":"pancreas-ch-eus","angle":"典型征象读片","title":"胰腺实性假乳头状瘤 CH-EUS 蜂窝巢征","cap":"对比增强谐波超声内镜（CH-EUS，非经腹胰腺超声）动脉/静脉期：蜂窝巢征；节选 40 秒，原片音频、配中文读片字幕，无中文配音，字幕为画面提示","points":"胰腺体部低回声肿块 CH-EUS 强化方式与蜂窝巢征；与胰腺神经内分泌肿瘤鉴别。","artist":"Weigang Gu、Justin Ryan L Tan、Hang Bin Jin、Quifeng Lou、Ka Shing Cheung、Jianfeng Yang、Xiaofeng Zhang","license":"CC BY","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11286345/"},
+  {"ch":8,"sec":2,"stem":"prostate-trus-localization","angle":"检查方法演示","title":"经直肠超声前列腺尿道定位（患者放疗定位）","cap":"经直肠超声下凝胶流动定位前列腺尿道，含示意图与超声小窗；患者放疗定位检查、计患者真实，非常规诊断扫查；原片音频、配中文读片字幕，无中文配音，字幕为画面提示","points":"TRUS 定位前列腺尿道的原理与操作；常规前列腺诊断扫查仍缺合规源。","artist":"Nicola J Nasser、Jonathan Klein、Eyal Fenig、Abed Agbarya","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8215297/"},
+  {"ch":8,"sec":4,"stem":"testicular-torsion-pocus","angle":"典型征象读片","title":"睾丸扭转 POCUS：精索漩涡征（血流尚存）","cap":"床旁超声示精索漩涡征，睾丸血流尚存仍可为扭转；原片无声、配中文读片字幕，无中文配音，字幕为画面提示","points":"漩涡征为扭转直接征象；血流存在不能排除扭转，与附睾炎鉴别。","artist":"Eric Scheier","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11044926/"},
+  {"ch":7,"sec":4,"stem":"appendix-us-graded","angle":"检查方法演示","title":"阑尾超声分级加压扫查","cap":"疑似急性阑尾炎分级加压超声扫查动态；原片音频、配中文读片字幕，无中文配音，字幕为画面提示","points":"分级加压寻找不可压缩盲管状阑尾；与肠管蠕动鉴别。","artist":"Sergio Miravent、Carmen J. Bermejo、Carolina A. Guerreiro、Magda M. Silva、Manuel D. Lobo、Rui P. Almeida","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13616442/"},
 ];
 VIDEO_LIB.sort((a, b) => a.ch - b.ch);
 const realVideoCount = () => VIDEO_LIB.filter((v) => !v.tour).length;
@@ -1345,7 +1481,7 @@ function chaptersView() {
         '<span class="tiny dim" style="display:block;margin-top:4px">已学 ' + p.learned + " / " + p.total + "（" + p.pct + "%）</span></button>";
     }).join("") + "</div>" +
     '<button type="button" class="btn block" style="margin-top:16px" data-open="page:videos" aria-label="全部视频课堂">▶ 全部视频课堂（真实视频 ' + totalVideos + " 支 + 影像巡览 " + tourVideoCount() + " 支 · 逐章归位）</button>" +
-    '<p class="tiny dim" style="margin-top:12px;line-height:1.7">视频如实统计：全站共 ' + totalVideos + " 支真实视频，另有 " + tourVideoCount() + " 支影像巡览（静态影像+旁白字幕，单独计数、不混入真实视频），每章多支（每支有中文旁白与同步字幕，海报为自身抽帧，作者/许可/出处逐支标注）。仍缺合规源的节见视频课堂页缺口清单，宁缺毋滥不凑数。</p>");
+    '<p class="tiny dim" style="margin-top:12px;line-height:1.7">视频如实统计：全站共 ' + totalVideos + " 支真实视频，另有 " + tourVideoCount() + " 支影像巡览（静态影像+旁白字幕，单独计数、不混入真实视频），每章多支（中文旁白及字幕形式见各片说明，海报为自身抽帧，作者/许可/出处逐支标注）。仍缺合规源的节见视频课堂页缺口清单，宁缺毋滥不凑数。</p>");
 }
 function chapterGoalHtml(c, secs, vids) {
   const atlasN = secs[0] ? secs[0].items.length : 0;
@@ -1377,7 +1513,7 @@ function chapterView(n) {
       ' <span class="small dim" style="font-weight:400">' + s.items.length + " 条</span></h3>";
     const secVids = vids.filter((v) => (v.sec || 2) === s.no);
     if (secVids.length) {
-      h += '<p class="small dim" style="margin:0;line-height:1.7">本节视频课堂（' + vidCountText(secVids) + "），点播放即可看（网站版配中文旁白字幕，原片无声者图注明示）：</p>" +
+      h += '<p class="small dim" style="margin:0;line-height:1.7">本节视频课堂（' + vidCountText(secVids) + "），点播放即可看（音轨及字幕形式见各片说明）：</p>" +
         secVids.map((v) => videoCardHtml(v, vidNo(v))).join("");
     } else if (s.no === 2 && !vids.length) {
       h += '<p class="empty" style="text-align:left">本章暂无合规对题视频（缺口如实标注，不以无关视频凑数）；先学下方检查方法条目与图文课程。</p>';
@@ -1401,7 +1537,7 @@ function chapterView(n) {
 function videosView() {
   return detailShell("全部视频课堂",
     '<a class="card" style="display:block;margin-bottom:12px;color:inherit" href="./media/#shoulder">补充视频与图像 · 9 个主题，含外部原片 →</a>' +
-    '<p class="small dim" style="margin:0;line-height:1.8">全站共 ' + realVideoCount() + " 支真实视频（其中患者真实 56 支，另 9 支演示为正常志愿者/设备实拍/离体标本/解剖模型/动物模型/内镜，逐支图注明示并单列、不冒充患者影像；2026-12-24 按实际内容统一分类），另有 " + tourVideoCount() + " 支影像巡览（静态影像+旁白字幕，单独计数、不混入真实视频），按教材章节顺序排列。原 58 支原片有声 31 支、无声 27 支，均配中文旁白与同步字幕（无声 27 支为后期合成、逐支明示）；2026-12-23 新增 7 支合规真实视频（原片音频/无声逐支明示、无中文旁白字幕）。章节影像巡览 20 支已补齐，与原版同为 28 支。海报为自身抽帧，作者/许可/出处逐支标注。</p>" +
+    '<p class="small dim" style="margin:0;line-height:1.8">全站共 ' + realVideoCount() + " 支真实视频（其中患者真实 56 支，另 9 支演示为正常志愿者/设备实拍/离体标本/解剖模型/动物模型/内镜，逐支图注明示并单列、不冒充患者影像；2026-12-24 按实际内容统一分类），另有 " + tourVideoCount() + " 支影像巡览（静态影像+旁白字幕，单独计数、不混入真实视频），按教材章节顺序排列。原 58 支原片有声 31 支、无声 27 支，均配中文旁白与同步字幕（无声 27 支为后期合成、逐支明示）；2026-12-23 新增 7 支合规真实视频（原片音频/无声逐支明示、配中文读片字幕，无中文配音，字幕为画面提示）。章节影像巡览 20 支已补齐，与原版同为 28 支。海报为自身抽帧，作者/许可/出处逐支标注。</p>" +
     CHAPTERS.filter((c) => c.n <= 9).map((c) => {
       const vids = VIDEO_LIB.filter((v) => v.ch === c.n);
       return '<h3 style="margin:24px 0 4px;font-size:18px;font-weight:800">第' + c.n + "章 " + esc(c.title) +
@@ -2700,7 +2836,7 @@ function syncInfoView() {
       row("附录A · 医学英语", D.counts.words + " 词") +
       row("附录B · 影像计算器与工具", "127 项计算器") +
       row("附录C · 信源核查", "出处 · 许可 · 交叉验证") +
-      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">真实视频共 ' + realVideoCount() + " 支（患者真实 56 支 + 演示 9 支单列：正常志愿者/设备/标本/模型/内镜计演示，患者真实检查/病例影像计患者真实，眼眶实时 MRI 为正常志愿者计演示、前列腺放疗定位与涎腺术中 CEUSS 为患者检查计患者真实），各章 3/5/8/5/10/9/4/8/6 支（胎儿脊柱已由第9章移第8章）；原片有声 31 支、无声 27 支，链接版均配后期中文旁白字幕并逐支明示；影像巡览 " + tourVideoCount() +
+      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">真实视频共 ' + realVideoCount() + " 支（患者真实 56 支 + 演示 9 支单列：正常志愿者/设备/标本/模型/内镜计演示，患者真实检查/病例影像计患者真实，眼眶实时 MRI 为正常志愿者计演示、前列腺放疗定位与涎腺术中 CEUSS 为患者检查计患者真实），各章 3/5/8/5/10/9/4/8/6 支（胎儿脊柱已由第9章移第8章）；原片有声 31 支、无声 27 支，前 58 支配中文旁白字幕，另 7 支配中文读片字幕；影像巡览 " + tourVideoCount() +
       " 支单独计数、不混入真实视频。<b>章节影像巡览 20 支已于 2026-12-23 补齐</b>（960×540 CRF28+AAC64k、海报 WebP q82，腾挪自图片 sprite 同尺寸 q81 重编码），巡览与原版同为 28 支。</p>") +
     infoBlock("内容计数",
       row("影像目录", D.counts.catalog) + row("疾病库", D.counts.diseases) +
