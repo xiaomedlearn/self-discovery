@@ -137,5 +137,5 @@
 - disease-心肌梗死、course-心脏MRI基础 的强化分布与口诀。补急诊心电图及再灌注优先，区分心肌损伤与梗死。[ESC 2023](https://academic.oup.com/ehjacc/article/13/1/55/7280662)、[通用定义](https://doi.org/10.1093/eurheartj/ehy462)、[淀粉样变](https://pmc.ncbi.nlm.nih.gov/articles/PMC6071321/)。
 - disease-心包积液、超声-心脏超声、tpl-超声-心脏超声 的积液部分。纠正右心塌陷时相、CT 定性与分级误用。[ESC 2025](https://academic.oup.com/eurheartj/article/46/40/3952/8234483)、[超声](https://pmc.ncbi.nlm.nih.gov/articles/PMC5401877/)、[多模态](https://pmc.ncbi.nlm.nih.gov/articles/PMC13856755/)。
 - q-disease-41、47、51 各只改一项复用选项。实看 real-101、356、357、358 的 thumb、full，对照 [Amier 等图 2](https://doi.org/10.1371/journal.pone.0344442.g002)。合图及 A、C、B 裁图，修正黄箭头指向微血管阻塞及电影静帧局限。线上详情、放大及许可复核待做。另实看 med08 全身目录封面正常显示。
-- real-17、355、587、26、290、553、12、465、593 待核。pneumothorax-us、pneumothorax-ct、pneumothorax-us-s1、pneumothorax-us-s3 仅修订教学文字，画面、出处、关键时段、音轨与字幕未核。未确认替代素材。前批待核项继续保留。
+- real-17、355、587、26、290、553、12、465、593 待核。pneumothorax-us、pneumothorax-ct、pneumothorax-us-s1、cardiac-tamponade-us 仅修订教学文字，画面、出处、关键时段、音轨与字幕未核。另有 pneumothorax-us-s3 液气胸视频未核。未确认替代素材。前批待核项继续保留。
 - 下批从 disease-冠状动脉自发夹层、disease-颈动脉夹层、disease-心肌炎、disease-感染性心内膜炎及相关检查、模板、病例和题解开始。
