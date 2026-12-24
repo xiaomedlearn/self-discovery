@@ -51,3 +51,25 @@
 - 盘点补充：13 本词书共 546 条，病例教学正文复用疾病字段，另有 8 个病例入口映射。app.js 中 VIDEO_LIB 共 93 项，SOURCE_RECORDS 共 12 项。目录图库 331 项、疾病图库 838 项、课程分步媒体 123 项，均为引用次数，未跨模块去重。图谱另有 87 条主媒体及对照图等。上述数量不计为核验通过。
 - 视频 aortic-flap、aortic-echo、aortic-tee 的画面、声音、时间段和字幕均待核，另查 course-cardio、course-chest。待核关联项包括 tpl-CT-胸部CT增强、两份 DSA 模板、经食管超声检查、肺血管图谱、慢性血栓栓塞性肺高压及词书。首批未核项保留。
 - 下一批正文从 disease-脑梗死、disease-脑出血、disease-蛛网膜下腔出血、disease-硬膜外血肿、disease-硬膜下血肿及相应检查和题解开始。
+
+## 2026-12-24 第三批 · med04
+
+基线 cd3caab2。范围为下列急诊教学要点及关联字段，未做整站医学签核。
+
+- disease-脑梗死、disease-脑出血、disease-蛛网膜下腔出血、disease-硬膜外血肿、disease-硬膜下血肿，已核并修正正文及 index 内嵌摘要。病例复用字段随之更新，独立病例入口待核。
+- CT-颅脑CT、CT-颅脑CT灌注、磁共振-颅脑MRI 和 tpl-CT-颅脑CT平扫、tpl-CT-颅脑CT灌注、tpl-磁共振-颅脑MRI平扫，修订阴性检查的局限、急诊评估、灌注质控及估算条件，去除无关测量。模板仅供教学。
+- course-颅脑CT解剖、course-颅脑CT基底核层面、course-颅脑MRI序列 修订层面、最外囊、扩散和磁敏感信号。course-大脑中动脉MRA 仅改关联 CT 图说。参见[岛叶解剖](https://pmc.ncbi.nlm.nih.gov/articles/PMC3171658/)与[磁敏感成像](https://pmc.ncbi.nlm.nih.gov/articles/PMC5483775/)。
+- q-disease-7、8、130 和 q-mod-22 已核改，q-mod-0 核对保留。q-disease-13、18、23、65、127 各只校正一个复用选项，其余待核。
+
+### 临床依据
+
+- [AHA/ASA 2026](https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke)、[早期 CT 征象](https://pmc.ncbi.nlm.nih.gov/articles/PMC1064991/)、[DWI 阴性荟萃分析](https://pubmed.ncbi.nlm.nih.gov/28615423/)、[CTP 实践](https://pmc.ncbi.nlm.nih.gov/articles/PMC6727131/)。改正高密度动脉名称，早期阴性不能排除梗死，灌注参数组合不能确定组织结局，不因追加影像延误符合条件的溶栓。
+- [AHA/ASA 2022](https://doi.org/10.1161/STR.0000000000000407)、[血肿评估](https://pmc.ncbi.nlm.nih.gov/articles/PMC8820948/)、[连续 MRI 研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC3074599/)。小脑出血紧急外科指征为并列条件，水肿无统一固定达峰日。
+- [AHA/ASA 2023](https://doi.org/10.1161/STR.0000000000000436)、[NICE NG228](https://www.nice.org.uk/guidance/ng228/chapter/Recommendations)。按前者区分起病时间、神经缺损及平扫质量，分开描述腰穿与 DSA 适用情况。
+- [BTF 外科指南](https://braintrauma.org/coma/guidelines/surgical)、[创伤 CT 综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC4985461/)。修正跨缝绝对说法和急性手术阈值，避免按单个影像特征推断再出血。
+
+### 媒体及下次起点
+
+- 查看 real-35、330、331 的 thumb 与 full，核对[作者说明与许可](https://commons.wikimedia.org/wiki/File:Dens_media_sign_mit_Mediainfarkt_-_CCT_001.jpg)（Hellerhoff，CC BY-SA 3.0）。同一病例，左图鞍上池附近见左大脑中动脉高密度，右图约 7 小时后见供血区低密度。侧别据作者说明，图内无独立左右标记。已修正“同一检查”、基底核层面误标及以移位方向鉴别出血的说法。原始 JPEG 逐像素比对、线上预览/详情/放大仍待核。
+- 待核 real-760、761、34、442、583、40、443、584、20、445、552 的出处和各显示状态。视频画面、音轨、字幕及关键时间段本批未核。前批未闭环项保留。
+- 下一批优先 disease-脑静脉窦血栓形成、disease-脑膜炎、disease-单纯疱疹病毒性脑炎、disease-脑脓肿、disease-结核性脑膜炎，再对照相关检查、课程、模板、题库与内嵌摘要。
