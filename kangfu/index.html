@@ -445,6 +445,7 @@ body.lblock{overflow:hidden}
 .dailyrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px}
 .dailyrow+.dailyrow{border-top:1px solid var(--border)}
 </style>
+<script defer src="../study-proof.js?v=4"></script>
 </head>
 <body>
 <div id="app"><main class="wrap skl" aria-hidden="true"><div class="bar" style="width:56%;height:34px"></div><div class="bar" style="width:72%;height:18px;margin-top:10px"></div><div class="bar" style="height:48px;border-radius:999px;margin-top:18px"></div><div class="bar" style="height:92px;margin-top:22px"></div><div class="bar" style="height:150px;margin-top:14px"></div><p class="sub" style="margin-top:16px">正在加载…网络较慢时请稍候，内容马上就来。</p></main></div>
@@ -949,10 +950,9 @@ function chapterCatalogHTML(){
 function homeHTML(){
  var h='<main class="wrap"><h1>今天想查什么？</h1><p class="sub">循证康复 · 十章教材顺序 · 每日一条 · '+totalVideoCount()+' 支真实示范视频（公开学习版，记录保存在本机）</p>';
  h+='<form class="searchbar" id="homeSearch">'+icon("search",20)+'<input id="homeQ" aria-label="搜索病种、量表、康复技术" placeholder="搜索病种、量表、康复技术"><button class="btn" type="submit">搜索</button></form>';
-  var ghBase=/\.github\.io$/.test(location.hostname)?'../':'https://xiaomedlearn.github.io/self-discovery/';
-  h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="'+ghBase+'kangfu/media/"><b>图像与视频</b>\u30009 个主题 · 观察提示 →</a>'
-  +'<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="'+ghBase+'kangfu/login/"><b>学习同步</b>\u3000登录与同步 →</a>'
-  +'<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="'+ghBase+'cases/?from=kangfu"><b>案例分析</b>\u30008 例 →</a>';
+  h+='<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="./media/"><b>图像与视频</b>\u30009 个主题 · 观察提示 →</a>'
+  +'<a class="card" style="display:block;text-decoration:none;color:inherit;margin:12px 0;padding:14px 16px" href="./login/"><b>学习同步</b>\u3000登录与同步 →</a>'
+  +'<button type="button" class="card" data-practice="" style="display:block;width:100%;text-align:left;margin:12px 0;padding:14px 16px"><b>案例分析</b>　8 例 →</button>';
   h+=storeWarnHTML()+dailyCardHTML();
  h+='<div class="statgrid">'
    +'<button type="button" class="card statcard" data-go="#/me"><span class="n">'+readCount()+'<span style="font-size:13px;color:var(--dim)">/'+ENTRIES.length+'</span></span><span class="l">已学条目</span></button>'
@@ -1115,15 +1115,14 @@ function articleHTML(e){
    +(v.upgrade?'<p class="evmeta">升级判定（2026-12-23）：'+({whole:"整体可升级（须先收窄题面）",split:"拆分后部分可升级",keep:"维持边界"}[v.upgrade.verdict]||"")+'——'+esc(v.upgrade.reason)+'</p>':"")
    +(v.checked?'<p class="evmeta">最后核验日期：'+esc(v.checked)+'。本块只管医学知识依据；图片作者与许可在图注单独保存，量表公式与许可在量表详情单独保存，三类引用互不替代。</p>':"")+'</div>';
  var pairedCases={"tr03":"acl","tr04":"meniscus","kn01":"knee","sh04":"shoulder","an02":"achilles","lu02":"lumbar","st03":"swallow","n07":"walk"};
- var caseBase=/\.github\.io$/.test(location.hostname)?'../cases/':'https://xiaomedlearn.github.io/self-discovery/cases/';
- if(pairedCases[e.id])h+='<p><a class="chip" style="display:inline-flex;text-decoration:none" href="'+caseBase+'?from=kangfu#'+pairedCases[e.id]+'">分析本例（案例分析）</a></p>';
+ if(pairedCases[e.id])h+='<p><button type="button" class="chip" data-practice="'+pairedCases[e.id]+'">分析本例（案例分析）</button></p>';
  h+='<div class="article-grid"><div>'+mediaHTML(e)+'</div><div>';
  h+='<section class="sec"><h2>评估要点</h2><ul>'+e.assessment.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></section>';
  h+='<section class="sec"><h2>治疗 / 训练要点</h2><ul>'+e.treatment.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></section>';
  h+='<section class="sec danger"><h2>安全提示与转诊红旗</h2><p>'+esc(e.caution)+'</p></section>';
  if(["lu01","lu02","lu03"].includes(e.id)){
   h+='<section class="sec"><h2>对照影像学习</h2><p>先核对节段、侧别和神经查体。椎间盘膨出与局灶性疝出含义不同，影像发现本身不能确定痛源。</p>'+
-  '<p><a class="chip" style="display:inline-flex;text-decoration:none" href="'+caseBase+'?from=kangfu#lumbar">腰椎案例分析</a></p>'+
+  '<p><button type="button" class="chip" data-practice="lumbar">腰椎案例分析</button></p>'+
   '<p><a href="https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16" target="_blank" rel="noopener noreferrer">NICE 转诊建议 1.7.3</a> · <a href="https://www.nice.org.uk/guidance/ng59/chapter/recommendations" target="_blank" rel="noopener noreferrer">腰痛影像检查建议</a> · <a href="https://www.nhs.uk/conditions/sciatica/" target="_blank" rel="noopener noreferrer">NHS 急诊提示</a></p></section>';
  }
  h+='</div></div>';
@@ -1603,8 +1602,7 @@ function bindScale(s){
 /* ---------- 我的：打卡 / 收藏 / 已读 / 量表记录 / 备份 ---------- */
 function syncCenterHTML(){
  var onSite=/\.github\.io$/.test(location.hostname);
- var syncUrl=onSite?"../kangfu/login/":"https://xiaomedlearn.github.io/self-discovery/kangfu/login/";
- var casesUrl=onSite?"../cases/":"https://xiaomedlearn.github.io/self-discovery/cases/";
+ var syncUrl=onSite?"./login/":"https://xiaomedlearn.github.io/self-discovery/kangfu/login/";
  var h='<h2>同步中心</h2><section class="sec" style="margin-top:0">';
  h+='<p><strong>版本清单</strong>：同步版 20261224b · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频去重 '+totalVideoCount()+' 支（各章相加 43 支次，含 5 支跨章复用）· 每日一条。原版、链接版与 GitHub 网站版内容一致，媒体存放方式不同。</p>';
  h+='<p style="margin-top:8px"><strong>本机数据</strong>：打卡 '+STORE.checkins.length+' 天 · 已读 '+readCount()+' 条 · 收藏条目 '+STORE.favEntries.length+' · 收藏量表 '+STORE.favScales.length+' · 量表记录 '+STORE.records.length+' 条。记录先保存在这台设备的浏览器里。</p>';
@@ -1612,7 +1610,7 @@ function syncCenterHTML(){
    +(onSite?'网站版登录后自动同步，点下方入口管理账号与备份。':'云同步页读取的是网站版同一浏览器的记录；链接版的记录请先导出备份，在网站版导入后再上传云端。')
    +'</p>';
  h+='<div class="actions"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+syncUrl+'">登录与同步</a>'
-   +'<a class="btn-ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="'+casesUrl+'">案例分析（8 例）</a></div>';
+   +'<button type="button" class="btn-ghost" data-practice="">案例分析（8 例）</button></div>';
  h+='</section>';
  return h;
 }
