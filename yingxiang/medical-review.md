@@ -117,3 +117,15 @@
 
 - 全身分区封面原未配置，已补齐 regionPreviews 的第 8 个分区，复用 atlas-全身-1 的内嵌骨架实拍。已查看内嵌图并对照[作者原图说明](https://commons.wikimedia.org/wiki/File:Homo_sapiens_skeleton.jpg)。保留作者、许可和来源。旧数据缺封面时从该条目读取同一张图。
 - 已验证新旧两套数据均可生成含图片的总目录卡片。上版已检查下一层骨架与骨显像预览、详情及放大切换。图谱正文和骨显像医学复核仍待完成。下一批急症起点沿用 med06。
+
+## 2026-12-25 第六批 · med08
+
+基线 def55699。med07 已在线经分类、人体解剖、解剖图谱进入总目录，实看 01 / ANATOMY 全身封面显示骨架照片、作者及许可。此项仅确认封面显示。
+
+- disease-阑尾炎、tpl-超声-胃肠超声。区分阑尾未显示与完整阴性，CT 直径不能单独定诊。按成人、儿童及妊娠分列检查选择。[IDSA 2024](https://www.idsociety.org/practice-guideline/intra-abdominal-infections/)、[正常阑尾 CT 研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC10551737/)、[超声综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC4805616/)。
+- disease-急性胆囊炎、超声-肝胆超声 的结石口诀。区分单独结石、胆囊壁水肿与急性炎症，补充检查不确定时的路径。[TG18](https://pubmed.ncbi.nlm.nih.gov/29032636/)、[IDSA](https://www.idsociety.org/practice-guideline/intra-abdominal-infections/)、[急症综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7056346/)。
+- disease-卵巢囊肿蒂扭转。无肿块或仍有血流不能排除，疑诊及时外科评估。[ACOG 783](https://pubmed.ncbi.nlm.nih.gov/31348225/)、[荟萃分析](https://pubmed.ncbi.nlm.nih.gov/35751902/)。
+- disease-睾丸扭转、超声-阴囊超声、tpl-超声-阴囊超声。修订早期及部分扭转的血流表述，避免等待检查延误探查。[EAU](https://uroweb.org/guidelines/paediatric-urology/chapter/acute-scrotum)、[保留血流的病例系列](https://pmc.ncbi.nlm.nih.gov/articles/PMC11044926/)。
+- q-disease-90、106、q-mod-17 核改，q-disease-2、58、60、65 各仅修改一项复用选项。相关课程、术语和独立病例未完成核验。
+- real-776、777 已实看 thumb 与 full，左侧多普勒、右侧灰阶。右图测量标值分别 7.3 mm、0.365 cm。已核对[研究出处](https://pubmed.ncbi.nlm.nih.gov/41081877/)，[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13061786/)图注未能完整读取，分组、箭头、许可及线上各显示状态待核，暂按可见征象说明。未找到完成授权和医学核对的替代。待核 real-213、365、586、226、229、614、77、344、345 及 appendix-us-graded、testicular-torsion-pocus 两支视频的实际画面、音轨、字幕和时段。
+- 续核 tpl-CT-下腹部CT、tpl-CT-全腹部CT、tpl-CT-肝胆胰脾CT。下一批先查 disease-气胸、disease-肺水肿、disease-心肌梗死、disease-心包积液及相关检查、模板和题解。前批未核项保留。
