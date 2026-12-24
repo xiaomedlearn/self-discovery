@@ -90,3 +90,25 @@
 - 实看 real-48、446、590 的 thumb 和 full，分别核对[导管旁脓肿原文图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC2639569/)和[多序列拼图出处](https://commons.wikimedia.org/wiki/File:Ausgedehnte_Hirnabszesse_-_verschiedene_Wichtungen_in_der_MRT_3M_-_MR_-_001.jpg)。48 右顶叶小环形强化灶与脑室扩大，侧别据原文，删除该单图无法显示的 DWI 描述。446 是 590 的上排第三格，非独立病例。两者的序列及 CC BY-SA 4.0 许可与 Hellerhoff 原说明相符。无独立左右标记，按画面位置描述。48 的许可版本待独立核对，必要时可选 590 替代一般脓肿示例，不能替代导管病例。
 - 线上预览、详情及放大交互未核。real-734、735、81、609、1225、818、819、1012、1013 及相关视频画面、音轨、字幕和时间段待核。待核关联项包括 tpl-CT-颅脑CT增强、tpl-磁共振-颅脑MRI增强、course-颅脑MRI序列 的感染相关内容和题库其他引用。
 - 下一批急腹症从 disease-急性肠系膜缺血、disease-肠梗阻、disease-肠套叠、disease-急性胰腺炎、disease-异位妊娠及相应检查、模板、题解开始。
+
+## 2026-12-24 第五批 · med06
+
+基线 692cefde。回读已提交的前四批记录及 atlas-脊柱-1 至 11 的 ID。未将其媒体视为已核。以下仅计本轮初核字段。
+
+### 正文与关联项
+
+- disease-急性肠系膜缺血、DSA-肠系膜动脉造影 的急诊路径。明确静脉血栓也是病因，疑诊及时行 CTA，不等乳酸升高，不凭单独积气判定坏死。[WSES 2022](https://doi.org/10.1186/s13017-022-00443-x)、[ACR](https://acsearch.acr.org/docs/70909/Narrative/)、[综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC9374525/)。
+- disease-肠梗阻、tpl-X线-腹部平片 的阴性印象。疑绞窄、闭袢或腹膜炎应立即外科评估，不等复查。限定水溶性对比剂试验场景。[Bologna 指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC6006983/)、[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC8292005/)。
+- disease-肠套叠。区分儿童回结型、短段小肠套叠和成人诱发病变，补充灌肠复位禁忌。[RCH](https://www.rch.org.au/clinicalguide/guideline_index/Intussusception/)、[成人 CT 研究](https://pubmed.ncbi.nlm.nih.gov/12668740/)、[成人病例综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC5437388/)。
+- disease-急性胰腺炎、tpl-CT-胰腺CT 的炎症示例。修订三项取二诊断、CT 时机、液体与坏死积聚及感染判断。[Atlanta 分类](https://gut.bmj.com/content/62/1/102)、[ACG 2024](https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf)、[成像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC8292294/)。
+- disease-异位妊娠、超声-妇科超声、tpl-超声-妇科超声 的急症要点及 tpl-超声-产科超声（早孕）的位置与心脏活动评估。区分妊娠位置不明、疑似和明确异位妊娠。按扫查途径区分宫内妊娠复查间隔，不因等待复查延误疑破裂处置。[NICE NG126](https://www.nice.org.uk/guidance/NG126/chapter/diagnosis-of-viable-intrauterine-pregnancy-and-of-tubal-ectopic-pregnancy)、[SRU](https://pmc.ncbi.nlm.nih.gov/articles/PMC11366677/)、[ACOG](https://pubmed.ncbi.nlm.nih.gov/29470343/)、[AIUM](https://www.aium.org/docs/default-source/resources/guidelines/reproductiveMed.pdf)、[ACR 适用范围](https://radssupport.acr.org/support/solutions/articles/11000124649-applicability-criteria-and-management)。
+- q-disease-92、93 和 q-mod-15 核改。q-disease-53、54、55、56、117 各只修一个关联选项。q-rep-43 初看保留，大肠梗阻专项待核。本批未发现对应五个疾病 ID 的首页内嵌摘要。
+
+### 图片与待核
+
+逐一查看站内 thumb、full 两种尺寸并核对来源说明。未完成线上预览、详情、放大交互和全部文件授权链核查。
+
+- [real-10](https://commons.wikimedia.org/wiki/File:Blob_sign_of_ectopic_pregnancy.png) 右卵巢旁团块（CC0），[472](https://commons.wikimedia.org/wiki/File:FluidMorisonsPouchEctop.PNG) 右肝肾隐窝积液不能单独确定破裂，[591](https://commons.wikimedia.org/wiki/File:Ectopicleftmass.PNG) 左附件囊样结构原标注带问号。后两者 CC BY-SA 3.0。侧别结合作者说明，591 扫查途径待核。
+- [real-926、927](https://pmc.ncbi.nlm.nih.gov/articles/PMC13871313/) 矢状位重组，926 红箭头为原图疑似闭塞区，927 红箭头为腹腔干。单图无法独立验证闭塞范围。 [810](https://pmc.ncbi.nlm.nih.gov/articles/PMC4955411/) 为儿童小肠套叠横切面，[467](https://commons.wikimedia.org/wiki/File:Akute_exsudative_Pankreatitis_-_CT_axial.jpg) 显示胰周积液，不凭单层定坏死。
+- 待核 real-811、13、575、22、354、548，相关视频画面、音轨、字幕及关键时段未核。前批未闭环项保留。关联待查 tpl-超声-胃肠超声、tpl-DSA-肠系膜动脉造影、tpl-CT-上腹部CT、胰腺假性囊肿相关题解与模板其余字段。
+- 下一批从 disease-阑尾炎、disease-急性胆囊炎、disease-卵巢囊肿蒂扭转、disease-睾丸扭转及相应检查、模板、病例与题解开始。
