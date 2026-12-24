@@ -446,6 +446,7 @@ body.lblock{overflow:hidden}
 .dailyrow+.dailyrow{border-top:1px solid var(--border)}
 </style>
 <script defer src="../study-proof.js?v=4"></script>
+<script defer src="../sync/auto.js?v=8" data-course="kangfu"></script>
 </head>
 <body>
 <div id="app"><main class="wrap skl" aria-hidden="true"><div class="bar" style="width:56%;height:34px"></div><div class="bar" style="width:72%;height:18px;margin-top:10px"></div><div class="bar" style="height:48px;border-radius:999px;margin-top:18px"></div><div class="bar" style="height:92px;margin-top:22px"></div><div class="bar" style="height:150px;margin-top:14px"></div><p class="sub" style="margin-top:16px">正在加载…网络较慢时请稍候，内容马上就来。</p></main></div>
@@ -522,7 +523,7 @@ function loadStore(){
 }
 var STORE=loadStore();
 function saveStore(){
- try{localStorage.setItem(LS_KEY,JSON.stringify(STORE));storeOK=true;return true}
+ try{localStorage.setItem(LS_KEY,JSON.stringify(STORE));storeOK=true;try{window.MedSync?.schedule()}catch(err){console.warn("同步调度失败，本机保存成功")}return true}
  catch(e){storeOK=false;return false}
 }
 function pad2(n){return (n<10?"0":"")+n}
@@ -929,7 +930,7 @@ function dailyCardHTML(){
   +'<button type="button" class="btn-ghost" data-checkin '+(done?"disabled":"")+'>'+icon("check",15)+(done?" 今日已打卡":" 学完打卡")+'</button>'
   +'<button type="button" class="btn-ghost" data-go="#/daily">往期每日一条 '+icon("chevR",14)+'</button></div>'
   +weekHTML()
-  +'<p class="dnote">按章节顺序每天推进一条（上海时间零点切换），已学自动跳过；今日打卡全站只在此处。记录保存在本机浏览器（localStorage），换手机或清缓存会丢失，可在「我的」导出/导入备份。</p>'
+  +'<p class="dnote">按章节顺序每天推进一条（上海时间零点切换），已学自动跳过；今日打卡全站只在此处。换设备前请确认同步状态，或到「我的」导出备份。</p>'
   +'</div></section>';
  return h;
 }
@@ -972,7 +973,7 @@ function homeHTML(){
    +'<button type="button" class="card toolcard" data-go="#/article/std09"><span class="ic">'+icon("book",26)+'</span><span><span class="t" style="font-weight:600;display:block">第一次使用？</span><span class="d" style="font-size:12px;color:var(--dim);display:block;margin-top:2px">从第一章 1.1 ICF 框架开始</span></span></button></div>';
  var cats=[["specialty","按专科查"],["body","按部位查"],["tech","按技术查"]];
  cats.forEach(function(c){h+='<h2>'+c[1]+'</h2><div class="chips">'+GROUPS[c[0]].map(function(g){return '<button type="button" class="chip" data-go="#/library?cat='+c[0]+'&group='+encodeURIComponent(g)+'">'+esc(g)+'<span class="n">'+countGroup(c[0],g)+'</span></button>'}).join("")+'</div>'});
- h+='<p class="foot">同步版 20261224b · 十章 '+ENTRIES.length+' 条 · '+totalVideoCount()+' 支真实视频 · 每日一条。本页为公开学习版：可查阅全部资料库与量表计算，不含患者档案与 SOAP 记录。打卡、收藏、已学与量表记录默认保存在这台设备的浏览器里（localStorage）；可在首页「学习同步」登录同步打卡、收藏与已读，量表记录仅本机保存；换手机或清浏览器数据前请先同步或在「我的」里导出备份。<br>内容为康复专业教育与临床辅助参考，不能替代临床判断；涉及参数时给出原则与常见范围，具体方案按评估与医嘱调整。</p></main>';
+ h+='<p class="foot">同步版 20261224b · 十章 '+ENTRIES.length+' 条 · '+totalVideoCount()+' 支真实视频 · 每日一条。本页为公开学习版：可查阅全部资料库与量表计算，不含患者档案与 SOAP 记录。打卡、收藏和已读可登录同步。个人量表与备注需分别开启同步，草稿只存本机。换设备前请确认同步结果或导出备份。<br>内容为康复专业教育与临床辅助参考，不能替代临床判断；涉及参数时给出原则与常见范围，具体方案按评估与医嘱调整。</p></main>';
  return h;
 }
 function chapterHTML(ci){
@@ -1538,7 +1539,7 @@ function scaleHTML(s){
    +'<div><b>核验状态</b>'+esc(scaleVerificationStatus(s))+'</div>'
    +(function(){var rec=scaleAuditRecord(s);return '<div><b>对照记录（'+esc(rec.category)+'）</b>'+esc(rec.method)+'<ul>'+rec.checks.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul></div>'})()
    +'</section>';
- h+='<p class="foot">填写草稿与保存的记录只存在这台设备的浏览器里，不上传；换手机或清浏览器数据会丢失，可在「我的」里导出备份。请结合临床表现综合判断，不替代临床诊断。</p></main>';
+ h+='<p class="foot">草稿只存本机。保存后的个人量表和备注按同步设置处理，请勿填写患者或他人信息。请结合临床表现综合判断，不替代临床诊断。</p></main>';
  return h;
 }
 function updateResult(s){
@@ -1581,7 +1582,7 @@ function bindScale(s){
    if(STORE.records.length>500)STORE.records=STORE.records.slice(-500);
    delete STORE.drafts[s.id];
    var okSave=saveStore();
-   if(noteEl)noteEl.value="";
+   if(okSave&&noteEl)noteEl.value="";
    var hist=document.getElementById("scaleHistory");if(hist)hist.innerHTML=scaleHistoryHTML(s);
    bindRecordDeletes(s);
    notice.textContent=okSave?"已保存到本机记录，可在「我的」里查看、导出。":"保存失败：浏览器没有允许本地保存，请关闭无痕模式后重试。";
@@ -1606,7 +1607,7 @@ function syncCenterHTML(){
  var h='<h2>同步中心</h2><section class="sec" style="margin-top:0">';
  h+='<p><strong>版本清单</strong>：同步版 20261224b · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频去重 '+totalVideoCount()+' 支（各章相加 43 支次，含 5 支跨章复用）· 每日一条。原版、链接版与 GitHub 网站版内容一致，媒体存放方式不同。</p>';
  h+='<p style="margin-top:8px"><strong>本机数据</strong>：打卡 '+STORE.checkins.length+' 天 · 已读 '+readCount()+' 条 · 收藏条目 '+STORE.favEntries.length+' · 收藏量表 '+STORE.favScales.length+' · 量表记录 '+STORE.records.length+' 条。记录先保存在这台设备的浏览器里。</p>';
- h+='<p style="margin-top:8px"><strong>云同步</strong>：登录后可把打卡、收藏与已读同步到云端，换手机登录同一账号恢复；量表记录不上传，用下方备份文件搬运。'
+ h+='<p style="margin-top:8px"><strong>云同步</strong>：登录后同步打卡、收藏与已读。个人量表和备注可选同步，草稿只存本机。'
    +(onSite?'网站版登录后自动同步，点下方入口管理账号与备份。':'云同步页读取的是网站版同一浏览器的记录；链接版的记录请先导出备份，在网站版导入后再上传云端。')
    +'</p>';
  h+='<div class="actions"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+syncUrl+'">登录与同步</a>'
@@ -1616,7 +1617,7 @@ function syncCenterHTML(){
 }
 function meHTML(){
  var done=checkedToday();var streak=streakDays();
- var h='<main class="wrap"><h1>我的</h1><p class="sub">打卡、收藏、已读与量表记录默认保存在这台设备的浏览器里；可选登录同步打卡、收藏与已读，量表记录不上云。</p>';
+ var h='<main class="wrap"><h1>我的</h1><p class="sub">打卡、收藏和已读可登录同步。个人量表与备注按「登录与同步」中的设置保存，草稿只存本机。</p>';
  h+=storeWarnHTML();
  h+='<section class="card checkcard"><div class="row"><span class="ic">'+icon("cal",28)+'</span>'
   +'<span class="grow"><span class="big">学习打卡</span><span class="d" style="display:block">连续 '+streak+' 天 · 累计 '+STORE.checkins.length+' 天'+(done?" · 今日已打卡":" · 今日尚未打卡")+'<br>今日打卡只在首页「每日一条」卡片，全站一处。</span></span>'
