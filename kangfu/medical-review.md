@@ -1,0 +1,260 @@
+# 循证康复医学逐条核验记录
+
+启动日期：2026-12-25（北京时间）。核验基线：`kangfu/index.html` 内容 blob `f8ed3dd77110836f82646d061ac3ce4b649a5e065992b32f94d3e7b98d4411ff`，页面版本 20261225a。此清单为公开教学内容核查，不含任何个人记录或账号数据。
+
+## 核验顺序与状态
+
+医学正文按下方存量 ID 原有排列逐条处理，不抽查代替全量。每个条目另记信源、正文、量表与算法、图片与许可、视频与音轨字幕、线上展示交互、修复及复测状态。一条关联多个媒体时每个单独查看；同一媒体被复用时仍核对各条图说是否匹配。无法核实的标记待核及原因，不计完成；已证实的错误进入修订清单。后续新旧版本作 ID 差集，新条目补入，删除、改名与修订的条目留痕。先医学，后其他问题。此清单不是临床验证或临床诊断工具。
+
+现有 DATA 盘点：269 个知识条目、1496 个量表/测量及计算工具/自定协议条目（并非全部为标准量表）、301 个媒体记录（263 照片、38 视频），各序列内部 ID 无重复。章节、案例、题解、关联条目、实际媒体资产及页面其他内嵌内容另需盘点补充，不能把以上数字当作全站完成范围。**下列所有未单独记录的 ID 均为未核；既有 evidence 或 manual 标签不是本次复核通过。**
+
+## 首条：n01 脑卒中康复评定与分期目标
+
+- 正文初核：按多学科评定、共同目标、功能导向训练和出院计划原则核对；早期避免首 24 小时高剂量活动、24–48 小时经评估渐进活动的方向与 AHA/ASA 2026 节 2.2 及 AVERT 试验一致。个体最优剂量尚不确定，不能把时点当作不论病情的启动许可。量表名称层面初核，逐项计分按各量表 ID 单核。
+- 发现应补充的安全表述（**尚未修改网页**）：① 急性卒中入院应由受训人员在任何口服食物、水或药物前完成吞咽筛查，不仅是进食前；筛查异常须专业评估。② 肩保护与压力性损伤预防要分开讲：转移避免牵拉患侧上肢，被动活动限于安全范围；压力性损伤预防需要皮肤风险评估、翻身减压、支持面、营养和皮肤管理，不能用被动活动代替。③ 出院评估包括真实或合理模拟的居家环境、辅助器具和照护支持，不能仅凭治疗室表现。
+- 权威交叉依据：[AHA/ASA 2026 成人卒中康复指南](https://doi.org/10.1161/STR.0000000000000536)（2.2 与 3.1）、[AVERT 随机试验](https://pubmed.ncbi.nlm.nih.gov/25892679/)、[NICE NG128](https://www.nice.org.uk/guidance/ng128/chapter/Recommendations)（1.6）、[NICE NG236](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)、[加拿大卒中康复初筛](https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-planning/1-initial-stroke-rehabilitation-screening-and-assessment) 与[偏瘫肩痛](https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/2-shoulder-pain-and-complex-regional-pain-syndrome)。
+- 图片实看：`cerebral-infarction-dwi`（仓库 JPG 解码与 Commons PNG 实际画面相符，左面板高信号、右面板对应低信号；没有直接核实左右标记，不以图推断功能）；[Commons 出处及 CC BY 4.0](https://commons.wikimedia.org/wiki/File:DWE_MRI_of_cerebral_infarction.png) 与站内作者/许可标签相符，但原章节 URL 已重定向至无关站点，原始图注和授权链尚未独立闭环；注明转为 JPEG。它是影像例图，不是康复操作示范。
+- 图片实看：`walking-assist`（站内 JPG 与 Commons 960 像素预览实际画面相符；[Commons 来源页](https://commons.wikimedia.org/wiki/File:Lt._Matthew_Bush_assists_a_patient_as_he_does_walking_exercises._(14311440329).jpg)记载为辅助步行活动、美国海军公有领域作品；未说明患者确诊卒中，图内不能完整看足部、步态或动作流程）。原 Navy Flickr 页面未能访问，原始出处仍待闭环。不得将此当作标准卒中康复操作示范。
+- 视频：n01 当前关联的两个媒介均为照片，无对应操作视频；已有 entryMedia 缺口说明应保留。待找经医疗核对及授权的真实评定操作示范，不用无关素材硬补。
+- 本条状态：正文初核、两份站内图实看完成；三个正文安全补充尚未提交；原始图注、许可链、线上预览及放大、合规操作媒体待核，不能标记 n01 全通过。下轮从 n01 未闭环项续接，正文核验游标随后为 n02；已登记的阻塞不可丢弃。
+
+## 存量 ID 固定清单
+
+### 知识条目（269）
+
+1–18: `n01`、`n02`、`n03`、`n04`、`n05`、`n06`、`n07`、`n08`、`n09`、`n10`、`n11`、`n12`、`n13`、`n14`、`n15`、`n16`、`n17`、`n18`
+
+19–36: `n19`、`n20`、`n21`、`n22`、`c01`、`c02`、`c03`、`c04`、`c05`、`c06`、`c07`、`c08`、`c09`、`c10`、`c11`、`c12`、`c13`、`c14`
+
+37–54: `c15`、`c16`、`cp01`、`cp02`、`cp03`、`cp04`、`cp05`、`cp06`、`cp07`、`cp08`、`cp09`、`cp10`、`cp11`、`cp12`、`cp13`、`st01`、`st02`、`st03`
+
+55–72: `st04`、`st05`、`st06`、`st07`、`g01`、`g02`、`g03`、`g04`、`g05`、`g06`、`tr01`、`tr02`、`tr03`、`std01`、`std02`、`std03`、`std04`、`std05`
+
+73–90: `std06`、`ph01`、`ph02`、`ph03`、`ph04`、`ph05`、`ph06`、`ph07`、`ph08`、`ph09`、`ph10`、`ph11`、`ph12`、`ph13`、`ph14`、`ph15`、`ph16`、`ma01`
+
+91–108: `ma02`、`ma03`、`ma04`、`ma05`、`ma06`、`ex01`、`ex02`、`ex03`、`ex04`、`ex05`、`ex06`、`ex07`、`ex08`、`ex09`、`ex10`、`ex11`、`ex12`、`ex13`
+
+109–126: `or01`、`or02`、`or03`、`or04`、`or05`、`ot01`、`sh01`、`sh02`、`sh03`、`sh04`、`sh05`、`el01`、`el02`、`el03`、`el04`、`el05`、`wr01`、`wr02`
+
+127–144: `wr03`、`wr04`、`wr05`、`ha01`、`ne01`、`ne02`、`ne03`、`lu01`、`lu02`、`sp01`、`pe01`、`pe02`、`hi01`、`kn01`、`kn02`、`an01`、`an02`、`ot02`
+
+145–162: `ot03`、`ot04`、`tr04`、`tr05`、`tr06`、`tr07`、`g07`、`g08`、`st08`、`st09`、`n23`、`n24`、`cp14`、`c17`、`ha02`、`std07`、`std08`、`ot05`
+
+163–180: `ot06`、`ot07`、`ot08`、`ma07`、`ma08`、`ma09`、`g09`、`g10`、`g11`、`st10`、`st11`、`st12`、`tr08`、`tr09`、`tr10`、`std09`、`std10`、`std11`
+
+181–198: `std12`、`c18`、`n25`、`cp15`、`n26`、`n27`、`c19`、`c20`、`cp16`、`cp17`、`st13`、`st14`、`g12`、`tr11`、`tr12`、`tr13`、`tr14`、`std13`
+
+199–216: `std14`、`ma10`、`ma11`、`ex14`、`ex15`、`ot09`、`ot10`、`wr06`、`ha03`、`el06`、`ph17`、`el07`、`wr07`、`ne04`、`ne05`、`ma12`、`ma13`、`or06`
+
+217–234: `or07`、`st15`、`g13`、`c21`、`c22`、`n28`、`an03`、`kn03`、`cp18`、`st16`、`st17`、`g14`、`g15`、`ma14`、`ma15`、`ma16`、`lu03`、`lu04`
+
+235–252: `el08`、`wr08`、`ne06`、`pe03`、`sp02`、`ha04`、`cp19`、`c23`、`n29`、`el09`、`wr09`、`lu05`、`ne07`、`g16`、`or08`、`or09`、`ex16`、`ex17`
+
+253–269: `c24`、`cp20`、`kn04`、`st18`、`n30`、`ph18`、`ot11`、`ex18`、`el10`、`wr10`、`ne08`、`lu06`、`g17`、`cp21`、`c25`、`safe01`、`tr15`
+
+### 量表、测量、计算工具及协议（1496）
+
+1–18: `nrs`、`vas`、`dn4`、`borg`、`mmrc`、`mmt`、`grip`、`pinch`、`mas`、`tardieu`、`brunnstrom`、`rom`、`circumference`、`berg`、`tug`、`walk10m`、`walk6m`、`sitstand30`
+
+19–36: `tinetti`、`minibest`、`abc`、`fesi`、`barthel`、`lawton`、`fim`、`copm`、`arat`、`bbt`、`nhpt`、`quickdash`、`dash`、`lefs`、`odi`、`ndi`、`womac`、`koos`
+
+37–54: `hoos`、`nihss`、`mrs`、`gcs`、`fuglmeyer`、`sara`、`updrs`、`hoehnyahr`、`edss`、`alsfrsr`、`scim`、`wisci`、`mmse`、`moca`、`phq9`、`gad7`、`psqi`、`eat10`
+
+55–72: `guss`、`fois`、`grbas`、`vhi10`、`dhi`、`gmfcs`、`gmfm`、`pdms2`、`aims`、`mabc2`、`pedi`、`nyha`、`cat`、`vitals`、`psfs`、`groc`、`bpi`、`tsk11`
+
+73–90: `onerm`、`lsi`、`sitstand5`、`sppb`、`sls`、`freach`、`morse`、`ybt`、`braden`、`mnasf`、`cfs`、`eq5d`、`spadi`、`constant`、`lysholm`、`faam`、`asia`、`gds15`
+
+91–108: `fourat`、`pas`、`iddsi`、`wab`、`macs`、`ccq`、`sgrq`、`schober`、`ftf`、`fig8`、`fpsr`、`sarcf`、`fac`、`fga`、`frail`、`must`、`iciq`、`prwe`
+
+109–126: `ases`、`rmdq`、`cait`、`harris`、`basdai`、`ess`、`hads`、`kubota`、`cfcs`、`borgcr10`、`chairsitreach`、`painad`、`flacc`、`penn`、`hhd`、`beighton`、`pitting`、`dgi`
+
+127–144: `fsst`、`walk4m`、`pass`、`tct`、`katz`、`whodas`、`purdue`、`oks`、`tegner`、`tis`、`rmi`、`fss`、`stopbang`、`rass`、`phq2`、`gad2`、`doss`、`rsi`
+
+145–162: `edacs`、`mchatr`、`asq3`、`sitstand1min`、`abi`、`wellsdvt`、`iswt`、`kneewall`、`heelraise`、`visaa`、`visap`、`aclrsi`、`nrs2002`、`pcs`、`isi`、`ipss`、`fried`、`norton`
+
+163–180: `fabq`、`msws12`、`pdq39`、`facitf`、`startback`、`mrcsum`、`cpax`、`ims`、`minicog`、`kapandji`、`tam`、`dasi`、`vss`、`push`、`oxford`、`lanss`、`csi`、`fogq`
+
+181–198: `ikdc`、`lci5`、`jthft`、`mjoa`、`meps`、`kujala`、`oss`、`ohs`、`bctq`、`posas`、`plusm`、`ecog`、`kps`、`gose`、`rlasr`、`crsr`、`haqdi`、`basfi`
+
+199–216: `asdas`、`pcl5`、`who5`、`wexner`、`villalta`、`briefbest`、`mctsib`、`sis`、`wmft`、`stream`、`t25fw`、`sdmt`、`schwab`、`rpq`、`ciq`、`sst`、`oes`、`ihot12`
+
+217–234: `moxfq`、`qbpds`、`das28crp`、`cdai`、`rapid3`、`fiqr`、`pfdi20`、`pfiq7`、`dass21`、`k10`、`auditc`、`ftnd`、`himat`、`comi`、`zcq`、`neadl`、`rnli`、`mdadi`
+
+235–252: `lcq`、`mlhfq`、`kccq12`、`ace3`、`hagos`、`faos`、`mhq`、`pem`、`srs22r`、`weefim`、`bot2`、`peg`、`motricity`、`fab`、`fai`、`efs`、`houghton`、`mst`
+
+253–270: `sdai`、`sandvik`、`walk2m`、`tmt`、`fms`、`act`、`ompsqsf`、`wosi`、`pree`、`auscan`、`swalqol`、`saq7`、`pedsql`、`mfis`、`news2`、`curb65`、`bode`、`cha2ds2va`
+
+271–288: `wellspe`、`padua`、`hendrich2`、`prisma7`、`faq`、`sixcit`、`amt4`、`sss8`、`audit`、`dast10`、`esasr`、`pps`、`bristol`、`bess`、`fssicu`、`perme`、`frenchayarm`、`fpi6`
+
+289–306: `navdrop`、`ccft`、`dnfe`、`sorensen`、`sidebridge`、`armcurl30`、`step2min`、`rsst`、`mwst`、`mpt`、`szratio`、`pbs`、`satco`、`sdq`、`mal`、`uefi`、`fjs12`、`marx`
+
+307–324: `cbs`、`zbi12`、`hbb`、`kneestroke`、`thomas`、`popliteal`、`slr`、`mcgillflex`、`plank`、`pushupmax`、`ckcuest`、`ybtuq`、`ddkrate`、`twst100`、`hine`、`dcdq`、`tgmd3`、`ipaqsf`
+
+325–342: `rockport`、`duketreadmill`、`wpi`、`paindetect`、`dualtug`、`cpot`、`abbey`、`qsofa`、`sarccalf`、`singlehop`、`erir`、`gird`、`shortfesi`、`upgo8`、`pase`、`mcsi`、`duruoz`、`aofas`
+
+343–360: `ucla`、`abcd2`、`hasbled`、`icdsc`、`phq15`、`rfs`、`hfmse`、`cooper12`、`pseq`、`sss2016`、`ohat`、`coughpeak`、`yprsrs`、`scalelec`、`lss`、`atr`、`backscratch`、`mouthopen`
+
+361–378: `hiparc`、`imtp`、`stairpower`、`hqratio`、`mipmep`、`fev1fvc`、`orthostatic`、`fourscore`、`rowe`、`pss10`、`ucla3`、`craig`、`thighfoot`、`qangle`、`sitreach`、`capev`、`iopi`、`voiceacoustic`
+
+379–396: `yale`、`badscale`、`mpst`、`shuttle10x5`、`walk1mchild`、`cmj`、`reltorque`、`rfd`、`hrr`、`bruce`、`drs`、`abs`、`sollerman`、`medball`、`ely`、`ober`、`tma`、`carrying`
+
+397–414: `vvst`、`lippressure`、`nzss`、`tuds`、`slj`、`pacer`、`curlup`、`pullup`、`rsidj`、`karvonen`、`chronoindex`、`acsmcycle`、`compcsi`、`swm`、`forearmarc`、`fingertap`、`grt`、`wristarc`
+
+415–432: `elbowarc`、`neckrot`、`xerostomia`、`intelligibility`、`breathcount`、`pedsreach`、`throwcatch`、`beamwalk`、`gripdur`、`wallsit`、`eswt`、`chestexp`、`foottap`、`clonus`、`triplehop`、`sidehop`、`ppt`、`twopoint`
+
+433–450: `digitspan`、`ubds`、`anklearc`、`shoulderrotarc`、`kneearc`、`salivaryflow`、`nasalance`、`speechrate`、`jumprope`、`childslsec`、`neckextensor`、`slbridge`、`griplsi`、`forearmalt`、`crossoverhop`、`slsitstand`、`vibtime`、`jpserror`
+
+451–468: `mvv`、`o2pulse`、`buttoning`、`verbalfluency`、`windup`、`cpm`、`coldpressor`、`toeflexor`、`hipabdlsi`、`necklat`、`mtp1`、`stairclimb`、`handwriting`、`socktime`、`moberg`、`groovedpeg`、`slsquat30`、`grip10s`
+
+469–486: `romberg`、`gses`、`swls`、`tomass`、`water3oz`、`beadthread`、`childsitup`、`breathhold`、`coldpain`、`gripweight`、`shoelace`、`pinchlsi`、`fingernose`、`rses`、`neckflexext`、`shoulderflexext`、`hipflexext`、`quadlsi`
+
+487–504: `timedhop6`、`sljumpheight`、`tongueend`、`voicerange`、`lipend`、`sprint50`、`throwball`、`childslhop`、`vevco2`、`walk6pct`、`rmssd`、`heatpain`、`paindrawing`、`adductorsqueeze`、`kneeextweight`、`slseyesclosed`、`sittinglatreach`、`trousers`
+
+505–522: `keylock`、`wristextlsi`、`armabductend`、`heelshintest`、`footalt10s`、`clockdraw`、`cancellation`、`wristdeviationarc`、`archheightindex`、`lumbarlat`、`tonguelatlsi`、`childballbounce`、`desat6m`、`rerpeak`、`mechpain`、`painfluct`、`hipextlsi`、`shouldererlsi`
+
+523–540: `jawlat`、`tandemstance`、`steplengthsym`、`pourwater`、`combhair`、`wristflexlsi`、`gripfatigue`、`hamstringlsi`、`plantarflexlsi`、`tempdiscrim`、`fingernoseerror`、`phonemicfluency`、`stroopinterference`、`tonguetwopoint`、`maxbolus`、`childjumpingjack`、`childslhop15`、`allodyniaarea`
+
+541–558: `heatpaintol`、`shoulderflexlsi`、`elbowflexlsi`、`shoulderhadd`、`stepup30`、`tandemwalk`、`zippertime`、`dialtime`、`coinrotation`、`heelwalkdist`、`toewalkdist`、`graphesthesia`、`stereognosis`、`delayedrecall`、`swallowfreq`、`cheekpuff`、`childbeamtime`、`childsitreach`
+
+559–576: `fvcpp`、`spo2recovery`、`colddetect`、`pressurepaintol`、`elbowextlsi`、`hipflexlsi`、`hipabdarc`、`subtalararc`、`backwardwalk3`、`brushtime`、`bottlecap`、`shoulderirlsi`、`thumbopp10s`、`dorsiflexlsi`、`hipaddlsi`、`kinesthesia`、`immediaterecall`、`serial7`
+
+577–594: `biteforce`、`tastediscrim`、`childgrip`、`fev1pp`、`hrr2min`、`warmdetect`、`shoulderextlsi`、`mtp1arc`、`cadence`、`bedtransfer`、`fingerflexlsi`、`ankleevertlsi`、`touchlocal`、`recogmem`、`hyoidexcursion`、`childfingertap`、`dlcopp`、`mechdetect`
+
+595–612: `shoulderaddlsi`、`jawprotrusion`、`turn360`、`pinchend`、`sharpdull`、`sleepefficiency`、`childkneelift`、`pefbest`、`vibdetect`、`hipir`、`thumboppositiondist`、`gaitspeedratio`、`obstaclecross`、`clothespin`、`foldtowel`、`fingerextlsi`、`thumbabdlsi`、`hipextrotlsi`
+
+613–630: `kneeexthold`、`smelldiscrim`、`extinction`、`visualrecog`、`sleeplatency`、`voicejitter`、`voicedyn`、`childthrow`、`childsidejump`、`breathreserve`、`eiratio`、`skintempdiff`、`coldpaintol`、`hipintrotlsi`、`necklatflexlsi`、`uppertraplsi`、`hipextrot`、`forearmpron`
+
+631–648: `fukuda`、`doublesupport`、`wipetable`、`hangclothes`、`thumbaddlsi`、`shoulderhorizabdlsi`、`ankleinvtlsi`、`simplert`、`soundlocal`、`mentalrotation`、`pharyngealtransit`、`readingpauses`、`childslsopen`、`atpctpred`、`pptlsi`、`coldaftersensation`、`hipabdbw`、`wristraddevlsi`
+
+649–666: `forearmsup`、`stepwidth`、`swingphase`、`nailcut`、`pronsupalt`、`fistclosure`、`slsquatvalgus`、`lumbarrotarc`、`mouthcornerdiff`、`antisaccade`、`wordlearnslope`、`swallowonsetdelay`、`tongueprotrusion`、`childquadbalance`、`childlinewalkdev`、`sfratio`、`restrr`、`painrelief`
+
+667–684: `morningstiff`、`trunkfe`、`pronlsi`、`occiputwall`、`traguswall`、`turnsteps`、`stridecv`、`waterlow`、`ccss`、`uldevlsi`、`mmrt`、`trendelenburgangle`、`heelriseheight`、`ftm`、`handopenclose`、`reyfigure`、`bostonnaming`、`oraltransit`
+
+685–702: `chewingeff`、`gillettefaq`、`childwallsit`、`sixmwork`、`oues`、`painsites`、`neckferatio`、`kneeflexangle`、`ankleplantarangle`、`neckflexangle`、`slstouchdowns`、`facewashtime`、`showertime`、`wristexthold`、`stepup30lsi`、`hoplandingstab`、`bilateralalt`、`solelocal`
+
+703–720: `choicert`、`nbackacc`、`tonguepostpress`、`childvjump`、`childkickdist`、`vo2peakpct`、`exsbprise`、`vcpct`、`tenderjoint68`、`analgesicdays`、`forearmsuplsi`、`shoulderhorizaddlsi`、`shoulderabdangle`、`steplength`、`backwardreach`、`cookingtime`、`shoppingcarry`、`wristflexhold`
+
+721–738: `elbowflexhold`、`slhalfsquat`、`lateralslide`、`facelocal`、`toeposition`、`visualsearch`、`corsispan`、`swallows100`、`childfoamstand`、`childtandemwalk`、`tlcpct`、`swollenjoint66`、`headachedays`、`shoulderabdlsi`、`fingerabdlsi`、`shoulderirangle`、`ankledorsiflexangle`、`marching10s`
+
+739–756: `lateralwalk3m`、`dishwashtime`、`towringtime`、`blockstack`、`squatdepth`、`fingerposition`、`saccadelatency`、`nightawakenings`、`shimmer`、`syllablesperbreath`、`liptwopoint`、`childshuttle`、`childballtoss30`、`rvtlcratio`、`crt`、`ulnt1deficit`、`neckrotlsi`、`shoulderflexhold`
+
+757–774: `shoulderflexangle`、`hipflexangle`、`stridelength`、`singlesupport`、`pillboxtime`、`bedmakingtime`、`graspaccuracy`、`thumbindexspan`、`craniovertebral`、`thoracickyphosis`、`vhitgain`、`saccadegain`、`arithmeticacc`、`totalsleeptime`、`pcc`、`blowtime`、`childscissortime`、`childtwofootjump`
+
+775–792: `restingspo2`、`restingbp`、`nightpainwake`、`paindurationpct`、`trunkrotlsi`、`hipexthold`、`shoulderextangle`、`kneeextdeficit`、`heelstandtime`、`toestandtime`、`sweepingtime`、`windowwipetime`、`coinpickuptime`、`pageturntime`、`lungedistlsi`、`laterallungelsi`、`pointlocalerror`、`weightdiscrim`
+
+793–810: `facerecogacc`、`routerecallacc`、`sentencerepeat`、`chewingcycles`、`childpuzzletime`、`childblocktower`、`pefpctpred`、`restinghr`、`pulsepressure`、`restingtemp`、`hipflexhold`、`ankledorsiflexlsi`、`shoulderaddangle`、`wristextangle`、`tandemeyesclosed`、`tandemwalksteps`、`moppingtime`、`laundryhangtime`
+
+811–828: `screwtightentime`、`clayballtime`、`sidehipabdhold`、`slrhold`、`kneepositionacc`、`elbowpositionacc`、`storyrecallacc`、`emotionrecogacc`、`tongueelevhold`、`lipclosureacc`、`childbuttontime`、`childtracingtime`、`icpctpred`、`pefdiurnalvar`、`meanarterialpressure`、`jointswellingdays`、`neckextlsi`、`littlefingerabdlsi`
+
+829–846: `wristflexangle`、`elbowflexangle`、`obstacleheight`、`fukudadisplacement`、`foldingclothestime`、`wateringplantstime`、`peelingtime`、`paperfoldtime`、`wallsquathold`、`pronekneeflexhold`、`jointmotionacc`、`tactileextinctionacc`、`delayedrecogacc`、`figuredelayedrecogacc`、`nasalnasalance`、`coughcount100ml`、`childhopdistance`、`childjumprope30`
+
+847–864: `tidalvolume`、`minuteventilation`、`shockindex`、`paindurationmonths`、`neckflexlsi`、`thumbflexlsi`、`shouldererangle`、`neckextangle`、`semitandemstance`、`seatedforwardreach`、`toilettime`、`hairwashtime`、`bandaidtime`、`nuttime`、`pronehipexthold`、`seatedlegraisehold`、`vibrationtimediff`、`handdorsumlocacc`
+
+865–882: `delayedstoryacc`、`facenameacc`、`tonguewag10`、`readingacc`、`childbackwardbeam`、`childcopytime`、`ervpctpred`、`frcpctpred`、`ratepressureproduct`、`mmeperday`、`elbowflexbw`、`toeflexlsi`、`wristradialangle`、`wristulnarangle`、`sidebysidestand`、`figure8walktime`、`chopstickbeantime`、`canopentime`
+
+883–900: `tripodpinchlsi`、`keypinchlsi`、`lateralhoplsi`、`singlelegbridgereps`、`plantar2pd`、`face2pd`、`tmtbaratio`、`delayedretention`、`picturenamingacc`、`auditorycompacc`、`childdribble30`、`childsidebeam`、`rsbi`、`vtpbw`、`waistheight`、`painactivitydiff`、`plantarflexbw`、`birdoghold`
+
+901–918: `hipabdangle`、`elbowextdeficit`、`dualtaskgaitcost`、`standinglateralreach`、`bedsheetchange`、`hairdryertime`、`shoulderflexbw`、`typingspeed`、`heelriseheightlsi`、`footprogressionangle`、`anklepositionacc`、`forearm2pd`、`orientationacc`、`numberreadingacc`、`maxvoiceintensity`、`tongueclick10`、`childsitstand30`、`childkicktargetacc`
+
+919–936: `pfratio`、`aagradient`、`bmi`、`waisthipratio`、`elbowextbw`、`hipflexbw`、`hipaddangle`、`necklatflexangle`、`eyesclosedfeetstand`、`marchinplace30`、`quiltfoldtime`、`luggagepacktime`、`keyturntime`、`fingeropenclose10`、`glutebridgehold`、`singlelegdeadliftreach`、`shoulderpositionacc`、`hippositionacc`
+
+937–954: `wordcategoryacc`、`figuredelayedrecallacc`、`meanf0`、`hnr`、`childorigamitime`、`childshoelacetime`、`rvpctpred`、`fef2575pctpred`、`sittingtolerance`、`standingtolerance`、`shoulderabdbw`、`kneeflexbw`、`thumbmcpflexangle`、`ankleinvangle`、`turn180time`、`eyesclosedsinglelegtouch`、`shoetime`、`glovetime`
+
+955–972: `clothespin30`、`spoontransfertime`、`seatedkneeflexhold`、`hipaddhold`、`wristpositionacc`、`smoothpursuitacc`、`colornamingacc`、`auditorydigitacc`、`tongueup10`、`lipprotrusionhold`、`childbearcrawltime`、`childcrabwalktime`、`mippctpred`、`meppctpred`、`painfreewalkdist`、`paindaysweek`、`shouldererbw`、`ankledorsibw`
+
+973–990: `hipextangle`、`ankleeversionangle`、`sitstandsingle`、`backwardtandemsteps`、`phonescantime`、`belttime`、`shouldertap10`、`adultbeadtime`、`standinghipabhold`、`seatedkneeext30`、`gazeholdtime`、`palmlocalacc`、`gonogoacc`、`mazetime`、`tonguedepresshold`、`jawopenclose10`、`childhopscotch`、`childbackwardlinesteps`
+
+991–1008: `snipvalue`、`etco2`、`painrecoverytime`、`numbnessepisodes`、`shoulderirbw`、`hipaddbw`、`thumbipflexangle`、`fingermcpflexangle`、`stairdescenttime`、`foamsinglelegstand`、`opendoortime`、`undresstime`、`pageflip10time`、`adultscissorslinetime`、`wallslide30`、`doubleheelraise30`、`pinprickacc`、`lighttouchdetectacc`
+
+1009–1026: `mentalmathacc`、`timeestimateerror`、`jawlateral10`、`lipalternate10`、`childshuttlerun10`、`childonehanddribble`、`mvvpctpred`、`diaphragmtf`、`tenderpointcount`、`sensorylossarea`、`shouldextbw`、`hipextrotbw`、`cervicalrotangle`、`middlepipflexangle`、`foamclosedeyesstand`、`freezingepisodes10m`、`fridgeitemtime`、`aprontime`
+
+1027–1044: `wristextbw`、`shoulderhaddbw`、`hipextbw`、`ankleeversionbw`、`dtrgrade`、`resttremoramp`、`lineorientationacc`、`napduration`、`jawprotrusionhold`、`tonguelateralpushhold`、`childplanktime`、`childpushupcount`、`feno`、`peaklactate`、`pressurepaintolerance`、`painareapct`、`hipintrotbw`、`ankleinversionbw`
+
+1045–1062: `middlemcpflexangle`、`indexpipflexangle`、`lateralstep30`、`seatedreachdist`、`adultbuttonstime`、`coatdresstime`、`wristflexbw`、`shoulderhabdbw`、`singlesquatcount`、`lunges30`、`actiontremoramp`、`heelshinerror`、`wasominutes`、`bedtimevariability`、`cheekpuffhold`、`tonguepalatehold`、`childthrowdist`、`childwallthrowcatch`
+
+1063–1080: `exercisenadirspo2`、`o2pulsepctpred`、`brushallodynianrs`、`pinprickmps`、`kneeextbw`、`shoulderaddbw`、`ringmcpflexangle`、`littlepipflexangle`、`foamdoubleclosedstand`、`closedtandemwalksteps`、`adultshoelacetime`、`peeleggtime`、`thumbaddbw`、`wristradialbw`、`sideplanktime`、`singleheelraise30`、`vibrationdetectacc`、`toetap10`
+
+1081–1098: `tmta`、`waketimevariability`、`tonguecheekhold`、`jawlateralhold`、`childshuttlecock`、`childchestpassdist`、`peakhrpctpred`、`titot`、`itchynrs`、`mdtthreshold`、`neckflexbw`、`neckextbw`、`littlemcpflexangle`、`ringpipflexangle`、`openeyesingleleg60`、`foamtandemstand`、`makebedtime`、`wipemirrortime`
+
+1099–1116: `wristulnarbw`、`fingerextbw`、`toeflxbw`、`seatedheelraise30`、`vdtgrade`、`fingertiptouchlocacc`、`sleepdurationvariability`、`napdaysperweek`、`tongueside10`、`cheekpuffsuck10`、`childopeneyesingleleg`、`childstandinglongjump`、`vdvtpeak`、`vemvvpeak`、`pptcv`、`painsleepnrs`、`fingerflexbw`、`thumbabdbw`
+
+1117–1134: `indexdipflex`、`middledipflex`、`semitandemec`、`foamsemitandem`、`hangtowel`、`tidydesk`、`clothespintransfer`、`eraseruse`、`laterallungehold`、`slrdlreps30`、`heeltoealt10`、`pronationsupdecay`、`linebisection`、`tappinginhibition`、`swallowapnea`、`vowelintensitysd`、`childhop10m`、`childwallkick30`
+
+1135–1152: `vevco2nadir`、`peaksbp`、`waistcirc`、`neckcirc`、`calfcirc`、`gripasym`、`ringdipflex`、`littledipflex`、`falls12m`、`falllonglie`、`shoepolishtime`、`sewbuttontime`、`cardturn30`、`altfingertap10`、`lungehold`、`squathold`、`palm2pd`、`footdorsum2pd`
+
+1153–1170: `sleepmidpoint`、`socialjetlag`、`f0sd`、`readingpauseratio`、`childbeanbagdist`、`childonehandtoss30`、`ictlcratio`、`peakdbp`、`dxatscore`、`frax10`、`asmht2`、`phaseangle`、`anklecircdiff`、`wristcircdiff`、`sedentarytime`、`wheelchair10m`、`sf12`、`floorrise`
+
+1171–1188: `carryingangle`、`forearmcircdiff`、`fadi`、`cobbangle`、`logmarva`、`pta`、`silentreading`、`snaq`、`laryngealelev`、`stutterpct`、`childheadcirc`、`armspanheight`、`ecwtbw`、`bodyfatpct`、`hit6`、`midas`、`hipaddabdratio`、`shoulderflexextratio`
+
+1189–1206: `kt1000diff`、`elbowhyperext`、`gaitspeedreserve`、`steplengthcv`、`dailysteps`、`mvpaweekly`、`wristflexextratio`、`grippinchratio`、`hindfootvalgus`、`lumbarflexextarc`、`pupildiff`、`tremorfreq`、`caffeine`、`cdrisc10`、`syllablerate`、`mlu`、`childsteps`、`childsleep`
+
+1207–1224: `sdnn`、`nocturnaldip`、`claudicationmax`、`wdt`、`nordicham`、`squatjump`、`aket`、`hva`、`mdrt`、`copvelocity`、`uulex`、`standingtime`、`sixpbrt`、`fihoa`、`karlsson`、`atra`、`slumpdiff`、`dva`
+
+1225–1242: `screentime`、`ahi`、`cpp`、`dsfs`、`childscreen`、`child6mwt`、`tbi`、`cfpwv`、`tsl`、`vdtfork`、`wingatepeak`、`pinchbw`、`silfverskiold`、`scapuprot`、`latreach`、`steplendiff`、`musclestrengthdays`、`outdoortime`
+
+1243–1260: `handvolumediff`、`tripodpinch`、`lumbarlordosis`、`hka`、`mcv`、`fwavelatency`、`ssrs`、`maas`、`vfi`、`tongueendurance`、`childoutdoor`、`childwhtr`、`bapwv`、`pao2`、`hscrp`、`esr`、`legpressrel`、`benchrel`
+
+1261–1278: `shoulderhorizabd`、`kneehyperext`、`tandemerrors`、`walkfatigue`、`waterintake`、`proteinintake`、`althandtap`、`gripspan`、`less`、`ankledrawerdiff`、`scv`、`cmapamp`、`bdi2`、`bai`、`ssq`、`vrqol`、`childbmipct`、`childsbppct`
+
+1279–1296: `paco2`、`arterialph`、`pct`、`albumin`、`deadliftrel`、`ohprel`、`thumbabdangle`、`thighcircdiff`、`backwardgaitspeed`、`hoplandinghold`、`fiberintake`、`socialactivity`、`handlength`、`upperarmcircdiff`、`timedhop6m`、`kneevalgusangle`、`snapamp`、`hreflex`
+
+1297–1314: `mbiee`、`uwes9`、`swallowspeed`、`singingrange`、`childdbppct`、`childheightpct`、`hco3`、`lactateclearance`、`serumsodium`、`fastingglucose`、`squatrel`、`hipthrustrel`、`calfcircdiff`、`kneecircdiff`、`lateralgait10`、`obstaclegait10`、`vegetableintake`、`saltintake`
+
+1315–1332: `handwidth`、`forearmlength`、`footlength`、`singlelegsquatdepth`、`blinkr1`、`fpersistence`、`soc13`、`lotr`、`lipstrength`、`articulationclarity`、`childweightpct`、`childheadpct`、`sao2`、`baseexcess`、`serumpotassium`、`ldlc`、`latpulldownrel`、`seatedrowrel`
+
+1333–1350: `elbowcircdiff`、`upperarmlength`、`uphillgait10`、`downhillgait10`、`fruitintake`、`dairyintake`、`middlefingerlength`、`palmlength`、`thighlength`、`shanklength`、`hmaxmmax`、`n20latency`、`aaq2`、`scssf`、`patakarate`、`breathgroup`、`childmuac`、`childwfhz`
+
+1351–1368: `aniongap`、`bloodlactate`、`serumcalcium`、`hba1c`、`legextensionrel`、`legcurlrel`、`biacromialwidth`、`biiliacwidth`、`dualtaskgait10`、`loadedgait10`、`cookingoilintake`、`addedsugarintake`、`indexfingerlength`、`thumblength`、`hipcirc`、`footwidth`、`vepllatency`、`baepvlatency`
+
+1369–1386: `erqreappraisal`、`erqsuppression`、`rapidnamingtime`、`sustainedvowelintensity`、`childhaz`、`childbaz`、`scvo2`、`cao2`、`serummagnesium`、`serumphosphate`、`chestpressrel`、`hipabductionrel`、`chestcirc`、`sittingheight`、`eyesclosedgait10`、`traycarrygait10`、`cerealintake`、`tuberintake`
+
+1387–1404: `ringfingerlength`、`littlefingerlength`、`kneeheight`、`trochanterheight`、`cmctupper`、`rmt`、`panaspa`、`panasna`、`spontaneousspeechrate`、`auditoryworddiscrimination`、`childwaz`、`childhcz`、`avo2diff`、`o2er`、`serumchloride`、`serumcreatinine`、`hipadductionrel`、`seatedcalfraiserel`
+
+1405–1422: `subtalarinversion`、`subtalareversion`、`headturngait10`、`crossovergait10`、`eggintake`、`soynutintake`、`palmwidth`、`wristwidth`、`kneewidth`、`anklewidth`、`baeplv`、`corticalsilentperiod`、`psss`、`lsns6`、`auditorywordcomp`、`visualwordcomp`、`childtricepsskinfold`、`childneckcirc`
+
+1423–1440: `svo2`、`do2i`、`serumuricacid`、`totalcholesterol`、`pecdeckrel`、`dumbbellcurlrel`、`toeipflexion`、`thumbcmcabduction`、`lateralreach`、`rampgait10`、`meatintake`、`seafoodintake`、`elbowbreadth`、`handcircumference`、`footheight`、`trunklength`、`nystagmusspv`、`mupduration`
+
+1441–1458: `mmas8`、`hlsq16`、`sentencecomp`、`copyingaccuracy`、`childsubscapularskinfold`、`childsuprailiacskinfold`、`lvef`、`qtc`、`triglycerides`、`hemoglobin`、`dumbbellshoulderpressrel`、`barbellrowrel`、`toeipextension`、`thumbcmcflexion`、`crutchgait10`、`walkergait10`、`wholegrainintake`、`weeklyseafoodintake`
+
+1459–1476: `upperarmcircumference`、`forearmcircumference`、`thighcircumference`、`kneecircumference`、`mepamplitude`、`p300latency`、`k6`、`brsmean`、`dictationaccuracy`、`paragraphretellaccuracy`、`childchestcircumference`、`childhipcircumference`、`cardiacindex`、`strokevolumeindex`、`whitebloodcellcount`、`plateletcount`、`seatedhipflexionrel`、`machinebackextensionrel`
+
+1477–1494: `firstmtpplantarflexion`、`cervicalrotationdiff`、`singlelegstancediff`、`stepwidthcv`、`calciumintake`、`vitamindintake`、`elbowflexextratio`、`forearmpronsupratio`、`ankledorsiplantarratio`、`trunklateralflexionarc`、`mupamplitude`、`cmapdecrement`、`wemwbs`、`flourishingscale`、`nonwordrepetitionaccuracy`、`tonguepressurefatigueindex`、`childwaistcircumference`、`childcalfcircumference`
+
+1495–1496: `leftatrialvolumeindex`、`pulmonaryarterysystolicpressure`
+
+### 媒体（301）
+
+1–18: `goniometer-finger`、`mmt-hip`、`mmt-knee`、`six-mwt-gas`、`anti-gravity-treadmill`、`standing-frame`、`parallel-bars-gait`、`afo`、`hearing`、`bosu-balance`、`child-pt`、`home-wheelchair`、`walking-assist`、`ot-ball`、`shoulder-pt`、`prosthesis-walk`、`prosthesis-gait`、`wheelchair-wheel`
+
+19–36: `lung-auscult`、`pt-explain`、`manual-neck`、`assistive-keyboard`、`crutches`、`hearing-aid`、`speech-test`、`kinesio-achilles`、`kinesio-neck`、`ot-pegboard`、`taichi`、`leg-extension`、`squat`、`hip-gait`、`neck-collar`、`knee-brace`、`heel-pressure`、`grip-strength`
+
+37–54: `cardiac-rehab`、`incentive-spirometer`、`rollator`、`compression-bandage`、`scoliosis-brace`、`transfer-bench`、`cervical-traction`、`compression-stockings`、`hydrotherapy-pool`、`cpm-knee`、`deadlift`、`ankle-brace`、`white-cane`、`cpap-mask`、`carpal-splint`、`cp-treadmill`、`counterforce-brace`、`magnifier`
+
+55–72: `raised-toilet`、`finger-splint`、`foam-rolling`、`forearm-crutches`、`hamstring-stretch`、`hand-splint`、`pulse-oximeter`、`shockwave-device`、`tens-device`、`gait-harness`、`mirror-therapy`、`wobble-board`、`resistance-band`、`parkinson-class`、`ot-splint`、`robot-arm`、`kangaroo-care`、`ot-swing`
+
+73–90: `ot-resume`、`ot-group`、`hand-dynamometer`、`adl-shoelaces`、`tug-test`、`chair-stand`、`scaphoid-cast`、`speaking-valve`、`trigger-finger`、`fes-device`、`shortwave-diathermy`、`infrared-lamp`、`plank`、`stationary-bike`、`insole`、`heel-raise`、`bp-measurement`、`bfr-bands`
+
+91–108: `pill-organizer`、`hot-pack`、`ultrasound-therapy`、`reacher`、`asthma-spacer`、`tlso-brace`、`long-leg-cast`、`wrist-sprain`、`wrist-plaster-splint`、`uv-comb`、`magnetic-therapy`、`grip-putty-ot`、`laser-therapy-knee`、`bell-palsy`、`calcific-xray`、`kienbock-xray`、`radial-head-xray`、`heterotopic-elbow`
+
+109–126: `toe-walking`、`clavicle-xray`、`thumb-wrist-brace`、`monofilament-foot`、`elbow-dislocation-xray`、`hip-abduction-harness`、`fees-safety`、`knee-oa-xray`、`hip-oa-xray`、`acl-graft`、`ms-mri-dir`、`ankylosing-xray`、`dexa-scan`、`hip-prosthesis-xray`、`knee-prosthesis-xray`、`hand-oa-xray`、`meniscus-tear`、`colles-xray`
+
+127–144: `tibial-plateau-xray`、`supraspinatus-tear-mri`、`scoliosis-xray`、`lumbar-stenosis-mri`、`shoulder-dislocation-xray`、`pediatric-flat-foot`、`laryngectomy-stoma`、`cervical-degenerative-mri`、`cervical-disc-mri`、`cerebral-infarction-dwi`、`cpet-cycle`、`nmes-hamstrings`、`walking-boot`、`pnf-stretch`、`cryotherapy-knee`、`isokinetic`、`manual-lymph-drainage`、`elbow-splint`
+
+145–162: `tendon-splint`、`burn-pressure`、`mulligan-ankle`、`tmj-manual`、`thoracic-mobilization`、`wheelchair-pressure`、`cough-assist`、`child-writing`、`freezing-gait`、`neurodynamic-median`、`deep-neck-flexor`、`wrist-mwm`、`elbow-mwm`、`mckenzie-hands-on`、`hip-traction-mobilization`、`shoulder-caudal-glide`、`knee-mobilization`、`patellar-decline-squat`
+
+163–180: `paraffin-wax-foot`、`interferential-neck`、`pelvic-belt-pregnancy`、`dix-hallpike`、`shoulder-sling-elastic`、`elbow-forearm-orthosis`、`ataxia-coordination`、`frozen-shoulder-exercise`、`patellofemoral-exercise`、`myofascial-release`、`muscle-energy-technique`、`tardieu-assessment`、`tpns-foot-drop`、`neck-proprioception-test`、`gbs-kneeling-transition`、`velpeau-sling`、`cp-riding-machine`、`brachial-plexus-child`
+
+181–198: `burn-hand-splint`、`perineometer`、`pelvic-floor-training-men`、`central-poststroke-pain-thermal-tdcs`、`fma-pinch`、`visual-scanning`、`shoulder-arthroplasty-rom`、`icu-early-mobilization`、`ashworth-stretch-test`、`tos-provocative-tests`、`dyspnea-forward-lean`、`swallow-sea-exercises`、`cmt-facial-asymmetry`、`pelvic-floor-ultrasound`、`ecu-ultrasound`、`infant-trunk-control`、`medial-epicondylitis-ultrasound`、`lateral-epicondyle-resistance`
+
+199–216: `sensory-discrimination-training`、`semg-biofeedback-training`、`copd-cycle-rehab`、`iddsi-meal-position`、`iddsi-texture-progression`、`ulnar-nerve-gliding`、`berg-stance-positions`、`older-adult-resistance`、`tfcc-ganglion-ultrasound`、`sma-trunk-training`、`voice-therapy-exercise`、`tummy-time-head-lift`、`sacroiliac-mobilization`、`williams-flexion-exercise`、`pcl-postop-brace`、`ild-ct-xray`、`bronchiectasis-hrct`、`pelvic-floor-biofeedback`
+
+217–234: `water-swallow-test`、`shoulder-hand-dorsal`、`shoulder-hand-palmar`、`dcd-leap-motion-training`、`habit-ile-bimanual`、`nmes-electrode-placement`、`pursed-lip-breathing`、`flutter-airway-clearance`、`ulnar-nerve-splints`、`arm-ability-training-tasks`、`frailty-multicomponent-exercise`、`oral-care-procedure`、`assisted-cognition-answerboard`、`spine-postop-frame-walking`、`sci-scooting-weight-shift`、`bobath-handling`、`scar-post-rehab-appearance`、`dementia-balloon-exercise`
+
+235–252: `polytrauma-assisted-slr`、`polytrauma-knee-flexion`、`cervical-postop-strengthening`、`subacromial-supraspinatus-eccentric`、`pediatric-mbss-aspiration`、`elbow-joint-position-sense`、`driving-simulator-assessment`、`down-syndrome-stepping-blocks`、`elbow-proprioceptive-training`、`post-stroke-home-task-training`、`icu-robot-mobilization`、`dysarthria-speech-app`、`tbi-cognitive-rehab`、`intermittent-catheterization-training`、`nordic-hamstring`、`gastrocnemius-strain-ultrasound`、`aac-communication-book`、`supracondylar-xray`
+
+253–270: `exoskeleton`、`leg-raises`、`shoulder-press`、`spinal-braces`、`leg-pt`、`modality-achilles`、`four-stage-balance`、`bench-press`、`bent-over-row`、`pull-ups`、`hanging-crunches`、`baby-rocks`、`baby-crawls`、`t-push-up`、`sumo-deadlift`、`t-bar-row`、`forward-lunge`、`overhead-push-press`
+
+271–288: `asl-demo`、`exercise-bikes`、`dementia-home`、`exercise-test`、`cochlear`、`biofeedback-emg`、`dry-needling`、`lymphedema-sleeve`、`lobar-pneumonia-xray`、`rotator-cuff-early-exercise`、`driving-simulator`、`ot-evaluation`、`cpr-aed`、`pulse-oximeter-video`、`inhaler-spacer`、`ecmo-mobilization`、`copd-upper-limb`、`music-therapy`
+
+289–301: `artful-dementia`、`facial-mirror-frown`、`calf-stretch-spastic-diplegia`、`tka-quadriceps-tasks`、`pulmonary-rehab-exercises`、`bp-measurement-auscultation`、`facial-mirror-eyebrow`、`parallel-bars-afo-gait`、`short-foot-exercise`、`tibial-plateau-postop-knee-rom`、`elbow-rom-strength-exercise`、`recovery-position-simulation`、`nmes-dorsiflexor-electrodes`
+
