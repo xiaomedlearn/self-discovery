@@ -1,0 +1,103 @@
+yingxiang 20261225b / 内容 2026.12.28 GitHub 补丁（相对远程 20261225a，HEAD fc13650488311f6c430150943e35493387d8c905a36c76a209fa86a2af09a62e）
+基底：远程 yingxiang/ 文件逐个取回（index/sw/app/calculators/数据分片7/assets-manifest/sprite-map，字节与远程清单核对一致）后套补丁，未整包覆盖，ChatGPT med01–med09 改动保留（数据分片只改落版字段，目录 detail 等远程措辞未动）。
+内容：图片26/27裁决换图（通过4/换图13含4对合并去重/存疑1，9缺口换入，删 real-360/389/364/341 单图文件+清单条目+雪碧索引，4张图集旧裁切像素涂抹，换图走单图 full/thumb 覆盖显示）、模板127依据（A1/B110/C16，126仍学习参考）、计算器127验算修复（17硬+19校验，calculators.js 按原版 tools.tsx 重打包，calcCode 以等价小函数注入、未拉入内容库）、视频54+11+28口径（#55/#52降演示、字幕3支、poster8支自身帧、作者3支补全、巡览5支缺陷明示、3张posterCredit字段+渲染）、疾病习题92修复（疾病86换源去复制、习题6题+verifyStatus降级字段）、每日影像统一 DISEASES[localDayOrdinal%366]（删90子集、首页固定加载疾病分片）、打卡唯一入口（首页按钮/我的页只读，远程原已如此、本批核对保留）。
+计数自查：疾病366/目录126/模板186（学习参考开头126=双标110+无逐份16，依据开头60=NS-RADS1+原59）/解剖87/课程30/习题368/英语546/计算器127；视频93=患者54+演示11+巡览28；编号条目1949=非视频1856+54+11+28；每日2026-12-25=子宫内膜异位症与原版同日一致；BOOT mediaCount images 1174→1171（删4合并+新增real-1231）、videos 58→93。
+推送顺序：数据层→媒体层→口径层（index 最后翻版号）；每批推送前复核远程 HEAD，禁止 force push/整包覆盖。删除项在口径层同批或其后执行（分片引用已先移除）。
+
+## 批1 数据层（疾病/习题）：2 个文件，2519649 字节
+yingxiang/assets/data/diseases.js	1752683	sha256:0d08d4ef31d370e4197c2a2a97f374323ee252897c516e67e617c55b60cd5d7b
+yingxiang/assets/data/quiz.js	766966	sha256:b4be03e4f3847fcc5a2adb0e22761c73515b640ae9d5363c8c380506bd8c1d2d
+
+## 批2 数据层（模板/目录/图谱/课程/计算器）：5 个文件，2909931 字节
+yingxiang/assets/data/templates.js	880774	sha256:731369bb7133dda2737c10f68f0c26e051f50aaab0ae81f4c6a0d613438c2700
+yingxiang/assets/data/catalog.js	584489	sha256:6f1e84b63dbf93e495e6b7768a0885a570ebb93e625f34ebd6ca37c53292c589
+yingxiang/assets/data/atlas.js	741140	sha256:8d3ab7f14992339b272d1b589e015c026a4ce5c6b3f3998d8fa350919f9e4192
+yingxiang/assets/data/courses.js	99579	sha256:830bc9783e89a66d7cf1b0f68fd7a2577cccdab5d27295b8ede689c5a4ade397
+yingxiang/assets/calculators.js	603949	sha256:7b84eb8b39fd8f2fd1a66075e7daef6046cce801beab242f0407a5a5e81737cb
+
+## 批3 媒体层1（换图/poster/图集涂抹）：24 个文件，2964432 字节
+yingxiang/assets/sprite/f112.webp.b64	376528	sha256:d1913d0411136b3f0d4ff76562955cb6fe06031b1435385a791a6736da4d5e75
+yingxiang/assets/sprite/f130.webp.b64	346980	sha256:974c23787e5d78739620d99079ee3e541371ec586ee184d67596da4975f3d7fa
+yingxiang/assets/sprite/f159.webp.b64	663132	sha256:89564ea3b52c0d5c0b8ff033fdcd41f40a4049a1aaad9bb38ada3aa574ae9cfa
+yingxiang/assets/sprite/f207.webp.b64	410296	sha256:5ca377474a621150d78f8f3c18bf59ef9f519773007a688abe4eba6fbedc0026
+yingxiang/assets/full/aortic-flap.webp.b64	18704	sha256:59d59fc54659e4022744ae37ef061a916a62e472f039b4c7aa2b049dea721df1
+yingxiang/assets/full/carotid-doppler.webp.b64	27940	sha256:8af45e5e2dce98c36332ab97054693271b5799c62ecf4046d066e02dd834c8d0
+yingxiang/assets/full/pneumothorax-us.webp.b64	33312	sha256:fea10e22f1520f0b889ec089a6cb76e6670754330473793bff8dfe769dd31313
+yingxiang/assets/full/real-1102.webp.b64	78480	sha256:29acf25008f81c475048404e4a3534763de433448c67e6541a202d5857508310
+yingxiang/assets/full/real-1231.webp.b64	52036	sha256:55e28aa7c1351318ec6dd81c5d700ece4024f2a7a91c41593b51d0818d6be4a9
+yingxiang/assets/full/real-139.webp.b64	32396	sha256:0dcf198553c91fb0e2533112b914bf8d46be191e86e4a323902ccb0b1316f878
+yingxiang/assets/full/real-141.webp.b64	83008	sha256:1fca83a9e804c2febbbbd4b60c4fc8de78323301ea2df7b61bfb69782f46e4d0
+yingxiang/assets/full/real-151.webp.b64	302700	sha256:3c050300c12854e7890680c7730d7f1be7ebf55c04c07f5f2d067a7342d7236b
+yingxiang/assets/full/real-156.webp.b64	29296	sha256:f5170c5f8dfc2df7c616036552ae7c6ec668c7271387f9ad2530cb27d72dac68
+yingxiang/assets/full/real-195.webp.b64	27064	sha256:01edf4a6545e5a9a9af3adf54cc194382900a2c3162f150e14ee66940e5afcd3
+yingxiang/assets/full/real-340.webp.b64	30008	sha256:6546200486118613e88952733968a2737d09f75e344b2d3e8ce5b7fba8c9bda3
+yingxiang/assets/full/real-346.webp.b64	16136	sha256:c72d7ae6961530babe47d80d9760a5e2b91b7d7a3a3719a8ded2511d2c9f4948
+yingxiang/assets/full/real-359.webp.b64	55824	sha256:93dc1548a5a65bdfefc04a77028ada108d8b2c634373e3cb2cafb066bbda54f6
+yingxiang/assets/full/real-363.webp.b64	53144	sha256:15901beb72431d1c804cd2e5d6a0bf4abcaf7f7f84776f7945eb6537127cb41f
+yingxiang/assets/full/real-388.webp.b64	28312	sha256:a018f29a7642aab3f3c05862a054c0b81148c9e35409584ea2ae861b21373009
+yingxiang/assets/full/real-393.webp.b64	78576	sha256:188e09b55175013d60b96cac82dced54db6bdca653e55567ce97bd2d24a9e90f
+yingxiang/assets/full/real-490.webp.b64	7732	sha256:8e30e6be5cffa0411633fe1c71b9fbdab1fc08f0dbde0c21acb2e117db4cab2c
+yingxiang/assets/full/real-519.webp.b64	103860	sha256:3205e1cbe0460469f457c219cbbba8eceadc538a58835f36bc570e1935b1248e
+yingxiang/assets/full/real-534.webp.b64	76672	sha256:4487347d32c2576b8cf3cc4d1261f1402865d6520be609a706026c5c54ef0030
+yingxiang/assets/full/real-688.webp.b64	32296	sha256:e7c256cebda5152af0063500ac7c4a7c8fcceece494cd62ae8f06dfd83b9e509
+
+## 批4 媒体层2（换图/poster/图集涂抹/清单）：40 个文件，1646074 字节
+yingxiang/assets/full/real-696.webp.b64	135364	sha256:74275572542d4772011f851092ba33ee529b5a682946f510e84f3f3cf7fc9819
+yingxiang/assets/full/real-795.webp.b64	11872	sha256:f7dc5dc2f9cb7a2d916dcdaee2abf4eebbde7b3076215ea187911f8a0453280b
+yingxiang/assets/full/real-921.webp.b64	89080	sha256:e4b6925525661419fd8110c383aeb7d7cc96576c7c4937a8bbeae059e7f69d76
+yingxiang/assets/full/real-922.webp.b64	96304	sha256:7514be9d950d44d7d24675c314cc5ef2efea82c35c802fc5377dfbff990559ef
+yingxiang/assets/full/real-965.webp.b64	53276	sha256:32a4a7b5a4e7030483c88af5e62319c57d4852a86b11480e977bc72301f5b729
+yingxiang/assets/img/aortic-flap.webp.b64	20936	sha256:643e45e65492e1d17a79478cda4b29c88a00e4a150f42ed8bea8670d38b17a0c
+yingxiang/assets/img/brain-7t-axial.webp.b64	19028	sha256:05ac389ab800da651687ccebb55e804852a24bc4a813b6430d2dc94d856b59dd
+yingxiang/assets/img/brain-7t-coronal.webp.b64	22520	sha256:f08e8c57bf44b6a7634d19edc15b52223e7902e9c0b734794a0303ded2684a71
+yingxiang/assets/img/carotid-doppler.webp.b64	31880	sha256:4c409c21464893de2b8cb95301d5f61886a663bdd8cdd733d0db937d17b1fc35
+yingxiang/assets/img/pneumothorax-us.webp.b64	36672	sha256:047089a6ccf1fce908a01fd2d62e2215c59be382c31049a8aad9ed14b3345401
+yingxiang/assets/img/real-1231.webp.b64	59044	sha256:9929fd71e48289b433b261fcc07f568db1ebdd6169ab45e571787959fef66b4d
+yingxiang/assets/img/shoulder-us-impingement.webp.b64	42080	sha256:49c17c137810669b209c3b8170e441b5fbcb1542f00b0c7e0ee3d545517fc6d1
+yingxiang/assets/img/shoulder-us.webp.b64	32912	sha256:abae7a1b2c85332ad49c5f09383676fb98ce8a2a5bc67386f71ca5a40ebfb422
+yingxiang/assets/img/temporal-anatomy.webp.b64	23508	sha256:27f0f5f9ed6501bd699cb1a19d1f63fa809f61a44ce627ab6706498afec235e1
+yingxiang/assets/thumb/aortic-flap.webp.b64	14856	sha256:fcddaa805daaeb6fc467fa51cb6b34b12bbbb6361ad5d27262db88b9a6da04a7
+yingxiang/assets/thumb/carotid-doppler.webp.b64	23604	sha256:87d0b471d9637fe86a545e999f423dc64a0f777ba8bfe2e695bba7a615da87bb
+yingxiang/assets/thumb/pneumothorax-us.webp.b64	13692	sha256:826dc47448acf94af887191a80d0aed32ba550eaaef68ed050fe14076270e5cb
+yingxiang/assets/thumb/real-1102.webp.b64	37840	sha256:d9a9c44c81b590857e9a74098aa339c01cabdb29265f46ee932dbb94008cdb33
+yingxiang/assets/thumb/real-1231.webp.b64	39984	sha256:ab5af77ce91a51970bd7ea1e2d43cdcd79995c5b1ae16c0f63c6a675be0c7b41
+yingxiang/assets/thumb/real-139.webp.b64	24948	sha256:0f84092a2077c04c04f91a63386d487a05a1c53d890e30def218ab926f877a2a
+yingxiang/assets/thumb/real-141.webp.b64	51672	sha256:f8f06cdf25da99501b2513066379a48b3e2873828165585173fce7d10f27e255
+yingxiang/assets/thumb/real-151.webp.b64	50584	sha256:0e9a260becf682292a140c9b32dcf82796a37afc86a613b7e7a43d9d794dde53
+yingxiang/assets/thumb/real-156.webp.b64	10056	sha256:0980ddf4b6f2bb7eda9924854994e4388c30402a1a0f13e3ad6784b19d4acb7d
+yingxiang/assets/thumb/real-195.webp.b64	13212	sha256:7eb91be284a50262e3b263e2fbf151a6eae94dc5332f72d7a4a28e1bbdb7f93b
+yingxiang/assets/thumb/real-340.webp.b64	14872	sha256:d665278c28bf7a0175e7bf9232f206ac0ab1535a31b3a4d3303d5f2422a57a86
+yingxiang/assets/thumb/real-346.webp.b64	8296	sha256:69ce84345cfa4f9e58b3f0a96675d06a04f4a3ebfa3fd415bd8c66eeb0e86283
+yingxiang/assets/thumb/real-359.webp.b64	26824	sha256:556d21c27fbc203b4f14a3577c4e34f1d306712e3899f71ac281614c79f718c4
+yingxiang/assets/thumb/real-363.webp.b64	24404	sha256:f32328858e773d66822fd57c8fd2c6776d299d0a45478675c312823ec814a882
+yingxiang/assets/thumb/real-388.webp.b64	15188	sha256:4cac8836b1c4ff03c09fa793c56c7df8338278b83f57ed9e65c4fe3c0eee20b3
+yingxiang/assets/thumb/real-393.webp.b64	39936	sha256:a59a4469327cb24664cb11f73b6b234d7d0ad32da7ec6881f8230aaee0207bc4
+yingxiang/assets/thumb/real-490.webp.b64	6052	sha256:95d9310e88d9cadb520700ae85292291b88e0f439440c1100830b87484d8023b
+yingxiang/assets/thumb/real-519.webp.b64	49752	sha256:6d7e2baeba0ba561cfe45dc7b06434a58a2a4f215fe2e1ae0139ba0ed6097fb3
+yingxiang/assets/thumb/real-534.webp.b64	45392	sha256:8d84968751d906adfa157efbcdd2db6be9cb798df6b7716573aba86ca579e4e2
+yingxiang/assets/thumb/real-688.webp.b64	15236	sha256:a6049b52f51a61de72817fd72a186d25b09af0fe9f6a4f454b3931e8c043270b
+yingxiang/assets/thumb/real-696.webp.b64	30996	sha256:b0605dd56aff4f872a343ef9d6eb2bdca4daf7d632dc7d9f2a06ca02cfaa2374
+yingxiang/assets/thumb/real-795.webp.b64	5568	sha256:9a0eaf33628642c9d9d44db8c9a2b70c7ae0a474aec53653cb0564a65c21eab1
+yingxiang/assets/thumb/real-921.webp.b64	43912	sha256:998f8ebafa99b50f542bf74644a725844bb2e56840461b4ff8ab587d57e84956
+yingxiang/assets/thumb/real-922.webp.b64	46440	sha256:bc5dcb7c4a84912540101b6cebecfb8dc8614190e956ab7a91426648b7e1599e
+yingxiang/assets/thumb/real-965.webp.b64	41752	sha256:578197494f842281d4a79bb5286606d4de889d5b43dfa3de04d1e89d86796104
+yingxiang/assets-manifest.json	276530	sha256:25bf0666b32ddc61e73696ef5fed34e0d3482521d5114b46e004e129837287e5
+
+## 批5 口径层（index/app/sw/sprite-map，最后推，版号翻转）：4 个文件，436810 字节
+yingxiang/index.html	36981	sha256:af0da2250b7296e05d841cc2c85063700427fc51cf8e8273497ebf74d695e4d8
+yingxiang/sw.js	7457	sha256:f3bb69780bc206ce7fc5858b5452238317bd8e65bd72eda50f0d475cb264b6f4
+yingxiang/assets/app.js	335798	sha256:c307c93b4adada35977a1089524f7842d3542d38fe53e26c36b02c3e1cdf63f2
+yingxiang/assets/sprite-map.js	56574	sha256:e42c2b5dd6ca36a30e0a43e289ed404f996c44abbdd50fdc56f23d880bf635a1
+
+## 删除项（8 个文件，远程删除，不在导出目录内）
+yingxiang/assets/full/real-360.webp.b64	删除（合并去重旧裁切，清单条目与雪碧索引已同步移除）
+yingxiang/assets/thumb/real-360.webp.b64	删除（合并去重旧裁切，清单条目与雪碧索引已同步移除）
+yingxiang/assets/full/real-389.webp.b64	删除（合并去重旧裁切，清单条目与雪碧索引已同步移除）
+yingxiang/assets/thumb/real-389.webp.b64	删除（合并去重旧裁切，清单条目与雪碧索引已同步移除）
+yingxiang/assets/full/real-364.webp.b64	删除（合并去重旧裁切，清单条目与雪碧索引已同步移除）
+yingxiang/assets/thumb/real-364.webp.b64	删除（合并去重旧裁切，清单条目与雪碧索引已同步移除）
+yingxiang/assets/full/real-341.webp.b64	删除（合并去重旧裁切，清单条目与雪碧索引已同步移除）
+yingxiang/assets/thumb/real-341.webp.b64	删除（合并去重旧裁切，清单条目与雪碧索引已同步移除）
+
+合计：导出 75 个文件，10476896 字节；删除 8 个文件；共 5 批，每批 ≤3,000,000 字节。
+未闭环：GitHub 推送待协调者串行执行并线上验版号（20261225b/2026.12.28、每日同日 id、打卡唯一入口、视频54/11/28）；链接版 pack 重打包、公开链接 Sync updates、手机实测不在本导出内。仍存缺口如实保留：#676序列存疑、模板126学习参考、疾病框架级主源无逐条第二源、习题无逐题文献+长度提示133/168、巡览5支未重制、#53旁白音量未重编码。
