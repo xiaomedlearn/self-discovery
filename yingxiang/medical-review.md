@@ -418,3 +418,11 @@
 - `disease-视神经脊髓炎谱系疾病` 正文核改，区分 AQP4-IgG 状态与 MOGAD、短病灶例外及急性发作处置。实看 `real-1096`、`real-1097` 的 thumb/full。1096 两红箭头位于颅颈交界附近，无法从此证明病灶达三节段，已修正图说。1097 各部位切面可辨，具体序列、正常与异常范围需核原图注，已去掉单凭合图确认长节段受累的描述。[NEMOS 诊断](https://pmc.ncbi.nlm.nih.gov/articles/PMC10267280/)、[发作治疗](https://doi.org/10.1007/s00415-023-11910-z)。
 - `real-1124`、`real-1125`、`real-1096`、`real-1097` 的 PMC 图注检索未返回正文；1096 已定位 [出版社](https://amjcaserep.com/abstract/index/idArt/954044)。下一步取出版方 PDF 原图、图注与许可比对。线上预览、详情、放大及相关动态媒体、检查、模板、病例待核。q-disease-13、133 有相关鉴别文字，仍按题库顺序完整审核。
 - 旧六幅图的授权、站内版本与原图比对等未闭环字段延续上批。下一疾病从 `disease-颅内表皮样囊肿` 起。
+
+## 2026-12-27 颅内表皮样囊肿及颅内生殖细胞瘤
+
+基线 9165c14，缓存 20261227b。
+
+- `disease-颅内表皮样囊肿` 复核正文及题解，将 ADC 的比较对象分为脑脊液与脑实质，避免由 DWI 高信号直接断言扩散受限。实看 `real-1068`、`real-1069` 的 thumb/full。1068 原文的 DWI 和 ADC 图注与面板吻合，ADC 整体接近邻近脑实质，已修正图说。1069 黄箭头及轴、冠状切面可辨，完整原图注、各序列及钙化仍待对照出版社原图和 CT。[扩散定量](https://pmc.ncbi.nlm.nih.gov/articles/PMC11543072/)、[1068 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12186845/)、[1069 原论文索引](https://pubmed.ncbi.nlm.nih.gov/40486142/)。
+- `disease-颅内生殖细胞瘤` 复核正文及题解，纠正 β-hCG 升高直接等同其他亚型的说法，补取样与脑积水安全。实看 `real-1066`、`real-1067` 的 thumb/full。1066 对照原文图 1，G 为 CT，已从纯 MRI 合图描述中单列。1067 可见三切面黑箭头，病例索引可读，具体定位、病理关联及原图注待复核。[EANO/SNO/Euracan](https://pmc.ncbi.nlm.nih.gov/articles/PMC8972311/)、[1066 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12948506/)、[1067 原论文索引](https://pubmed.ncbi.nlm.nih.gov/42677339/)。
+- 改动题目 ID 为 `q-disease-2`、`q-disease-63`、`q-disease-120`、`q-disease-124`、`q-disease-125`，复用选项不计入整题复查。四图许可、署名、线上预览与放大均待核；检查、课程、模板及动态媒体按清单。下一疾病 `disease-急性播散性脑脊髓炎`。前批图和待核事项保留。

@@ -307,3 +307,12 @@
 - `n10` 核改 ISNCSCI 骶段保留、未测处理边界及自主神经反射异常急症。量表逐项分级和其他工具继续按清单。`sci-scooting-weight-shift`、`spinal-braces` 已实看，前者与病例报道图 2 的坐位挪移匹配，后者为下肢支具场景。图不能用于判断神经分级。两图原始许可、操作细节与线上放大待核。[ISNCSCI](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/)、[自主神经功能指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152175/)、[挪移病例](https://pmc.ncbi.nlm.nih.gov/articles/PMC9674043/)。
 - `dn4` 按原研究复核问诊七项、查体三项、0/1 与完整版 ≥4/10，明确未检查留空和结果仅供筛查。0、3、4、10 与缺项五例在页面计分函数通过，保留记录格式。授权原文、线上录入与保存仍待核。[原始验证](https://pubmed.ncbi.nlm.nih.gov/15733628/)。
 - 本批关联图均为静态图。既有 `n05` 视频和 `n01` 剂量、图源及操作待核记录保留。下一正文 `n11`，量表 `borg`。
+
+## 2026-12-27 轮椅转移、帕金森运动与 Borg RPE
+
+基线 9165c14，缓存 20261227b。
+
+- `n11` 修订转移保护、减压方案与皮肤异常处理。实看 `home-wheelchair`、`wheelchair-wheel`，分别是居家轮椅场景和脚轮特写，无法验证操作。已标为参考并登记转移、推进和减压示范缺口。原文件及许可、站内交互待继续核。[PVA 上肢保护](https://pva.org/wp-content/uploads/2021/09/cpg_upperlimb.pdf)、[NSW 压力再分配](https://aci.health.nsw.gov.au/networks/spinal-cord-injury/pi-toolkit/management/address-causative-and-contributing-factors/ensure-pressure-redistribution-strategies-are-effective)。
+- `n12` 核改提示策略、开关期和跌倒风险，运动总量写作适合者长期目标，补急症与复评条件。实看 `parkinson-class`，画面为坐姿上肢活动，撤去坐站示范暗示。Commons 标 CC0 1.0。照片与原文件像素、线上交互及完整运动示范待核。[APTA 指南](https://doi.org/10.1093/ptj/pzab302)、[运动建议](https://www.parkinson.org/sites/default/files/documents/Parkinsons-Exercise-Guidelines-1025.pdf)。
+- `borg` 核改 6–20 标准版的施测说明，删除以活动举例固定对应分值及全人群强度分带。既有等级、记录格式保留，6–20 各分值与缺项共 16 例通过。若用于正式量表实施，原量表授权和锚点译文仍待复核；线上保存交互待查。[Borg 原始论文](https://pubmed.ncbi.nlm.nih.gov/7154893/)。
+- 正文从 `n13`、量表从 `mmrc` 继续。n05 动态媒体与 n01 剂量、图源及操作的未闭环记录不变。
