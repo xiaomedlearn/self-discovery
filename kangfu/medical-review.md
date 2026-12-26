@@ -288,3 +288,13 @@
 - `n06` 正文按任务导向练习、约束诱导适用条件及患肩保护核改。关联尺度和操作仍须逐项验收。`mirror-therapy` 已实看站内照片，原发布说明为截肢后幻肢痛示例，Commons 标公有领域，已改为原理参考并登记缺少卒中上肢专属示范。线上交互及其他相关训练媒体待核。[NICE](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)、[EXCITE](https://pubmed.ncbi.nlm.nih.gov/20814005/)、[海军原照及许可](https://commons.wikimedia.org/wiki/File:110613-N-YM336-079_(5880440625).jpg)。
 - `nrs` 疼痛强度自评，保留 0–10 整数与既有录入、保存格式，去掉一刀切的严重度及干预分带。慢性疼痛变化值适用边界已补。页面实际计算函数 0–10 各级和缺项共 12 例通过。线上操作与保存交互待复测。[Farrar 原始研究](https://pubmed.ncbi.nlm.nih.gov/11690728/)、[IMMPACT](https://doi.org/10.1016/j.jpain.2007.09.005)。
 - 正文下次从 `n07`、工具从 `vas` 继续。其余关联病例、课程和早批次媒体继续保留待核。
+
+## 2026-12-26 脑卒中步态训练、AFO 与 VAS
+
+基线 103149d，缓存版本 20261226d。
+
+- `n07` 核改步行强度、减重辅助与实际环境验证的适用边界，保留突发神经或心肺症状的急症提示。`anti-gravity-treadmill`、`gait-harness`、`walking-assist` 均实看站内照片。吊带图是截肢康复的平衡练习，已改图说；三图统一列为设备和辅助场景参考，暂无核实的卒中专属操作示范。原始发布、许可逐项和线上放大仍待核。[步行训练指南](https://pubmed.ncbi.nlm.nih.gov/31834165/)、[NICE](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)。
+- `n08` 核改 AFO 个体化试配、支具与鞋具复评、皮肤风险，单次步速不作为停用依据。`afo` 已实看贴合站内图的装置外观并定位 [Commons 原文件页](https://commons.wikimedia.org/wiki/File:AFO_brace_for_foot_drop.JPG)，图仅供装置识别，许可版本、实际步行、穿戴操作及线上放大待核。[AFO/FES 指南](https://pubmed.ncbi.nlm.nih.gov/33675603/)。
+- `vas` 按原始方法区分 100 mm 连续线段及本站保留的 0.5 分离散录入，移除通用干预分带和借用 NRS 百分比的说法。页面计算函数的 0、0.5、5.5、10、缺项、上下越界及偏离步进共八例通过，线上交互与保存待复测。[Huskisson](https://doi.org/10.1016/S0140-6736(74)90884-8)。
+- `n05` 的 `tug-test`、`four-stage-balance` 已登记 [CDC 资源页](https://www.cdc.gov/steadi/hcp/clinical-resources/) 的原片线索。本站视频仍待实际播放对照画面、音轨、字幕与关键时段。n01 的原图、非专属助行图、剂量措辞与操作示范保留待核。相关工具、病例、课程亦继续按清单。
+- 正文下次从 `n09` 起，工具从 `dn4` 起。

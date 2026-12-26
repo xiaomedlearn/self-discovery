@@ -398,3 +398,14 @@
 - `disease-Rathke囊肿`、`q-disease-0` 核改。区分囊内结节、蛋白性高信号与出血，补视功能及垂体卒中急症提示。实看 `real-1180` 和 `real-1181` 的预览和放大资产。1180 原文图 1 核对矢状 T1、蓝箭头和大小，图说保留疑诊。1181 实看 A 矢状、B 冠状及红箭头，原文图注未取得，撤去未经核实的视交叉受压和垂体柄移位断言。两图出版许可及线上交互待核。[垂体学会共识](https://www.nature.com/articles/s41574-025-01134-8)、[AJNR 对照研究](https://pubmed.ncbi.nlm.nih.gov/26251436/)、[垂体卒中急症](https://pmc.ncbi.nlm.nih.gov/articles/PMC5314810/)、[1180](https://pmc.ncbi.nlm.nih.gov/articles/PMC13342429/)、[1181](https://pmc.ncbi.nlm.nih.gov/articles/PMC12150398/)。
 - `disease-脑结核瘤`、`q-disease-122` 正文及 `q-disease-67` 关联选项核改。区分干酪病灶阶段和扩散、治疗后反常反应及残留强化，补腰穿安全。实看 `real-1204` 和 `real-1205` 的预览和放大资产。1204 三张轴位图可见箭头所指病灶，文章题名证实右颞，完整图注及许可仍待核。1205 对照 A–F，保守表述 E、F 扩散，需从出版方核对原图注、侧标及许可。[结核性脑膜炎指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC12419961/)、[颅内结核性占位综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC6996525/)、[1204](https://pmc.ncbi.nlm.nih.gov/articles/PMC13075975/)、[1205](https://pmc.ncbi.nlm.nih.gov/articles/PMC13528597/)。
 - 未查到两条对应的单独题解以外病例入口，相关检查、模板、课程和嵌入视频仍待全量核验。未实测线上预览、详情及放大，不能以本批静态图审查代替。下一疾病 `disease-脑弓形虫病`，接 `disease-颅内脂肪瘤`。
+
+## 2026-12-26 脑弓形虫病、颅内脂肪瘤与前批图源补查
+
+基线 103149d，缓存版本 20261226d。
+
+- `disease-脑弓形虫病` 正文与相关题解核改。明确影像重叠、HIV 患者活检评估的适用条件及及时沟通占位风险。实看 `real-1152`、`real-1153` 的 thumb/full，1152 为带箭头的三张轴位强化图，1153 A–D 的序列名称可读，已核改该合图说明。原文图注、侧别、许可、线上预览/详情/放大待核。[NIH 指南](https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/toxoplasmosis)。
+- `disease-颅内脂肪瘤` 正文与相关题解核改。纠正 T2 恒高、病灶必稳定及症状归因，补脂肪信号与伴随畸形。实看 `real-1144`、`real-1145` 的 thumb/full，1144 为成对矢状图，1145 为 CT/MR 合图。各面板图注、具体序列与许可待对原文，线上预览/详情/放大待核。[42 例 MRI 研究](https://pubmed.ncbi.nlm.nih.gov/2119122/)。
+- 本批关联题目变动 ID：`q-disease-1`、`q-disease-10`、`q-disease-15`、`q-disease-72`。前批遗漏登记的复用干扰项为 `q-disease-62`、`q-disease-124`，未计为整题复查。检查、模板、独立病例与视频待清查。
+- `real-1204` 已对出版社图 1 图注和许可页复核：轴位 T1、T2 和增强 T1，右颞病灶最初影像倾向脓肿，后经病理确诊。已修正图说、来源链接和许可字段，出版页明确 CC BY-NC-ND 4.0。站内缩略/大图与原始像素的几何、裁切及标记对照尚未完成，许可状态不算通过。下一步取出版社原图对照，发现实质改动或超许可用途时换获许可图或只链接原图。[出版页](https://amjcaserep.com/abstract/full/idArt/951659)。
+- `real-1205`、`real-1181` 的 DOI 直达源未能读取原图注和许可页，检索定位到论文，仍保留待查出版方 PDF 原图，勿将站内 A/B 裁图当全图。`real-1180`、`real-712`、`real-713` 保留既有已核图注与未核许可，DOI 线索分别为 10.1177/2050313X261458654、10.1111/petr.70569、10.1002/pmf2.70496，下一步核对出版许可原文。
+- 下一疾病从 `disease-原发中枢神经系统淋巴瘤` 起。其他模块及旧批次媒体续按清单。

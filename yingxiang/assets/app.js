@@ -12,7 +12,7 @@ const stem = (p) => p.split("/").pop().replace(/\.[^.]+$/, "");
 const CONN = navigator.connection || {};
 const SLOW = !!(CONN.saveData || /^(slow-)?2g$|^3g$/.test(CONN.effectiveType || "") || (CONN.downlink && CONN.downlink < 1.2));
 const POSTER_KEEP = {"aortic-echo":1,"aortic-flap":1,"aortic-tee":1,"bronchoscopy":1,"carotid-doppler":1,"carotid-duplex":1,"course-abdomen":1,"course-cardio":1,"course-chest":1,"course-head":1,"course-lower":1,"course-spine":1,"course-upper":1,"fetal-us":1,"gallbladder-us":1,"gyne-scan":1,"hcm-echo":1,"pneumothorax-us":1,"teaching-overview":1,"thyroid-elasto":1,"ct-rotation":1,"lowdose-hrct":1,"standard-hrct":1,"head-mri-t2":1,"brain-7t-axial":1,"brain-cta-spot":1,"sinus-bone":1,"sinus-soft":1,"sinus-sag":1,"molar-microct":1,"eye-us":1,"temporal-anatomy":1,"carotid-plaque":1,"thorax-lung":1,"thorax-media":1,"lung-us-how":1,"mammo-3d":1,"coronary-dissection":1,"cardiac-mri-flow":1,"barium-swallow":1,"liver-ceus":1,"kidney-us":1,"kidney-mra":1,"knee-mri-cor":1,"knee-mri-tra":1,"lumbar-mri-t2":1,"shoulder-us":1};
-function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261226c"; }
+function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261226d"; }
 const SPR = (() => {
   const m = window.__SPRITE__;
   if (!m) return null;
@@ -30,7 +30,7 @@ function spriteRect(st, kind) {
   return (kind === "f" ? SPR.f : SPR.t)[SPR.idx[st]];
 }
 function sheetUrl(kind, sheet, retry) {
-  return "assets/sprite/" + kind + String(sheet).padStart(3, "0") + ".webp?v=20261226c" + (retry ? "&r=" + retry : "");
+  return "assets/sprite/" + kind + String(sheet).padStart(3, "0") + ".webp?v=20261226d" + (retry ? "&r=" + retry : "");
 }
 /* 图集缓存：同一集只下一次；最多留 5 集解码图，旧的释放防手机内存爆 */
 const sheetCache = new Map();
@@ -463,7 +463,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + (["atlas","catalog","diseases","courses","templates","quiz"].includes(name) ? "?v=20261226c" : "?v=20261226c");
+    s.src = CHUNKS[name] + (["atlas","catalog","diseases","courses","templates","quiz"].includes(name) ? "?v=20261226d" : "?v=20261226d");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1557,7 +1557,7 @@ function homeView() {
     ["7 报告模板", "cat:templates"], ["8 习题背诵", "page:quiz:today"],
   ];
   return '<main><div class="hero"><div class="wrap">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between"><span class="pill">影像智学 · 版本 20261226c</span>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between"><span class="pill">影像智学 · 版本 20261226d</span>' +
     '<button type="button" class="iconbtn" data-act="search" aria-label="全局搜索">⌕</button></div>' +
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
@@ -2671,7 +2671,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261226c";
+      sc.src = "assets/calculators.js?v=20261226d";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
@@ -2779,10 +2779,10 @@ function syncInfoView() {
     '<p class="small dim" style="margin:0;line-height:1.8">这一页是网站版的版本指纹：和原版、链接版对账时逐项比这里。库条目与视频数由本页数据实时算出；计算器分类数与章节枢纽数是逐项枚举核对后写入的构成数，下方逐项列明。</p>' +
     infoBlock("版本标记",
       row("网站版内容标记", "2026.12.28（2026-12-25 争议清零同步原版，含 GitHub med01–med09）") +
-      row("网站版版本（index/app/sw 缓存版本）", "20261226c") +
+      row("网站版版本（index/app/sw 缓存版本）", "20261226d") +
       row("网站版文件", "index.html + sw.js + assets/（app.js、数据分片、媒体 .b64）") +
       '<p class="small dim" style="margin:10px 0 0;line-height:1.8">2026-12-24 R6 超时遗留同步轮：链接版升 20261224a、版本号明示轮升 20261224b、同步中心口径修正轮升 20261224c，网站版同步至 20261224c，内容与原版 2026.12.26 一致（图片 30 结论、13 条目位替换图入图/缺口 9 明示、127 模板学习参考、2 支旁白重配音声字同步、视频患者 56+演示 9+巡览 28）；网站版数据分片、app.js 与新增/更新媒体已同步，sw.js 缓存版本升 20261224c，打开后会按新缓存版本重新取资源。</p>') +
-    infoBlock("2026-12-25 争议清零同步（20261226c · 原版 2026.12.28）",
+    infoBlock("2026-12-25 争议清零同步（20261226d · 原版 2026.12.28）",
       row("图片26/27裁决", "18张待专业复核逐张裁决：通过改图注4、整幅换图/合并去重13（删 real-360/389/364/341 旧裁切文件与图集像素）、#676颈椎MR序列存疑降级保留（不作序列判读依据）；9处替换缺口全换入合规图（#1182全身骨扫描头足完整目检、#681腕MR为ND许可整图未改编）。仍存1张存疑，不得宣称零争议") +
       row("模板127依据", "127份逐份挂最高级依据：A1（NS-RADS 2022）去学习参考、B110具名依据+学习参考双标（ACR实践参数年份以门户原文首页核填）、C16保留学习参考并写明已查来源；186份中126份仍标学习参考") +
       row("计算器127验算", "127项逐个验算326算例，17处硬错误+19处校验缺口已修复（calculators.js 按原版 tools.tsx 重打包）") +
@@ -2865,7 +2865,7 @@ function aboutView() {
     infoBlock("保存说明",
       "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，未登录时不上传服务器；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入，或登录「学习同步」跨设备同步（链接版记录先导出备份、到网站版导入后再上传云端）。独立案例练习「影像与康复·案例练习 8 例」在首页进入。<b>真实账号登录全流程未实测，案例内容未逐例核验。</b>报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
     infoBlock("同步中心 · 版本指纹",
-      "当前网站版 20261226c · 内容版本 2026.12.28（2026-12-25 争议清零，含 GitHub med01–med09，见 medical-review.md）。版本标记、9 章 + 附录 A/B/C、各项计数构成、计算器分类与视频分章数、与原版的差异（巡览已补齐）集中在一页，可逐项核对。" +
+      "当前网站版 20261226d · 内容版本 2026.12.28（2026-12-25 争议清零，含 GitHub med01–med09，见 medical-review.md）。版本标记、9 章 + 附录 A/B/C、各项计数构成、计算器分类与视频分章数、与原版的差异（巡览已补齐）集中在一页，可逐项核对。" +
       '<div style="margin-top:12px"><button type="button" class="btn ghost" data-act="page:syncinfo" aria-label="打开同步中心 · 版本指纹">打开同步中心 · 版本指纹</button></div>') +
     infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
 }
@@ -3529,7 +3529,7 @@ function loadModel3d(host) {
   if (!modelScriptPromise) {
     modelScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "assets/3d.js?v=20261226c";
+      s.src = "assets/3d.js?v=20261226d";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
