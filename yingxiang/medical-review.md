@@ -390,3 +390,11 @@
 - `real-712`、`real-713` 已逐张查看站内 thumb/full 并对照原论文图 1。712 左为冠状位 CTA，右为 CTA 三维重建，修正预览错误并对应箭头和星号。713 为剑突下四腔 TTE，星号为三尖瓣赘生物，活动度和反流不可由单帧评估。两图许可还须查出版方许可原文，线上预览、详情、放大交互待复测。[712 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13842255/)、[713 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13830825/)。
 - `real-90`、`real-390`、`real-637` 的实际画面、序列、原图注及许可待核。本批只修订教学文字，未将图片计为已核。关联检查全条、内嵌课程、病例与动态媒体尚待核。q-disease-69、71 的相关文字待独立检查。
 - 缓存版本 20261226b，语法与数据结构检查完成。下一疾病从 `disease-Rathke囊肿` 起，接 `disease-脑结核瘤`。其他模块维持固定清单和未核状态。
+
+## 2026-12-26 Rathke 囊肿与脑结核瘤
+
+基线 9a379b7，缓存版本 20261226c。固定清单顺序及前批待核记录继续有效。
+
+- `disease-Rathke囊肿`、`q-disease-0` 核改。区分囊内结节、蛋白性高信号与出血，补视功能及垂体卒中急症提示。实看 `real-1180` 和 `real-1181` 的预览和放大资产。1180 原文图 1 核对矢状 T1、蓝箭头和大小，图说保留疑诊。1181 实看 A 矢状、B 冠状及红箭头，原文图注未取得，撤去未经核实的视交叉受压和垂体柄移位断言。两图出版许可及线上交互待核。[垂体学会共识](https://www.nature.com/articles/s41574-025-01134-8)、[AJNR 对照研究](https://pubmed.ncbi.nlm.nih.gov/26251436/)、[垂体卒中急症](https://pmc.ncbi.nlm.nih.gov/articles/PMC5314810/)、[1180](https://pmc.ncbi.nlm.nih.gov/articles/PMC13342429/)、[1181](https://pmc.ncbi.nlm.nih.gov/articles/PMC12150398/)。
+- `disease-脑结核瘤`、`q-disease-122` 正文及 `q-disease-67` 关联选项核改。区分干酪病灶阶段和扩散、治疗后反常反应及残留强化，补腰穿安全。实看 `real-1204` 和 `real-1205` 的预览和放大资产。1204 三张轴位图可见箭头所指病灶，文章题名证实右颞，完整图注及许可仍待核。1205 对照 A–F，保守表述 E、F 扩散，需从出版方核对原图注、侧标及许可。[结核性脑膜炎指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC12419961/)、[颅内结核性占位综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC6996525/)、[1204](https://pmc.ncbi.nlm.nih.gov/articles/PMC13075975/)、[1205](https://pmc.ncbi.nlm.nih.gov/articles/PMC13528597/)。
+- 未查到两条对应的单独题解以外病例入口，相关检查、模板、课程和嵌入视频仍待全量核验。未实测线上预览、详情及放大，不能以本批静态图审查代替。下一疾病 `disease-脑弓形虫病`，接 `disease-颅内脂肪瘤`。

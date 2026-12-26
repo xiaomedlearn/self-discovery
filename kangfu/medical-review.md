@@ -279,3 +279,12 @@
 - `n04` 正文区分被动阻力、速度依赖性痉挛和挛缩。修订功能目标、复评及专科干预。关联 `mas` 明确 1+ 与 4 级表述，删除固定干预阈值与一档变化的一般化说法；六级、未选择和 1+ 显示通过测试。历史保存键和内部取值保持兼容。`tardieu` 只核对正文关联用途，逐肌群操作、计分及缺失规则待独立审核。[Bohannon 与 Smith](https://pubmed.ncbi.nlm.nih.gov/3809246/)、[Fleuren 等](https://pubmed.ncbi.nlm.nih.gov/19770162/)、[Patrick 与 Ada](https://pubmed.ncbi.nlm.nih.gov/16541938/)、[NICE NG236](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)。
 - `pt-explain` 已实看站内原尺寸及核对美军原始发布说明与 Commons 公有领域记录，图为康复沟通场景。n03 的实际分期示范仍缺。`ashworth-stretch-test` 已实看站内原尺寸，为被动肘检查的两个静帧，修正图说，速度及评分不能从图读取。原文图注及许可文字仍待核。两条当前关联均为照片，线上预览、详情与放大待复测。[原始发布](https://www.hoa.africom.mil/image/40272/cjtf-hoa-physical-therapist-takes-care-of-troops-in-kismayo-somalia)、[Commons](https://commons.wikimedia.org/wiki/File:CJTF-HOA_physical_therapist_takes_care_of_troops_in_Kismayo,_Somalia_(9066755).jpg)、[痉挛传感器先导研究](https://doi.org/10.3390/s24165276)。
 - 下次康复正文从 `n05` 起。量表独立全量审核从 `nrs` 起。课程、病例、音视频和前批未核项继续保留。
+
+## 2026-12-26 平衡与步态、偏瘫上肢及数字疼痛评分
+
+基线 9a379b7，缓存版本 20261226c。
+
+- `n05` 正文核改 10 米步行走道长度与实际计时距离、步速分层的适用范围和急症提示。Berg、TUG、10 米步行与四阶段平衡的逐工具评分仍按工具清单核对。`tug-test`、`four-stage-balance` 的本站视频、音轨、字幕、时间覆盖和原片许可待实际播放，未以已有说明代替核验。下一步对照 CDC 原片逐段检查。[ANPT 方案](https://www.neuropt.org/docs/default-source/cpgs/core-outcome-measures/core-measure-10-meter-walk-test-%2810mwt%29_final.pdf)、[Perry 队列](https://pubmed.ncbi.nlm.nih.gov/7762050/)。
+- `n06` 正文按任务导向练习、约束诱导适用条件及患肩保护核改。关联尺度和操作仍须逐项验收。`mirror-therapy` 已实看站内照片，原发布说明为截肢后幻肢痛示例，Commons 标公有领域，已改为原理参考并登记缺少卒中上肢专属示范。线上交互及其他相关训练媒体待核。[NICE](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)、[EXCITE](https://pubmed.ncbi.nlm.nih.gov/20814005/)、[海军原照及许可](https://commons.wikimedia.org/wiki/File:110613-N-YM336-079_(5880440625).jpg)。
+- `nrs` 疼痛强度自评，保留 0–10 整数与既有录入、保存格式，去掉一刀切的严重度及干预分带。慢性疼痛变化值适用边界已补。页面实际计算函数 0–10 各级和缺项共 12 例通过。线上操作与保存交互待复测。[Farrar 原始研究](https://pubmed.ncbi.nlm.nih.gov/11690728/)、[IMMPACT](https://doi.org/10.1016/j.jpain.2007.09.005)。
+- 正文下次从 `n07`、工具从 `vas` 继续。其余关联病例、课程和早批次媒体继续保留待核。
