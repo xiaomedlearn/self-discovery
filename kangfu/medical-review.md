@@ -270,3 +270,12 @@
 ### 独立病例入口（8）
 
 `acl`、`meniscus`、`knee`、`shoulder`、`achilles`、`lumbar`、`swallow`、`walk`。课程章节、题解及其余内嵌资料须再清点并补入。
+
+## 2026-12-26 Brunnstrom 与改良 Ashworth
+
+基线 fe6b80b。从 n03 接续检查 n04。缓存版本 20261226b。
+
+- `n03` 正文核对 Brunnstrom 原始方法与现代卒中康复指南。区分部位分期与功能结局，清理将分期当训练阶梯的重复表述。`brunnstrom` 关联录入说明同步，I–VI 六个选择和未选择状态通过页面计算函数测试。各部位动作项目与线上操作仍待核。[Brunnstrom 1966](https://doi.org/10.1093/ptj/46.4.357)、[NICE NG236](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)。
+- `n04` 正文区分被动阻力、速度依赖性痉挛和挛缩。修订功能目标、复评及专科干预。关联 `mas` 明确 1+ 与 4 级表述，删除固定干预阈值与一档变化的一般化说法；六级、未选择和 1+ 显示通过测试。历史保存键和内部取值保持兼容。`tardieu` 只核对正文关联用途，逐肌群操作、计分及缺失规则待独立审核。[Bohannon 与 Smith](https://pubmed.ncbi.nlm.nih.gov/3809246/)、[Fleuren 等](https://pubmed.ncbi.nlm.nih.gov/19770162/)、[Patrick 与 Ada](https://pubmed.ncbi.nlm.nih.gov/16541938/)、[NICE NG236](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)。
+- `pt-explain` 已实看站内原尺寸及核对美军原始发布说明与 Commons 公有领域记录，图为康复沟通场景。n03 的实际分期示范仍缺。`ashworth-stretch-test` 已实看站内原尺寸，为被动肘检查的两个静帧，修正图说，速度及评分不能从图读取。原文图注及许可文字仍待核。两条当前关联均为照片，线上预览、详情与放大待复测。[原始发布](https://www.hoa.africom.mil/image/40272/cjtf-hoa-physical-therapist-takes-care-of-troops-in-kismayo-somalia)、[Commons](https://commons.wikimedia.org/wiki/File:CJTF-HOA_physical_therapist_takes_care_of_troops_in_Kismayo,_Somalia_(9066755).jpg)、[痉挛传感器先导研究](https://doi.org/10.3390/s24165276)。
+- 下次康复正文从 `n05` 起。量表独立全量审核从 `nrs` 起。课程、病例、音视频和前批未核项继续保留。

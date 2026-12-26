@@ -380,3 +380,13 @@
 37–54：`mammo-3d`、`coronary-dissection`、`cardiac-mri-flow`、`barium-swallow`、`liver-ceus`、`kidney-us`、`kidney-mra`、`knee-mri-cor`、`knee-mri-tra`、`lumbar-mri-t2`、`shoulder-us`、`realtime-mri-thorax`、`brain-mra-rotate`、`brain-7t-coronal`、`retinal-detachment-us`、`sinus-ct-annotated`、`thyroid-3d-us`、`pneumothorax-ct`
 
 55–66：`pneumothorax-us-s1`、`pneumothorax-us-s3`、`cardiac-tamponade-us`、`bicuspid-aortic-valve`、`ivc-obstruction-echo`、`gallbladder-ceus`、`renal-artery-angio`、`fetal-movements-3d`、`hydrocele-us`、`fetal-spine-3d-us`、`shoulder-us-impingement`、`tibialis-hernia-us`
+
+## 2026-12-26 心肌炎与感染性心内膜炎
+
+基线 fe6b80b，前批固定清单及待核记录继续有效。
+
+- `disease-心肌炎`、`q-disease-74` 正文及 `tpl-磁共振-心脏MRI` 对应示例已核改。区分 Lake Louise 两类指标同阳性和单类阳性，补循环或心律急症优先、心内膜下强化的例外及重返运动多维评估。[ESC 2025](https://academic.oup.com/eurheartj/article/46/40/3952/8234483)、[2018 CMR 专家建议](https://pubmed.ncbi.nlm.nih.gov/30545455/)。
+- `disease-感染性心内膜炎`、`q-disease-77`、`q-disease-95` 干扰项及 `tpl-超声-经食管心脏超声` 对应示例已核改。明确 TTE、TEE、复查、心脏 CT 与 FDG PET/CT 的适用范围；区分 ESC 与 Duke-ISCVID 对术后摄取的分类，去掉单凭尺寸的风险断言。[ESC 2023](https://academic.oup.com/eurheartj/article/44/39/3948/7243107)、[Duke-ISCVID 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10681650/)。
+- `real-712`、`real-713` 已逐张查看站内 thumb/full 并对照原论文图 1。712 左为冠状位 CTA，右为 CTA 三维重建，修正预览错误并对应箭头和星号。713 为剑突下四腔 TTE，星号为三尖瓣赘生物，活动度和反流不可由单帧评估。两图许可还须查出版方许可原文，线上预览、详情、放大交互待复测。[712 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13842255/)、[713 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13830825/)。
+- `real-90`、`real-390`、`real-637` 的实际画面、序列、原图注及许可待核。本批只修订教学文字，未将图片计为已核。关联检查全条、内嵌课程、病例与动态媒体尚待核。q-disease-69、71 的相关文字待独立检查。
+- 缓存版本 20261226b，语法与数据结构检查完成。下一疾病从 `disease-Rathke囊肿` 起，接 `disease-脑结核瘤`。其他模块维持固定清单和未核状态。
