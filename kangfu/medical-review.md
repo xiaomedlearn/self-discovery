@@ -298,3 +298,12 @@
 - `vas` 按原始方法区分 100 mm 连续线段及本站保留的 0.5 分离散录入，移除通用干预分带和借用 NRS 百分比的说法。页面计算函数的 0、0.5、5.5、10、缺项、上下越界及偏离步进共八例通过，线上交互与保存待复测。[Huskisson](https://doi.org/10.1016/S0140-6736(74)90884-8)。
 - `n05` 的 `tug-test`、`four-stage-balance` 已登记 [CDC 资源页](https://www.cdc.gov/steadi/hcp/clinical-resources/) 的原片线索。本站视频仍待实际播放对照画面、音轨、字幕与关键时段。n01 的原图、非专属助行图、剂量措辞与操作示范保留待核。相关工具、病例、课程亦继续按清单。
 - 正文下次从 `n09` 起，工具从 `dn4` 起。
+
+## 2026-12-27 卒中肩痛、脊髓损伤与 DN4
+
+基线 f459132，缓存 20261227a。
+
+- `n09` 核改支撑与转移、超过 90° 被动抬肩的条件和弛缓期吊带适用边界。`shoulder-sling-elastic`、`elbow-forearm-orthosis` 已实看，分别匹配弹性吊带三视图与肘前臂支撑两视图。原始资料分别为随机试验与试验方案。许可原文、图注细节、佩戴全过程及线上放大待核。[指南](https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/2-shoulder-pain-and-complex-regional-pain-syndrome)、[吊带原试验](https://pubmed.ncbi.nlm.nih.gov/36011613/)、[前臂支撑方案](https://pubmed.ncbi.nlm.nih.gov/41940290/)。
+- `n10` 核改 ISNCSCI 骶段保留、未测处理边界及自主神经反射异常急症。量表逐项分级和其他工具继续按清单。`sci-scooting-weight-shift`、`spinal-braces` 已实看，前者与病例报道图 2 的坐位挪移匹配，后者为下肢支具场景。图不能用于判断神经分级。两图原始许可、操作细节与线上放大待核。[ISNCSCI](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/)、[自主神经功能指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152175/)、[挪移病例](https://pmc.ncbi.nlm.nih.gov/articles/PMC9674043/)。
+- `dn4` 按原研究复核问诊七项、查体三项、0/1 与完整版 ≥4/10，明确未检查留空和结果仅供筛查。0、3、4、10 与缺项五例在页面计分函数通过，保留记录格式。授权原文、线上录入与保存仍待核。[原始验证](https://pubmed.ncbi.nlm.nih.gov/15733628/)。
+- 本批关联图均为静态图。既有 `n05` 视频和 `n01` 剂量、图源及操作待核记录保留。下一正文 `n11`，量表 `borg`。
