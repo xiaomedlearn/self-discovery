@@ -258,3 +258,15 @@
 
 289–301: `artful-dementia`、`facial-mirror-frown`、`calf-stretch-spastic-diplegia`、`tka-quadriceps-tasks`、`pulmonary-rehab-exercises`、`bp-measurement-auscultation`、`facial-mirror-eyebrow`、`parallel-bars-afo-gait`、`short-foot-exercise`、`tibial-plateau-postop-knee-rom`、`elbow-rom-strength-exercise`、`recovery-position-simulation`、`nmes-dorsiflexor-electrodes`
 
+
+## 2026-12-26 医学正文续核
+
+基线 c7eda1ee，页面 20261225c。按既有顺序核对 n01 后续，再处理 n02。
+
+- `n01` 三处安全补充已在 main 的正文确认，涉及任何经口摄入前吞咽筛查、肩保护与减压护肤分开、出院前居家场景核查。前批图片原始出处和许可链、线上放大与操作媒体缺口保留。相关量表按各自 ID 完整复核。
+- `n02` 正文与关联工具 `fuglmeyer` 交叉核对。上肢 66 分、下肢 34 分，完整运动域最高 100 分。区分反射的特定评分规则、未测与零分，移除缺乏通用依据的总分严重度分带。保留分量表录入格式。调用页面实际计算函数，用合成值测试 0、100、正常合计、缺上肢、缺下肢、上肢越界、下肢越界、小数共八例，全部符合预期。已保存记录无需迁移，其历史解释和线上交互未逐个复核。[原始量表](https://pubmed.ncbi.nlm.nih.gov/1135616/)、[上肢手册](https://www.gu.se/sites/default/files/2024-01/FM-UE%20eng%20240117%20MANUAL.pdf)、[下肢手册](https://www.gu.se/sites/default/files/2024-01/FM-LE%20eng%2024-01-17%20MANUAL.pdf)、[RehabMeasures](https://www.sralab.org/rehabilitation-measures/fugl-meyer-assessment-motor-recovery-after-stroke)。
+- n02 关联 `fma-pinch` 实际画面、出处、许可及线上展示待核。原表逐动作审核、关联课程和病例交互待核。版本 20261226a，线上交互待复测。下次正文从 `n03` 起。工具仍沿既有量表顺序，从 `nrs` 开始，提前交叉核对的 `fuglmeyer` 保留字段记录。
+
+### 独立病例入口（8）
+
+`acl`、`meniscus`、`knee`、`shoulder`、`achilles`、`lumbar`、`swallow`、`walk`。课程章节、题解及其余内嵌资料须再清点并补入。
