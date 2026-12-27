@@ -325,3 +325,12 @@
 - `n14` 核改疲劳干预、热敏感与疑复发的处理边界。实看 `ms-mri-dir` 轴位影像及 `stationary-bike` 一般功率车场景，标明缺少 MS 专属操作示范。原文件、标注、许可及线上交互待复核。[NICE NG220](https://www.nice.org.uk/guidance/ng220/chapter/Recommendations)。
 - `mmrc` 对照 GOLD 2027 图 2.12，更正 2 级按自己步速步行仍需因气促停步的条件。保留等级和存储格式，区分气促等级与 COPD 综合分组。实际计分函数 0–4 各等级及缺项六例通过。译文整表与线上保存交互待复测。[GOLD](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=53)。
 - 下一正文 `n15`，量表 `mmt`。既有 `n05` CDC 两支视频、`n01` 图源、剂量和操作待核项保留。
+
+## 2026-12-27 周围神经损伤、小脑性共济失调与徒手肌力
+
+基线 38d747c，缓存 20261227d。
+
+- `n15` 核改再生估计、术后早期保护与转诊时机，避免疑断裂等损伤按再生速度等待。实看 `ulnar-nerve-splints`，与原文图 3 两种支具对应，仅为儿童个案场景。许可原文、实际佩戴步骤及线上交互待核。[康复综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC11998971/)、[支具原病例](https://pmc.ncbi.nlm.nih.gov/articles/PMC10879349/)。
+- `n16` 核改突发共济失调急症、训练证据与复评。实看 `ataxia-coordination` 的三个静帧，改为个案训练场景，暂不以单帧断言为步态动作。原图注、授权与完整动作待核，SARA 逐项按量表顺序。[系统综述](https://pubmed.ncbi.nlm.nih.gov/39866519/)、[病例出处](https://pubmed.ncbi.nlm.nih.gov/39507173/)。
+- `mmt` 保留既有 0–5 及 3+、4+ 记录，区分 MRC 整数级和本站可选细分，去掉无统一依据的百分比和分带。页面计分函数八档及缺项共九例通过。具体肌群操作、变体授权与线上保存待核。[MRC](https://www.ukri.org/councils/mrc/facilities-and-resources/find-an-mrc-facility-or-resource/mrc-muscle-scale/)。
+- 下一正文 `n17`、量表 `grip`。n05 两支 CDC 对照视频、n13 视频剪辑及 n01 图源、剂量和操作仍保留待核。

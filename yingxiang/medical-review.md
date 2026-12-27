@@ -434,3 +434,11 @@
 - `disease-急性播散性脑脊髓炎` 正文核改，明确儿童框架的非发热性脑病条件、MRI 局限和三个月后新发病灶需要复评。实看 `real-1040`、`real-1041` 的 thumb/full。1040 三幅轴位图可见白质高信号及箭头，修正从分布推断病灶同龄的图说。1041 三幅轴位图可见融合高信号。两组均未完整取得出版社图注与许可，待比对病例细节、序列和线上三种显示。[IPMSSG](https://doi.org/10.1177/1352458513484547)、[综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7121338/)。
 - `disease-脑发育性静脉畸形` 正文和题解核改，区分静脉引流变异、合并分流及出血来源。实看 `real-984`、`real-985` 的 thumb/full。984 为合并 AVM 病例，原图注与 CTA、DSA 分面及红、绿标记对应。985 对照原文图 1，c 为 DSA、d 为随访增强 MRI，已更正图说。两组原图许可、署名和线上预览放大待核。[AJNR 综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC10171382/)、[984 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11959049/)、[985 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11980714/)。
 - `q-disease-125` 为正文关联题，`q-disease-16` 与 `q-disease-68` 只同步复用选项。检查、病例、模板及动态媒体继续按固定清单；旧批图源和许可待核项不清除。下一疾病为 `disease-低颅压综合征`。
+
+## 2026-12-27 低颅压综合征与脑淀粉样血管病
+
+基线 38d747c，缓存 20261227d。
+
+- `disease-低颅压综合征` 核改一线检查、常规影像和开放压阴性局限、积液与漏点区别及合并血肿的急症判断。实看 `real-956`、`real-957` 的 thumb/full。957 核对原文图 1 的 C7/T1、T2/3 腹侧积液并修正不能直接定位漏点。956 各切面与 T5/T6 标注实看，原出处完整图注未得，Bern 分值、造影方式及细节不计完成。许可、署名和线上交互均待核。[多学科指南](https://doi.org/10.1136/jnnp-2023-331166)、[957 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13224222/)。
+- `disease-脑淀粉样血管病` 核改 Boston 2.0 临床影像条件，删除 SWI 筛查容易延误再灌注的表述。实看 `real-930`、`real-1229` 的 thumb/full，930 图说标清混合分布。1229 可辨两幅轴位及一幅矢状位，原图侧别与标注、两图原始许可及线上交互仍待核。[Boston 2.0 原始验证](https://pmc.ncbi.nlm.nih.gov/articles/PMC9389452/)、[AHA/ASA 2026](https://doi.org/10.1161/STR.0000000000000513)。
+- 关联题目变动 `q-disease-4`、`q-disease-21`、`q-disease-116`，复用选项未计整题通过。检查、病例、模板及前批图片待核项保留。下一疾病 `disease-可逆性后部脑病综合征`。
