@@ -460,3 +460,14 @@
 - `disease-垂体卒中` 核改出血与非出血性梗死、CT 阴性局限、视功能与循环急症处理。实看 `real-872`、`real-873` 的 thumb/full，均为冠、矢状 T1。872 核对原论文图 2 说明为急性事件后 30 天；873 的原图号和时相待核。许可版本、署名与线上图像交互尚未确认，图资产与图说本批不发布改动。[急症共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC5314810/)、[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC5891682/)、[两图原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10065329/)。
 - `disease-渗透性脱髓鞘综合征` 核改早期阴性、DWI 与 ADC 解读、延迟复查及与急性卒中的鉴别。实看 `real-844`、`real-845` 的 thumb/full。844 六序列标签可辨，845 三面板及箭头可辨；原始时相、具体箭头含义和原文许可仍须完整核对，不发布图或图说改动。[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC6804268/)、[低钠管理](https://pmc.ncbi.nlm.nih.gov/articles/PMC10843202/)、[844 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6337981/)、[845 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC7305570/)。
 - 关联题目变动 `q-disease-5`、`q-disease-12`、`q-disease-69`、`q-disease-74`、`q-disease-127`，复用选项不计整题通过。目录检查、病例、模板和其余模块继续按清单。下一疾病 `disease-脑囊虫病`。此前六幅交接图与旧版线上交互等未闭环项目保留。
+
+## 2026-12-28 脑囊虫病与颅咽管瘤
+
+主分支 30cfeed 只更新 Iron Log，本批从医学审核草稿 94469ae 续接。候选缓存 20261228a，部署和线上交互待复测。
+
+- `disease-脑囊虫病` 复核单发与多发、囊内头节、非增强 CT 与 MRI 分类、三维重 T2 序列及急症处置。未处理的脑积水或弥漫性脑水肿先控制颅压，拟抗寄生虫治疗前做眼底检查。删除笼统套用结核病指南的主源条目。依据 [IDSA／ASTMH 指南](https://www.idsociety.org/practice-guideline/neurocysticercosis/)及 [Del Brutto 等诊断标准](https://pubmed.ncbi.nlm.nih.gov/28017213/)。
+- `real-816` 实看缩略图和全图，四个轴位面板及箭头可辨。原文图 2 对应 A 囊内头节、B/C 扩散显示、D 脑室造瘘后囊虫位置不同。原文许可 CC BY 4.0。仍需原像素、侧别和线上交互对照。[病例图源](https://pmc.ncbi.nlm.nih.gov/articles/PMC9053524/)。
+- `real-817` 实看缩略图和全图。原文 25 岁病例图版与六面板吻合。A/B 轴位 T2 和 FLAIR，C/D 轴位及冠状位重 T2，E/F 轴位及矢状位增强 T1，第四脑室囊性病灶与室管膜强化。原文标明开放 CC Attribution，具体版本链接、原像素、侧别、线上交互待核。[原始病例系列](https://pmc.ncbi.nlm.nih.gov/articles/PMC8958657/)。
+- `disease-颅咽管瘤` 对照 WHO 的两个肿瘤类型及放疗后早期囊性增大的解释，分别记录囊实成分与视路、下丘脑、第三脑室关系。同步 `tpl-磁共振-鞍区MRI` 的异常示例，钙化按已有 CT 描述。依据 [WHO CNS5 摘要](https://pmc.ncbi.nlm.nih.gov/articles/PMC8328013/)、[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC10366287/)、[儿科 RAPNO](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925711/)及 [放疗后原始队列](https://pubmed.ncbi.nlm.nih.gov/22692563/)。
+- `real-788` 缩略/全图与 [Alboqami 等图 1](https://doi.org/10.1016/j.heliyon.2024.e32112) 六面板布局匹配，A–C CT、D–F 增强 MRI。原文 CC BY-NC 4.0。`real-789` 缩略/全图与 [Tian 等图 1](https://doi.org/10.3389/fneur.2023.1098600) 八面板布局匹配，含 CT、MRI 及术后 H 图，原文 CC BY。原图像素、标注全量、逐图署名和前台预览/详情/放大仍待核。本批图资产、许可字段和图说沿用基线。
+- `q-disease-128` 同步正确选项及解析，`q-disease-17`、`q-disease-117` 仅更新复用选项。检查、病例及动态资料按原清单待核。条目、图集和答案索引一致性及脚本语法通过。本地 Chromium 缺少可执行文件，浏览器测试未运行。早批六张交接图的原图比对和许可待核继续保留。下一疾病 `disease-海绵状血管畸形`。

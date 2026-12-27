@@ -276,7 +276,7 @@
 基线 fe6b80b。从 n03 接续检查 n04。缓存版本 20261226b。
 
 - `n03` 正文核对 Brunnstrom 原始方法与现代卒中康复指南。区分部位分期与功能结局，清理将分期当训练阶梯的重复表述。`brunnstrom` 关联录入说明同步，I–VI 六个选择和未选择状态通过页面计算函数测试。各部位动作项目与线上操作仍待核。[Brunnstrom 1966](https://doi.org/10.1093/ptj/46.4.357)、[NICE NG236](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)。
-- `n04` 正文区分被动阻力、速度依赖性痉挛和挛缩。修订功能目标、复评及专科干预。关联 `mas` 明确 1+ 与 4 级表述，删除固定干预阈值与一档变化的一般化说法；六级、未选择和 1+ 显示通过测试。历史保存键和内部取值保持兼容。`tardieu` 只核对正文关联用途，逐肌群操作、计分及缺失规则待独立审核。[Bohannon 与 Smith](https://pubmed.ncbi.nlm.nih.gov/3809246/)、[Fleuren 等](https://pubmed.ncbi.nlm.nih.gov/19770162/)、[Patrick 与 Ada](https://pubmed.ncbi.nlm.nih.gov/16541938/)、[NICE NG236](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)。
+- `n04` 正文区分被动阻力、速度依赖性痉挛和挛缩。修订功能目标、复评及专科干预。关联 `mas` 明确 1+ 与 4 级表述，删除固定干预阈值与一档变化的一般化说法；六级、未选择和 1+ 显示通过测试。历史保存键和内部取值保持兼容。`tardieu` 只核对正文关联用途，逐肌群操作、计分及缺失规则待独立审核。[Bohannon 与 Smith](https://pubmed.ncbi.nlm.nih.gov/3809245/)、[Fleuren 等](https://pubmed.ncbi.nlm.nih.gov/19770162/)、[Patrick 与 Ada](https://pubmed.ncbi.nlm.nih.gov/16541938/)、[NICE NG236](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)。
 - `pt-explain` 已实看站内原尺寸及核对美军原始发布说明与 Commons 公有领域记录，图为康复沟通场景。n03 的实际分期示范仍缺。`ashworth-stretch-test` 已实看站内原尺寸，为被动肘检查的两个静帧，修正图说，速度及评分不能从图读取。原文图注及许可文字仍待核。两条当前关联均为照片，线上预览、详情与放大待复测。[原始发布](https://www.hoa.africom.mil/image/40272/cjtf-hoa-physical-therapist-takes-care-of-troops-in-kismayo-somalia)、[Commons](https://commons.wikimedia.org/wiki/File:CJTF-HOA_physical_therapist_takes_care_of_troops_in_Kismayo,_Somalia_(9066755).jpg)、[痉挛传感器先导研究](https://doi.org/10.3390/s24165276)。
 - 下次康复正文从 `n05` 起。量表独立全量审核从 `nrs` 起。课程、病例、音视频和前批未核项继续保留。
 
@@ -349,6 +349,17 @@
 基线 623bdfa，缓存 20261227f。
 
 - `n19` 核改角膜保护、卒中急诊提示、贝尔麻痹时限以及电刺激证据边界。实看 `facial-mirror-eyebrow`、`facial-mirror-frown` 及 `bell-palsy`。前两幅为不同镜面辅助静帧，第三幅见示齿不对称。待核面肌操作全过程、原图注与许可版本、线上预览与放大，不据静帧判断完整操作或病因。[耳鼻咽喉学会指南](https://doi.org/10.1177/0194599813505967)、[加拿大指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC4150706/)、[镜面病例](https://pmc.ncbi.nlm.nih.gov/articles/PMC9638723/)。
-- `n20` 核改早期转介、Tinel 征局限、修复后保护及供体动作训练。实看 `velpeau-sling` A、B，显示吊带及前臂支具，不能由静帧得出固定剂量。原文图注、适用语境、许可和交互待核。本批仅上线医学文字。[成人损伤综述](https://pubmed.ncbi.nlm.nih.gov/30707114/)、[手术时机系统综述](https://pubmed.ncbi.nlm.nih.gov/29999446/)、[康复方案综述](https://pubmed.ncbi.nlm.nih.gov/37139070/)、[支具病例](https://pmc.ncbi.nlm.nih.gov/articles/PMC11380546/)。
+- `n20` 核改早期转介、Tinel 征局限、修复后保护及供体动作训练。实看 `velpeau-sling` A、B，显示吊带及前臂支具，不能由静帧得出固定剂量。原文图注、适用语境、许可和交互待核。本批候选仅提交医学文字。[成人损伤综述](https://pubmed.ncbi.nlm.nih.gov/30707114/)、[手术时机系统综述](https://pubmed.ncbi.nlm.nih.gov/29999446/)、[康复方案综述](https://pubmed.ncbi.nlm.nih.gov/37139070/)、[支具病例](https://pmc.ncbi.nlm.nih.gov/articles/PMC11380546/)。
 - `pinch` 按捏力原始研究复核用途与比较条件，明确本站用指尖捏均值保存主值、侧捏和三指捏为独立明细。未测不能以 0 或其他类型代填。八例计分测试通过，包括有效主值与明细、两端、缺项、步进和越界。保留既有字段和保存格式。体位手册原版、施测动作与线上保存交互待核。[常模研究](https://pubmed.ncbi.nlm.nih.gov/3970660/)、[测量可靠性](https://pubmed.ncbi.nlm.nih.gov/6715829/)。
 - 后续正文 `n21`、工具 `mas`。先前 n01、n05、n13 等的图源、音轨、字幕和时段继续待核。
+
+## 2026-12-28 卒中后疲劳与参与、神经源性膀胱肠道及 MAS
+
+主分支 30cfeed，从医学审核草稿 94469ae 续接。候选缓存 20261228a，部署待复测。
+
+- `n21` 核改筛查时点、抗抑郁药适用范围、参与目标和急症提示。证据卡换为条目直接出处。关联疲劳与情绪工具、课程和病例仍按各自清单核验。[加拿大卒中最佳实践：情绪](https://www.strokebestpractices.ca/recommendations/activity-participation-following-stroke/1-mood-and-depression)、[睡眠和疲劳](https://www.strokebestpractices.ca/recommendations/activity-participation-following-stroke/2--sleep-health-and-post-stroke-fatigue)、[NICE NG236](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)、[氟西汀随机试验](https://pubmed.ncbi.nlm.nih.gov/17124389/)。
+- `n21` 实看 `post-stroke-home-task-training` 四格，为站立任务、厨房、桌边及户外场景。原图裁切逐像素、署名和许可待核。[原研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC13279111/)。实看 `music-therapy` 前 15 秒采样，约 0–2 秒乐器特写、4–6 秒人物、8–12 秒共同演奏、14–15 秒字幕提示转介。站内 18.37 秒、AAC 约 18.36 秒，烧录字幕已抽看，尾段、旁白逐句、原声音轨来源及相关授权仍待对照。[DVIDS 出处索引](https://commons.wikimedia.org/wiki/File:Over_1,000_Music_Therapy_Sessions_Delivered_at_BDAACH_(997116).webm)。
+- `n22` 核改成人间歇导尿个体化原则、无症状菌尿例外、肠道方案及 T6 或更高位自主神经反射异常。实看 `intermittent-catheterization-training` 图，本站画面是用品平铺。原出处描述为模型操作教学，材料对应、原图裁切和署名仍待对照。用品图缺完整操作示范，须另找合规资源。[EAU](https://uroweb.org/guidelines/neuro-urology/chapter/the-guideline)、[EAUN 施行手册](https://nurses.uroweb.org/wp-content/uploads/EAUN-Guideline-Urethral-intermittent-catheterisation-in-adults-2024.pdf)、[IDSA](https://www.idsociety.org/practice-guideline/asymptomatic-bacteriuria/)、[肠道指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC8115581/)、[自主神经指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152175/)、[图片出处与 CC BY 3.0](https://commons.wikimedia.org/wiki/File:Urinary_catheterization_with_a_doll.jpg)。
+- `mas` 对照原始肘屈肌研究及作者施测说明，修正 1 级的两种表现，说明体位、约一秒的施测条件和未测留空。修复历史 `n04` 误指兔肌损伤研究的 PMID 链接。六级、1+ 显示及缺项共七组通过页面计分函数，保留数值编码。实际施测示范、条目授权字段及量表浏览器保存仍待核。[Bohannon 与 Smith](https://pubmed.ncbi.nlm.nih.gov/3809245/)、[作者施测说明](https://www.sralab.org/sites/default/files/2017-06/Modified%20Ashworth%20Scale%20Instructions.pdf)。
+- `n05/tug-test` 实查站内 15.60 秒短片帧，约 4 秒起立，6 秒向前走，8 秒转身，14–15 秒回坐，旁护可见，2–15 秒烧录任务提示和风险字幕抽看，末句容易被读作单项预测，需要结合正式工具审核改写。`n05/four-stage-balance` 站内 18 秒，前约 7 秒有站立画面，之后为讲者，抽看 2–8 秒中文烧录字幕，10 秒后所查帧无中文字幕，AAC 约 8.9 秒，只覆盖前半。两支 Commons 来源页的旧 YouTube ID 与 CDC 当前链接不同，仍须实播原片对照具体版本，逐句校验站内旁白、原音、字幕与片段时码。媒体继续待核。[CDC](https://www.cdc.gov/steadi/hcp/clinical-resources/)。
+- 脚本语法、正文与量表 ID、扫描范围和候选缓存检查通过。本地 Chromium 缺少执行文件，预览、放大和线上交互待复测。下一正文 `c01`，下一量表 `tardieu`。保留 `n01`、`n05`、`n13` 的媒体和其他待核字段。
