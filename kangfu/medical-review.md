@@ -343,3 +343,12 @@
 - `n18` 明确中重度成人适用范围、模拟任务与驾驶评估、外部记忆支持，统一急救警示并去掉固定复评间隔。[INCOG 总论](https://pubmed.ncbi.nlm.nih.gov/36594856/)、[注意](https://pubmed.ncbi.nlm.nih.gov/36594858/)、[执行](https://pubmed.ncbi.nlm.nih.gov/36594859/)、[记忆](https://pubmed.ncbi.nlm.nih.gov/36594861/)、[独立综述](https://pubmed.ncbi.nlm.nih.gov/30926291/)、[NICE](https://www.nice.org.uk/guidance/ng232/chapter/Recommendations)、[CDC](https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html)、[驾驶评估](https://msktc.org/tbi/factsheets/driving-after-traumatic-brain-injury)。实看 `tbi-cognitive-rehab` 并核对[原图与公有领域标注](https://commons.wikimedia.org/wiki/File:Occupational_therapy_130403-F-HG907-007.jpg)。原图说明为轻型损伤地图阅读活动，仅作场景图，缺专属操作示范。
 - `grip` 属测量工具。[AWGS 2025](https://doi.org/10.1038/s43587-025-01004-y)与[解读](https://pmc.ncbi.nlm.nih.gov/articles/PMC13163934/)核对最大值及界值，单侧结果单独提示。区分[卒中早期](https://pubmed.ncbi.nlm.nih.gov/18760153/)与[桡骨远端骨折后握力下降](https://pubmed.ncbi.nlm.nih.gov/24817380/)，[综述](https://pubmed.ncbi.nlm.nih.gov/30774209/)不支持通用改善阈值。保留原字段与历史数据。原页面函数双侧、单侧、空值、零值、精度及范围测试 12/12 通过。体位手册版本、握力演示及保存交互仍待核。
 - 269 条正文、1496 项工具的 ID 及顺序不变。下一正文 `n19`、量表 `pinch`。先前 n01、n05、n13 等图片出处、视频画面、音轨、字幕及时段待核项全部保留。
+
+## 2026-12-27 面神经麻痹、成人臂丛损伤及捏力
+
+基线 623bdfa，缓存 20261227f。
+
+- `n19` 核改角膜保护、卒中急诊提示、贝尔麻痹时限以及电刺激证据边界。实看 `facial-mirror-eyebrow`、`facial-mirror-frown` 及 `bell-palsy`。前两幅为不同镜面辅助静帧，第三幅见示齿不对称。待核面肌操作全过程、原图注与许可版本、线上预览与放大，不据静帧判断完整操作或病因。[耳鼻咽喉学会指南](https://doi.org/10.1177/0194599813505967)、[加拿大指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC4150706/)、[镜面病例](https://pmc.ncbi.nlm.nih.gov/articles/PMC9638723/)。
+- `n20` 核改早期转介、Tinel 征局限、修复后保护及供体动作训练。实看 `velpeau-sling` A、B，显示吊带及前臂支具，不能由静帧得出固定剂量。原文图注、适用语境、许可和交互待核。本批仅上线医学文字。[成人损伤综述](https://pubmed.ncbi.nlm.nih.gov/30707114/)、[手术时机系统综述](https://pubmed.ncbi.nlm.nih.gov/29999446/)、[康复方案综述](https://pubmed.ncbi.nlm.nih.gov/37139070/)、[支具病例](https://pmc.ncbi.nlm.nih.gov/articles/PMC11380546/)。
+- `pinch` 按捏力原始研究复核用途与比较条件，明确本站用指尖捏均值保存主值、侧捏和三指捏为独立明细。未测不能以 0 或其他类型代填。八例计分测试通过，包括有效主值与明细、两端、缺项、步进和越界。保留既有字段和保存格式。体位手册原版、施测动作与线上保存交互待核。[常模研究](https://pubmed.ncbi.nlm.nih.gov/3970660/)、[测量可靠性](https://pubmed.ncbi.nlm.nih.gov/6715829/)。
+- 后续正文 `n21`、工具 `mas`。先前 n01、n05、n13 等的图源、音轨、字幕和时段继续待核。

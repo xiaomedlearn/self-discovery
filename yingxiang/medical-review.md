@@ -452,3 +452,11 @@
 - `disease-弥漫性轴索损伤` 分开[Adams 原始病理分级](https://pubmed.ncbi.nlm.nih.gov/2767623/)和[影像定位](https://pmc.ncbi.nlm.nih.gov/articles/PMC10452517/)，补充[急诊 CT 与 MRI 的用途](https://pubmed.ncbi.nlm.nih.gov/27262056/)。脑脂肪栓塞鉴别区分 [DWI 星空征](https://pubmed.ncbi.nlm.nih.gov/11740000/)与 [SWI 微出血](https://pmc.ncbi.nlm.nih.gov/articles/PMC8010501/)。
 - 实看 `real-900`、`real-901` 的缩略图和全图。[病例原文](https://doi.org/10.7759/cureus.116362)列 CC BY 4.0。图 2 是入院后第 7 天 MRI，明确 A–F 分面与随访边界。图 1 的 A 图以箭头示右小脑出血、圆圈标第四脑室，B 图示白质出血。原始文件逐像素与完整署名复验待办。旧版线上 MRI 大图可打开，键盘可切 CT，鼠标切换需复测。
 - `q-disease-126` 同步正确选项与解析，`q-disease-64`、`q-disease-121` 同步复用选项。366 疾病、368 题的 ID、顺序与既有答案索引测试通过。目录、模板和课程未发现相同误句，病例、动态媒体、旧图源及其余模块待核保留。下一疾病 `disease-垂体卒中`。
+
+## 2026-12-27 垂体卒中与渗透性脱髓鞘
+
+基线 623bdfa，缓存 20261227f，按既有顺序。
+
+- `disease-垂体卒中` 核改出血与非出血性梗死、CT 阴性局限、视功能与循环急症处理。实看 `real-872`、`real-873` 的 thumb/full，均为冠、矢状 T1。872 核对原论文图 2 说明为急性事件后 30 天；873 的原图号和时相待核。许可版本、署名与线上图像交互尚未确认，图资产与图说本批不发布改动。[急症共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC5314810/)、[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC5891682/)、[两图原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC10065329/)。
+- `disease-渗透性脱髓鞘综合征` 核改早期阴性、DWI 与 ADC 解读、延迟复查及与急性卒中的鉴别。实看 `real-844`、`real-845` 的 thumb/full。844 六序列标签可辨，845 三面板及箭头可辨；原始时相、具体箭头含义和原文许可仍须完整核对，不发布图或图说改动。[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC6804268/)、[低钠管理](https://pmc.ncbi.nlm.nih.gov/articles/PMC10843202/)、[844 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6337981/)、[845 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC7305570/)。
+- 关联题目变动 `q-disease-5`、`q-disease-12`、`q-disease-69`、`q-disease-74`、`q-disease-127`，复用选项不计整题通过。目录检查、病例、模板和其余模块继续按清单。下一疾病 `disease-脑囊虫病`。此前六幅交接图与旧版线上交互等未闭环项目保留。
