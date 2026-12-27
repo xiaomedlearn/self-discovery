@@ -442,3 +442,13 @@
 - `disease-低颅压综合征` 核改一线检查、常规影像和开放压阴性局限、积液与漏点区别及合并血肿的急症判断。实看 `real-956`、`real-957` 的 thumb/full。957 核对原文图 1 的 C7/T1、T2/3 腹侧积液并修正不能直接定位漏点。956 各切面与 T5/T6 标注实看，原出处完整图注未得，Bern 分值、造影方式及细节不计完成。许可、署名和线上交互均待核。[多学科指南](https://doi.org/10.1136/jnnp-2023-331166)、[957 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13224222/)。
 - `disease-脑淀粉样血管病` 核改 Boston 2.0 临床影像条件，删除 SWI 筛查容易延误再灌注的表述。实看 `real-930`、`real-1229` 的 thumb/full，930 图说标清混合分布。1229 可辨两幅轴位及一幅矢状位，原图侧别与标注、两图原始许可及线上交互仍待核。[Boston 2.0 原始验证](https://pmc.ncbi.nlm.nih.gov/articles/PMC9389452/)、[AHA/ASA 2026](https://doi.org/10.1161/STR.0000000000000513)。
 - 关联题目变动 `q-disease-4`、`q-disease-21`、`q-disease-116`，复用选项未计整题通过。检查、病例、模板及前批图片待核项保留。下一疾病 `disease-可逆性后部脑病综合征`。
+
+## 2026-12-27 可逆性后部脑病综合征与弥漫性轴索损伤
+
+基线 c2d759f，缓存 20261227e。按清单连续处理两项。以发布后的 GitHub Pages 实测为准。
+
+- `disease-可逆性后部脑病综合征` 修订不对称分布、扩散受限及随访时机，区分 PRES 与早期 DWI 阴性卒中。[临床影像队列](https://pmc.ncbi.nlm.nih.gov/articles/PMC2861971/)、[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7308488/)、[缺血性卒中荟萃分析](https://pubmed.ncbi.nlm.nih.gov/28615423/)。
+- 实看 `real-928`、`real-929` 的缩略图和全图。929 与[产后子痫病例](https://doi.org/10.7759/cureus.114755)图 1 四支黄箭头相符，指尾状核与外囊后部，顶枕部为原文图 2。该病例无 MRI 或复查 CT，不断言影像逆转。图 1 改作预览和主图。928 标有 1a、1b，未能将[原文图注](https://doi.org/10.1093/omcr/omag207)的具体层面、序列与本站两面板逐一对应，保留待核提示，不据此判断强化与扩散。两篇原文均列 CC BY 4.0，928 文件对应、逐图署名和原图像素比对仍待核。
+- `disease-弥漫性轴索损伤` 分开[Adams 原始病理分级](https://pubmed.ncbi.nlm.nih.gov/2767623/)和[影像定位](https://pmc.ncbi.nlm.nih.gov/articles/PMC10452517/)，补充[急诊 CT 与 MRI 的用途](https://pubmed.ncbi.nlm.nih.gov/27262056/)。脑脂肪栓塞鉴别区分 [DWI 星空征](https://pubmed.ncbi.nlm.nih.gov/11740000/)与 [SWI 微出血](https://pmc.ncbi.nlm.nih.gov/articles/PMC8010501/)。
+- 实看 `real-900`、`real-901` 的缩略图和全图。[病例原文](https://doi.org/10.7759/cureus.116362)列 CC BY 4.0。图 2 是入院后第 7 天 MRI，明确 A–F 分面与随访边界。图 1 的 A 图以箭头示右小脑出血、圆圈标第四脑室，B 图示白质出血。原始文件逐像素与完整署名复验待办。旧版线上 MRI 大图可打开，键盘可切 CT，鼠标切换需复测。
+- `q-disease-126` 同步正确选项与解析，`q-disease-64`、`q-disease-121` 同步复用选项。366 疾病、368 题的 ID、顺序与既有答案索引测试通过。目录、模板和课程未发现相同误句，病例、动态媒体、旧图源及其余模块待核保留。下一疾病 `disease-垂体卒中`。

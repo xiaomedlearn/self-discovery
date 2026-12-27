@@ -334,3 +334,12 @@
 - `n16` 核改突发共济失调急症、训练证据与复评。实看 `ataxia-coordination` 的三个静帧，改为个案训练场景，暂不以单帧断言为步态动作。原图注、授权与完整动作待核，SARA 逐项按量表顺序。[系统综述](https://pubmed.ncbi.nlm.nih.gov/39866519/)、[病例出处](https://pubmed.ncbi.nlm.nih.gov/39507173/)。
 - `mmt` 保留既有 0–5 及 3+、4+ 记录，区分 MRC 整数级和本站可选细分，去掉无统一依据的百分比和分带。页面计分函数八档及缺项共九例通过。具体肌群操作、变体授权与线上保存待核。[MRC](https://www.ukri.org/councils/mrc/facilities-and-resources/find-an-mrc-facility-or-resource/mrc-muscle-scale/)。
 - 下一正文 `n17`、量表 `grip`。n05 两支 CDC 对照视频、n13 视频剪辑及 n01 图源、剂量和操作仍保留待核。
+
+## 2026-12-27 吉兰-巴雷综合征、颅脑损伤认知与握力
+
+基线 c2d759f，缓存 20261227e。连续处理两个正文条目及一项测量工具。发布与线上交互需在部署后另验。
+
+- `n17` 补足早期呼吸肌无力与紧急升级条件，去掉固定复评间隔，保留稳定期个体化康复。[EAN/PNS 指南](https://doi.org/10.1111/ene.16073)、[呼吸监测共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/)、[住院管理](https://pmc.ncbi.nlm.nih.gov/articles/PMC3726082/)、[康复综述](https://pubmed.ncbi.nlm.nih.gov/33567916/)。实看 `gbs-kneeling-transition`，核对[病例图 2](https://doi.org/10.7759/cureus.59042)及 CC BY 4.0，双膝跪位与半跪位两帧不涵盖转移保护全程。
+- `n18` 明确中重度成人适用范围、模拟任务与驾驶评估、外部记忆支持，统一急救警示并去掉固定复评间隔。[INCOG 总论](https://pubmed.ncbi.nlm.nih.gov/36594856/)、[注意](https://pubmed.ncbi.nlm.nih.gov/36594858/)、[执行](https://pubmed.ncbi.nlm.nih.gov/36594859/)、[记忆](https://pubmed.ncbi.nlm.nih.gov/36594861/)、[独立综述](https://pubmed.ncbi.nlm.nih.gov/30926291/)、[NICE](https://www.nice.org.uk/guidance/ng232/chapter/Recommendations)、[CDC](https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html)、[驾驶评估](https://msktc.org/tbi/factsheets/driving-after-traumatic-brain-injury)。实看 `tbi-cognitive-rehab` 并核对[原图与公有领域标注](https://commons.wikimedia.org/wiki/File:Occupational_therapy_130403-F-HG907-007.jpg)。原图说明为轻型损伤地图阅读活动，仅作场景图，缺专属操作示范。
+- `grip` 属测量工具。[AWGS 2025](https://doi.org/10.1038/s43587-025-01004-y)与[解读](https://pmc.ncbi.nlm.nih.gov/articles/PMC13163934/)核对最大值及界值，单侧结果单独提示。区分[卒中早期](https://pubmed.ncbi.nlm.nih.gov/18760153/)与[桡骨远端骨折后握力下降](https://pubmed.ncbi.nlm.nih.gov/24817380/)，[综述](https://pubmed.ncbi.nlm.nih.gov/30774209/)不支持通用改善阈值。保留原字段与历史数据。原页面函数双侧、单侧、空值、零值、精度及范围测试 12/12 通过。体位手册版本、握力演示及保存交互仍待核。
+- 269 条正文、1496 项工具的 ID 及顺序不变。下一正文 `n19`、量表 `pinch`。先前 n01、n05、n13 等图片出处、视频画面、音轨、字幕及时段待核项全部保留。
