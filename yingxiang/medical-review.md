@@ -471,3 +471,13 @@
 - `disease-颅咽管瘤` 对照 WHO 的两个肿瘤类型及放疗后早期囊性增大的解释，分别记录囊实成分与视路、下丘脑、第三脑室关系。同步 `tpl-磁共振-鞍区MRI` 的异常示例，钙化按已有 CT 描述。依据 [WHO CNS5 摘要](https://pmc.ncbi.nlm.nih.gov/articles/PMC8328013/)、[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC10366287/)、[儿科 RAPNO](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925711/)及 [放疗后原始队列](https://pubmed.ncbi.nlm.nih.gov/22692563/)。
 - `real-788` 缩略/全图与 [Alboqami 等图 1](https://doi.org/10.1016/j.heliyon.2024.e32112) 六面板布局匹配，A–C CT、D–F 增强 MRI。原文 CC BY-NC 4.0。`real-789` 缩略/全图与 [Tian 等图 1](https://doi.org/10.3389/fneur.2023.1098600) 八面板布局匹配，含 CT、MRI 及术后 H 图，原文 CC BY。原图像素、标注全量、逐图署名和前台预览/详情/放大仍待核。本批图资产、许可字段和图说沿用基线。
 - `q-disease-128` 同步正确选项及解析，`q-disease-17`、`q-disease-117` 仅更新复用选项。检查、病例及动态资料按原清单待核。条目、图集和答案索引一致性及脚本语法通过。本地 Chromium 缺少可执行文件，浏览器测试未运行。早批六张交接图的原图比对和许可待核继续保留。下一疾病 `disease-海绵状血管畸形`。
+
+## 2026-12-28 海绵状血管畸形与脑动静脉畸形
+
+主分支 30cfeed，续接草稿 97584f3，候选缓存 20261228b。
+
+- `disease-海绵状血管畸形` 核改磁敏感点状灶鉴别、急性出血遮盖典型征象、含铁血黄素环的解释及复查条件。区分 Zabramski MRI 表型与病程。依据 [Alliance 共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC12680281/)及 [Zabramski 原研究](https://pubmed.ncbi.nlm.nih.gov/8113854/)。
+- `real-790` 实看缩略及全图。与 [Bianconi 图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC9736411/)吻合，增强 T1，右额叶 A 轴位、B 冠状位，核对水母头及出血灶标签。原始图片像素、署名许可和线上交互待核。`real-791` 实看两版并对照 [Cha 图 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4630064/)，原文 CC BY-NC 3.0。校正为七幅轴位 A–G，A–D 放射相关，E–G 对照。各幅序列、侧别、原像素和线上交互待核。
+- `disease-脑动静脉畸形` 复核急性出血 CT、CTA/MRA 与 DSA 分工、急性血肿可能遮盖血管巢、Spetzler–Martin 手术风险要素及治疗后残余分流确认。独立出血研究与手术风险分级分开使用。依据 [AHA/ASA](https://doi.org/10.1161/STR.0000000000000134)、[原始分级](https://pubmed.ncbi.nlm.nih.gov/3760956/)及 [自然病程分析](https://pmc.ncbi.nlm.nih.gov/articles/PMC4141996/)。
+- `real-762` 实看缩略及全图。按 [Gamblin 图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8363174/)更正 D/E 为右椎动脉注射，C 为巢内动脉瘤，F 为重建，区分术前可见浅引流与术中另见深引流。`real-763` 实看两版，按 [Loh 图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249148/)更正 D 为恶化后 CT、箭头指对比剂外溢，核对 A/B/C 和右额部标注。两图署名、许可原文、原始像素及前台预览/详情/放大仍待复测，图片文件沿用基线。
+- 同步 `q-disease-129` 的选项与解析，`q-disease-70`、`q-disease-122` 仅同步复用选项。检查、模板、病例和视频的全条目核验按原次序继续。ID、答案索引、语法及缓存测试通过。本批在草稿保存，自动检查与部署后交互仍待确认。下一疾病 `disease-脑膜瘤`。保留六张交接图等既有待核项。

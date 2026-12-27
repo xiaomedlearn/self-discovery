@@ -363,3 +363,13 @@
 - `mas` 对照原始肘屈肌研究及作者施测说明，修正 1 级的两种表现，说明体位、约一秒的施测条件和未测留空。修复历史 `n04` 误指兔肌损伤研究的 PMID 链接。六级、1+ 显示及缺项共七组通过页面计分函数，保留数值编码。实际施测示范、条目授权字段及量表浏览器保存仍待核。[Bohannon 与 Smith](https://pubmed.ncbi.nlm.nih.gov/3809245/)、[作者施测说明](https://www.sralab.org/sites/default/files/2017-06/Modified%20Ashworth%20Scale%20Instructions.pdf)。
 - `n05/tug-test` 实查站内 15.60 秒短片帧，约 4 秒起立，6 秒向前走，8 秒转身，14–15 秒回坐，旁护可见，2–15 秒烧录任务提示和风险字幕抽看，末句容易被读作单项预测，需要结合正式工具审核改写。`n05/four-stage-balance` 站内 18 秒，前约 7 秒有站立画面，之后为讲者，抽看 2–8 秒中文烧录字幕，10 秒后所查帧无中文字幕，AAC 约 8.9 秒，只覆盖前半。两支 Commons 来源页的旧 YouTube ID 与 CDC 当前链接不同，仍须实播原片对照具体版本，逐句校验站内旁白、原音、字幕与片段时码。媒体继续待核。[CDC](https://www.cdc.gov/steadi/hcp/clinical-resources/)。
 - 脚本语法、正文与量表 ID、扫描范围和候选缓存检查通过。本地 Chromium 缺少执行文件，预览、放大和线上交互待复测。下一正文 `c01`，下一量表 `tardieu`。保留 `n01`、`n05`、`n13` 的媒体和其他待核字段。
+
+## 2026-12-28 GMFCS、坐位姿势控制及改良 Tardieu
+
+主分支 30cfeed，续接草稿 97584f3，候选缓存 20261228b。
+
+- `c01` 按 [CanChild GMFCS E&R 手册](https://canchild.ca/wp-content/uploads/2025/03/GMFCS-ER_English-ACCESS.pdf)及 [扩展版原研究](https://pubmed.ncbi.nlm.nih.gov/18834387/)核改年龄描述、纠正年龄和日常表现，区分 GMFCS 分类与 GMFM 变化测量，补 [AACPDM 髋监测路径](https://www.aacpdm.org/publications/care-pathways/hip-surveillance-in-cerebral-palsy/)转介条件。GMFCS、GMFM 版别与工具交互仍按量表清单。
+- `c02` 按 [NICE NG62](https://www.nice.org.uk/guidance/ng62/chapter/Recommendations)、[适配座椅综述](https://pubmed.ncbi.nlm.nih.gov/37747975/)核改坐位支撑、吞咽评估、个体试配及呼吸急症。座椅、躯干控制量表、课程和病例继续按清单。
+- 实看 `cp-treadmill`、`child-pt`、`cp-riding-machine`。前者为 NIH 地面步态研究照片，跑台在背景，已修正图说。[NIH 原图页](https://commons.wikimedia.org/wiki/File:Cerebral_palsy.jpg)标美国公有领域。[儿童物理治疗原图](https://commons.wikimedia.org/wiki/File:AWH_Pediatric_Physical_Therapy.JPG)列 CC BY-SA 4.0，画面为辅助活动。[骑马机原研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC9803444/)图 1 对应骑马机训练场景。三图均不能替代分级或座椅调试示范。骑马机图许可原文、各图原始像素和站内预览/放大待核。两个条目未绑定专属视频，继续找合规的座位系统调试示范。
+- `tardieu` 是临床施测方法，本站功能计算 R2−R1。对照 [Boyd 与 Graham 原文索引](https://doi.org/10.1111/j.1468-1331.1999.tb00031.x)、[SRAlab 施测资料](https://www.sralab.org/rehabilitation-measures/tardieu-scalemodified-tardieu-scale)及 [信效度综述](https://pubmed.ncbi.nlm.nih.gov/34952873/)核改未测留空、角度约定及差值用途。保留数值字段、备注和算法。十组计算通过，覆盖正常差值、负角、同值、零值、两种缺项、负差、越界、小数步进和科学记数法。X 版别逐级说明、两版边界、各肌群手册、施测媒体及本机浏览器保存仍待复查。
+- 条目 ID、同步配置、脚本语法及候选缓存通过测试。GitHub 草稿提交，自动检查与线上复测待确认。下一正文 `c03`、下一工具 `brunnstrom`。既有 `n01`、`n05`、`n13` 等待核项保留。
