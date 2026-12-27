@@ -426,3 +426,11 @@
 - `disease-颅内表皮样囊肿` 复核正文及题解，将 ADC 的比较对象分为脑脊液与脑实质，避免由 DWI 高信号直接断言扩散受限。实看 `real-1068`、`real-1069` 的 thumb/full。1068 原文的 DWI 和 ADC 图注与面板吻合，ADC 整体接近邻近脑实质，已修正图说。1069 黄箭头及轴、冠状切面可辨，完整原图注、各序列及钙化仍待对照出版社原图和 CT。[扩散定量](https://pmc.ncbi.nlm.nih.gov/articles/PMC11543072/)、[1068 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12186845/)、[1069 原论文索引](https://pubmed.ncbi.nlm.nih.gov/40486142/)。
 - `disease-颅内生殖细胞瘤` 复核正文及题解，纠正 β-hCG 升高直接等同其他亚型的说法，补取样与脑积水安全。实看 `real-1066`、`real-1067` 的 thumb/full。1066 对照原文图 1，G 为 CT，已从纯 MRI 合图描述中单列。1067 可见三切面黑箭头，病例索引可读，具体定位、病理关联及原图注待复核。[EANO/SNO/Euracan](https://pmc.ncbi.nlm.nih.gov/articles/PMC8972311/)、[1066 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12948506/)、[1067 原论文索引](https://pubmed.ncbi.nlm.nih.gov/42677339/)。
 - 改动题目 ID 为 `q-disease-2`、`q-disease-63`、`q-disease-120`、`q-disease-124`、`q-disease-125`，复用选项不计入整题复查。四图许可、署名、线上预览与放大均待核；检查、课程、模板及动态媒体按清单。下一疾病 `disease-急性播散性脑脊髓炎`。前批图和待核事项保留。
+
+## 2026-12-27 ADEM 与脑发育性静脉畸形
+
+基线 3092fac，缓存 20261227c。
+
+- `disease-急性播散性脑脊髓炎` 正文核改，明确儿童框架的非发热性脑病条件、MRI 局限和三个月后新发病灶需要复评。实看 `real-1040`、`real-1041` 的 thumb/full。1040 三幅轴位图可见白质高信号及箭头，修正从分布推断病灶同龄的图说。1041 三幅轴位图可见融合高信号。两组均未完整取得出版社图注与许可，待比对病例细节、序列和线上三种显示。[IPMSSG](https://doi.org/10.1177/1352458513484547)、[综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7121338/)。
+- `disease-脑发育性静脉畸形` 正文和题解核改，区分静脉引流变异、合并分流及出血来源。实看 `real-984`、`real-985` 的 thumb/full。984 为合并 AVM 病例，原图注与 CTA、DSA 分面及红、绿标记对应。985 对照原文图 1，c 为 DSA、d 为随访增强 MRI，已更正图说。两组原图许可、署名和线上预览放大待核。[AJNR 综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC10171382/)、[984 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11959049/)、[985 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC11980714/)。
+- `q-disease-125` 为正文关联题，`q-disease-16` 与 `q-disease-68` 只同步复用选项。检查、病例、模板及动态媒体继续按固定清单；旧批图源和许可待核项不清除。下一疾病为 `disease-低颅压综合征`。

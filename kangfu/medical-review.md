@@ -316,3 +316,12 @@
 - `n12` 核改提示策略、开关期和跌倒风险，运动总量写作适合者长期目标，补急症与复评条件。实看 `parkinson-class`，画面为坐姿上肢活动，撤去坐站示范暗示。Commons 标 CC0 1.0。照片与原文件像素、线上交互及完整运动示范待核。[APTA 指南](https://doi.org/10.1093/ptj/pzab302)、[运动建议](https://www.parkinson.org/sites/default/files/documents/Parkinsons-Exercise-Guidelines-1025.pdf)。
 - `borg` 核改 6–20 标准版的施测说明，删除以活动举例固定对应分值及全人群强度分带。既有等级、记录格式保留，6–20 各分值与缺项共 16 例通过。若用于正式量表实施，原量表授权和锚点译文仍待复核；线上保存交互待查。[Borg 原始论文](https://pubmed.ncbi.nlm.nih.gov/7154893/)。
 - 正文从 `n13`、量表从 `mmrc` 继续。n05 动态媒体与 n01 剂量、图源及操作的未闭环记录不变。
+
+## 2026-12-27 冻结步态、多发性硬化疲劳与 mMRC
+
+基线 3092fac，缓存 20261227c。
+
+- `n13` 核改个体化提示、场景验证和头部外伤急症。关联 `freezing-gait` 已定位队列论文，论文许可不能直接认定适用于本站剪辑，数据集具体视频、授权、实际画面、音轨、字幕与时段待逐段比对。关联 `parkinson-class` 沿用前批实看记录，非冻结解除动作示范。[APTA 指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC9046970/)、[原队列出处](https://pmc.ncbi.nlm.nih.gov/articles/PMC8904564/)。
+- `n14` 核改疲劳干预、热敏感与疑复发的处理边界。实看 `ms-mri-dir` 轴位影像及 `stationary-bike` 一般功率车场景，标明缺少 MS 专属操作示范。原文件、标注、许可及线上交互待复核。[NICE NG220](https://www.nice.org.uk/guidance/ng220/chapter/Recommendations)。
+- `mmrc` 对照 GOLD 2027 图 2.12，更正 2 级按自己步速步行仍需因气促停步的条件。保留等级和存储格式，区分气促等级与 COPD 综合分组。实际计分函数 0–4 各等级及缺项六例通过。译文整表与线上保存交互待复测。[GOLD](https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=53)。
+- 下一正文 `n15`，量表 `mmt`。既有 `n05` CDC 两支视频、`n01` 图源、剂量和操作待核项保留。
