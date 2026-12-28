@@ -501,3 +501,17 @@
 - `real-47`、`real-332`、`real-333` 三对缩略与全图实看。47 左冠右轴，332 和 333 分别是两面板裁分，标尺、箭头和 R/L 对应一致。图像呈 T2 加权样对比，修正 333 的岛叶受累暗示，不以此组图判断强化或分级。[Commons 原图页](https://commons.wikimedia.org/wiki/File:MRI_glioma_28_yr_old_male.JPG)列 Blondis 释放公有领域。原始像素与裁分边缘、署名呈现及浏览器预览详情和放大仍待验。
 - `q-disease-9`、`q-disease-123` 仅同步复用选项。视神经胶质瘤题 `q-disease-136` 按其独立条目复核。检查、课程、报告模板、病例和内嵌媒体继续按清单。下一疾病 `disease-脑积水`，保留前批六幅交接图和未核字段。
 - 366 疾病、368 题的 ID、题目答案索引、脚本和缓存版本测试通过。草稿 9bd3bad 的手动、push 及 PR 工作流未有记录。复查 CLI 仍未登录，沿用前批登记的网页登录和本地浏览器阻塞。当前候选只进草稿，待对应 SHA 的工作流和候选交互。
+
+## 2026-12-28 脑积水与垂体腺瘤
+
+沿 PR #4 的 fe605e7 续接。开工主分支 30cfeed，复核到 b146ba6，期间影像目录未变。候选缓存 20261228e。
+
+- 清单 56 `disease-脑积水`。修正儿童经囟超声、常规或快速 MRI 与平扫 CT 的适用情形。区分脑萎缩性脑室扩大与 DESH，补充 Evans 指数的测法和局限、急性脑积水及分流故障的紧急评估。分流后脑室大小稳定仍可能阻塞。依据 [ACR 儿童分场景建议](https://acsearch.acr.org/docs/3195832/Narrative)、[iNPH 第三版指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC7905302/)、[脑脊液疾病影像教材](https://www.ncbi.nlm.nih.gov/books/NBK608598/)和 [Winston 等手术证实的病例系列](https://pubmed.ncbi.nlm.nih.gov/16636615/)。同步 `q-disease-131` 正确项、解释和依据，`q-disease-66`、`q-disease-128` 仅同步此病选项。
+- `real-50`、`real-334`、`real-335` 各实看站内缩略与全图，对照 [Hellerhoff 原图页](https://commons.wikimedia.org/wiki/File:Langjaehrig_bestehender_Hydrocephalus_48M_-_CT_-_001.jpg) 的 960 像素版本，标注 CC BY-SA 4.0。50 上排轴位脑窗、骨窗，下排冠状、矢状，长期脑积水。334 为左上面板，右沿残留邻图窄边。335 为右下面板，上沿残留骨窗。修正图注，不由单图指定梗阻或急慢性。原分辨率文件未取到，待比裁边、侧别标记与相同方式共享署名展示。
+- `real-283` 两种尺寸实看并比对 [Damasceno 图页](https://commons.wikimedia.org/wiki/File:Normal_pressure_hydrocephalus_versus_atrophy.jpg)。左冠状 CT 示高凸面间隙变窄，右冠状 MRI 脑萎缩间隙增宽，复核红绿标记、蓝色角线及浅蓝箭头。图页标 CC BY 4.0，原说明另引 Kiefer 与 Unterberg 授权，须追溯再利用范围。未凭页面许可放行。
+- 清单 57 `disease-垂体腺瘤`。核改大小界值、动态强化与正常后叶亮点、改良 Knosp 3A/3B 和全切预测局限、视交叉贴邻与受压、视野评估及垂体卒中急诊警示。依据 [Endotext](https://www.ncbi.nlm.nih.gov/books/NBK279161/)、[WHO 分类影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC10366012/)、[大小定义](https://pubmed.ncbi.nlm.nih.gov/37097352/)、[Micko 等内镜验证](https://pubmed.ncbi.nlm.nih.gov/25658782/)、[内分泌学会指南](https://support.endocrine.org/clinical-practice-guidelines/pituitary-incidentaloma)和[垂体卒中急诊指引](https://pmc.ncbi.nlm.nih.gov/articles/PMC5314810/)。同步 `q-disease-10` 正确项、解释和依据，`q-disease-14`、`q-disease-76` 仅修复用选项。联查 `tpl-磁共振-鞍区MRI`，修正序列、正常示例、微腺瘤与大腺瘤示例及误用颈部淋巴结测量项。其余示例及检查、解剖、病例、课程等各自继续按序复核。
+- `real-08` 实看原图、本站缩略图与大图。[来源明确警示箭头误标](https://commons.wikimedia.org/wiki/File:Adenome_hypophyse.JPG)，结合 Endotext 的正常后叶 T1 亮点，撤出本病预览与图集，保留原始文件、ID 与追踪项。待找具有明确微腺瘤定位及再利用许可的病例，不能用大腺瘤证明微腺瘤表现。
+- `real-284` 改用原图集中这组大腺瘤作主图。[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC2459162/)与[图页](https://commons.wikimedia.org/wiki/File:Acromegaly_pituitary_macroadenoma.JPEG)列 Chanson 与 Salenave，CC BY 2.0。站内两种尺寸实看，冠状位左平扫、右增强，R 标记和测量线对应。视交叉受压来自原文描述。待复核画面附带信息和实际署名。
+- `real-565` 实看两种尺寸，按 [Gupta 等图 1](https://pubmed.ncbi.nlm.nih.gov/29456390/) 核对 a 矢状、b 冠状 T2 和 8 字形，删除不支持的具体视野缺损。按[出版说明](https://pmc.ncbi.nlm.nih.gov/articles/PMC5812071/pdf/)细化 CC BY-NC-SA 3.0。原 PDF 图像复核遇验证页，待逐像素比对并核 NC、SA 与署名。上述两病图集无绑定视频，其他入口的视频、音轨、字幕、时段及许可均未在此批验收。
+- Chromium 390×844 隔离预览发现缩略图居中裁切。以上保留的 6 幅及前批 `real-47`、`real-332`、`real-333` 改为完整显示，未改二进制。实看三条搜索结果、九张图集缩略图、详情和放大画面，切换、缩放、退出通过。两题选择与解释、鞍区模板、脚本、366 疾病、368 题答案索引、186 模板 ID、两类缓存版本通过。未替代原始图源与许可核验。
+- 结构回归通过，本地仅取部分媒体，仓库全量测试在媒体文件检查处未通过（缺 3189 项，不据此判定线上缺图）。fe605e7 无对应运行，当前 gh 未登录，现有连接不能发起 workflow_dispatch。草稿待用最终 SHA 运行 check-learning-sites.yml，再核 Pages 和线上实测，未发布。下一正文 `disease-脑转移瘤`，保留 `real-1204`、`real-1205`、`real-1181`、`real-1180`、`real-712`、`real-713` 及所有早批未核项。

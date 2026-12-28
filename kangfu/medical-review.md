@@ -393,3 +393,17 @@
 - `cmt-facial-asymmetry` 实看三幅超声，A/B 标左颈，B 有彩色多普勒，C 标右侧对照，图用于病例识别。文章题名与左颈病例一致，PMC 正文接口未给出可用完整图注，原始像素、全文授权、站内预览与放大仍待核。媒体未变更。该项未绑牵伸视频，暂缺许可清楚的具体施测示范。[病例来源](https://pmc.ncbi.nlm.nih.gov/articles/PMC13625603/)。
 - `rom` 为测量记录工具。核改主动及被动角度、0° 与未测、零点、限制、测量误差与临床重要变化。保留主动为主值和被动可选，未修改数据键和算法。十组用例通过，覆盖主值、缺项、两角相等、主动大于被动、非法格式和范围。各关节原版操作、示范许可及本机保存仍待复测。依据 [Norkin & White 第 6 版](https://fadavispt.mhmedical.com/content.aspx?bookid=3621&sectionid=303386736)、[Soucie 参考值](https://pubmed.ncbi.nlm.nih.gov/21070485/)及 [膝关节可靠性研究](https://pubmed.ncbi.nlm.nih.gov/22268016/)。
 - 正文、工具 ID 与语法、缓存检查通过，人物数据及同步配置未操作。工作流触发缺已授权 GitHub 会话，候选浏览器仍待复测。下一正文 `c06`、工具 `circumference`。保留老媒体、病例和各模块未核字段。
+
+## 2026-12-28 出生相关臂丛神经损伤、孤独症干预及围度
+
+沿 PR #4 的 fe605e7 续接。开工主分支 30cfeed，期间主分支 b146ba6 更新量表，按 ID 和字段合并。候选缓存 20261228e。
+
+- `c06` 限定为出生相关臂丛损伤。复核呼吸急症、骨折鉴别、Horner 征与膈肌麻痹、Narakas 分型和 AMS 随访。早期转介，满 1 个月恢复不全立即转诊。3 个月肱二头肌功能是部分中心的手术评估线索，不可据此推迟转诊。修正抱持、穿脱衣、疼痛及合并骨折时的活动保护，不给统一训练剂量。依据 [加拿大指南](https://bmjopen.bmj.com/content/7/1/e014141)、[加拿大儿科学会声明](https://cps.ca/en/documents/position/neonatal-brachial-plexus-palsy)（引用前述指南）、[早期预后队列](https://pubmed.ncbi.nlm.nih.gov/22671144/)和 [NHS 家庭指导](https://www.sfh-tr.nhs.uk/media/mqtlqscc/erbs-palsy-early-handling-and-exercise-advice.pdf)。联改 `n20` 成人结局证据适用范围，AMS 逐动作计分另核。
+- `brachial-plexus-child`。站内实图与 [PAMJ 原文第 11 页图 3](https://www.panafrican-med-journal.com/content/article/49/34/pdf/34.pdf#page=11) 比对，左侧患肩轴位 MRI，左图术前，右图肌肉转位术后 5 年，蓝白测量线对应。纠正图号、图注、作者和出处。[Trigui 等原文](https://www.panafrican-med-journal.com/content/article/49/34/full/)列 CC BY 4.0。图注未逐面板指定 T1/T2，不从研究方法反推。非训练示范，待复核具体序列及页面署名展示。无绑定操作视频。
+- `c07` 区分日常运动、环境支持和感觉统合治疗。按 [WHO](https://www.who.int/publications/i/item/9789240015128) 说明 5–17 岁一周内日均身体活动目标，避免将其作为每次治疗剂量。改用 [NICE CG170](https://www.nice.org.uk/guidance/cg170) 复核环境与安全计划。对照 [27 项研究综述](https://doi.org/10.3389/frcha.2025.1647280)和 [SenITA 随机试验](https://pubmed.ncbi.nlm.nih.gov/35766242/)，删除固定复评周数和泛化疗效暗示，按参与目标和反应复评。
+- `ot-swing`。站内实图比对 [Commons 原图页](https://commons.wikimedia.org/wiki/File:Swing_Occupational_Therapy_IMG_8713.jpg)，标 CC BY-SA 4.0。照片显示作业治疗秋千活动，只作场景参考，不能推定诊断或疗效。改正本条绑定说明，未改共享原图。待核人物使用授权、署名及合规操作示范。无绑定操作视频。两条的关联病例、量表、课程及其他视频入口按独立清单续核。
+- 工具 13 `circumference` 为本站自定描述性计算，无原版标准量表分数。患侧减健侧，除以健侧后转百分数。固定体位与同一测点，双侧均需实测，未测留空。5–200 cm 和步长 0.1 cm 是输入约束。删除 ±3%、10% 分级、越低越好和由单点推定萎缩等结论。癌症相关上肢证据见 [APTA](https://pmc.ncbi.nlm.nih.gov/articles/PMC5803775/)及 [Smoot 等](https://pubmed.ncbi.nlm.nih.gov/21440706/)，血栓警示见 [CDC](https://www.cdc.gov/blood-clots/about/)。补充单侧新发肿痛及呼吸循环急症处理提示。
+- 仅在 `circumference` 将输入换为整数毫米计算，按绝对值四舍五入至 0.1% 后还原符号。复现并修正 199.9 对 200 cm 错显相同，现为 −0.1%。31.6 与 32.4 各对 32 cm 分别为 −1.3% 与 +1.3%。20 组测试覆盖缺项、非法输入、精度、边界、符号和舍入。浏览器再对照 11648 组有效输入。历史记录不重算，原键名、备注、同步设置与草稿策略不变。测量操作示范、图片和许可未在本轮验收。
+- b146ba6 改动的 111 项中，仅 `mas.steps` 与此前草稿同字段。依据 [作者说明](https://www.sralab.org/sites/default/files/2017-06/Modified%20Ashworth%20Scale%20Instructions.pdf)、[AAPM&R](https://now.aapmr.org/spasticity/)和[评估综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC11752990/) 保留约 1 秒完成被动活动、不同关节角速度差异、疼痛挛缩与复评条件，同时保留原草稿的体位、方向与未施测留空。其余主分支字段保留，不据此标为已核。
+- Chromium 390×844 隔离预览。实测 `c05`、`c06`、`c07` 详情、图片加载、放大和关闭，`n19` 至 `n22`、`c01` 至 `c04` 页面打开。`circumference` 缺项及非法值拒绝保存，合成草稿、有效记录、备注刷新恢复通过。另测 `pinch`、`mas`、`tardieu`、`brunnstrom`、`rom` 空白拒存、MAS 六级与 1+ 显示、主动活动度 0°。未接入个人账户。269 正文、1496 工具、脚本及缓存版本检查通过。
+- 本地仅取部分媒体，全量脚本缺 3189 项，未全通过。fe605e7 无工作流，gh 未登录，现有连接不能发起 workflow_dispatch。草稿未发布，下一次先查主分支 20261227f 后续批次与草稿差异，再对拟发布 SHA 运行 check-learning-sites.yml，并复查 Pages 及交互。下条正文 `c08`、工具 `berg`。保留 `n01`、`n05`（TUG、四阶段平衡逐段画面、音轨、字幕与许可）、`n13` 及全部早批待核项。
