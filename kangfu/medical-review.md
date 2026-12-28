@@ -373,3 +373,14 @@
 - 实看 `cp-treadmill`、`child-pt`、`cp-riding-machine`。前者为 NIH 地面步态研究照片，跑台在背景，已修正图说。[NIH 原图页](https://commons.wikimedia.org/wiki/File:Cerebral_palsy.jpg)标美国公有领域。[儿童物理治疗原图](https://commons.wikimedia.org/wiki/File:AWH_Pediatric_Physical_Therapy.JPG)列 CC BY-SA 4.0，画面为辅助活动。[骑马机原研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC9803444/)图 1 对应骑马机训练场景。三图均不能替代分级或座椅调试示范。骑马机图许可原文、各图原始像素和站内预览/放大待核。两个条目未绑定专属视频，继续找合规的座位系统调试示范。
 - `tardieu` 是临床施测方法，本站功能计算 R2−R1。对照 [Boyd 与 Graham 原文索引](https://doi.org/10.1111/j.1468-1331.1999.tb00031.x)、[SRAlab 施测资料](https://www.sralab.org/rehabilitation-measures/tardieu-scalemodified-tardieu-scale)及 [信效度综述](https://pubmed.ncbi.nlm.nih.gov/34952873/)核改未测留空、角度约定及差值用途。保留数值字段、备注和算法。十组计算通过，覆盖正常差值、负角、同值、零值、两种缺项、负差、越界、小数步进和科学记数法。X 版别逐级说明、两版边界、各肌群手册、施测媒体及本机浏览器保存仍待复查。
 - 条目 ID、同步配置、脚本语法及候选缓存通过测试。GitHub 草稿提交，自动检查与线上复测待确认。下一正文 `c03`、下一工具 `brunnstrom`。既有 `n01`、`n05`、`n13` 等待核项保留。
+
+## 2026-12-28 发育早筛、运动里程碑与 Brunnstrom
+
+主分支 30cfeed，续接草稿 0426ba4，候选缓存 20261228c。
+
+- `c03` 区分发育监测、标准化筛查及转介。标明筛查月龄出自美国 AAP，按风险处理持续担忧、筛查阴性与技能倒退，复筛间隔按实际情况。依据 [AAP 发育筛查](https://doi.org/10.1542/peds.2019-3449)、[AAP 自闭症报告](https://doi.org/10.1542/peds.2019-3447)及 [NICE NG127](https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-children-aged-under-16)。`child-pt` 沿用前批实看及原图许可核验，为相同文件的治疗场景。本站裁切、署名呈现、预览和专属示范仍待核。
+- `c04` 区分 CDC 监测清单和 WHO 粗大运动参考窗口。说明早产儿纠正月龄、俯卧看护和睡眠仰卧，去掉把旧版摇晃和爬行当作月龄要求的暗示。依据 [Zubler 等](https://pubmed.ncbi.nlm.nih.gov/35132439/)、[现行 6 月龄清单](https://www.cdc.gov/act-early/milestones/6-months.html)、[现行 9 月龄清单](https://www.cdc.gov/act-early/milestones/9-months.html)及 [WHO 原研究](https://pubmed.ncbi.nlm.nih.gov/16817682/)。
+- `tummy-time-head-lift` 实看照片，婴儿俯卧且头转侧，单图未展示主动抬头全过程。图说已改。原图页 [Tummy time](https://commons.wikimedia.org/wiki/File:Tummy_time.jpg) 列 CC BY 2.0，原始像素及前台放大待验。
+- `baby-rocks` 实查站内约 6.87 秒，0–6 秒抽帧见俯卧支撑和摇晃，旧英文月龄标题与中文烧录字幕可见，音轨约 6.30 秒。`baby-crawls` 约 6.51 秒，0–6 秒抽帧见手膝移动，旧标题与中文烧录字幕可见，音轨约 5.30 秒。两条仅修候选图说与播放前提示，旧片 [摇晃](https://commons.wikimedia.org/wiki/File:6_Month_Milestone-_Rocks_back_and_forth.webm) 和 [爬行](https://commons.wikimedia.org/wiki/File:9_Month_Milestone-_Crawls.webm) 的实际原片时码、音轨内容、逐句同步、原始版许可及交互尚未验收。保留替换或重配字幕工作，媒体文件沿用基线。
+- `brunnstrom` 按 [1966 原文索引](https://pubmed.ncbi.nlm.nih.gov/5907254/)及 [卒中验证研究](https://pubmed.ncbi.nlm.nih.gov/27495103/)核改上肢、手、下肢独立记录和未施测留空。六级及缺项的七组计算通过。各部位原版逐动作施测与中译、示范许可、浏览器本机保存仍待核。关联筛查量表、病例和课程按各清单。
+- ID、脚本及缓存通过检查。当前环境 CLI 无 GitHub 授权，浏览器未登录，草稿 0426ba4 无该工作流运行。本地缺少 Chromium 执行文件，候选浏览器复测及部署待办。下一正文 `c05`、下一工具 `rom`。保留 `n01`、`n05`、`n13` 和其他待核项。

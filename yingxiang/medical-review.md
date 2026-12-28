@@ -481,3 +481,14 @@
 - `disease-脑动静脉畸形` 复核急性出血 CT、CTA/MRA 与 DSA 分工、急性血肿可能遮盖血管巢、Spetzler–Martin 手术风险要素及治疗后残余分流确认。独立出血研究与手术风险分级分开使用。依据 [AHA/ASA](https://doi.org/10.1161/STR.0000000000000134)、[原始分级](https://pubmed.ncbi.nlm.nih.gov/3760956/)及 [自然病程分析](https://pmc.ncbi.nlm.nih.gov/articles/PMC4141996/)。
 - `real-762` 实看缩略及全图。按 [Gamblin 图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8363174/)更正 D/E 为右椎动脉注射，C 为巢内动脉瘤，F 为重建，区分术前可见浅引流与术中另见深引流。`real-763` 实看两版，按 [Loh 图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249148/)更正 D 为恶化后 CT、箭头指对比剂外溢，核对 A/B/C 和右额部标注。两图署名、许可原文、原始像素及前台预览/详情/放大仍待复测，图片文件沿用基线。
 - 同步 `q-disease-129` 的选项与解析，`q-disease-70`、`q-disease-122` 仅同步复用选项。检查、模板、病例和视频的全条目核验按原次序继续。ID、答案索引、语法及缓存测试通过。本批在草稿保存，自动检查与部署后交互仍待确认。下一疾病 `disease-脑膜瘤`。保留六张交接图等既有待核项。
+
+## 2026-12-28 脑膜瘤
+
+主分支 30cfeed，续接草稿 0426ba4，候选缓存 20261228c。
+
+- `disease-脑膜瘤` 修订硬膜尾、T2 信号、瘤周水肿及静脉窦受累的边界。影像分别报告接触、疑侵入和通畅程度，分型分级结合组织病理及分子特征。随访对照术后基线。依据 [EANO 指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC8563316/)、[WHO CNS5 摘要](https://pmc.ncbi.nlm.nih.gov/articles/PMC8328013/)及 [硬膜肿块鉴别综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC6365311/)。
+- `real-36` 实看缩略图和大图，冠状位、红箭头指颅顶部近中线强化肿块。去掉单图可确认骨质增生的暗示。原文件页可定位，待复核侧别、授权全文和原始像素。[原图页](https://commons.wikimedia.org/wiki/File:MRIMeningioma.png)。
+- `real-444` 实看两版，矢状位小脑幕附近强化灶。已有裁分声明，待逐像素对原始合图，确认裁分及署名许可展示后再验收。[原图页](https://commons.wikimedia.org/wiki/File:Meningeom_am_Tentorium_mit_dural_tail_53W_-_MR_-_001.jpg)。
+- `real-555` 两版均可见同一序列的不同矢状层面，大图的序列号与参数一致，修正为四层面。原上传者病例描述不能从站内这一组图直接证明增强、骨质增生或静脉窦侵入。待核原始序列、原像素和许可全文。[原图页](https://commons.wikimedia.org/wiki/File:Meningioma_of_the_sagittal_sinus.jpg)。
+- `q-disease-118` 仅同步复用选项，检查、模板、病例、课程、动态资料继续按各清单。图片未替换，站内预览、详情与放大仍待浏览器复测。条目、答案索引、语法及缓存版本测试通过。下一疾病 `disease-胶质瘤`，保留六张交接图及前批待核项。
+- 草稿 0426ba4 的 push、pull_request 和 workflow_dispatch 均无运行。工作流只监听主分支和指定修复分支的 push。尝试 gh 手动触发时缺少登录，GitHub Actions 浏览器页面也为未登录状态。本地缺少可运行的 Chromium，候选交互未执行。主分支 Pages 运行 52099279806 成功，仅代表主分支。下一步对拟发布 SHA 手动运行工作流并验证浏览器，符合条件后再发布。
