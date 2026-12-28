@@ -557,3 +557,9 @@
 - `disease-Chiari畸形`、`q-disease-12`、`q-disease-72` 关联选项。按[儿童国际共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC8789635/)明确 McRae 线、≥5 mm 和 3–5 mm 伴空洞或尖削的儿童适用条件。按 [CNS 诊断指南](https://www.cns.org/wp-content/uploads/2026/07/CIM-Guideline-Chap-1_Final.pdf)区分临床评估、继发性下移及电影 MRI 的证据局限。无本条专属病例、模板或视频核验增量。
 - 对照 [Candan 等原文](https://doi.org/10.1007/s00701-026-06878-4)和两张原图。站内 `real-680` 为图 2b，正中矢状 T1 角度标线，撤下将其描述为扁桃体下移距离测量的说明。`real-681` 为图 1b，同层面红黄白分别标颅腔、小脑与后颅窝面积，蓝线为枕骨大孔前后径，修正把平面面积写成容积的错误。两图均裁去 a 面板，原图注及 CC BY 4.0 已查，保留分图说明。可见 b 和标线，无独立侧别推断，压缩边界及许可链接展示待复核。
 - Chromium 390×844 实看两图缩略图与详情，搜索、两图切换、放大退出、两题选项和缓存 20261229b 通过。结构回归通过，本地全量媒体检查缺资源。GitHub CLI 无认证，无法触发草稿工作流，未发布。保留前轮未核项，下条 `disease-边缘性脑炎`。
+
+### 2026-12-29 · 20261229c · 边缘性脑炎
+
+- `disease-边缘性脑炎`、`q-disease-134` 正确项与解析、`q-disease-15` 和 `q-disease-77` 关联干扰项。按 [Graus 2016 Panel 2](https://doi.org/10.1016/S1474-4422(15)00401-9)、[Abboud 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC8223680/) 区分典型双侧表现、单侧疑诊和抗体路径，删除固定高低代谢分期及必然消退说法。按 [IDSA](https://academic.oup.com/cid/article/47/3/303/313455) 补疑似脑炎急诊排查 HSV 和经验治疗时机。其他疾病选项、独立检查、病例和模板沿原序待核。
+- [Stolz 等原文 PDF 第 3 页图 1](https://www.frontiersin.org/journals/radiology/articles/10.3389/fradi.2026.1945816/pdf) 已与站内缩略及大图逐图比对。`real-682` 为 A 冠状位、`real-683` 为 B 轴位 T2 FLAIR，右侧海马与杏仁核增大伴轻度高信号据原文，不能排除左侧受累。B 左缘残留 A、右缘带 C 的 R 和彩边，已加判读提示，非独立方向标记。分图裁边待修，原文 CC BY，站内 4.0 版本及许可链接待核，未改媒体。本条无视频，旧媒体逐项待核记录保留。
+- Chromium 390×844 搜索预览、详情、两图切换、放大退出、三题判分及缓存 20261229c 通过。结构回归通过，稀疏预览缺全量媒体载荷，完整检查未通过。CLI 未认证，不能手动触发 check-learning-sites.yml，待核同 SHA 运行及 Pages，未发布。下一正文 `disease-海马硬化`。
