@@ -515,3 +515,14 @@
 - `real-565` 实看两种尺寸，按 [Gupta 等图 1](https://pubmed.ncbi.nlm.nih.gov/29456390/) 核对 a 矢状、b 冠状 T2 和 8 字形，删除不支持的具体视野缺损。按[出版说明](https://pmc.ncbi.nlm.nih.gov/articles/PMC5812071/pdf/)细化 CC BY-NC-SA 3.0。原 PDF 图像复核遇验证页，待逐像素比对并核 NC、SA 与署名。上述两病图集无绑定视频，其他入口的视频、音轨、字幕、时段及许可均未在此批验收。
 - Chromium 390×844 隔离预览发现缩略图居中裁切。以上保留的 6 幅及前批 `real-47`、`real-332`、`real-333` 改为完整显示，未改二进制。实看三条搜索结果、九张图集缩略图、详情和放大画面，切换、缩放、退出通过。两题选择与解释、鞍区模板、脚本、366 疾病、368 题答案索引、186 模板 ID、两类缓存版本通过。未替代原始图源与许可核验。
 - 结构回归通过，本地仅取部分媒体，仓库全量测试在媒体文件检查处未通过（缺 3189 项，不据此判定线上缺图）。fe605e7 无对应运行，当前 gh 未登录，现有连接不能发起 workflow_dispatch。草稿待用最终 SHA 运行 check-learning-sites.yml，再核 Pages 和线上实测，未发布。下一正文 `disease-脑转移瘤`，保留 `real-1204`、`real-1205`、`real-1181`、`real-1180`、`real-712`、`real-713` 及所有早批未核项。
+
+## 2026-12-28 脑转移瘤
+
+接续 PR #4 的 c91cc56。主分支 b146ba6。候选缓存 20261228f。
+
+- 清单 58 `disease-脑转移瘤`。核改平扫与增强 MRI、薄层三维增强、DWI/ADC 和急诊警示。补充单发与多发、瘤周水肿、出血与占位报告。中心弥散受限也见于个别转移灶。放疗后按原照射范围、治疗时相与同方案 MRI 评估，灌注与波谱仅作辅助。疑软脑膜转移时查脑及全脊柱增强 MRI 与细胞学，初次阴性或可疑且仍怀疑时，在排除腰穿禁忌后优化条件复查一次。放疗方式不能仅按病灶数目选择。依据 [EANO–ESMO 实质转移指南](https://doi.org/10.1016/j.annonc.2021.07.016)、[软脑膜指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC10619142/)、[ASCO–SNO–ASTRO](https://academic.oup.com/neuro-oncology/article/24/3/331/6470731)、[Hartmann 等](https://pubmed.ncbi.nlm.nih.gov/11673170/)、[放疗后灌注综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7004193/)和 [RANO-BM](https://pubmed.ncbi.nlm.nih.gov/26065612/)。
+- `q-disease-11` 核改正确项、解释与出处，`q-disease-119` 同步复用的干扰项，既有答案索引不变。已搜检查目录、模板及应用内直接同名字段，此批无其他同名改动。关联课程、病例等沿各模块清单。
+- `real-37` 对照 [Dawes 原图及 VRT 许可说明](https://commons.wikimedia.org/wiki/File:Melanoma_met_ax_t2.jpg)，CC BY 3.0。对应轴位 T2 左额叶出血病灶，液液平面和前方低信号区与站内两尺寸一致。旧图注误写多发环形强化，已纠正。来源页原外链已转到无关站点，采用保留作者说明与许可的 Commons 来源。文章描述的增强所见不归入此幅。
+- `real-597` 对照 [Hellerhoff 原图](https://commons.wikimedia.org/wiki/File:BC_-_Hirnmetastasen_MRT_T1KM_ax.jpg)，CC BY-SA 3.0。轴位增强 T1 肺癌病例，双侧多发强化结节，与站内两尺寸一致。换作本条预览与首图，删除图注中凭数目决定放疗的表述。
+- `real-447` 对照 [Nevit Dilmen 原图](https://commons.wikimedia.org/wiki/File:Brain_MRI_131555.png)，CC BY-SA 3.0。冠状位图额叶区域高信号、右侧图缘标尺对应。原说明为肺癌脑转移放疗病例，未明示扫描时点、序列或病理。仅记录 FLAIR 样对比，不推断复发或坏死。三组未见实质重标，仍待核精确转码边缘、许可链接和修改说明。三图原资产未改，本条无视频绑定。
+- Chromium 390×844 隔离预览通过搜索首图、三张缩略图与大图、图集切换、放大与退出、题解及缓存版本。实际查看页面截图。366 疾病、368 题及其答案索引通过。仓库脚本结构回归通过，本地抽取文件中仍缺 3204 项全量媒体清单所需文件。候选完整工作流待有权限的会话启动，未发布。下条 `disease-多发性硬化`。保留 `real-1204`、`real-1205`、`real-1181`、`real-1180`、`real-712`、`real-713` 及其他早批待核项。
