@@ -443,3 +443,10 @@
 - 工具 16 `walk10m` 为标准步速测试的单次换算。对照 [Praxis SCI SWAT](https://scireproject.com/wp-content/uploads/2024/06/SWAT_Toolkit_2024_Digital.pdf#page=32)中间计时 10 米方案和 [ANPT](https://www.neuropt.org/docs/default-source/cpgs/core-outcome-measures/core-measure-10-meter-walk-test-%2810mwt%29_final.pdf)中间计时 6 米方案。工具保留实际计时 10 米的既有输入、单位与计算，同步 `n05` 提醒 6 米计时另算，复评使用同一流程。取消跨人群自动分带及“不可能速度”的断言。区分 [Tilson 的卒中早期阈值](https://pubmed.ncbi.nlm.nih.gov/20022995/)和 [分速度组测量误差](https://pmc.ncbi.nlm.nih.gov/articles/PMC10395330/)。工具无专属示范视频，`n05` 两支视频沿前轮待核。
 - Chromium 390×844 实测 AFO 图与放大，`walk10m` 的 10 秒得 1 m/s、12.5 秒得 0.8 m/s、25 秒得 0.4 m/s，并验极值、无效和缺项不保存、草稿恢复、合成记录与备注恢复。缓存 `20261229a`。未读写个人数据。结构回归通过，完整资源检查受稀疏副本限制，GitHub CLI 无认证，候选完整工作流待启动，未发布。
 - 续核正文 `c11`（儿童尖足与步态异常）及工具 `walk6m`。此前媒体和许可待核项全部保留。
+
+## 2026-12-29 儿童尖足与 6 分钟步行
+
+- `c11`。核对 [BSCOS/APCP 共识](https://www.bscos.org.uk/public/guidelines-consensus-projects/consensus-project/itw)、[原始共识论文](https://pubmed.ncbi.nlm.nih.gov/39348908/)及[石膏与肉毒毒素随机试验](https://pubmed.ncbi.nlm.nih.gov/23467862/)。加上从学步开始、双侧、持续至两岁后的适用条件。区分神经病因与特发性踮脚，撤去固定复评周期、长期垫高一定加重短缩的推断及笼统注射建议。
+- 实看 `calf-stretch-spastic-diplegia` 小腿牵伸、`parallel-bars-afo-gait` 双侧支具扶杠训练，对照[原文图 3、4](https://pmc.ncbi.nlm.nih.gov/articles/PMC9719398/)图注，修正静态图片推断速度和支具类型。病例为痉挛型双瘫，原始大图、遮挡处理及 CC BY 3.0 版本待复核。`toe-walking` 双足提踵站立，[来源页](https://commons.wikimedia.org/wiki/File:Toe_Walking_in_Autism_1.jpg)为 CC BY-SA 4.0，年龄与病因无法从照片确认，原图裁切待比对。三图详情和放大已测。本条未绑定视频。
+- 工具 17 `walk6m` 和关联 `std07`。按 [ERS/ATS 2014](https://publications.ersnet.org/lookup/pmid/25359355) 与 [ATS 2002](https://doi.org/10.1164/ajrccm.166.1.at1102)核对距离、停表规则、休息与监测，区分最低和结束 SpO₂，修正跨病种 300/450 米自动分带。按慢性呼吸疾病随访建立基线的要求补充两次测试和间隔。保留距离为主结果，未施测留空。相关 `std07` 的 `six-mwt-gas`、`pulse-oximeter` 及其他字段按原序续核。未新增视频核验。
+- Chromium 390×844 测试仅填血氧缺距离、0/299/300/450/451/2000 米、结束血氧 79% 提示、选填留空、合成草稿恢复和记录备注保存均通过，缓存 20261229b。结构回归通过，全资源检查缺文件。CLI 无认证，草稿工作流和部署待完成。下一正文 `c12`，工具 `sitstand30`。早批待核项保留。
