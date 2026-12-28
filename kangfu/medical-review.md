@@ -343,3 +343,10 @@
 - `n18` 明确中重度成人适用范围、模拟任务与驾驶评估、外部记忆支持，统一急救警示并去掉固定复评间隔。[INCOG 总论](https://pubmed.ncbi.nlm.nih.gov/36594856/)、[注意](https://pubmed.ncbi.nlm.nih.gov/36594858/)、[执行](https://pubmed.ncbi.nlm.nih.gov/36594859/)、[记忆](https://pubmed.ncbi.nlm.nih.gov/36594861/)、[独立综述](https://pubmed.ncbi.nlm.nih.gov/30926291/)、[NICE](https://www.nice.org.uk/guidance/ng232/chapter/Recommendations)、[CDC](https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html)、[驾驶评估](https://msktc.org/tbi/factsheets/driving-after-traumatic-brain-injury)。实看 `tbi-cognitive-rehab` 并核对[原图与公有领域标注](https://commons.wikimedia.org/wiki/File:Occupational_therapy_130403-F-HG907-007.jpg)。原图说明为轻型损伤地图阅读活动，仅作场景图，缺专属操作示范。
 - `grip` 属测量工具。[AWGS 2025](https://doi.org/10.1038/s43587-025-01004-y)与[解读](https://pmc.ncbi.nlm.nih.gov/articles/PMC13163934/)核对最大值及界值，单侧结果单独提示。区分[卒中早期](https://pubmed.ncbi.nlm.nih.gov/18760153/)与[桡骨远端骨折后握力下降](https://pubmed.ncbi.nlm.nih.gov/24817380/)，[综述](https://pubmed.ncbi.nlm.nih.gov/30774209/)不支持通用改善阈值。保留原字段与历史数据。原页面函数双侧、单侧、空值、零值、精度及范围测试 12/12 通过。体位手册版本、握力演示及保存交互仍待核。
 - 269 条正文、1496 项工具的 ID 及顺序不变。下一正文 `n19`、量表 `pinch`。先前 n01、n05、n13 等图片出处、视频画面、音轨、字幕及时段待核项全部保留。
+
+## 2026-12-27 e轮变换合并升 20261227f（patch-on-remote，基底 623bdfa4）
+
+- 保留远程 n17/n18/grip 新提交不覆盖；在其上套分工A 6组精度修复（fuglmeyer反射项仅0/2、mas速度措辞、n10收缩压阈值≥20mmHg、n14复发距上次≥1个月稳定期、n05–n09/n11证据注专属源、mmrc补Bestall 1999、dn4一次性针刺针；新合并21/21、算例73/73、硬错误0）。
+- 分工B：33待拆拆23 verified子条目紧随母条（269→292、已验证192、boundary100、第二来源直接115/部分114/边界63、章节292/292无孤儿、23条媒体缺口明示），不拆10裁决入证据注；107量表续核入license（tinetti/arat/ipaqsf/fourscore升A，135自拟A32/B69/C34，B/C 103缺口明示）。
+- 分工C：FES真人视频入库挂ph05（Chepla等Cureus 2024 PMC10871158 CC BY 4.0 Video 2，640×360、22.9秒、原声+中文硬字幕、黑框原文脱敏，转码改编注明），真实视频38→39、媒体301→302；其余视频缺口仍缺6/7。
+- 版号现行标记升20261227f（index VER/同步版、sw.js），历史日志保留。原版与链接版同批f落版中，公开链接Sync updates待用户，手机实测待确认。不报零错误零争议。
