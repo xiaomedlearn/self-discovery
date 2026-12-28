@@ -7,7 +7,7 @@
    内容与链接版打包媒体逐字节一致；拦截逻辑与链接版相同（data-psrc/data-pposter 懒加载、
    点击才加载视频、失败重试、弱网减小预加载）。带版本号便于缓存更新。 */
 (function(){
-var VER="20261227f";
+var VER="20261228a";
 var conn=navigator.connection||{};
 var SLOW=!!conn.saveData||conn.effectiveType==="slow-2g"||conn.effectiveType==="2g"||conn.effectiveType==="3g"||(conn.downlink>0&&conn.downlink<1.5);
 var MAXC=SLOW?2:4,running=0,queue=[],cache={};
@@ -453,7 +453,7 @@ body.lblock{overflow:hidden}
 <nav class="bottomnav" aria-label="主导航"><div class="in" id="bottomnav"><button type="button" class="on">首页</button><button type="button">资料库</button><button type="button">量表</button><button type="button">我的</button></div></nav>
 <script>
 "use strict";
-var VER="20261227f"; /* 与媒体加载器 VER 一致，量表数据缓存版本 */
+var VER="20261228a"; /* 与媒体加载器 VER 一致，量表数据缓存版本 */
 /* 网络感知：弱网/省流量时减小首屏列表、图片先显缩略图、视频不预载海报 */
 var NET=(function(){var c=navigator.connection||{};var et=c.effectiveType||"";
  var slow=!!c.saveData||et==="slow-2g"||et==="2g"||et==="3g"||(c.downlink>0&&c.downlink<1.5);
@@ -968,7 +968,7 @@ function homeHTML(){
    +'<button type="button" class="card toolcard" data-go="#/article/std09"><span class="ic">'+icon("book",26)+'</span><span><span class="t" style="font-weight:600;display:block">第一次使用？</span><span class="d" style="font-size:12px;color:var(--dim);display:block;margin-top:2px">从第一章 1.1 ICF 框架开始</span></span></button></div>';
  var cats=[["specialty","按专科查"],["body","按部位查"],["tech","按技术查"]];
  cats.forEach(function(c){h+='<h2>'+c[1]+'</h2><div class="chips">'+GROUPS[c[0]].map(function(g){return '<button type="button" class="chip" data-go="#/library?cat='+c[0]+'&group='+encodeURIComponent(g)+'">'+esc(g)+'<span class="n">'+countGroup(c[0],g)+'</span></button>'}).join("")+'</div>'});
- h+='<p class="foot">同步版 20261227f · 十章 '+ENTRIES.length+' 条 · '+totalVideoCount()+' 支真实视频 · 每日一条。本页为公开学习版：可查阅全部资料库与量表计算，不含患者档案与 SOAP 记录。打卡、收藏和已读可登录同步。个人量表与备注需分别开启同步，草稿只存本机。换设备前请确认同步结果或导出备份。<br>内容为康复专业教育与临床辅助参考，不能替代临床判断；涉及参数时给出原则与常见范围，具体方案按评估与医嘱调整。</p></main>';
+ h+='<p class="foot">同步版 20261228a · 十章 '+ENTRIES.length+' 条 · '+totalVideoCount()+' 支真实视频 · 每日一条。本页为公开学习版：可查阅全部资料库与量表计算，不含患者档案与 SOAP 记录。打卡、收藏和已读可登录同步。个人量表与备注需分别开启同步，草稿只存本机。换设备前请确认同步结果或导出备份。<br>内容为康复专业教育与临床辅助参考，不能替代临床判断；涉及参数时给出原则与常见范围，具体方案按评估与医嘱调整。</p></main>';
  return h;
 }
 function chapterHTML(ci){
@@ -1600,7 +1600,7 @@ function syncCenterHTML(){
  var onSite=/\.github\.io$/.test(location.hostname);
  var syncUrl=onSite?"./login/":"https://xiaomedlearn.github.io/self-discovery/kangfu/login/";
  var h='<h2>同步中心</h2><section class="sec" style="margin-top:0">';
- h+='<p><strong>版本清单</strong>：同步版 20261227f · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频去重 '+totalVideoCount()+' 支（各章相加 44 支次，含 5 支跨章复用）· 每日一条。GitHub 网站版核心计数（292 条/1496 量表/39 视频），原版与链接版同批升 20261227f 落版中、落版前不宣称三版一致，媒体存放方式不同；20261227e 同步 n01 脑卒中安全补充（吞咽筛查时机/肩保护与压力性损伤预防分开/出院居家环境评估，依据 AHA/ASA 2026、NICE NG128/NG236、加拿大卒中最佳实践）已同步原版、链接版与 GitHub 版；GitHub 版另含云同步接入改动，合并回原版/链接版前三版同步功能不完全一致。</p>';
+ h+='<p><strong>版本清单</strong>：同步版 20261228a · 十章 '+ENTRIES.length+' 条 · 量表 1496 个 · 真实示范视频去重 '+totalVideoCount()+' 支（各章相加 44 支次，含 5 支跨章复用）· 每日一条。GitHub 网站版核心计数（292 条/1496 量表/39 视频），原版与链接版已同批升 20261228a（两工具分开、无互跳入口），媒体存放方式不同；20261227e 同步 n01 脑卒中安全补充（吞咽筛查时机/肩保护与压力性损伤预防分开/出院居家环境评估，依据 AHA/ASA 2026、NICE NG128/NG236、加拿大卒中最佳实践）已同步原版、链接版与 GitHub 版；GitHub 版另含云同步接入改动，合并回原版/链接版前三版同步功能不完全一致。</p>';
  h+='<p style="margin-top:8px"><strong>本机数据</strong>：打卡 '+STORE.checkins.length+' 天 · 已读 '+readCount()+' 条 · 收藏条目 '+STORE.favEntries.length+' · 收藏量表 '+STORE.favScales.length+' · 量表记录 '+STORE.records.length+' 条。记录先保存在这台设备的浏览器里。</p>';
  h+='<p style="margin-top:8px"><strong>云同步</strong>：登录后同步打卡、收藏与已读。个人量表和备注可选同步，草稿只存本机。'
    +(onSite?'网站版登录后自动同步，点下方入口管理账号与备份。':'云同步页读取的是网站版同一浏览器的记录；链接版的记录请先导出备份，在网站版导入后再上传云端。')
