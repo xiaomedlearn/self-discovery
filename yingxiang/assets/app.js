@@ -12,7 +12,7 @@ const stem = (p) => p.split("/").pop().replace(/\.[^.]+$/, "");
 const CONN = navigator.connection || {};
 const SLOW = !!(CONN.saveData || /^(slow-)?2g$|^3g$/.test(CONN.effectiveType || "") || (CONN.downlink && CONN.downlink < 1.2));
 const POSTER_KEEP = {"aortic-echo":1,"aortic-flap":1,"aortic-tee":1,"bronchoscopy":1,"carotid-doppler":1,"carotid-duplex":1,"course-abdomen":1,"course-cardio":1,"course-chest":1,"course-head":1,"course-lower":1,"course-spine":1,"course-upper":1,"fetal-us":1,"gallbladder-us":1,"gyne-scan":1,"hcm-echo":1,"pneumothorax-us":1,"teaching-overview":1,"thyroid-elasto":1,"ct-rotation":1,"lowdose-hrct":1,"standard-hrct":1,"head-mri-t2":1,"brain-7t-axial":1,"brain-cta-spot":1,"sinus-bone":1,"sinus-soft":1,"sinus-sag":1,"molar-microct":1,"eye-us":1,"temporal-anatomy":1,"carotid-plaque":1,"thorax-lung":1,"thorax-media":1,"lung-us-how":1,"mammo-3d":1,"coronary-dissection":1,"cardiac-mri-flow":1,"barium-swallow":1,"liver-ceus":1,"kidney-us":1,"kidney-mra":1,"knee-mri-cor":1,"knee-mri-tra":1,"lumbar-mri-t2":1,"shoulder-us":1};
-function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261227e"; }
+function imgUrl(p) { return "assets/img/" + stem(p) + ".webp?v=20261227f"; }
 const SPR = (() => {
   const m = window.__SPRITE__;
   if (!m) return null;
@@ -30,7 +30,7 @@ function spriteRect(st, kind) {
   return (kind === "f" ? SPR.f : SPR.t)[SPR.idx[st]];
 }
 function sheetUrl(kind, sheet, retry) {
-  return "assets/sprite/" + kind + String(sheet).padStart(3, "0") + ".webp?v=20261227e" + (retry ? "&r=" + retry : "");
+  return "assets/sprite/" + kind + String(sheet).padStart(3, "0") + ".webp?v=20261227f" + (retry ? "&r=" + retry : "");
 }
 /* 图集缓存：同一集只下一次；最多留 5 集解码图，旧的释放防手机内存爆 */
 const sheetCache = new Map();
@@ -463,7 +463,7 @@ function loadChunk(name) {
   if (chunkPromises[name]) return chunkPromises[name];
   chunkPromises[name] = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = CHUNKS[name] + (["atlas","catalog","diseases","courses","templates","quiz"].includes(name) ? "?v=20261227e" : "?v=20261227e");
+    s.src = CHUNKS[name] + (["atlas","catalog","diseases","courses","templates","quiz"].includes(name) ? "?v=20261227f" : "?v=20261227f");
     s.async = true;
     try { s.fetchPriority = "low"; } catch (e) {}
     const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 30000);
@@ -1213,7 +1213,7 @@ const VIDEO_LIB = [
   { ch: 7, stem: "gallbladder-us", sec: 2, angle: "检查操作", points: "纵横多切面完整显示胆囊颈、体、底；结石为强回声伴声影且随体位移动，与息肉（不移动、无声影）鉴别，胆囊壁增厚须结合临床。", title: "胆囊扫查超声", cap: "胆囊真实超声扫查", posterCredit: "封面帧为本视频自身抽帧，作者/许可/出处与视频相同：AhmedAlElg，CC BY-SA 4.0，Wikimedia Commons Gallbladder_Ultrasound.webm", artist: "AhmedAlElg", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Gallbladder_Ultrasound.webm" },
   { ch: 8, stem: "gyne-scan", sec: 2, angle: "检查操作", points: "经阴道扫查按宫颈—子宫—双侧附件顺序系统观察，记录内膜、肌层与卵巢情况；检查前排空膀胱，并注意禁忌与知情同意。", title: "经阴道妇科盆腔扫查", cap: "评估宫颈、子宫与附件，配中文旁白字幕（本段为深部子宫内膜异位症患者盆腔扫查，非正常扫查）", artist: "Pérez Vidal JR 等", license: "CC BY-NC 3.0", page: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304445/" },
   { ch: 8, stem: "fetal-us", sec: 2, angle: "检查操作", points: "四维超声是容积成像的表面渲染，可观察胎儿面部与活动；结构筛查仍以二维标准切面测量为准，四维不替代系统产前超声检查。", title: "孕 30 周胎儿四维超声", cap: "产科四维超声，已裁切去除文字叠加（画面为胎儿面部四维渲染，旁白提及的胎心/羊水/胎盘/测量切面未在本段画面呈现）", artist: "Wolfgang Moroder", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Fetal_yawning_4D_ultrasound_ecografia_4D_Dr._Wolfgang_Moroder.theora.ogv" },
-  { ch: 9, stem: "course-spine", tour: 1, title: "脊柱讲解视频", cap: "脊柱真实影像巡览，逐段标注认结构与看征象（含股骨头坏死/膝骨关节炎帧，与脊柱标题不符、已明示，待换源重制）（缺陷明示：含膝骨关节炎跑题帧，未重制）", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
+  { ch: 9, stem: "course-spine", tour: 1, title: "脊柱与骨关节讲解视频", cap: "脊柱与骨关节真实影像巡览，逐段标注认结构与看征象（2026-12-27 改名纠偏：帧含股骨头坏死/膝骨关节炎，属第九章骨肌范围，保留原片）", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
   { ch: 9, stem: "course-upper", tour: 1, title: "上肢讲解视频", cap: "上肢真实影像巡览，逐段标注认结构与看征象", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
   { ch: 9, stem: "course-lower", tour: 1, title: "下肢讲解视频", cap: "下肢真实影像巡览，逐段标注认结构与看征象（股骨头帧含 Normal Femoral Head 正常对照图，勿误读为病变侧）", artist: "Wikimedia Commons 开放许可影像汇编", license: "见对应课程图注", page: "" },
   { ch: 1, sec: 2, stem: "ct-rotation", title: "CT机架旋转：成像原理实拍", angle: "检查操作", cap: "打开外壳的CT机架高速旋转，球管与探测器相对绕人体采集投影（非患者影像：CT设备实拍，单列计数）", points: "机架旋转采集、多角度投影、断层重建", artist: "Hellerhoff mit R. Markwitz", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:CT-Rotation.ogv" },
@@ -1279,9 +1279,9 @@ const VIDEO_LIB = [
   {"ch":7,"sec":4,"stem":"ch7-gi-acute","tour":1,"poster":"assets/posters/ch7-gi-acute.webp","title":"胃肠道与急腹症（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；梗阻移行带、游离气体、阑尾","points":"梗阻移行带、游离气体、阑尾","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
   {"ch":8,"sec":4,"stem":"ch8-kidney-urinary","tour":1,"poster":"assets/posters/ch8-kidney-urinary.webp","title":"肾与尿路影像（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；结石积水、囊性肿块Bosniak分级（复查明示：含前列腺帧、属妇科与前列腺节，重制前明示）","points":"结石积水、囊性肿块Bosniak分级（复查明示：含前列腺帧、属妇科与前列腺节，重制前明示）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
   {"ch":8,"sec":4,"stem":"ch8-gyne-prostate","tour":1,"poster":"assets/posters/ch8-gyne-prostate.webp","title":"妇科与前列腺影像（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；子宫附件、附件肿块O-RADS、前列腺PI-RADS","points":"子宫附件、附件肿块O-RADS、前列腺PI-RADS","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
-  {"ch":9,"sec":4,"stem":"ch9-spine","tour":1,"poster":"assets/posters/ch9-spine.webp","title":"脊柱读片：退变与骨折（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；逐节段、椎管与神经根、骨折分型（复查明示：含前臂骨折与肩袖帧、与脊柱主题无关，重制前勿据该段学习）（缺陷明示：含前臂骨折与腰椎 DXA 跑题帧，未重制）","points":"逐节段、椎管与神经根、骨折分型（复查明示：含前臂骨折与肩袖帧、与脊柱主题无关，重制前勿据该段学习）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
+  {"ch":9,"sec":4,"stem":"ch9-spine","tour":1,"poster":"assets/posters/ch9-spine.webp","title":"脊柱读片：退变与骨折（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；逐节段、椎管与神经根、骨折分型（2026-12-27 重制：前臂/肩袖帧换椎体压缩骨折/颈椎CT，五帧均分播出）","points":"逐节段、椎管与神经根、骨折分型（2026-12-27 重制：前臂/肩袖帧换椎体压缩骨折/颈椎CT，五帧均分播出）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
   {"ch":9,"sec":1,"stem":"ch9-joints","tour":1,"poster":"assets/posters/ch9-joints.webp","title":"膝肩关节解剖与损伤（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；半月板韧带、肩袖与关节力线（复查明示：含踝关节与前臂帧、与膝肩主题无关）","points":"半月板韧带、肩袖与关节力线（复查明示：含踝关节与前臂帧、与膝肩主题无关）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
-  {"ch":9,"sec":4,"stem":"ch9-hand-foot","tour":1,"poster":"assets/posters/ch9-hand-foot.webp","title":"手腕足踝与骨病变（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；骨龄、骨肿瘤、代谢性骨病（复查明示：含下颌骨骨折、前臂骨折与腰椎 DXA 帧、与手腕足踝主题无关）（缺陷明示：含下颌骨骨折、腰椎 DXA、前臂骨折跑题帧，未重制）","points":"骨龄、骨肿瘤、代谢性骨病（复查明示：含下颌骨骨折、前臂骨折与腰椎 DXA 帧、与手腕足踝主题无关）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
+  {"ch":9,"sec":4,"stem":"ch9-hand-foot","tour":1,"poster":"assets/posters/ch9-hand-foot.webp","title":"手腕足踝与骨病变（章节影像巡览）","cap":"静态真实影像逐帧巡览+旁白字幕，非真实教学视频；骨龄、骨肿瘤、代谢性骨病（2026-12-27 重制：下颌/前臂/膝MR帧换手腕骨龄/痛风足/骨肉瘤，腰椎DXA为骨质疏松分级帧保留）","points":"骨龄、骨肿瘤、代谢性骨病（2026-12-27 重制：下颌/前臂/膝MR帧换手腕骨龄/痛风足/骨肉瘤，腰椎DXA为骨质疏松分级帧保留）","artist":"Wikimedia Commons / PMC 开放许可影像汇编（逐帧来源见对应条目图注）","license":"见对应条目图注","page":""},
   {"ch":3,"sec":1,"stem":"orbit-realtime-mri","angle":"正常解剖动态","title":"眼眶实时 MRI：下直肌运动（正常志愿者）","cap":"实时 MRI 矢状位观察眼球运动与下直肌作用，正常志愿者演示、非疾病影像（非患者影像：正常志愿者演示，单列计数）；原片无声、配中文读片字幕，无中文配音，字幕为画面提示","points":"眼球上转/下转时下直肌长度与眼眶内容物动态；与静态轴/冠状位对照认眼外肌。","artist":"Alexander R. Engelmann 等","license":"CC BY","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13108105/"},
   {"ch":4,"sec":4,"stem":"neck-pocus-ludwig","angle":"典型征象读片","title":"颈部 POCUS：Ludwig 咽峡炎深颈感染","cap":"颌下颈部床旁超声：鹅卵石征、皮下积液、肿大淋巴结与脓肿；原片无声、配中文读片字幕，无中文配音，字幕为画面提示","points":"深颈间隙感染超声征象与气道受压红旗；与单纯淋巴结炎鉴别。","artist":"Joshua M Perez-Cruet、Summer Ghaith、Bryan Cortez、John L Kendall、Timothy J Batchelor","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13140020/"},
   {"ch":4,"sec":2,"stem":"salivary-ceuss","angle":"检查方法演示","title":"腮腺/颌下腺 CEUS 涎腺内镜（术中）","cap":"术中对比增强超声涎腺内镜（CEUSS）：微泡显示腺体渗透；患者术中检查、计患者真实，非常规诊断扫查；原片无声、配中文读片字幕，无中文配音，字幕为画面提示","points":"干燥综合征唾液腺功能评估的术中 CEUS 表现；常规腮腺诊断扫查仍缺合规源。","artist":"K Hakki Karagozoglu、Anissa Mahraoui、Joseph C J Bot 等","license":"CC BY 4.0","page":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10298935/"},
@@ -1557,7 +1557,7 @@ function homeView() {
     ["7 报告模板", "cat:templates"], ["8 习题背诵", "page:quiz:today"],
   ];
   return '<main><div class="hero"><div class="wrap">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between"><span class="pill">影像智学 · 版本 20261227e</span>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between"><span class="pill">影像智学 · 版本 20261227f</span>' +
     '<button type="button" class="iconbtn" data-act="search" aria-label="全局搜索">⌕</button></div>' +
     '<h1 class="big">今天学什么影像？</h1><p class="sub">持续学习，建立自己的影像库</p>' +
     '<button type="button" class="searchbar" data-act="search" aria-label="搜索影像、解剖、模板、疾病、英文词">⌕ 搜索影像目录、解剖、模板、疾病、医学英语…</button>' +
@@ -2243,7 +2243,7 @@ function diseaseDetailView(id) {
     recallBlock("关键征象（背诵）", "主要模态：" + disease.modalities + "。" + disease.keySign + "。") +
     recallBlock("鉴别诊断（背诵）", disease.differential + "。") +
     (id==="disease-肥厚型心肌病" ? infoBlock("读片顺序与来源", '先看超声分图和动态瓣叶，再看心脏 MRI。最后一张为 Fabry 病鉴别对照。各图来自不同病例，请勿拼成同一患者的检查结论。<p><a href="https://academic.oup.com/eurheartj/article/44/37/3503/7246608" target="_blank" rel="noopener noreferrer">ESC 心肌病指南 · 第 7.1 节 ↗</a></p>') : "") +
-    lumbarLinks(id) + (disease.mainSource ? infoBlock("征象主源（框架级）", esc(disease.mainSource)) : "") + (disease.standard ? infoBlock("参考标准与证据边界" + (disease.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[disease.standardStatus] + "）" : ""), esc(disease.standard)) : "") +
+    lumbarLinks(id) + (disease.mainSource ? infoBlock("征象主源（框架级）+第二独立信源/降级标注", esc(disease.mainSource + " " + ((window.__DISEASE_SECOND_SOURCE__||{})[disease.name] || "第二信源未补齐（降级标注）：映射缺失，征象为教学整理。"))) : "") + (disease.standard ? infoBlock("参考标准与证据边界" + (disease.standardStatus ? "（" + ({applicable:"适用标准",pending:"漏填待补（待核版本）",not_applicable:"不适用（已判定）"})[disease.standardStatus] + "）" : ""), esc(disease.standard)) : "") +
     infoBlock("关联目录", '<div class="chips">' +
       relatedCatalog.map((c) => '<button type="button" class="chip" data-open="catalog:' + esc(c.id) + '">' + esc(c.title) + "</button>").join("") +
       relatedTemplates.map((t) => '<button type="button" class="chip" data-open="template:' + esc(t.id) + '">模板：' + esc(t.title) + "</button>").join("") +
@@ -2671,7 +2671,7 @@ function bindCalculators(root) {
   if (!calcScriptPromise) {
     calcScriptPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
-      sc.src = "assets/calculators.js?v=20261227e";
+      sc.src = "assets/calculators.js?v=20261227f";
       sc.onload = resolve;
       sc.onerror = reject;
       document.head.appendChild(sc);
@@ -2779,10 +2779,10 @@ function syncInfoView() {
     '<p class="small dim" style="margin:0;line-height:1.8">这一页是网站版的版本指纹：和原版、链接版对账时逐项比这里。库条目与视频数由本页数据实时算出；计算器分类数与章节枢纽数是逐项枚举核对后写入的构成数，下方逐项列明。</p>' +
     infoBlock("版本标记",
       row("网站版内容标记", "2026.12.28（2026-12-25 争议清零同步原版，含 GitHub med01–med09）") +
-      row("网站版版本（index/app/sw 缓存版本）", "20261227e") +
+      row("网站版版本（index/app/sw 缓存版本）", "20261227f") +
       row("网站版文件", "index.html + sw.js + assets/（app.js、数据分片、媒体 .b64）") +
       '<p class="small dim" style="margin:10px 0 0;line-height:1.8">2026-12-24 R6 超时遗留同步轮：链接版升 20261224a、版本号明示轮升 20261224b、同步中心口径修正轮升 20261224c，网站版同步至 20261224c，内容与原版 2026.12.26 一致（图片 30 结论、13 条目位替换图入图/缺口 9 明示、127 模板学习参考、2 支旁白重配音声字同步、视频患者 56+演示 9+巡览 28）；网站版数据分片、app.js 与新增/更新媒体已同步，sw.js 缓存版本升 20261224c，打开后会按新缓存版本重新取资源。</p>') +
-    infoBlock("2026-12-25 争议清零同步（20261227e · 原版 2026.12.28）",
+    infoBlock("2026-12-25 争议清零同步（20261227f · 原版 2026.12.28）",
       row("图片26/27裁决", "18张待专业复核逐张裁决：通过改图注4、整幅换图/合并去重13（删 real-360/389/364/341 旧裁切文件与图集像素）、#676颈椎MR序列存疑降级保留（不作序列判读依据）；9处替换缺口全换入合规图（#1182全身骨扫描头足完整目检、#681腕MR为ND许可整图未改编）。仍存1张存疑，不得宣称零争议") +
       row("模板127依据", "127份逐份挂最高级依据：A1（NS-RADS 2022）去学习参考、B110具名依据+学习参考双标（ACR实践参数年份以门户原文首页核填）、C16保留学习参考并写明已查来源；186份中126份仍标学习参考") +
       row("计算器127验算", "127项逐个验算326算例，17处硬错误+19处校验缺口已修复（calculators.js 按原版 tools.tsx 重打包）") +
@@ -2790,6 +2790,12 @@ function syncInfoView() {
       row("疾病习题92修复", "疾病86条换源去复制（主源误挂60+standard复制23+正文3）、习题6题改文、verifyStatus统一降级（无逐题外部文献、长度提示133/168明示）；疾病征象仍为框架级主源、无逐条第二源") +
       row("每日影像与打卡", "每日影像三版统一 DISEASES[localDayOrdinal(Asia/Shanghai)%366]（删90条daily子集切换bug）；今日打卡唯一入口在首页，我的页只读展示") +
       '<p class="small dim" style="margin:10px 0 0;line-height:1.8">本轮为逐条核验、争议逐条裁决，仍不能称零错误零争议：#676序列存疑、模板126份学习参考、疾病框架级主源、习题无逐题文献、巡览5支未重制均如实保留。公开 muse.ai 链接仍须用户点 Share link → Sync updates 才显示新版；手机实测（每日/视频/放大/国内流畅）待站长。</p>') +
+    infoBlock("2026-12-27 f 版合并（20261227f）",
+      row("疾病第二源278/366", "366逐条台账：补齐278/366（A专病深链5+B具名专科指南/分类273，其中17条机构与主源框架重叠、文件独立并已标注），降级88/366逐条写已查来源；详情页主源后拼接第二源/降级标注，不报366双源清零") +
+      row("习题basis368/368", "逐题basis A指南级112+B词典教材级112+C疾病框架级降级144（无逐题第二源明示）；改题102处，答案最长126/168→32/168；解析后显示依据") +
+      row("巡览重制4+改名1", "#76/#83/#85/#89帧错重制五帧均分、#90改名脊柱与骨关节保留原片；其余17支章节巡览第5帧被时长截断未播出、待逐支重制，明示不冒充已修") +
+      row("d/e疾病合并", "远程20261227d低颅压/脑淀粉样与e PRES/弥漫性轴索损伤正文保留，新合并复核订正（SCAD长度界值/颈动脉颅外范围/IE适用状态/脂肪瘤T2/NMOSD核心特征/生殖细胞瘤双部位局限性等）与模板具名依据（SCMR2020、ASE/SCA2013，仍学习参考）已落版；计数疾病366/计算器127/习题368/患者54+演示11+巡览28不变") +
+      '<p class="small dim" style="margin:10px 0 0;line-height:1.8">f 版统一远程e与链接版e同名异内容。仍不能称零错误零争议：88疾病无独立第二源、144疾病题框架级、17巡览截断、模板126份学习参考、公开链接待Sync updates、手机实测待站长。</p>') +
     infoBlock("章节结构（9 章 + 附录 A/B/C）",
       chRows +
       row("附录A · 医学英语", D.counts.words + " 词") +
@@ -2865,7 +2871,7 @@ function aboutView() {
     infoBlock("保存说明",
       "这是可分享链接的网站版：任何人打开链接即可学习。打卡、收藏、已学、笔记、计划、课程进度、错题与单词清单保存在使用者自己手机的浏览器里（localStorage），关掉重开还在，未登录时不上传服务器；换手机、换浏览器或清浏览器数据会丢失，可在「我的」导出备份再导入，或登录「学习同步」跨设备同步（链接版记录先导出备份、到网站版导入后再上传云端）。独立案例练习「影像与康复·案例练习 8 例」在首页进入。<b>真实账号登录全流程未实测，案例内容未逐例核验。</b>报告草稿与打开的 DICOM 文件不保存。英文单词为预生成读音，中文朗读使用设备语音。") +
     infoBlock("同步中心 · 版本指纹",
-      "当前网站版 20261227e · 内容版本 2026.12.28（2026-12-25 争议清零，含 GitHub med01–med09，见 medical-review.md）。版本标记、9 章 + 附录 A/B/C、各项计数构成、计算器分类与视频分章数、与原版的差异（巡览已补齐）集中在一页，可逐项核对。" +
+      "当前网站版 20261227f · 内容版本 2026.12.28（2026-12-25 争议清零，含 GitHub med01–med09，见 medical-review.md）。版本标记、9 章 + 附录 A/B/C、各项计数构成、计算器分类与视频分章数、与原版的差异（巡览已补齐）集中在一页，可逐项核对。" +
       '<div style="margin-top:12px"><button type="button" class="btn ghost" data-act="page:syncinfo" aria-label="打开同步中心 · 版本指纹">打开同步中心 · 版本指纹</button></div>') +
     infoBlock("使用边界", DISCLAIMER + "影像与模板均为学习材料，临床使用必须结合实际影像与临床资料逐项核对。"));
 }
@@ -2944,7 +2950,7 @@ function bindQuiz(root) {
       }).join("") +
       (selected !== null
         ? '<p style="margin:16px 0 0;background:var(--surface-alt);border-radius:16px;padding:16px;font-size:14px;line-height:1.8">' +
-          (selected === q.answer ? "回答正确。" : "回答错误，已加入错题队列。") + "解析：" + esc(q.explain) + "</p>" +
+          (selected === q.answer ? "回答正确。" : "回答错误，已加入错题队列。") + "解析：" + esc(q.explain) + (q.basis ? " 依据：" + esc(q.basis) : "") + "</p>" +
           '<button type="button" class="btn block" style="margin-top:16px" data-quiznext aria-label="' + (idx + 1 >= questions.length ? "查看得分" : "下一题") + '">' +
           (idx + 1 >= questions.length ? "查看得分" : "下一题") + "</button>"
         : "") + "</div>";
@@ -3529,7 +3535,7 @@ function loadModel3d(host) {
   if (!modelScriptPromise) {
     modelScriptPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "assets/3d.js?v=20261227e";
+      s.src = "assets/3d.js?v=20261227f";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
