@@ -344,6 +344,13 @@
 - `grip` 属测量工具。[AWGS 2025](https://doi.org/10.1038/s43587-025-01004-y)与[解读](https://pmc.ncbi.nlm.nih.gov/articles/PMC13163934/)核对最大值及界值，单侧结果单独提示。区分[卒中早期](https://pubmed.ncbi.nlm.nih.gov/18760153/)与[桡骨远端骨折后握力下降](https://pubmed.ncbi.nlm.nih.gov/24817380/)，[综述](https://pubmed.ncbi.nlm.nih.gov/30774209/)不支持通用改善阈值。保留原字段与历史数据。原页面函数双侧、单侧、空值、零值、精度及范围测试 12/12 通过。体位手册版本、握力演示及保存交互仍待核。
 - 269 条正文、1496 项工具的 ID 及顺序不变。下一正文 `n19`、量表 `pinch`。先前 n01、n05、n13 等图片出处、视频画面、音轨、字幕及时段待核项全部保留。
 
+## 2026-12-27 e轮变换合并升 20261227f（patch-on-remote，基底 623bdfa4）
+
+- 保留远程 n17/n18/grip 新提交不覆盖；在其上套分工A 6组精度修复（fuglmeyer反射项仅0/2、mas速度措辞、n10收缩压阈值≥20mmHg、n14复发距上次≥1个月稳定期、n05–n09/n11证据注专属源、mmrc补Bestall 1999、dn4一次性针刺针；新合并21/21、算例73/73、硬错误0）。
+- 分工B：33待拆拆23 verified子条目紧随母条（269→292、已验证192、boundary100、第二来源直接115/部分114/边界63、章节292/292无孤儿、23条媒体缺口明示），不拆10裁决入证据注；107量表续核入license（tinetti/arat/ipaqsf/fourscore升A，135自拟A32/B69/C34，B/C 103缺口明示）。
+- 分工C：FES真人视频入库挂ph05（Chepla等Cureus 2024 PMC10871158 CC BY 4.0 Video 2，640×360、22.9秒、原声+中文硬字幕、黑框原文脱敏，转码改编注明），真实视频38→39、媒体301→302；其余视频缺口仍缺6/7。
+- 版号现行标记升20261227f（index VER/同步版、sw.js），历史日志保留。原版与链接版同批f落版中，公开链接Sync updates待用户，手机实测待确认。不报零错误零争议。
+
 ## 2026-12-27 面神经麻痹、成人臂丛损伤及捏力
 
 基线 623bdfa，缓存 20261227f。
@@ -417,3 +424,13 @@
 - 工具 14 `berg` 属标准量表。逐项对照 [Katherine Berg 授权 APTA 发布的表](https://www.apta.org/contentassets/8dc2763e7cfe4f97bbb9f98ccdf9d60a/bergbalancetest.pdf)、[1992 验证](https://pubmed.ncbi.nlm.nih.gov/1468055/)及 [ANPT 程序](https://neuropt.org/docs/default-source/cpgs/core-outcome-measures/core-measure-berg-balance-scale-%28bbs%29_final-2019.pdf)。APTA 和 ANPT 的第 7 项 2 分文字有出入，本站采用作者授权 APTA 表的 30 秒口径，第 8 项亦按该表的 5、12.5、25 cm 阈值。明确第 2 项无外在支撑站足 2 分钟时手动给第 3 项 4 分，其他未施测留空并不出总分。保留 14 项 0–4、总分 0–56。修正双向转移、并脚站、前伸、踏台与拾鞋说明。删除总分直接推断步行或轮椅需求的结果标签。跌倒证据见 [Muir 前瞻研究](https://pubmed.ncbi.nlm.nih.gov/18218822/)和[卒中综述](https://pubmed.ncbi.nlm.nih.gov/18292215/)，MDC95 的四档数字仅附 [Donoghue 与 Stokes 原人群条件](https://www.medicaljournals.se/jrm/content/html/10.2340/16501977-0337)。正式施测入口链接原表，本站为简述，未收录原表文件。
 - 同步 `std06` 相关教学内容，纠正旧资料令 Berg 依据跳到 Barthel 原文、按总分判独立和固定复评周期。该条其余字段仍按正文队列复核。实看 `berg-stance-positions` 和 [Karlinsky 等图 1](https://www.mdpi.com/1424-8220/22/11/4139)，CC BY 4.0。a 自然分腿、b 前后脚跟趾接触、c 单脚站。胸腹手机、测力台与红黄色坐标系位置对应。只作姿势参考，无 Berg 正式操作视频，页面完整署名及动作示范待核。
 - Chromium 390×844 隔离预览实看 3 张图的详情与放大。Berg 计分 71 组通过（0–56 每个可得总分，及 14 个单一缺项）。实测未填/缺项不保存、缺项后草稿刷新、合成 0 分含备注保存并恢复、手动补第 3 项后满分 56、原表入口与缓存版本。未接入个人账户。269 正文和 1496 工具 ID 顺序无变。结构回归通过，本地全量媒体文件不足，候选工作流待授权会话启动。下一正文 `c09`、工具 `tug`。保留 `n01`、`n05` 的 TUG 与四阶段平衡逐段视频、音轨、字幕、许可，及其他早批未核。
+
+## 2026-12-28 儿童姿势控制与 TUG
+
+- 正文 `c09`。核对 [核心训练综述](https://doi.org/10.1371/journal.pone.0314664)、[脑瘫儿童躯干分节段支撑的原始研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC4922488/)、[脑瘫功能国际指南](https://doi.org/10.1111/dmcn.15055)、[DCD 国际建议](https://doi.org/10.1111/dmcn.14132)和 [NICE CG145](https://www.nice.org.uk/guidance/cg145)。区分智力障碍、脑瘫、DCD 的证据边界，撤除支撑和复评改按任务、风险和实际控制能力。删除重复评定。实际查看 `infant-trunk-control`，婴儿背向镜头坐床上，支撑条件不完整。图注改为坐姿观察，[Commons 作者页](https://commons.wikimedia.org/wiki/File:A_baby_sitting_on_the_bed_with_back_turned_looking_at_the_daylight.jpg)核得 Shixart1985 与 CC BY 2.0。原尺寸文件下载受限，裁切与页面完整署名待对照。无病例、题解或视频绑定。
+- 工具 15 `tug` 为标准计时测试。对照 [CDC 官方表](https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-TUG-508.pdf)、[Podsiadlo 与 Richardson 原始研究](https://pubmed.ncbi.nlm.nih.gov/1991946/)、[Barry 等荟萃分析](https://pubmed.ncbi.nlm.nih.gov/24484314/)和 [Huang 等测量误差研究](https://pubmed.ncbi.nlm.nih.gov/20947672/)。核起止点、三米、常用辅具、未完成留空。去除无通用依据的分段，CDC ≥12 秒限老年筛查，3.5 秒为帕金森病样本 MDC。关联 `std11` 区分 [世界跌倒指南](https://academic.oup.com/ageing/article/51/9/afac205/6730755)步速口径，修正突发神经症状的急救提示，核对 [CDC 卒中症状](https://www.cdc.gov/stroke/signs-symptoms/)。`std11` 其余字段仍按正文队列复核。
+- `n05 / tug-test` 实看 0–15.6 秒。开场坐位，约 3 秒扶扶手起立，约 8 秒转身，约 15 秒坐回。治疗师近身跟随。前段中文字幕有顺序及距离，11–15 秒字幕把用时与跌倒风险写成简单递增关系，页面说明已纠正。站内音轨约 15.6 秒，起止口令与尾句完整性继续核查。 `n05 / four-stage-balance` 实看 0–18 秒。开头约 7 秒示范双脚并拢站立，随后为专家讲话画面。字幕简述四阶段，实际未演示全部阶段。音轨止于 8.9 秒，后段无声，已纠正页面说明。影片本体仍待修。两支片仅为节选。
+- 对照 [CDC 官方视频入口](https://www.cdc.gov/steadi/hcp/clinical-resources/)、[TUG Commons](https://commons.wikimedia.org/wiki/File:The_Timed_Up_and_Go_(TUG)_Test.webm)和[四阶段平衡 Commons](https://commons.wikimedia.org/wiki/File:4-Stage_Balance_Test.webm)。CDC 入口与 Commons 的源视频 ID 不同。原片与本站节选仍待逐段对帧，亦待核配音完整性、字幕、剪辑来源及许可。暂不更换视频。保留 `n01` 原图、非专属助行图、训练剂量、操作示范及其他早批待核项。
+- 主线在既有 269 个正文 ID 之后追加 23 项，按实际源文件顺序为 `c21a`、`c08a`、`c15a`、`c24a`、`c25a`、`st02a`、`ot02a`、`ot07a`、`ot08a`、`g14a`、`tr14a`、`wr06a`、`ph01a`、`ph11a`、`ph09a`、`ph12a`、`ph16a`、`ma04a`、`ex16a`、`or06a`、`ne06a`、`n19a`、`tr02a`。新增条目逐条核验待排，合并 `c08` 保留分拆来源和 `c08a`。正文下一项 `c10`，工具下一项 `walk10m`。
+- Chromium 390×844 实测 `c09` 图与放大、TUG 的 11.9、12、12.1 秒界值、极值、缺项、小数步长、草稿恢复及合成测试记录和备注保存。浏览器使用隔离的本机测试数据。仓库结构回归通过，正文 292 条、工具 1496 项。缓存 `20261228g` 已在预览生效。GitHub CLI 未登录，无法手动启动完整工作流，草稿暂存，未发布。
+- 本地工作流同款脚本的完整媒体检查受限于稀疏副本，`CHECK_VIEWER` 在当前 Chromium 命令行环境超时。以上实际交互结果来自独立的 Playwright 预览。
