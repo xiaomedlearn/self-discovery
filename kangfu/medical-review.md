@@ -435,3 +435,11 @@
 - Chromium 390×844 实测 `c09` 图与放大、TUG 的 11.9、12、12.1 秒界值、极值、缺项、小数步长、草稿恢复及合成测试记录和备注保存。浏览器使用隔离的本机测试数据。仓库结构回归通过，正文 292 条、工具 1496 项。缓存 `20261228g` 已在预览生效。GitHub CLI 未登录，无法手动启动完整工作流，草稿暂存，未发布。
 - 本地工作流同款脚本的完整媒体检查受限于稀疏副本，`CHECK_VIEWER` 在当前 Chromium 命令行环境超时。以上实际交互结果来自独立的 Playwright 预览。
 - `n05` 两段视频另在 390×844 隔离预览通过正常入口播放、画面放大和退出。播放测试只确认交互，原片、配音、字幕和许可待核状态保留。
+
+## 2026-12-29 脑瘫痉挛管理与 10 米步行测试
+
+- 正文 `c10`。交叉核对 [脑瘫功能指南](https://pubmed.ncbi.nlm.nih.gov/34549424/)、[NICE CG145](https://www.nice.org.uk/guidance/cg145)、[AACPDM 髋监测路径](https://www.aacpdm.org/publications/care-pathways/hip-surveillance-in-cerebral-palsy)及肉毒毒素监管说明。按患儿目标和耐受选择矫形器。用持续疼痛、压红、皮损和适配情况指导停用与复查，删除固定半小时停用判据。补足吞咽、发声、呼吸困难等注射后警示。髋监测按年龄、分级和影像风险，保留无痛移位说明。无独立题解、病例或视频绑定。
+- `c10 / afo` 实看站内 960×634 图、放大、[Commons 原图和许可](https://commons.wikimedia.org/wiki/File:AFO_brace_for_foot_drop.JPG)。壳体、足托、两条绑带及图缘对应，未见重标。摄影者 Pagemaker787，CC BY-SA 4.0。改正图注语境，用于识别足下垂矫形器部件。图片无法评定脑瘫儿童选配、步态效果或示范穿戴。精确转码与修改说明待核，原资产保留。
+- 工具 16 `walk10m` 为标准步速测试的单次换算。对照 [Praxis SCI SWAT](https://scireproject.com/wp-content/uploads/2024/06/SWAT_Toolkit_2024_Digital.pdf#page=32)中间计时 10 米方案和 [ANPT](https://www.neuropt.org/docs/default-source/cpgs/core-outcome-measures/core-measure-10-meter-walk-test-%2810mwt%29_final.pdf)中间计时 6 米方案。工具保留实际计时 10 米的既有输入、单位与计算，同步 `n05` 提醒 6 米计时另算，复评使用同一流程。取消跨人群自动分带及“不可能速度”的断言。区分 [Tilson 的卒中早期阈值](https://pubmed.ncbi.nlm.nih.gov/20022995/)和 [分速度组测量误差](https://pmc.ncbi.nlm.nih.gov/articles/PMC10395330/)。工具无专属示范视频，`n05` 两支视频沿前轮待核。
+- Chromium 390×844 实测 AFO 图与放大，`walk10m` 的 10 秒得 1 m/s、12.5 秒得 0.8 m/s、25 秒得 0.4 m/s，并验极值、无效和缺项不保存、草稿恢复、合成记录与备注恢复。缓存 `20261229a`。未读写个人数据。结构回归通过，完整资源检查受稀疏副本限制，GitHub CLI 无认证，候选完整工作流待启动，未发布。
+- 续核正文 `c11`（儿童尖足与步态异常）及工具 `walk6m`。此前媒体和许可待核项全部保留。

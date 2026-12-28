@@ -544,3 +544,10 @@
 - Chromium 390×844 实测搜索、缩略图、两张详情切换、放大/退出、题解和 Service Worker 缓存 `20261228g` 通过。仓库结构与数据回归通过，完整资源和 GitHub Actions 仍待验证。CLI 未登录，无法手动启动 GitHub 的 `check-learning-sites.yml`。草稿暂存，未发布。
 - 合并主线 `829e7001` 的题源说明、模板、课程素材及两站既有更新。续核 `disease-阿尔茨海默病`。保留 `real-1204`、`real-1205`、`real-1181`、`real-1180`、`real-712`、`real-713` 及其他早批待核项。
 - 本地工作流同款脚本的完整媒体检查受限于稀疏副本，`CHECK_VIEWER` 在当前 Chromium 命令行环境超时。以上实际交互结果来自独立的 Playwright 预览。
+
+## 2026-12-29 阿尔茨海默病
+
+- `disease-阿尔茨海默病` 正文修订。区分结构和 FDG 影像、淀粉样蛋白检查及 Core 1 标志物，补充临床归因与共病评估，避免把萎缩和微出血当作病因确证。ARIA 按药品说明监测，补急症提示。依据 [2024 诊断与分期原始标准](https://doi.org/10.1002/alz.13859)、[FDA ARIA 安全更新](https://www.fda.gov/drugs/drug-safety-communications/fda-recommend-additional-earlier-mri-monitoring-patients-alzheimers-disease-taking-leqembi-lecanemab)和 [MTA 原始图例](https://doi.org/10.3389/fpsyt.2023.1243894)。同步 `q-disease-67`、`q-disease-129` 的相关干扰项，原题答案未变。此条无独立模板、病例或视频。
+- 实看 `real-1208` 的 [出版方图 1](https://www.frontiersin.org/files/Articles/1243894/fpsyt-14-1243894-HTML/image_m/fpsyt-14-1243894-g001.jpg)、站内 512×225 缩图与 767×337 详情及放大。A 为 5 名受试者的冠状 T1 海马体层面 MTA 0–4 级对照。B 对应 2 级示例同一层面，红、蓝、黄分别标脉络膜裂宽度、海马高度、颞角宽度。各面板、坐标和标线视觉对应，未见内容裁切或重标。图无明确左右标识。4 级描述重度萎缩，不能判断临床终末期。确认为 Chu 等图 1，出版页注明 CC BY。精确压缩参数与许可版本编号待核，资产未更换。
+- 修复 `real-1208` 图集记录遗漏图片类型导致详情误载视频。Chromium 390×844 实测搜索、缩图、详情、放大、退出和两题选项回归通过，缓存 `20261229a`。其余发现同类字段缺失的 ID 已留待各自核验：`disease-脑淀粉样血管病`、`disease-脑膜炎`、`disease-颈动脉夹层`、`disease-乳腺错构瘤`、`disease-乳腺纤维腺瘤`、`disease-盆腔积液与脓肿`、`disease-骨髓炎`。
+- 下条 `disease-Chiari畸形`。保留之前所有未核影像和许可。主线仍为 `829e7001`，结构与数据回归通过，本地稀疏副本无法完成全资源检查。当前 GitHub CLI 无认证，候选 SHA 的完整工作流待启动。草稿未发布。
