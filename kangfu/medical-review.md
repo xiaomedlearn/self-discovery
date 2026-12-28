@@ -384,3 +384,12 @@
 - `baby-rocks` 实查站内约 6.87 秒，0–6 秒抽帧见俯卧支撑和摇晃，旧英文月龄标题与中文烧录字幕可见，音轨约 6.30 秒。`baby-crawls` 约 6.51 秒，0–6 秒抽帧见手膝移动，旧标题与中文烧录字幕可见，音轨约 5.30 秒。两条仅修候选图说与播放前提示，旧片 [摇晃](https://commons.wikimedia.org/wiki/File:6_Month_Milestone-_Rocks_back_and_forth.webm) 和 [爬行](https://commons.wikimedia.org/wiki/File:9_Month_Milestone-_Crawls.webm) 的实际原片时码、音轨内容、逐句同步、原始版许可及交互尚未验收。保留替换或重配字幕工作，媒体文件沿用基线。
 - `brunnstrom` 按 [1966 原文索引](https://pubmed.ncbi.nlm.nih.gov/5907254/)及 [卒中验证研究](https://pubmed.ncbi.nlm.nih.gov/27495103/)核改上肢、手、下肢独立记录和未施测留空。六级及缺项的七组计算通过。各部位原版逐动作施测与中译、示范许可、浏览器本机保存仍待核。关联筛查量表、病例和课程按各清单。
 - ID、脚本及缓存通过检查。当前环境 CLI 无 GitHub 授权，浏览器未登录，草稿 0426ba4 无该工作流运行。本地缺少 Chromium 执行文件，候选浏览器复测及部署待办。下一正文 `c05`、下一工具 `rom`。保留 `n01`、`n05`、`n13` 和其他待核项。
+
+## 2026-12-28 肌性斜颈与关节活动度
+
+主分支 30cfeed，续接草稿 9bd3bad，候选缓存 20261228d。
+
+- `c05` 复核先天性肌性斜颈的鉴别、胸锁乳突肌无包块的情况、五项一线治疗、疼痛时停止、复评会诊和安全睡姿。删除改变睡眠体位纠正斜颈的表述，明确仰卧睡眠与看护下清醒活动。依据 [APTA 2024](https://pubmed.ncbi.nlm.nih.gov/39356257/)、[干预系统综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC8317609/)及 [AAP 安全睡眠](https://doi.org/10.1542/peds.2022-057990)。
+- `cmt-facial-asymmetry` 实看三幅超声，A/B 标左颈，B 有彩色多普勒，C 标右侧对照，图用于病例识别。文章题名与左颈病例一致，PMC 正文接口未给出可用完整图注，原始像素、全文授权、站内预览与放大仍待核。媒体未变更。该项未绑牵伸视频，暂缺许可清楚的具体施测示范。[病例来源](https://pmc.ncbi.nlm.nih.gov/articles/PMC13625603/)。
+- `rom` 为测量记录工具。核改主动及被动角度、0° 与未测、零点、限制、测量误差与临床重要变化。保留主动为主值和被动可选，未修改数据键和算法。十组用例通过，覆盖主值、缺项、两角相等、主动大于被动、非法格式和范围。各关节原版操作、示范许可及本机保存仍待复测。依据 [Norkin & White 第 6 版](https://fadavispt.mhmedical.com/content.aspx?bookid=3621&sectionid=303386736)、[Soucie 参考值](https://pubmed.ncbi.nlm.nih.gov/21070485/)及 [膝关节可靠性研究](https://pubmed.ncbi.nlm.nih.gov/22268016/)。
+- 正文、工具 ID 与语法、缓存检查通过，人物数据及同步配置未操作。工作流触发缺已授权 GitHub 会话，候选浏览器仍待复测。下一正文 `c06`、工具 `circumference`。保留老媒体、病例和各模块未核字段。

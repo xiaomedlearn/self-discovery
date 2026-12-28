@@ -492,3 +492,12 @@
 - `real-555` 两版均可见同一序列的不同矢状层面，大图的序列号与参数一致，修正为四层面。原上传者病例描述不能从站内这一组图直接证明增强、骨质增生或静脉窦侵入。待核原始序列、原像素和许可全文。[原图页](https://commons.wikimedia.org/wiki/File:Meningioma_of_the_sagittal_sinus.jpg)。
 - `q-disease-118` 仅同步复用选项，检查、模板、病例、课程、动态资料继续按各清单。图片未替换，站内预览、详情与放大仍待浏览器复测。条目、答案索引、语法及缓存版本测试通过。下一疾病 `disease-胶质瘤`，保留六张交接图及前批待核项。
 - 草稿 0426ba4 的 push、pull_request 和 workflow_dispatch 均无运行。工作流只监听主分支和指定修复分支的 push。尝试 gh 手动触发时缺少登录，GitHub Actions 浏览器页面也为未登录状态。本地缺少可运行的 Chromium，候选交互未执行。主分支 Pages 运行 52099279806 成功，仅代表主分支。下一步对拟发布 SHA 手动运行工作流并验证浏览器，符合条件后再发布。
+
+## 2026-12-28 胶质瘤
+
+主分支 30cfeed，续接草稿 9bd3bad，候选缓存 20261228d。
+
+- `disease-胶质瘤` 核改成人型弥漫性胶质瘤三类及 IDH、1p/19q 的使用。明确低强化不能排除高级别，区分术后早期残留评估与 RANO 2.0 的研究基线，复发与假性进展结合治疗时相和复查。依据 [WHO CNS5](https://pmc.ncbi.nlm.nih.gov/articles/PMC8328013/)、[EANO 指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC7904519/)及 [RANO 2.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC10860967/)。
+- `real-47`、`real-332`、`real-333` 三对缩略与全图实看。47 左冠右轴，332 和 333 分别是两面板裁分，标尺、箭头和 R/L 对应一致。图像呈 T2 加权样对比，修正 333 的岛叶受累暗示，不以此组图判断强化或分级。[Commons 原图页](https://commons.wikimedia.org/wiki/File:MRI_glioma_28_yr_old_male.JPG)列 Blondis 释放公有领域。原始像素与裁分边缘、署名呈现及浏览器预览详情和放大仍待验。
+- `q-disease-9`、`q-disease-123` 仅同步复用选项。视神经胶质瘤题 `q-disease-136` 按其独立条目复核。检查、课程、报告模板、病例和内嵌媒体继续按清单。下一疾病 `disease-脑积水`，保留前批六幅交接图和未核字段。
+- 366 疾病、368 题的 ID、题目答案索引、脚本和缓存版本测试通过。草稿 9bd3bad 的手动、push 及 PR 工作流未有记录。复查 CLI 仍未登录，沿用前批登记的网页登录和本地浏览器阻塞。当前候选只进草稿，待对应 SHA 的工作流和候选交互。
