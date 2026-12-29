@@ -577,3 +577,10 @@
 - real-706 对照 [Chaanoun 原文](https://doi.org/10.7759/cureus.110095) 图注，A–C 轴位 FLAIR、D–G ADC 白箭头；本例 ADC 升高提示血管源性水肿，补判读限制。论文 CC BY 4.0。real-707 对照 [Liu 等](https://pubmed.ncbi.nlm.nih.gov/42536582/) 摘要，轴位红箭头定位导水管周围，删除从本层推断侧脑室周围信号的描述。精确序列、原图注和许可版本待核。
 - 两图均实看站内缩略与大图，不凭画面猜侧别。PMC13325433 与 PMC13433033 的 PDF 触发验证，下一步从出版社原图比对裁切、标注与署名。未改图文件，未绑定视频。390×844 实测搜索、切图、放大退出和答题通过，706 详情左上圆角影响 A 标签，保留修复项。
 - 上轮 413371be 与主线 effe46c 的合并预览 f1f91fc 已通过 [Actions 52427589668](https://github.com/xiaomedlearn/self-discovery/actions/runs/52427589668)。本批变更另跑 CI。CHECK_VIEWER=1 本地 Chromium 适配实测三视口、康复控件、独立病例通过，本地媒体副本不全，完整结果查 PR 当前提交。缓存 20261229e，未发布，Pages 待核，既往未核项均保留。 下一正文 65 disease-颅内动脉瘤。
+
+### 2026-12-29 · 20261229f · 65 disease-颅内动脉瘤
+
+- 区分囊状与梭形，脑积水和钙化并非必备。对照 [AHA/ASA 2023](https://doi.org/10.1161/STR.0000000000000436) 核急诊平扫及 DSA 指征，[筛查指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC4239410/) 和 [KDIGO 6.1.2](https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2025-ADPKD-Guideline.pdf) 限定家族史、ADPKD 筛查条件，[ESO](https://pmc.ncbi.nlm.nih.gov/articles/PMC9446328/) 区分栓塞、夹闭后复查。[PHASES](https://pubmed.ncbi.nlm.nih.gov/24290159/) 估计五年破裂风险，[UIATS](https://pubmed.ncbi.nlm.nih.gov/26276380/) 辅助治疗决策。同步 q-disease-135 正确项和解析、q-disease-120 干扰项、q-mod-7 筛查题，分别点选对、错、对通过。CTA 模板示例三径、独立病例与其他选项仍按各自清单核。
+- [Song 等原文](https://doi.org/10.3389/fsurg.2026.1838917) 首页 CC BY，署名与站内来源对上，许可版本链接及处理说明待复核。real-732 对图 11，儿童前交通动脉囊状瘤 DSA，去除图注未指定的正侧位。real-733 对图 2，右椎动脉 V4 梭形病变 CTA 三维重建，约 35 mm 为累及长度。逐张对照原图、站内缩略和大图，双面板及字母保留，无明显重标。搜索主图、详情切换、放大缩放退出通过。两图详情放大提示局部遮挡 B 标签，放大可见，排入显示待修。无条内视频。
+- 390×844 隔离浏览器实测。上轮 4ef3ba74 与主线 effe46c 的合并预览 087ea169 已通过 [Actions 52458810489](https://github.com/xiaomedlearn/self-discovery/actions/runs/52458810489)。本轮 CHECK_VIEWER=1 本地结构、三视口、康复控件、两站独立病例通过，本地稀疏副本缺媒体，完整结果以 PR #4 本提交检查为准。缓存 20261229f，未发布，Pages 待核，保留以前所有未核字段和媒体。
+- 下一正文 66 disease-烟雾病。
