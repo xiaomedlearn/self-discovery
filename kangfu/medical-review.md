@@ -484,3 +484,12 @@
 - 工具 21 abc 对照 [原研究](https://pubmed.ncbi.nlm.nih.gov/7814786/) 与 [Myers 作者说明第 2–3 页](https://scireproject.com/wp-content/uploads/2025/10/ABC-Scale-worksheet.pdf)。标准自评工具，本站简述。补平常支持、想象情境及第 2/9/11/14/15 项双方向取低。保留答满 12–16 项按已答均值计分。取消通用风险分档，区分[帕金森病](https://pubmed.ncbi.nlm.nih.gov/41728865/)与[前庭障碍](https://pubmed.ncbi.nlm.nih.gov/35147571/)研究。第 4 项原表为眼平高度，本站高处简述等效性待核。翻译、修改和电子记录须许可，待核授权再发布。272 组轮换缺项与分值测试通过，手机实测 11 项未出分、12 项全零、16 项满分、94.38、合成草稿恢复及记录备注重载通过。
 - 390×844 隔离浏览器实测。上轮 4ef3ba74 与主线 effe46c 的合并预览 087ea169 已通过 [Actions 52458810489](https://github.com/xiaomedlearn/self-discovery/actions/runs/52458810489)。本轮 CHECK_VIEWER=1 本地结构、三视口、康复控件、两站独立病例通过，本地稀疏副本缺媒体，完整结果以 PR #4 本提交检查为准。缓存 20261229f，未发布，Pages 待核，保留以前所有未核字段和媒体。
 - 下一正文 38 c16，工具 22 fesi。
+
+### 2026-12-29 · 20261229g · c16 / fesi
+
+- 知识 38 c16 唐氏综合征运动发育支持。按 [AAP 2022](https://doi.org/10.1542/peds.2022-057010) 补心超、甲状腺与 3–4 岁睡眠监测，无症状不常规摄颈椎片，有脊髓病警讯停训就医。区分[突发发绀](https://www.nhs.uk/symptoms/blue-skin-or-lips-cyanosis/)和[运动中晕厥](https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Fainting)的紧急处置。按[运动发育研究](https://pubmed.ncbi.nlm.nih.gov/32991564/)、[物理治疗综述](https://pubmed.ncbi.nlm.nih.gov/30788876/)和[婴儿步行试验](https://pubmed.ncbi.nlm.nih.gov/11694668/)区分体格与运动评估，去除统一复评周期。鞋具细节、病例与连续操作示范待核。
+- down-syndrome-stepping-blocks 对照 [Commons 原图](https://commons.wikimedia.org/wiki/File:A_boy_with_Down_syndrome_exercises_at_the_Everyone_Can_Club.jpg)，Borislav.alex.arapchev，CC BY 4.0。1200×1600 与站内 720×960 构图相符，居中查看详情、放大和关闭通过。按静帧改图注，不推断完整步态。许可链接、缩放说明及可识别人物的使用条件待复核。无条内视频。
+- 工具 22 fesi 标准长版，按[官方计分](https://sites.manchester.ac.uk/fes-i/)、[英文表](https://documents.manchester.ac.uk/display.aspx?DocID=38565)、[中文表](https://documents.manchester.ac.uk/display.aspx?DocID=38555)、[原研究](https://pubmed.ncbi.nlm.nih.gov/16267188/)、[验证研究](https://pubmed.ncbi.nlm.nih.gov/20061508/)核 16 项次序及取值。补 6、9、10 的椅子、头顶或地面、赶接电话情境与 2、3 分文字。明确担忧分带适用样本，移除无明确人群的二分界值和变化量。原算法保留，至少答 12 项，均值乘 16 向上取整。官方注明来源的研究临床使用范围与本站中文简述分开，改编许可及等效性待核。
+- 6800 组已答数、可达和与缺项位置轮换通过。390×844 合成数据实测 11 项不计、12 项总和 13 折算 18、16 和 64 两端、28 与 27 分带切换、草稿恢复及保存备注重载。未动同步策略。
+- 上轮 347910e1 与主线 effe46c 的合并预览 82be1c8 已通过 [Actions 52494499763](https://github.com/xiaomedlearn/self-discovery/actions/runs/52494499763)。本轮本地 CHECK_VIEWER=1 结构、三视口、康复控件和两站独立病例通过，本地稀疏副本媒体不全，完整结果查 PR #4 当前提交。缓存 20261229g。仅草稿，未发布，Pages 待核。保留旧批次所有未结项。
+- 下一正文 39 cp01，工具 23 barthel。
