@@ -493,3 +493,13 @@
 - 6800 组已答数、可达和与缺项位置轮换通过。390×844 合成数据实测 11 项不计、12 项总和 13 折算 18、16 和 64 两端、28 与 27 分带切换、草稿恢复及保存备注重载。未动同步策略。
 - 上轮 347910e1 与主线 effe46c 的合并预览 82be1c8 已通过 [Actions 52494499763](https://github.com/xiaomedlearn/self-discovery/actions/runs/52494499763)。本轮本地 CHECK_VIEWER=1 结构、三视口、康复控件和两站独立病例通过，本地稀疏副本媒体不全，完整结果查 PR #4 当前提交。缓存 20261229g。仅草稿，未发布，Pages 待核。保留旧批次所有未结项。
 - 下一正文 39 cp01，工具 23 barthel。
+
+### 2026-12-30 · 20261230a · 39 cp01 与工具 23 barthel
+
+- cp01 冠心病运动康复。依据 [AHA 不稳定型心绞痛](https://www.heart.org/en/health-topics/heart-attack/angina-chest-pain/unstable-angina)与[福建卫健委](https://wjw.fujian.gov.cn/ztzl/jkjy/jksh/202611/t20261125_7254594.htm)，将运动后胸痛持续、夜间胸痛加重仅提前复诊改为停训、立即拨打 120、勿自行驾车，同步视频旁安全提示。[AHA/AACVPR 表2](https://doi.org/10.1161/CIR.0000000000001289)、[β 阻滞剂](https://www.heart.org/en/health-topics/consumer-healthcare/medication-information/how-do-beta-blocker-drugs-affect-exercise)、[ETICA](https://pubmed.ncbi.nlm.nih.gov/11401128/)和[系统综述](https://pubmed.ncbi.nlm.nih.gov/36746187/)交叉核对适用范围、中等强度 HRR 40–59% 或 Borg 6–20 的 12–13、低于心绞痛或缺血阈值至少 10 次/分。撤下不宜直接外推的心衰依据，旧引中西医结合共识和 ESC 具体条文待取原文。关联病例及独立量表另核。
+- cardiac-rehab [Hermes Ilarraza 原照](https://commons.wikimedia.org/wiki/File:Pacientes_Rehabilitaci%C3%B3n_Cardiaca.jpg) CC BY 3.0。实看原照 1944×2592、站图 720×960 与手机详情、放大，骑车与监测场景相符，不推断个体诊断。
+- exercise-bikes [爱丁堡大学来源页](https://commons.wikimedia.org/wiki/File:Men_and_women_on_exercise_bikes_(Source).webm) CC BY-SA 3.0。实取 p1–p3 合并版 1280×720，25 fps，14 秒。看封面、逐秒画面与 9–14 秒每秒四帧，听全程单声道并复听旁白尾部。0–约 9.48 秒旁白末音疑截断，0–约 10 秒两行中文烧录字幕概括团体骑行节律及不可照搬强度，10–14 秒无声骑行。修正站旁说明。来源预览场景相符，16 秒 WebM 原件读取报错，待重取核对全帧、音轨、字幕尾音、衍生同许可及肖像授权。手机播放、暂停、跳至 11 秒与结束通过。
+- barthel [1965 原文](https://wiki.ihe.net/images/2/22/Barthel_reprint.pdf)、[Wade 与 Collin](https://pubmed.ncbi.nlm.nih.gov/3042746/)、[Hsieh](https://pubmed.ncbi.nlm.nih.gov/17351082/)。标准 100 分版十项上限依站序 10/5/5/10/10/10/10/15/15/10。纠正监督与帮助、平地 50 码约 45.7 米、原版带轮助行器限制、不能步行才计独立轮椅且不累加、满分不保证独居安全。撤去统一分带、固定 24–48 小时及泛化 MCID，20 分版组均值变化 1.85 不直接用于百分制个体。本站漏填不计总分，非零分替代。核对 std05 关联，调整出院家访时间措辞，标准模块另核。[MedChi](https://www.medchi.org/Your-Resource/Barthel-Index) 所指 Mapi 电子中文改编许可与等效性待核。工具图影音未另验。
+- 46,656 种完整评分组合、1,023 种漏填掩码通过。手机合成数据实测漏填、零分、100 分、轮椅 90 分、草稿恢复及已保存备注重载。未改同步设置。
+- 上轮 b3c8a71 与主线 effe46c 的合并预览 b08468e 已通过 [Actions 52533594982](https://github.com/xiaomedlearn/self-discovery/actions/runs/52533594982)。本轮缓存 20261230a，390×844 隔离浏览器核对两站服务工作线程。本地 CHECK_VIEWER=1 结构、三视口、康复控件和独立病例通过，稀疏副本媒体不全，完整检查以 PR #4 本次提交对应运行为准。仅草稿，未发布，Pages 待核，旧批次未结项全部保留。
+- 下一正文 40 cp02 心力衰竭康复与活动耐量训练，工具 24 lawton。

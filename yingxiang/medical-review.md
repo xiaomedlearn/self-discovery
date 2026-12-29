@@ -592,3 +592,12 @@
 - 390×844 实测搜索、切图、缩放和退出。real-736 白圈曾被放大提示覆盖，已对需保留标记的颅脑图将提示移到图下，取消图顶圆角裁切。连同 real-706、707、732、733 回测六图，706 的 A 及 732、733 的 B 恢复完整，旧来源待核状态不变。
 - 上轮 347910e1 与主线 effe46c 的合并预览 82be1c8 已通过 [Actions 52494499763](https://github.com/xiaomedlearn/self-discovery/actions/runs/52494499763)。本轮本地 CHECK_VIEWER=1 结构、三视口、康复控件和两站独立病例通过，本地稀疏副本媒体不全，完整结果查 PR #4 当前提交。缓存 20261229g。仅草稿，未发布，Pages 待核。保留旧批次所有未结项。
 - 下一正文 67 disease-视神经胶质瘤。
+
+### 2026-12-30 · 20261230a · 67 disease-视神经胶质瘤
+
+- [眼眶 MRI 综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC6095049/)、[成人病例系列](https://pubmed.ncbi.nlm.nih.gov/24335817/)、[视神经周围炎鉴别](https://pmc.ncbi.nlm.nih.gov/articles/PMC8144033/)。纠正一概低级别及仅轻度强化的表述，区分儿童常见类型与成人快速进展风险，轨道征非特异。[ERN GENTURIS 表3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9845795/)与[Fisher](https://pubmed.ncbi.nlm.nih.gov/22474213/)支持 NF1 眼科基线、MRI 指征和分别评估视功能与影像变化。同步 q-disease-136 答案、解析与依据，q-disease-73 干扰项。独立检查、病例、模板与其余题项另核。无条内视频。
+- real-1182 [Chakir 图1](https://doi.org/10.7759/cureus.111367)（PMC13394818，文首 CC BY 4.0）。原文图注与站内轴位 T2 白箭头及测量对照，成人 NF1 偶见左侧视神经管内至交叉前段增粗，径 7.06 mm、长 1.29 cm，右径 4.22 mm，不能据此确证组织分型。原 PDF 验证页阻断，待取原图逐像素核对裁切及标记、核对站内许可版本展示。
+- real-1183 [Kotecha 原文](https://assets.cureus.com/uploads/case_report/pdf/305162/20250120-2764611-ozrr5m.pdf)第 1、3、4 页，已核 CC BY 4.0 并更新。图2与站内轴位右眶内梭形占位、红箭头一致。1 岁眼球突出，病理毛细胞型星形细胞瘤 I 级另列。原注提及强化，未明确此帧序列，待核。左侧视诱发电位潜伏期亦延长，撤去正常对照断言。[GeneReviews](https://www.ncbi.nlm.nih.gov/books/NBK1109/)支持不能凭普通核型排除 NF1。
+- 两图均加入保留标注的预览列表。实看缩略、详情及放大，手机搜索、切换、缩放和上述两题正误路径通过。署名、许可链接与转码说明展示待复查。
+- 上轮 b3c8a71 与主线 effe46c 的合并预览 b08468e 已通过 [Actions 52533594982](https://github.com/xiaomedlearn/self-discovery/actions/runs/52533594982)。本轮缓存 20261230a，390×844 隔离浏览器核对两站服务工作线程。本地 CHECK_VIEWER=1 结构、三视口、康复控件和独立病例通过，稀疏副本媒体不全，完整检查以 PR #4 本次提交对应运行为准。仅草稿，未发布，Pages 待核，旧批次未结项全部保留。
+- 下一正文 68 disease-眼眶神经鞘瘤。
