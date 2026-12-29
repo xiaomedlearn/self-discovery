@@ -20,7 +20,7 @@
 
 ## 存量 ID 固定清单
 
-### 知识条目（269）
+### 知识条目（292）
 
 1–18: `n01`、`n02`、`n03`、`n04`、`n05`、`n06`、`n07`、`n08`、`n09`、`n10`、`n11`、`n12`、`n13`、`n14`、`n15`、`n16`、`n17`、`n18`
 
@@ -51,6 +51,8 @@
 235–252: `el08`、`wr08`、`ne06`、`pe03`、`sp02`、`ha04`、`cp19`、`c23`、`n29`、`el09`、`wr09`、`lu05`、`ne07`、`g16`、`or08`、`or09`、`ex16`、`ex17`
 
 253–269: `c24`、`cp20`、`kn04`、`st18`、`n30`、`ph18`、`ot11`、`ex18`、`el10`、`wr10`、`ne08`、`lu06`、`g17`、`cp21`、`c25`、`safe01`、`tr15`
+
+270–292（依原补录顺序，未核） `c21a`、`c08a`、`c15a`、`c24a`、`c25a`、`st02a`、`ot02a`、`ot07a`、`ot08a`、`g14a`、`tr14a`、`wr06a`、`ph01a`、`ph11a`、`ph09a`、`ph12a`、`ph16a`、`ma04a`、`ex16a`、`or06a`、`ne06a`、`n19a`、`tr02a`
 
 ### 量表、测量、计算工具及协议（1496）
 
@@ -222,7 +224,7 @@
 
 1495–1496: `leftatrialvolumeindex`、`pulmonaryarterysystolicpressure`
 
-### 媒体（301）
+### 媒体（302）
 
 1–18: `goniometer-finger`、`mmt-hip`、`mmt-knee`、`six-mwt-gas`、`anti-gravity-treadmill`、`standing-frame`、`parallel-bars-gait`、`afo`、`hearing`、`bosu-balance`、`child-pt`、`home-wheelchair`、`walking-assist`、`ot-ball`、`shoulder-pt`、`prosthesis-walk`、`prosthesis-gait`、`wheelchair-wheel`
 
@@ -257,6 +259,8 @@
 271–288: `asl-demo`、`exercise-bikes`、`dementia-home`、`exercise-test`、`cochlear`、`biofeedback-emg`、`dry-needling`、`lymphedema-sleeve`、`lobar-pneumonia-xray`、`rotator-cuff-early-exercise`、`driving-simulator`、`ot-evaluation`、`cpr-aed`、`pulse-oximeter-video`、`inhaler-spacer`、`ecmo-mobilization`、`copd-upper-limb`、`music-therapy`
 
 289–301: `artful-dementia`、`facial-mirror-frown`、`calf-stretch-spastic-diplegia`、`tka-quadriceps-tasks`、`pulmonary-rehab-exercises`、`bp-measurement-auscultation`、`facial-mirror-eyebrow`、`parallel-bars-afo-gait`、`short-foot-exercise`、`tibial-plateau-postop-knee-rom`、`elbow-rom-strength-exercise`、`recovery-position-simulation`、`nmes-dorsiflexor-electrodes`
+
+302 `fes-upper-limb`（转码与硬字幕仍待核，见 ph05 记录）
 
 
 ## 2026-12-26 医学正文续核
@@ -470,5 +474,5 @@
 
 - 知识 36 c14 对照 [国内共识](https://pubmed.ncbi.nlm.nih.gov/40518151/)、[NICE NG72](https://www.nice.org.uk/guidance/ng72/chapter/Recommendations)、[国家免疫规划](https://www.nhc.gov.cn/cms-search/downFiles/7559f978e6be4ec585a9a1fe0d9224f6.pdf) 区分发育计龄和接种安排，补稳定性、母亲 HBsAg 与低出生体重的影响。按 [WHO 2022](https://www.who.int/publications/i/item/9789240058262)、[袋鼠式护理试验](https://pubmed.ncbi.nlm.nih.gov/34038632/)、[Cochrane](https://pubmed.ncbi.nlm.nih.gov/38348930/) 和 [AAP](https://www.healthychildren.org/english/ages-stages/baby/sleep/pages/back-to-sleep-tummy-to-play.aspx) 核居家安全、气道、清醒俯卧与睡眠体位。未将统一训练量或会诊次数作门槛。独立病例与操作示范待核。
 - kangaroo-care 实看 [Happi Raphael 原图](https://commons.wikimedia.org/wiki/File:Kangaroo_Care_Laquintinie_Hospital_Cameroon.jpg) 和站图，CC BY-SA 4.0，场景一致，来源未证实胎龄，已改说明。child-pt 沿用 c12 已核来源与许可，本条实看仅儿童物理治疗场景。两图详情放大退出通过，人物授权、许可链接展示仍待核，未绑定视频。
-- 工具 20 minibest 对照 [原表](https://www.bestest.us/files/7413/6380/7277/MiniBEST_revised_final_3_8_13.pdf)、[开发研究](https://pubmed.ncbi.nlm.nih.gov/20461334/) 和 [计分说明](https://pubmed.ncbi.nlm.nih.gov/23547173/) 核 14 项 28 分。补第 3 项单侧最佳再取差侧、第 6 项取差侧、身体协助与器具区别、第 14 项计数和停步规则。使用者按表录最终分。新增四项小计，取消跨人群 20 分分带，[帕金森病](https://pubmed.ncbi.nlm.nih.gov/23673397/) 与 [卒中](https://pubmed.ncbi.nlm.nih.gov/36384452/) 研究分别限定适用范围。中文等效性、原表转载许可仍待核。
+- 工具 20 minibest 对照 [原表](https://www.bestest.us/files/7413/6380/7277/MiniBEST_revised_final_3_8_13.pdf)、[开发研究](https://pubmed.ncbi.nlm.nih.gov/20461334/) 和 [计分说明](https://pubmed.ncbi.nlm.nih.gov/23547173/) 核 14 项 28 分。补第 3 项单侧最佳再取差侧、第 6 项取差侧、身体协助与器具区别、第 14 项计数和停步规则。使用者按表录最终分。新增四项小计，取消跨人群 20 分分带，[帕金森病](https://pubmed.ncbi.nlm.nih.gov/23673397/) 与 [卒中](https://pubmed.ncbi.nlm.nih.gov/38365440/) 研究分别限定适用范围。中文等效性、原表转载许可仍待核。
 - 29 个总分与 406 组缺项用例通过。漏项不计分为本站规则。390×844 操作漏填、零分、满分、24 分四项小计、合成草稿恢复及记录备注重载通过。上轮 413371be 与主线 effe46c 的合并预览 f1f91fc 已通过 [Actions 52427589668](https://github.com/xiaomedlearn/self-discovery/actions/runs/52427589668)。本批变更另跑 CI。CHECK_VIEWER=1 本地 Chromium 适配实测三视口、康复控件、独立病例通过，本地媒体副本不全，完整结果查 PR 当前提交。缓存 20261229e，未发布，Pages 待核，既往未核项均保留。 下一正文 c15，工具 abc。
