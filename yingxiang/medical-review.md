@@ -563,3 +563,10 @@
 - `disease-边缘性脑炎`、`q-disease-134` 正确项与解析、`q-disease-15` 和 `q-disease-77` 关联干扰项。按 [Graus 2016 Panel 2](https://doi.org/10.1016/S1474-4422(15)00401-9)、[Abboud 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC8223680/) 区分典型双侧表现、单侧疑诊和抗体路径，删除固定高低代谢分期及必然消退说法。按 [IDSA](https://academic.oup.com/cid/article/47/3/303/313455) 补疑似脑炎急诊排查 HSV 和经验治疗时机。其他疾病选项、独立检查、病例和模板沿原序待核。
 - [Stolz 等原文 PDF 第 3 页图 1](https://www.frontiersin.org/journals/radiology/articles/10.3389/fradi.2026.1945816/pdf) 已与站内缩略及大图逐图比对。`real-682` 为 A 冠状位、`real-683` 为 B 轴位 T2 FLAIR，右侧海马与杏仁核增大伴轻度高信号据原文，不能排除左侧受累。B 左缘残留 A、右缘带 C 的 R 和彩边，已加判读提示，非独立方向标记。分图裁边待修，原文 CC BY，站内 4.0 版本及许可链接待核，未改媒体。本条无视频，旧媒体逐项待核记录保留。
 - Chromium 390×844 搜索预览、详情、两图切换、放大退出、三题判分及缓存 20261229c 通过。结构回归通过，稀疏预览缺全量媒体载荷，完整检查未通过。CLI 未认证，不能手动触发 check-learning-sites.yml，待核同 SHA 运行及 Pages，未发布。下一正文 `disease-海马硬化`。
+
+### 2026-12-29 · 20261229d · disease-海马硬化
+
+- 按 [ILAE HARNESS](https://www.ilae.org/files/ilaeGuideline/RecommendationsForUseOf-StructuralMRI-Bernasconi_et_al-2019-Epilepsia.pdf)、[病理共识](https://www.ilae.org/files/dmfile/International-consensus-classification-hippocampal-sclerosisBlumcke-2013-Epilepsia.pdf)、[轻微病变研究](https://pubmed.ncbi.nlm.nih.gov/8290088/)和 [FEBSTAT](https://pubmed.ncbi.nlm.nih.gov/38606600/) 核对三序列、双侧对照及病理分型界限。撤销发作后数周必然消退和一概要求术前 Wada 或 fMRI 的表述。quiz 无直接同名题，独立检查、病例及模板保留原序。未绑定视频。
+- `real-704` 对照 [Higson 原文](https://doi.org/10.1016/j.ebr.2026.100908) 图 1 说明，术前左海马萎缩和轻度高信号，术后 2c 为轴位，纠正全图冠状位。按论文首页将 CC BY 更正为 CC BY-NC-ND 4.0。未改资产。站内六面板齐，详情圆角及放大按钮遮边，原图逐像素裁切、非商业使用条件及署名链接待核。
+- `real-705` 对照 [Deleu 图 1](https://doi.org/10.1111/epi.18676) 说明，A/B/C 为轴冠矢，1/2 为 FLAIR/MPRAGE，十字线定位左海马头。站内图偏暗，不能独立确认全长信号。CC BY-NC 具体版本待查。两图已看本站缩略及大图，PMC 访问遇验证，未取得两幅出版原图直接比对，均待核。
+- Chromium 390×844 搜索、详情切图、放大退出及 20261229d 缓存通过。结构、三视口及两站独立病例本地通过，完整媒体检查缺文件。草稿改只读 PR 触发，待核 Actions 提交和 Pages，未发布。保留旧待核项，下一正文 `disease-Wernicke脑病`。
