@@ -1951,7 +1951,7 @@
       ["BBB 5×10","首周期30% / 第二周期45% / 第三周期60% TM 后维持",[30,45,60]]]},
     canditoSquat:{base:1,baseLabel:"按深蹲 1RM",rows:[
       ["第1周","4×6@80% + 4×8@70%",[80,70]],["第2周","80%×MR10 → +2.5kg 5×3；第二次 MR10 按 80% 取整后加 2.5 kg → 减5kg 退组",[80,80],{kgOffsets:[0,2.5]}],
-      ["第3周","3×4–6@87.5% + 1×4–6@90%",[87.5,90]],["第4周","Day1 3×3@约90%（±2.5kg）；Day3 90%+×3、95%×1–2",[90,95]],
+      ["第3周","两个深蹲日分别为 3×4–6、1×4–6，按原表公斤公式取整",[85,85],{kgBefore:[0,2.5],kgOffsets:[2.5,2.5],sheet:"https://docs.google.com/spreadsheets/d/1IN1BnGszZnIg8nvALiDIVc2oTJ9oGXivM2M-M-Ynkqo/edit#gid=928560885&range=C5:C19"}],["第4周","Day1 3×3@约90%（±2.5kg）；Day3 90%+×3、95%×1–2",[90,95]],
       ["第5周","97.5%×1–4",[97.5]],["第6周","跳过 / 减载 / 测1RM 三选一（推算×1.03/1.06/1.09）",[]]]},
     canditoBench:{base:1,baseLabel:"按当前卧推1RM（第4–5周偏轻2–5%）",rows:[
       ["第1周","50%×10、67.5%×10、75%×8、77.5%×6（×2天）+ 80%×MR",[50,67.5,75,77.5,80]],
@@ -2012,12 +2012,12 @@
           var opt=r[3]||{};
           var rowBase=(opt.baseFactor!=null)?rm*opt.baseFactor:base;
           var ws=r[2].length?r[2].map(function(x,index){
-            var w=round25(rowBase*x/100);
+            var w=round25(rowBase*x/100+(opt.kgBefore?opt.kgBefore[index]:0));
             if(opt.kgOffsets) w+=opt.kgOffsets[index];
             if(w<=0) return "核对输入";
             return (opt.addLo!=null)?(fmt(w+opt.addLo)+"–"+fmt(w+opt.addHi)):fmt(w);
           }).join(" / "):"—";
-          return '<tr><td><strong>'+esc(r[0])+'</strong></td><td>'+esc(r[1])+'</td><td><strong>'+ws+'</strong></td></tr>';
+          return '<tr><td><strong>'+esc(r[0])+'</strong></td><td>'+esc(r[1])+(opt.sheet?' <a href="'+esc(opt.sheet)+'" target="_blank" rel="noopener noreferrer">原表 C5、C19</a>':'')+'</td><td><strong>'+ws+'</strong></td></tr>';
         }).join("")+'</table>';
   }
   $("wkProg").addEventListener("change",renderWeekly);
