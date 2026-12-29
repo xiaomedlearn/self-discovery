@@ -610,3 +610,11 @@
 - 无条内视频。实看两图缩略、详情和放大，保留整幅面板。390×844 搜索、切图、缩放、退出、上述三题正误路径通过。
 - 前轮 b6c0ddd 合并预览 a536ac5 已通过 [Actions 52578583742](https://github.com/xiaomedlearn/self-discovery/actions/runs/52578583742)。本轮缓存 20261230b，本地 CHECK_VIEWER=1 结构、三视口、康复控件、两站独立病例通过，稀疏副本媒体不全导致载荷检查失败。完整结果查 PR #4 对应合并预览。未发布，Pages 待验，全部前期未结项保留。
 - 下一正文 69 disease-鼻窦骨瘤。
+
+## 2026-12-30 · 疾病 69 disease-鼻窦骨瘤（草稿）
+- keySign / differential / standard 修正均质高密度概括，区分致密、松质及混合型，致密骨 MR 信号缺失需与空气鉴别。额窦和筛窦常见，各队列排序有别。补充薄层 CT、引流、筛顶与眶颅受累，颅内积气或神经异常紧急沟通，区分随访与专科干预。[骨性病变](https://pmc.ncbi.nlm.nih.gov/articles/PMC3110914/) · [影像鉴别](https://pmc.ncbi.nlm.nih.gov/articles/PMC4746141/) · [急症](https://pubmed.ncbi.nlm.nih.gov/11904043/) · [手术](https://pubmed.ncbi.nlm.nih.gov/21767429/)。同步 q-disease-15 正解与解析、q-disease-21 干扰项，手机分别实测答对、答错路径。
+- real-1126 对照 [Cho 图3](https://doi.org/10.18787/jr.2021.00388) 图注，约2 cm 上颌窦后部致密灶，A 冠状 B 轴位，常规显示推测患者右侧，无左右字标。CC BY-NC 4.0。
+- real-1127 对照 [Farah 图1](https://doi.org/10.3171/CASE21105) 图注，左额窦病变 A 冠状筛顶中断、B 轴位后壁后移、C 矢状筛房混浊，颅内延伸的炎性息肉须区分。CC BY-NC-ND 4.0。
+- 两图已看本站缩略、大图、详情与放大，检查面板显示及切换退出。原图读取遇验证页或出版商访问限制，需取得原件查边界、标注变动、署名及许可适用性，图说暂不发布。条内无视频。
+- 上批 991e067 合并预览 868a098 [检查通过](https://github.com/xiaomedlearn/self-discovery/actions/runs/52589358228)。本批草稿缓存 20261230c，390×844 隔离浏览器复测。CHECK_VIEWER=1 本地结构、三视口、控件、两站病例通过，稀疏副本缺媒体，完整载荷须查本提交的 [PR #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 合并预览。保留历次未核项，未列明的关联病例、模板、量表、课程、题解及媒体不据此通过。
+- 下次正文 70 disease-眼眶横纹肌肉瘤。未上线。
