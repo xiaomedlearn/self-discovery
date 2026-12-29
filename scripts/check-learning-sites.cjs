@@ -289,10 +289,32 @@ function mediaCheck(file,bytes,size){
 }
 const files=new Set();
 for(const m of Object.values(ctx.DATA.MEDIA))for(const file of [m.src,m.poster].filter(Boolean))files.add(file);
-for(const file of files){
+// Match fetchB64: join the declared parts in numeric order before decoding.
+const parts=JSON.parse(html.match(/\bvar\s+PARTS\s*=\s*(\{[^;]*\})\s*;/)[1]);
+function rehabPayload(file,load=read){
  const path='kangfu/assets/'+file+'.b64.txt';
- if(!fs.existsSync(path)){problems.push(path);continue}
- mediaCheck(file,Buffer.from(read(path),'base64'));
+ const split=Object.hasOwn(parts,file);
+ const count=split?parts[file]:1;
+ assert(Number.isSafeInteger(count)&&count>0,path+' invalid PARTS count');
+ let encoded='';
+ for(let i=1;i<=count;i++){
+  const name=split?path+'.p'+i:path;
+  const chunk=load(name).replace(/\s/g,'');
+  assert(chunk.length&&!/[^A-Za-z0-9+/=]/.test(chunk),name+' empty or invalid');
+  encoded+=chunk;
+ }
+ const bytes=Buffer.from(encoded,'base64');
+ assert(bytes.toString('base64')===encoded,path+' malformed base64');
+ // Pin the complete FES payload so a duplicated or damaged tail cannot pass MP4 marker checks.
+ if(file==='videos/fes-upper-limb.mp4'){
+  assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),
+   '6d73b8c759aa2d8ea551b8705c7bd7f4d9565f4cb827cb910a5ca933384d5512',path+' content changed; verify replacement');
+ }
+ return bytes;
+}
+for(const file of files){
+ try{mediaCheck(file,rehabPayload(file))}
+ catch(e){problems.push(file+' '+e.message)}
 }
 let verified=0;
 for(const [file,meta] of Object.entries(manifest)){
