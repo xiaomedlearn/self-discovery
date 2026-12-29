@@ -3,6 +3,9 @@ on:
   push:
     branches: [main, 'fix/media-review-1222-cases']
     paths: ['media/**', 'study-proof.js', 'cases/**', 'kangfu/**', 'yingxiang/**', 'scripts/check-learning-sites.cjs', '.github/workflows/check-learning-sites.yml']
+  pull_request:
+    branches: [main]
+    paths: ['media/**', 'study-proof.js', 'cases/**', 'kangfu/**', 'yingxiang/**', 'scripts/check-learning-sites.cjs', '.github/workflows/check-learning-sites.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +25,7 @@ jobs:
             /media/index.html
             /study-proof.js
             /kangfu/assets/**/*.b64.txt
+            /kangfu/assets/**/*.b64.txt.p*
             /yingxiang/assets/thumb/
             /yingxiang/assets/full/
             /yingxiang/assets/sprite/
