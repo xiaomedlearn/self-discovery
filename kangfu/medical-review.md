@@ -503,3 +503,12 @@
 - 46,656 种完整评分组合、1,023 种漏填掩码通过。手机合成数据实测漏填、零分、100 分、轮椅 90 分、草稿恢复及已保存备注重载。未改同步设置。
 - 上轮 b3c8a71 与主线 effe46c 的合并预览 b08468e 已通过 [Actions 52533594982](https://github.com/xiaomedlearn/self-discovery/actions/runs/52533594982)。本轮缓存 20261230a，390×844 隔离浏览器核对两站服务工作线程。本地 CHECK_VIEWER=1 结构、三视口、康复控件和独立病例通过，稀疏副本媒体不全，完整检查以 PR #4 本次提交对应运行为准。仅草稿，未发布，Pages 待核，旧批次未结项全部保留。
 - 下一正文 40 cp02 心力衰竭康复与活动耐量训练，工具 24 lawton。
+
+### 2026-12-30 · 20261230b · 40 cp02 与工具 24 lawton
+
+- cp02 [AHA/ACC/HFSA 指南](https://doi.org/10.1161/CIR.0000000000001063)、[运动处方及禁忌](https://pmc.ncbi.nlm.nih.gov/articles/PMC10847087/)、[AHA 警讯](https://www.heart.org/en/health-topics/heart-failure/heart-failure-tools-resources/know-your-heart-health-numbers)。疑失代偿改为暂停常规训练并评估，区分体重快速上升、水肿等联系团队信号和胸痛、晕厥、严重气促等急救信号。核对运动起始、强度监测及进阶。[HF-ACTION](https://pubmed.ncbi.nlm.nih.gov/19351941/)与[Cochrane](https://pubmed.ncbi.nlm.nih.gov/38451843/)区分住院和死亡结局。原引 2026 ESC 及老年 HFpEF 共识具体条款待核，撤去无条件远程监护要求。独立六分钟步行工具、病例及设备细则另核。
+- cardiac-rehab 与 cp01 共用同一照片，沿用前条原图及许可记录，实看本页详情及放大，骑车监测为场景示例，无法据此确认心衰。无绑定视频。
+- lawton 标准工具的中文计分简述。[1969 原研究](https://pubmed.ncbi.nlm.nih.gov/5349366/)、[HIGN 八项口径](https://hign.org/consultgeri/try-this-series/lawton-instrumental-activities-daily-living-iadl-scale)、[计分表](https://geriatrictoolkit.missouri.edu/funct/Lawton_IADL.pdf)逐栏对照。纠正仅接电话、参与家务、小件洗衣、陪同公交及处理日常开销可得分，少量采购、依赖配料备餐、他人分药不得分。满分不说明完全无需帮助。删除未经本版验证的变化值。旧记录不重算，未评不赋零，答全才计为本站策略。原研究全文、中文等效性、电子使用许可待核，工具关联媒体另核。
+- 256 种完整组合、255 种缺项掩码通过。390×844 隔离实测文章、图像、漏填、0/8/7 分、合成草稿与保存备注重载。同步策略未改。
+- 前轮 b6c0ddd 合并预览 a536ac5 已通过 [Actions 52578583742](https://github.com/xiaomedlearn/self-discovery/actions/runs/52578583742)。本轮缓存 20261230b，本地 CHECK_VIEWER=1 结构、三视口、康复控件、两站独立病例通过，稀疏副本媒体不全导致载荷检查失败。完整结果查 PR #4 对应合并预览。未发布，Pages 待验，全部前期未结项保留。
+- 下一正文 41 cp03，工具 25 fim。
