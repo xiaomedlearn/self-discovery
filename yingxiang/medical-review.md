@@ -570,3 +570,10 @@
 - `real-704` 对照 [Higson 原文](https://doi.org/10.1016/j.ebr.2026.100908) 图 1 说明，术前左海马萎缩和轻度高信号，术后 2c 为轴位，纠正全图冠状位。按论文首页将 CC BY 更正为 CC BY-NC-ND 4.0。未改资产。站内六面板齐，详情圆角及放大按钮遮边，原图逐像素裁切、非商业使用条件及署名链接待核。
 - `real-705` 对照 [Deleu 图 1](https://doi.org/10.1111/epi.18676) 说明，A/B/C 为轴冠矢，1/2 为 FLAIR/MPRAGE，十字线定位左海马头。站内图偏暗，不能独立确认全长信号。CC BY-NC 具体版本待查。两图已看本站缩略及大图，PMC 访问遇验证，未取得两幅出版原图直接比对，均待核。
 - Chromium 390×844 搜索、详情切图、放大退出及 20261229d 缓存通过。结构、三视口及两站独立病例本地通过，完整媒体检查缺文件。草稿改只读 PR 触发，待核 Actions 提交和 Pages，未发布。保留旧待核项，下一正文 `disease-Wernicke脑病`。
+
+### 2026-12-29 · 20261229e · 64 disease-Wernicke脑病
+
+- 正文及 q-disease-13 正确项、解析、依据同步。按 [EFNS](https://pubmed.ncbi.nlm.nih.gov/20642790/)、[Caine](https://pubmed.ncbi.nlm.nih.gov/9010400/) 限定临床标准人群。按 [急诊综述](https://pubmed.ncbi.nlm.nih.gov/22104258/) 纠正无条件等待硫胺素的风险，区分计划补糖与紧急纠正低血糖。按 [56 例 MRI 研究](https://pubmed.ncbi.nlm.nih.gov/18945789/)、[诊断研究](https://pubmed.ncbi.nlm.nih.gov/9763009/) 和 [Percheron 动脉梗死综述](https://pubmed.ncbi.nlm.nih.gov/33256583/) 核常见部位、阴性局限和突发双丘脑病变鉴别。关联模板、检查和独立病例未见同名命中，按各自清单续核。
+- real-706 对照 [Chaanoun 原文](https://doi.org/10.7759/cureus.110095) 图注，A–C 轴位 FLAIR、D–G ADC 白箭头；本例 ADC 升高提示血管源性水肿，补判读限制。论文 CC BY 4.0。real-707 对照 [Liu 等](https://pubmed.ncbi.nlm.nih.gov/42536582/) 摘要，轴位红箭头定位导水管周围，删除从本层推断侧脑室周围信号的描述。精确序列、原图注和许可版本待核。
+- 两图均实看站内缩略与大图，不凭画面猜侧别。PMC13325433 与 PMC13433033 的 PDF 触发验证，下一步从出版社原图比对裁切、标注与署名。未改图文件，未绑定视频。390×844 实测搜索、切图、放大退出和答题通过，706 详情左上圆角影响 A 标签，保留修复项。
+- 上轮 413371be 与主线 effe46c 的合并预览 f1f91fc 已通过 [Actions 52427589668](https://github.com/xiaomedlearn/self-discovery/actions/runs/52427589668)。本批变更另跑 CI。CHECK_VIEWER=1 本地 Chromium 适配实测三视口、康复控件、独立病例通过，本地媒体副本不全，完整结果查 PR 当前提交。缓存 20261229e，未发布，Pages 待核，既往未核项均保留。 下一正文 65 disease-颅内动脉瘤。
