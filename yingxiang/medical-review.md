@@ -635,3 +635,10 @@
 - 两组均看本站缩略、详情、放大及原文图注，修正预览裁切、放大按钮遮挡，实测切换缩放退出。出版商截图失败及 PMC 验证页阻挡，原件边界、箭头细节、署名和非商业条件仍待核。无条内视频。
 - 预览版本 20261230e，隔离 390×844 浏览器及本地结构测试通过。完整检查按 [PR #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 本次提交追踪，未发布。main 2f5ea4b，前批 [#6](https://github.com/xiaomedlearn/self-discovery/pull/6) 审批阻塞仍在。旧媒体、未结项和未列明的关联题解、模板、病例、操作及课程继续保留，测试不替代医学核验。
 - 下一正文 72 disease-颌骨骨肉瘤。
+
+## 2026-12-30 · 72 disease-颌骨骨肉瘤
+- [颌骨影像研究](https://pubmed.ncbi.nlm.nih.gov/10895628/)与[英国骨肿瘤指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC11723950/)对照。修正强制混合型和单征鉴别，明确局部影像、专科转诊先于活检，路径须可随瘤切除。区分胸部与全身分期、影像反应与组织学。参照 [AJCC](https://www.facs.org/media/4rkpk021/ajcc-current-staging-system.pdf)，具体分组及 UICC 对照待核。q-disease-16 答案和解析、q-disease-126 对应干扰项同步，实点分别判对和错。
+- real-1074 [Alramadhan 图1](https://link.springer.com/content/pdf/10.1007/s12105-024-01724-4.pdf#page=2) 右下颌体轴位 CBCT、放射状骨膜反应，CC BY 4.0。real-1075 [Tahir 图1](https://onlinelibrary.wiley.com/doi/pdf/10.1155/2024/2418888#page=2) 右下颌后部轴位 PET/CT 高摄取，亚型来自病例，CC BY 版本待查。实际比对原图、站内缩略、详情与放大，构图相符但站图较暗，1074 侧标不清，须追查灰阶转换及署名链。修正预览裁切和按钮遮挡，实测切图、缩放退出。未见条内视频。
+- 续补 real-1071 [Karger 第355页图1](https://karger.com/cop/article-pdf/14/1/353/4118082/000531601.pdf#page=3) 冠状增强 T1 边界、白箭头右眶及黑箭头翼肌区与前批比对一致。CC BY-NC 4.0，署名与具体用途待核。
+- 20261230f 隔离手机预览 390×844 重载缓存、本地结构及回归通过。完整检查按 [草稿 #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 对应提交跟踪。未上线，main 2f5ea4b，#6 审批阻塞保留。旧未结项和未列明的跨页病例、模板、课程、操作及媒体仍待核。
+- 下一正文 73 disease-眼眶海绵状血管瘤。

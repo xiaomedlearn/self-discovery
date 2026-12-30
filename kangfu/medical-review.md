@@ -540,3 +540,11 @@
 - 524288 种填答掩码及 8 个边界和异常用例通过。手机实测捏取顺序、缺项、27/57、草稿与合成备注重载。未改同步。
 - 预览版本 20261230e，隔离 390×844 浏览器及本地结构测试通过。完整检查按 [PR #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 本次提交追踪，未发布。main 2f5ea4b，前批 [#6](https://github.com/xiaomedlearn/self-discovery/pull/6) 审批阻塞仍在。旧媒体、未结项和未列明的关联题解、模板、病例、操作及课程继续保留，测试不替代医学核验。
 - 下次正文 44 cp06，工具 28 bbt。
+
+## 2026-12-30 · 正文 44 cp06 / 工具 28 bbt
+- cp06 [Hodgson 共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC4301888/)与 [SCCM PADIS](https://sccm.org/clinical-resources/guidelines/guidelines/guidelines-for-the-prevention-and-management-of-pa)。限定机械通气成人主动活动，呼吸参考条件不能单独放行。撤销固定次日降级，管路或设备异常立即暂停并当场处理，复评再定活动。
+- icu-early-mobilization 沿用 [Kinoshita 图3](https://doi.org/10.3389/fmed.2021.692898) A/B，icu-robot-mobilization 实对 [Warmbein 图1](https://link.springer.com/content/pdf/10.1186/s40814-022-01191-0.pdf#page=6) 倾斜装置、固定带和遮挡位置一致，为训练示例。论文 CC BY 4.0，LMU 图署名与第三方使用条件待核。两图详情、放大实测，缩略左右按钮覆盖边缘待复核。未见条内视频，操作示范待核。
+- bbt 依 [施测说明](https://www.sralab.org/sites/default/files/2017-06/Box%20and%20Blocks%20Test%20Instructions.pdf)、[成人常模](https://pubmed.ncbi.nlm.nih.gov/3160243/)与 [Chen](https://pubmed.ncbi.nlm.nih.gov/19261767/)，补优势手、练习、计时、指尖、多块和掉块规则。删除固定分档和误称 MCID，分手解读。较高值仅为本站兼容索引，单侧留空为本站记录方式。原版手册全细则、中文电子许可、历史单值展示和操作媒体待核。
+- 枚举双侧留空或 0–150 共 23104 组合，另 8 例非法输入通过。实测未填、左 0、右 43、草稿与合成备注重载，未改同步。
+- 20261230f 隔离手机预览 390×844 重载缓存、本地结构及回归通过。完整检查按 [草稿 #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 对应提交跟踪。未上线，main 2f5ea4b，#6 审批阻塞保留。旧未结项和未列明的跨页病例、模板、课程、操作及媒体仍待核。
+- 下次正文 45 cp07，工具 29 nhpt。
