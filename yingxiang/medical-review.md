@@ -642,3 +642,9 @@
 - 续补 real-1071 [Karger 第355页图1](https://karger.com/cop/article-pdf/14/1/353/4118082/000531601.pdf#page=3) 冠状增强 T1 边界、白箭头右眶及黑箭头翼肌区与前批比对一致。CC BY-NC 4.0，署名与具体用途待核。
 - 20261230f 隔离手机预览 390×844 重载缓存、本地结构及回归通过。完整检查按 [草稿 #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 对应提交跟踪。未上线，main 2f5ea4b，#6 审批阻塞保留。旧未结项和未列明的跨页病例、模板、课程、操作及媒体仍待核。
 - 下一正文 73 disease-眼眶海绵状血管瘤。
+
+## 2026-12-30 · 73 disease-眼眶海绵状血管瘤
+- [命名](https://pubmed.ncbi.nlm.nih.gov/24627253/)、[动态增强对照](https://pmc.ncbi.nlm.nih.gov/articles/PMC2914262/)、[新队列](https://pubmed.ncbi.nlm.nih.gov/41233372/)、[自然史](https://pubmed.ncbi.nlm.nih.gov/24927030/)、[突发视力下降](https://www.nhs.uk/conditions/vision-loss/)。保留旧 ID，明确海绵状静脉畸形，修正绝对化影像及入路推断，补急诊提示。q-disease-138 正确项和解析、69 与 131 对应干扰项同步，实点判分通过。
+- real-1042 [Orgi 图3](https://pmc.ncbi.nlm.nih.gov/articles/PMC13331785/pdf/#page=4) 白箭头，右眶肌锥外，增强 T1 轴位脂抑 GRE、SE、IDEAL 和冠状 IDEAL，骨窗另图。real-1043 [Huang 图1](https://onlinelibrary.wiley.com/doi/full/10.1002/wjo2.70092) 左眶视神经下外侧肌锥外，A–C CT 轴冠矢、D 轴 T2、E/F 冠矢增强 T1。逐张看站内缩略、详情和放大，修正裁切及遮挡，核对原文图注。PMC 验证页及出版方 PDF 访问受限，未取得原图逐像比对。下一步核对边界、灰阶、署名、CC BY-NC-ND 版本及使用条件，不批准改图。无条内视频。
+- 20261230g 隔离手机预览 390×844、缓存重载及本地结构回归通过。[PR #4 对应检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另查。未上线，main 2f5ea4b，#6 自动审批阻塞保留。历次未结媒体和未列明的跨页病例、模板、课程及操作仍待核。
+- 下一正文 74 disease-眼眶皮样囊肿。

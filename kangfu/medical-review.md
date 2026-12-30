@@ -548,3 +548,10 @@
 - 枚举双侧留空或 0–150 共 23104 组合，另 8 例非法输入通过。实测未填、左 0、右 43、草稿与合成备注重载，未改同步。
 - 20261230f 隔离手机预览 390×844 重载缓存、本地结构及回归通过。完整检查按 [草稿 #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 对应提交跟踪。未上线，main 2f5ea4b，#6 审批阻塞保留。旧未结项和未列明的跨页病例、模板、课程、操作及媒体仍待核。
 - 下次正文 45 cp07，工具 29 nhpt。
+
+## 2026-12-30 · 正文 45 cp07 / 工具 29 nhpt
+- cp07 [ERS](https://pmc.ncbi.nlm.nih.gov/articles/PMC9488712/)、[ARTP](https://pmc.ncbi.nlm.nih.gov/articles/PMC8593741/)、[参考值](https://pubmed.ncbi.nlm.nih.gov/41786497/)、[β 阻滞剂](https://pubmed.ncbi.nlm.nih.gov/18277188/)。限定慢性肺病功率车方案及恢复监护，纠正警讯仅降负荷与立即停止冲突，区分峰值和最大摄氧量。
+- cpet-cycle 站图男性功率车，所引 [Cosmed 原图](https://commons.wikimedia.org/wiki/File:Ergospirometry_laboratory.jpg) 为女性跑台。撤下 cp07 引用，保留旧资产和精灵图位置，原出处及许可无法验证，待找到可授权的功率车图。exercise-test 对照 [USAF 181025-F-NM764-1693](https://commons.wikimedia.org/wiki/File:Exercise_physiologist_extends_services_for_Schriever_(4861929).jpg) 原图预览、William Tracy 署名及公有领域标识，跑台与面罩相符，实测详情、放大及重载。弱网预览待核，无条内视频。
+- nhpt 对照 [9HPT 施测说明](https://www.sralab.org/sites/default/files/2017-07/Nine%20Hole%20Peg%20Test%20Instructions.pdf)、[成人常模](https://pubmed.ncbi.nlm.nih.gov/14527120/)和 [MSFC 区别](https://pmc.ncbi.nlm.nih.gov/articles/PMC5405844/)。补练习和起止，按手记录，去无依据分档和通用变化界值，较慢侧仅本站索引。1–600 秒每 0.1 秒单侧、与 32.5 秒组合及异常等共 23975 例通过。手机测空值、零拒绝、18.2/43、草稿与合成备注重载，未改同步。中文电子许可、历史单值和示范媒体仍待核。
+- 20261230g 隔离手机预览 390×844、缓存重载及本地结构回归通过。[PR #4 对应检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另查。未上线，main 2f5ea4b，#6 自动审批阻塞保留。历次未结媒体和未列明的跨页病例、模板、课程及操作仍待核。
+- 下次正文 46 cp08，工具 30 quickdash。
