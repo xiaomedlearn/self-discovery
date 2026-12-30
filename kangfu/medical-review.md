@@ -555,3 +555,10 @@
 - nhpt 对照 [9HPT 施测说明](https://www.sralab.org/sites/default/files/2017-07/Nine%20Hole%20Peg%20Test%20Instructions.pdf)、[成人常模](https://pubmed.ncbi.nlm.nih.gov/14527120/)和 [MSFC 区别](https://pmc.ncbi.nlm.nih.gov/articles/PMC5405844/)。补练习和起止，按手记录，去无依据分档和通用变化界值，较慢侧仅本站索引。1–600 秒每 0.1 秒单侧、与 32.5 秒组合及异常等共 23975 例通过。手机测空值、零拒绝、18.2/43、草稿与合成备注重载，未改同步。中文电子许可、历史单值和示范媒体仍待核。
 - 20261230g 隔离手机预览 390×844、缓存重载及本地结构回归通过。[PR #4 对应检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另查。未上线，main 2f5ea4b，#6 自动审批阻塞保留。历次未结媒体和未列明的跨页病例、模板、课程及操作仍待核。
 - 下次正文 46 cp08，工具 30 quickdash。
+
+### 2026-12-30 · 正文 46 cp08、工具 30 quickdash
+- cp08 [ALA](https://www.lung.org/lung-health-diseases/wellness/breathing-exercises)、[重症研究](https://pubmed.ncbi.nlm.nih.gov/9551746/)、[系统评价](https://pubmed.ncbi.nlm.nih.gov/39477355/)、[NHS](https://www.nhs.uk/symptoms/shortness-of-breath/)分开两种练习和耐受评估，纠正头晕归因与继续活动条件，分清停止评估和急救。pursed-lip-breathing 与 [Gabada 图 2](https://assets.cureus.com/uploads/case_report/pdf/240134/20240725-319105-8tne2e.pdf#page=6) 对看，坐位与眼部遮挡相符，CC BY 4.0，个案不能示范时相。详情放大通过，肖像二次使用、腹式示范及两项完整视频待核。
+- quickdash 标准自评主表，按 [IWH 第4页](https://dash.iwh.on.ca/sites/dash/files/downloads/QuickDASH_scoring_2010.pdf#page=4)、[使用条件](https://dash.iwh.on.ca/download)和[开发研究](https://pubmed.ncbi.nlm.nih.gov/15866967/)改为正式表分值转录，移除统一题锚和固定轻重分带，拒绝非 1–5 整数。至少答 10/11，按实答均值换算，两个可选模块分别答全另算。2048 种缺项组合与 7 个边界异常通过，手机 9/10/11 答、草稿与合成备注重载通过。电子许可、历史记录解释、关联病例和媒体待核，未改同步。
+- cp05 ecmo-mobilization 公开版播至片尾，14–19.6 秒字幕仍引导安全不足直接改床边活动，与 [ELSO](https://pubmed.ncbi.nlm.nih.gov/39883803/) 及[安全共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC4301888/)的筛查原则不符。三段合并与前次听审文件一致。与 #6 同步暂停展示、保留原文件，床边也须重评。[Video S1](https://pmc.ncbi.nlm.nih.gov/articles/instance/11935398/bin/mmc1.mp4) 未能实播，原片比对、患者影像再用、片头时差和末段音字幕修订复核前不恢复。
+- 20261230i 隔离手机 390×844、缓存重载及本地结构回归通过，[本批 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另查，未部署。旧未结项、未列明的题解、检查、模板、病例、课程与操作仍待核。独立候选 [#6 f00b3f5](https://github.com/xiaomedlearn/self-discovery/actions/runs/52762573653) 合并预览 360e72f 通过，仅适用其差异。
+- 下次正文 47 cp09，工具 31 dash。

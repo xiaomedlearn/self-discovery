@@ -648,3 +648,10 @@
 - real-1042 [Orgi 图3](https://pmc.ncbi.nlm.nih.gov/articles/PMC13331785/pdf/#page=4) 白箭头，右眶肌锥外，增强 T1 轴位脂抑 GRE、SE、IDEAL 和冠状 IDEAL，骨窗另图。real-1043 [Huang 图1](https://onlinelibrary.wiley.com/doi/full/10.1002/wjo2.70092) 左眶视神经下外侧肌锥外，A–C CT 轴冠矢、D 轴 T2、E/F 冠矢增强 T1。逐张看站内缩略、详情和放大，修正裁切及遮挡，核对原文图注。PMC 验证页及出版方 PDF 访问受限，未取得原图逐像比对。下一步核对边界、灰阶、署名、CC BY-NC-ND 版本及使用条件，不批准改图。无条内视频。
 - 20261230g 隔离手机预览 390×844、缓存重载及本地结构回归通过。[PR #4 对应检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另查。未上线，main 2f5ea4b，#6 自动审批阻塞保留。历次未结媒体和未列明的跨页病例、模板、课程及操作仍待核。
 - 下一正文 74 disease-眼眶皮样囊肿。
+
+### 2026-12-30 · 74 disease-眼眶皮样囊肿
+- [CT 系列一](https://pubmed.ncbi.nlm.nih.gov/10619299/)、[系列二](https://pubmed.ncbi.nlm.nih.gov/3659368/)、[儿童影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7868591/)支持修正骨皮质恒完整、恒含脂钙及 T1 恒高，补深部范围和鉴别限制。q-disease-74 第二项同步，心肌炎题误选反馈通过，未改变答案。
+- real-1014 [Kumar 图 1](https://doi.org/10.4103/2008-322X.200169)右眶尖骨内病变向眶上裂膨出，a CT、b T1、c/d 轴冠 STIR，已据图注改。PMC 原图受限，仍需原像比对与 CC BY-NC-SA 3.0 条件核查。real-1015 [Lin 图 2](https://journals.sagepub.com/doi/pdf/10.1177/03000605231218634#page=3)已对原图，仅单幅轴位 CT，删冠状位及单图断言骨重塑，HU 为作者报告，CC BY-NC 4.0 使用条件待核。两图已看缩略、详情、放大及首图搜索，复测边界与缩放。无条内视频。
+- real-1098/1099 同步 [Bouallou 等图 3、2](https://doi.org/10.1016/j.radcr.2026.01.101) 署名、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 及转码。#6 已同步无 ADC、骨破坏不能独立分期，手机详情、缩放及链接通过。
+- 20261230i 隔离手机 390×844、缓存重载及本地结构回归通过，[本批 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另查，未部署。旧未结项、未列明的题解、检查、模板、病例、课程与操作仍待核。独立候选 [#6 f00b3f5](https://github.com/xiaomedlearn/self-discovery/actions/runs/52762573653) 合并预览 360e72f 通过，仅适用其差异。
+- 下次正文 75 disease-眼眶炎性假瘤。
