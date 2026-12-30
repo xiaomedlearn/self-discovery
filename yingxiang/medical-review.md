@@ -655,3 +655,9 @@
 - real-1098/1099 同步 [Bouallou 等图 3、2](https://doi.org/10.1016/j.radcr.2026.01.101) 署名、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 及转码。#6 已同步无 ADC、骨破坏不能独立分期，手机详情、缩放及链接通过。
 - 20261230i 隔离手机 390×844、缓存重载及本地结构回归通过，[本批 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另查，未部署。旧未结项、未列明的题解、检查、模板、病例、课程与操作仍待核。独立候选 [#6 f00b3f5](https://github.com/xiaomedlearn/self-discovery/actions/runs/52762573653) 合并预览 360e72f 通过，仅适用其差异。
 - 下次正文 75 disease-眼眶炎性假瘤。
+
+### 2026-12-31 · 75 disease-眼眶炎性假瘤
+- [国际共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC5710199/)、[眼外肌增粗综述](https://doi.org/10.1007/s00417-022-05727-1)、[眼眶炎症鉴别](https://pmc.ncbi.nlm.nih.gov/articles/PMC4000606/)及[眶蜂窝织炎急症](https://www.rch.org.au/clinicalguide/guideline_index/Periorbital_and_orbital_cellulitis/)。分清病因与表现，修订肌腱受累、T2 变异及活检风险。同步甲状腺相关眼病鉴别、q-disease-17 正选与解析、23 鉴别、79 干扰项，三题对应正、正、误路径已测，仅核相关字段。
+- real-986 [Gao 图 1](https://doi.org/10.1097/MD.0000000000045044) ANCA 相关，轴位 A 泪腺、B 眼外肌区红箭头。B 玻璃体亮，不能仅凭该幅认定强化或轨道征，视神经鞘强化限于作者描述。原 PDF 验证页阻断，B 序列及箭头精确对应待核。real-987 [EL Jebbouri 图 1](https://doi.org/10.1016/j.radcr.2026.06.028) 幼年特发性关节炎相关，A 矢状 T1 黄箭、B 轴位增强 T1 双侧肌锥内红箭，左侧取材。出版图访问失败。均非特发性炎症确诊范图。已核两篇图注并看本站缩略、详情、放大、首图搜索，保留完整边界和标注。两图均需出版原像比对、许可版本和转码署名复核。无条内视频。
+- 20261231a 隔离手机 390×844、缓存重载和结构回归通过，[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)按提交另核，未上线。main 2f5ea4b，候选 #6 f00b3f5 整体合并受阻。此前所有未结项及未列明的跨页题解、检查、模板、病例、课程和媒体继续保留。
+- 下一正文 76 disease-鼻窦黏液囊肿。

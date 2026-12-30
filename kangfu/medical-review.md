@@ -562,3 +562,10 @@
 - cp05 ecmo-mobilization 公开版播至片尾，14–19.6 秒字幕仍引导安全不足直接改床边活动，与 [ELSO](https://pubmed.ncbi.nlm.nih.gov/39883803/) 及[安全共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC4301888/)的筛查原则不符。三段合并与前次听审文件一致。与 #6 同步暂停展示、保留原文件，床边也须重评。[Video S1](https://pmc.ncbi.nlm.nih.gov/articles/instance/11935398/bin/mmc1.mp4) 未能实播，原片比对、患者影像再用、片头时差和末段音字幕修订复核前不恢复。
 - 20261230i 隔离手机 390×844、缓存重载及本地结构回归通过，[本批 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另查，未部署。旧未结项、未列明的题解、检查、模板、病例、课程与操作仍待核。独立候选 [#6 f00b3f5](https://github.com/xiaomedlearn/self-discovery/actions/runs/52762573653) 合并预览 360e72f 通过，仅适用其差异。
 - 下次正文 47 cp09，工具 31 dash。
+
+### 2026-12-31 · 正文 47 cp09、工具 31 dash
+- cp09 [ERS 2025](https://publications.ersnet.org/content/erj/66/6/2501126)、[BTS](https://pmc.ncbi.nlm.nih.gov/articles/PMC6326298/)、[ELTGOL 试验](https://pubmed.ncbi.nlm.nih.gov/29326318/)、[主动呼吸循环](https://www.plymouthhospitals.nhs.uk/display-pil/pil-active-cycle-of-breathing-technique-3958/)、[PEP 安全](https://publications.ersnet.org/content/breathe/21/3/250164)及[NHS](https://www.nhs.uk/conditions/bronchiectasis/)。限定成人支扩教学推荐，不泛化预防获益，不自行加密。补体位选择、呵气及咯血急救分流。课程引用与实际示范待核。
+- flutter-airway-clearance 对看 [Loya 图 3](https://assets.cureus.com/uploads/case_report/pdf/207693/20240718-23291-1mwxymf.pdf#page=6)，人物、嘴件与眼部遮挡吻合。手机详情、放大已验。只示装置场景，患者影像再用范围和许可标示待核。无条内视频，主动呼吸循环、引流及装置全程操作待补核。
+- dash 标准主表的外部总分转录工具。[IWH 计分](https://www.dash.iwh.on.ca/sites/dash/files/downloads/dash_scoring_2010.pdf)、[原始研究](https://pubmed.ncbi.nlm.nih.gov/8773720/)与[变化值综述](https://pubmed.ncbi.nlm.nih.gov/38438144/)。补 27–30 项及实答均值换算、可选模块各 4 项全答另计。去自定分带，保留总分字段。460 个合法原始和换算转录与 12 个越界、缺失和格式用例通过。手机 26 拒绝、27 项 50 分、合成草稿与备注重载通过，不触及原记录或同步。本站不核验逐题答案与录入总分一致性，历史记录缺项数、电子许可和相关教学资料待核。
+- 20261231a 隔离手机 390×844、缓存重载和结构回归通过，[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)按提交另核，未上线。main 2f5ea4b，候选 #6 f00b3f5 整体合并受阻。此前所有未结项及未列明的跨页题解、检查、模板、病例、课程和媒体继续保留。
+- 下一正文 48 cp10，工具 32 lefs。
