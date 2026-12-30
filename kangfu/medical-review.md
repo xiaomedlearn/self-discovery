@@ -531,3 +531,12 @@
 
 - [候选 #6](https://github.com/xiaomedlearn/self-discovery/pull/6) e662dad（20261230r2）将疾病正文及两题、影像防遮挡、cp04 急救警讯与缓存独立提取，不含量表、图片文件或图说。[检查 52656586772](https://github.com/xiaomedlearn/self-discovery/actions/runs/52656586772) 对应 adfc1e5，结构、三视口、控件、两站病例、媒体载荷与播放控制通过。自动审批因发布范围和媒体许可疑虑阻止合并，main 2f5ea4b 未改，待明确发布范围，不能将检查通过视为已部署。
 - 本轮完整草稿 20261230d 隔离浏览器 390×844，缓存与相关交互实测，完整 CI 见 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4) 本次提交。前次 6d17da9 [检查](https://github.com/xiaomedlearn/self-discovery/actions/runs/52621258726)已过。保留所有旧未结项，关联模块未列字段不推定通过。
+
+## 2026-12-30 · 43 cp05 与工具 27 arat
+- cp05 区分握力与 MRC 总分。清醒配合、排除其他原因后解释低于 48/60，不能评不填零。[临床综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC4526175/)与[可行性研究](https://pubmed.ncbi.nlm.nih.gov/21276225/)。[SCCM](https://sccm.org/clinical-resources/guidelines/guidelines/focused-update-padis-guideline)、[中国共识](https://www.chinagp.net/CN/Y2026/V29/I26/3713)、[TEAM](https://pubmed.ncbi.nlm.nih.gov/36286256/)核对团队衔接、个体进阶和 180 天内存活且在院外天数，删除固定晨会要求。意识或肌力恶化立即评估。
+- icu-early-mobilization [Kinoshita 等图3](https://doi.org/10.3389/fmed.2021.692898) 对看原文 PDF 第4页、站内与放大。左第3天床缘坐，右第18天原注半蹲与提踵，纠正笼统站立，非统一日程。原文 CC BY，署名完整性与复用页另核。
+- ecmo-mobilization [Schmack 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC11935398/) 论文 CC BY 4.0，原片版本及第三方标识、改编许可待核。实看封面、旧单文件与网页实际 p1–p3 拼接版，后者 1280×720，19.63 秒 H264/AAC，逐秒抽帧、完整听音、核三段硬字幕。约 0–7 秒装置准备，旁白提前说走廊行走，7–14 秒器械与起身，约 15 秒后走廊步行。约 14 秒至片尾旁白和字幕把不满足安全条件时改做床上/床边活动当作通则，与[安全共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC4301888/)不符。正文与图说已提示须分别筛查，音轨与字幕仍待重制或替换，不作通过。网页播放、定位14秒至结束通过。
+- arat [Lyle](https://pubmed.ncbi.nlm.nih.gov/7333761/)与[Yozbatiran 标准化方案](https://mahilab.rice.edu/sites/default/files/page-files/Yozbatiran_ARAT_2007.pdf)逐项核19项、0–3分、最高57。修正显示顺序11–16为钢珠无名指、玻璃珠食指、钢珠中指、钢珠食指、玻璃珠无名指、玻璃珠中指，去掉错误难易与分档。保留原存储位置，不重算旧分。本站要求完整录入，不代推缺项，原表推定分需注记。区分[5.7预设参照](https://pubmed.ncbi.nlm.nih.gov/11239280/)及[卒中早期估计](https://pubmed.ncbi.nlm.nih.gov/18760153/)，[中文研究](https://pubmed.ncbi.nlm.nih.gov/31191435/)不代表本简述经过验证。历史推定项、原版器具和施测细则、中文等效、电子许可及操作视频仍待核。
+- 524288 种填答掩码及 8 个边界和异常用例通过。手机实测捏取顺序、缺项、27/57、草稿与合成备注重载。未改同步。
+- 预览版本 20261230e，隔离 390×844 浏览器及本地结构测试通过。完整检查按 [PR #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 本次提交追踪，未发布。main 2f5ea4b，前批 [#6](https://github.com/xiaomedlearn/self-discovery/pull/6) 审批阻塞仍在。旧媒体、未结项和未列明的关联题解、模板、病例、操作及课程继续保留，测试不替代医学核验。
+- 下次正文 44 cp06，工具 28 bbt。

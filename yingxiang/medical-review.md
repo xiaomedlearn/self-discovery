@@ -627,3 +627,11 @@
 
 - [候选 #6](https://github.com/xiaomedlearn/self-discovery/pull/6) e662dad（20261230r2）将疾病正文及两题、影像防遮挡、cp04 急救警讯与缓存独立提取，不含量表、图片文件或图说。[检查 52656586772](https://github.com/xiaomedlearn/self-discovery/actions/runs/52656586772) 对应 adfc1e5，结构、三视口、控件、两站病例、媒体载荷与播放控制通过。自动审批因发布范围和媒体许可疑虑阻止合并，main 2f5ea4b 未改，待明确发布范围，不能将检查通过视为已部署。
 - 本轮完整草稿 20261230d 隔离浏览器 390×844，缓存与相关交互实测，完整 CI 见 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4) 本次提交。前次 6d17da9 [检查](https://github.com/xiaomedlearn/self-discovery/actions/runs/52621258726)已过。保留所有旧未结项，关联模块未列字段不推定通过。
+
+## 2026-12-30 · 71 disease-眼眶静脉曲张
+- [眶血管畸形综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7987384/)与[眼科资料](https://eyewiki.aao.org/Orbital_Varices)及下列两例交叉。keySign、differential、mainSource 和 q-disease-121 对应干扰项已改。纠正将病变一概局限为先天眼上静脉病变和术前一律有创造影。区分原发与继发扩张，动态检查须评估安全性，急性痛性突眼、视力下降须紧急评估。手机点选该干扰项判错通过，前交叉韧带题其余字段按序另核。
+- real-1070 [Pichayawat 图2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10550533/) 六面板 A/B 平扫、C/D 动脉期、E/F 静脉期，轴位与冠状位交替。右眶上内肌锥外急性血栓无强化，补原注前缘慢性成分与左眶静脉期强化，不再由双侧推定先天病因。CC BY-NC-ND 具体版本及改动待核。
+- real-1071 [Kaneko 图1](https://pmc.ncbi.nlm.nih.gov/articles/PMC10601828/) 冠状增强 T1，白箭头右眶后外侧，黑箭头翼肌区，不指定翼内肌，不凭单帧推断引流全程。论文 CC BY-NC 4.0。
+- 两组均看本站缩略、详情、放大及原文图注，修正预览裁切、放大按钮遮挡，实测切换缩放退出。出版商截图失败及 PMC 验证页阻挡，原件边界、箭头细节、署名和非商业条件仍待核。无条内视频。
+- 预览版本 20261230e，隔离 390×844 浏览器及本地结构测试通过。完整检查按 [PR #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 本次提交追踪，未发布。main 2f5ea4b，前批 [#6](https://github.com/xiaomedlearn/self-discovery/pull/6) 审批阻塞仍在。旧媒体、未结项和未列明的关联题解、模板、病例、操作及课程继续保留，测试不替代医学核验。
+- 下一正文 72 disease-颌骨骨肉瘤。
