@@ -569,3 +569,9 @@
 - dash 标准主表的外部总分转录工具。[IWH 计分](https://www.dash.iwh.on.ca/sites/dash/files/downloads/dash_scoring_2010.pdf)、[原始研究](https://pubmed.ncbi.nlm.nih.gov/8773720/)与[变化值综述](https://pubmed.ncbi.nlm.nih.gov/38438144/)。补 27–30 项及实答均值换算、可选模块各 4 项全答另计。去自定分带，保留总分字段。460 个合法原始和换算转录与 12 个越界、缺失和格式用例通过。手机 26 拒绝、27 项 50 分、合成草稿与备注重载通过，不触及原记录或同步。本站不核验逐题答案与录入总分一致性，历史记录缺项数、电子许可和相关教学资料待核。
 - 20261231a 隔离手机 390×844、缓存重载和结构回归通过，[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)按提交另核，未上线。main 2f5ea4b，候选 #6 f00b3f5 整体合并受阻。此前所有未结项及未列明的跨页题解、检查、模板、病例、课程和媒体继续保留。
 - 下一正文 48 cp10，工具 32 lefs。
+
+## 2026-12-31 · 20261231b · 正文 48 和工具 32
+- cp10 心脏术后康复分期。按 [NHS](https://www.nhs.uk/tests-and-treatments/coronary-artery-bypass-graft/complications/)、[AHA](https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack)、[胸骨保护](https://pmc.ncbi.nlm.nih.gov/articles/PMC4677872/)和 [SCAR](https://pubmed.ncbi.nlm.nih.gov/35731506/)区分伤口警讯和需呼叫 120 的急症。明确分期及胸骨风险个体化，监督下早期康复结果不能当作统一开练日期。手机复核正文与放大图。[心脏康复图](https://commons.wikimedia.org/wiki/File:Pacientes_Rehabilitaci%C3%B3n_Cardiaca.jpg) Hermes Ilarraza，CC BY 3.0，复用 cp01、cp02 场景，只示功率车，不能确认手术或分期。cp20、ex03 用法按序待核。无本条专属视频，操作示范待核。
+- lefs 标准下肢功能量表。核 [原研究](https://pubmed.ncbi.nlm.nih.gov/10201543/)、[选项](https://www.macptclinic.com/sites/default/files/forms/LEFS.pdf)、[SRALab](https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale)、[常模](https://pubmed.ncbi.nlm.nih.gov/28350206/)。补 0 分含极度困难，删自定分档和无常模断言，限定 MDC、MCID 人群。本站仅完整 20 项求和，不插补。[缺失规则教学资料第 14 页](https://www.lhsc.on.ca/media/2232/download?attachment=#page=14)仍需开发者手册印证。译本与电子改编许可待核。81 种总分、120 个异常值和 3 种长度共 204 例通过。手机 19 项不出分、0 和 80 分、合成记录备注与草稿重载通过，未改同步。
+- 20261231b 隔离手机 390×844、缓存重载和结构回归通过，[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)按提交另核，未上线。main 2f5ea4b，候选 #6 f00b3f5 整体合并受阻。此前所有未结项及未列明的跨页题解、检查、模板、病例、课程和媒体继续保留。
+- 下一正文 49 cp11，工具 33 odi。

@@ -661,3 +661,11 @@
 - real-986 [Gao 图 1](https://doi.org/10.1097/MD.0000000000045044) ANCA 相关，轴位 A 泪腺、B 眼外肌区红箭头。B 玻璃体亮，不能仅凭该幅认定强化或轨道征，视神经鞘强化限于作者描述。原 PDF 验证页阻断，B 序列及箭头精确对应待核。real-987 [EL Jebbouri 图 1](https://doi.org/10.1016/j.radcr.2026.06.028) 幼年特发性关节炎相关，A 矢状 T1 黄箭、B 轴位增强 T1 双侧肌锥内红箭，左侧取材。初次访问失败，后已打开 [出版原图](https://ars.els-cdn.com/content/image/1-s2.0-S1930043326004693-gr1.jpg)，A/B 标记、黄箭、双红箭与站内缩略、详情及放大边界目视吻合，非逐像素验证。均非特发性炎症确诊范图。已核两篇图注并看本站缩略、详情、放大、首图搜索，保留完整边界和标注。real-986 需原像比对，两图仍需许可版本和转码署名复核。无条内视频。
 - 20261231a 隔离手机 390×844、缓存重载和结构回归通过，[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)按提交另核，未上线。main 2f5ea4b，候选 #6 f00b3f5 整体合并受阻。此前所有未结项及未列明的跨页题解、检查、模板、病例、课程和媒体继续保留。
 - 下一正文 76 disease-鼻窦黏液囊肿。
+
+## 2026-12-31 · 20261231b · 疾病 76
+- disease-鼻窦黏液囊肿。依据 [MR 研究](https://pubmed.ncbi.nlm.nih.gov/2750628/)、[CT 与病理](https://pmc.ncbi.nlm.nih.gov/articles/PMC3422585/)、[鼻息肉病骨改变](https://pmc.ncbi.nlm.nih.gov/articles/PMC3380239/)、[视力损害](https://pubmed.ncbi.nlm.nih.gov/28695766/)，修订 CT 骨重塑、含水量与信号变化、鉴别及视力急降处置。同步 q-disease-17、22、139，手机分别点 D、B、C 查看解析。
+- real-958 [Bouhafs 等图 2](https://doi.org/10.1016/j.amsu.2021.102432) 与[出版图](https://ars.els-cdn.com/content/image/1-s2.0-S2049080121003824-gr2.jpg)。A 轴位骨窗和 B 冠状 CT，C 冠状 T2、D 轴位增强 T1，左眶受累，双侧颅内延伸按原文。CC BY 版本待核。
+- real-959 [Dey 和 Agarwal 图 2](https://pubmed.ncbi.nlm.nih.gov/33041590/) 与[原文](https://doi.org/10.4103/njms.NJMS_93_18)。冠状 CT，左额窦底缺损、右上颌窦软组织影和增强信息来自原图注，缺明确侧标。补 CC BY-NC-SA 4.0，复用条件待核。
+- 两图已逐一比对出版图与本站缩略、详情和放大，层面、边界及面板目视吻合，调整适配避免裁边。图边文字脱敏、署名与转码说明仍待复核。无条内视频。
+- 20261231b 隔离手机 390×844、缓存重载和结构回归通过，[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)按提交另核，未上线。main 2f5ea4b，候选 #6 f00b3f5 整体合并受阻。此前所有未结项及未列明的跨页题解、检查、模板、病例、课程和媒体继续保留。
+- 下一正文 77 disease-眼眶淋巴瘤。
