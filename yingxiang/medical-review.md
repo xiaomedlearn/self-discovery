@@ -618,3 +618,12 @@
 - 两图已看本站缩略、大图、详情与放大，检查面板显示及切换退出。原图读取遇验证页或出版商访问限制，需取得原件查边界、标注变动、署名及许可适用性，图说暂不发布。条内无视频。
 - 上批 991e067 合并预览 868a098 [检查通过](https://github.com/xiaomedlearn/self-discovery/actions/runs/52589358228)。本批草稿缓存 20261230c，390×844 隔离浏览器复测。CHECK_VIEWER=1 本地结构、三视口、控件、两站病例通过，稀疏副本缺媒体，完整载荷须查本提交的 [PR #4](https://github.com/xiaomedlearn/self-discovery/pull/4) 合并预览。保留历次未核项，未列明的关联病例、模板、量表、课程、题解及媒体不据此通过。
 - 下次正文 70 disease-眼眶横纹肌肉瘤。未上线。
+
+## 2026-12-30 · 70 disease-眼眶横纹肌肉瘤
+- keySign、differential、standard、mainSource 与 q-disease-137 正解/解析/依据、q-disease-26 对应干扰项联改。[综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC3770217/)和[欧洲影像指南](https://pmc.ncbi.nlm.nih.gov/articles/PMC8426307/)支持 MRI 定范围、CT 补充骨质。早期可界清，常在肌锥外，不要求骨破坏。不靠单项 DWI 判复发。儿童快速突眼紧急评估，警惕感染与肿瘤重叠。
+- [NCI PDQ 表 6](https://www.cancer.gov/types/soft-tissue-sarcoma/hp/rhabdomyosarcoma-treatment-pdq)交叉[COG ARST2032](https://clinicaltrials.gov/study/NCT05304585)、[入组条件](https://www.crcwm.org/Attachments/COG%20ARST2032%20FastFacts.pdf)及[眼眶系列](https://pubmed.ncbi.nlm.nih.gov/36857314/)。明确方案、融合与 MYOD1、TP53 条件，纠正把 Stage 1 眼眶 Group I–III 全列为低危，成人例不直接套表。两题正误路径实测通过，未据此通过其他选项、病例和独立检查模板。
+- [Bouallou 等](https://pmc.ncbi.nlm.nih.gov/articles/PMC12966728/)成人病例。real-1098 图3 蓝箭头右眶鼻窦肿块，A 冠状 T2、B 轴位 T1、C 增强、D DWI 亮，受限依原文，未附 ADC。real-1099 图2 冠状 CT 黄箭头右纸样板、白箭头右筛顶。核对索引全文图注和站内缩略、详情、放大两组面板，修复预览裁切与放大按钮遮挡。PMC 原图触发验证，需取原件核边界、重标和 CC BY 版本与署名，图说仅草稿。无条内视频。
+- 下一正文 71 disease-眼眶静脉曲张。
+
+- [候选 #6](https://github.com/xiaomedlearn/self-discovery/pull/6) e662dad（20261230r2）将疾病正文及两题、影像防遮挡、cp04 急救警讯与缓存独立提取，不含量表、图片文件或图说。[检查 52656586772](https://github.com/xiaomedlearn/self-discovery/actions/runs/52656586772) 对应 adfc1e5，结构、三视口、控件、两站病例、媒体载荷与播放控制通过。自动审批因发布范围和媒体许可疑虑阻止合并，main 2f5ea4b 未改，待明确发布范围，不能将检查通过视为已部署。
+- 本轮完整草稿 20261230d 隔离浏览器 390×844，缓存与相关交互实测，完整 CI 见 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4) 本次提交。前次 6d17da9 [检查](https://github.com/xiaomedlearn/self-discovery/actions/runs/52621258726)已过。保留所有旧未结项，关联模块未列字段不推定通过。
