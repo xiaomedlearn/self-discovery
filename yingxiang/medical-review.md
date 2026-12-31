@@ -702,3 +702,11 @@
 - real-847 [Yunoki 等图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC5009576/)及[病例摘要](https://pubmed.ncbi.nlm.nih.gov/27625887/)。站内大小图、详情与放大已看，上排轴位及矢状位示病灶向颅内延伸，下排术后。明确全切及后续椎管内转移来自病例记录。本次 PMC 图页受验证限制，出版页未返回可读原图，原图像素、序列、侧标、署名与许可条件仍须取原刊图核对。条内未见独立视频。
 - 20261231f 隔离手机 390×844、缓存重载和结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。以下新正文与工具未部署。历史未结项及未列明的病例、检查、题解、模板、操作、课程及内嵌资料继续待核。
 - 下一正文 81 disease-鼻息肉。
+
+## 2027-01-01 · 81 disease-鼻息肉
+- [ICAR 肿瘤共识](https://doi.org/10.1002/alr.23262)、[ACR](https://acsearch.acr.org/docs/69502/Narrative/)与[病理证实的血管瘤样息肉](https://pubmed.ncbi.nlm.nih.gov/24380636/)。撤除单侧或骨破坏必活检、无骨破坏及强化绝对化。疑颅内交通或富血供先评估风险。同步 q-disease-19 C 与解析，答题通过，其他病种干扰项另核。
+- real-820 [Poto 图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11213496/) CC BY 4.0。上排冠状、下排轴位，a/c 至 b/d 通气改善。左侧及 16 周据图注。删除直接活检指令。
+- real-821 [AlDhawi 病例](https://doi.org/10.1093/jscr/rjag1038)。轴、矢、冠状 CT 示咽部占位。右侧来源据术中，左侧潴留囊肿另记。删除单图判蒂部。站标 CC BY-NC 4.0 待核。
+- 两图站内大小图、首图搜索、详情切换及放大已目视。出版 PDF 截图未取得，待取原图复核侧标、边缘、转码与署名许可。条内未见独立视频。
+- 20270101a 隔离手机 390×844、缓存重载和结构回归通过。[提交检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。未部署，历次未结项及本轮未列出的病例、模板、课程、操作、检查和内嵌资料仍待核。
+- 下一正文 82 disease-鼻咽纤维血管瘤。

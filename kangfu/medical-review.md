@@ -616,3 +616,10 @@
 - 163 个合成用例覆盖填域组合及异常值。手机实测全空拒算，ADL 单域 80、0、100、50 与 50.1、多域、100.1 拒算、备注保存重载及旧记录。未改同步逻辑，未接触个人资料。
 - 20261231f 隔离手机 390×844、缓存重载和结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。以下新正文与工具未部署。历史未结项及未列明的病例、检查、题解、模板、操作、课程及内嵌资料继续待核。
 - 下一正文 53 st02 构音障碍康复训练，工具 37 hoos。
+
+## 2027-01-01 · 正文 53 st02，工具 37 hoos
+- st02 按 [CDC](https://www.cdc.gov/stroke/signs-symptoms/index.html)、[国家卫健委](https://www.nhc.gov.cn/ylyjs/zcwj/202412/ba037e931fff4870930f65ff667ea9ed/files/1736390751587_80714.pdf)、[ASHA](https://www.asha.org/practice-portal/clinical-topics/dysarthria-in-adults/)补突发孤立或短暂言语异常呼救，取消痉挛型统一降速和固定复评周期，区分言语可懂度与失语。具体训练剂量及疗效另核。
+- speech-test 复用绘本评估场景，非分型示范。dysarthria-speech-app [Kim 等图 1](https://www.jmir.org/2024/1/e56417) A 镜像、B 发声反馈与图注相符。手机详情和放大已看，切换箭头覆盖部分画面；原图未取到，站标 CC BY 4.0、模糊处理及复用待核。图内播放符号为截图，条内未见独立视频。
+- hoos 依据[手册](https://www.koos.nu/HOOSGuide2013_RC.pdf)、[2013 计分说明](https://www.spoergeskemaer.dk/wp-content/uploads/HOOSScoring2013.pdf)、[原始研究](https://pubmed.ncbi.nlm.nih.gov/12777182/)。完整版按域最低作答题数 5/3/9/2/2；本站仅转录外部已算域。撤疼痛必填、分带及泛化变化阈值。与 koos 共用分域展示，数字槽标记首域，旧标量仍标疼痛。两工具各 163 合成校验通过，hoos 手机实测全空、ADL 80、0、100、100.1、50/50.1、多域保存、备注重载及旧记录。未改同步，无个人数据。译本及电子许可、旧客户端跨版本显示待核。
+- 20270101a 隔离手机 390×844、缓存重载和结构回归通过。[提交检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。未部署，历次未结项及本轮未列出的病例、模板、课程、操作、检查和内嵌资料仍待核。
+- 下一正文 54 st03 吞咽障碍筛查与饮水试验，工具 38 nihss。
