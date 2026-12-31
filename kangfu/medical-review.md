@@ -592,3 +592,12 @@
 
 - 20261231d 手机隔离环境 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。未部署，main 2f5ea4b、候选 #6 f00b3f5 未变。先前所有未结项及未列明的病例、题解、检查、模板、课程、内嵌资料和媒体继续保留。
 - 下一正文 51 cp13，工具 35 womac。
+
+## 2026-12-31 · 20261231e · 正文 51 和工具 35
+
+- cp13 氧疗与运动中血氧监测。[BTS](https://pmc.ncbi.nlm.nih.gov/articles/PMC5531304/)成人急性医疗目标与下降 ≥3 个百分点的评估情境不直接当作运动阈值。按[ATS](https://pubmed.ncbi.nlm.nih.gov/33185464/)、[FDA](https://www.fda.gov/medical-devices/products-and-medical-procedures/pulse-oximeters)、[居家用氧](https://www.royaldevon.nhs.uk/media/14wdgrq4/home-oxygen-service.pdf)和[急症警讯](https://www.nhs.uk/symptoms/shortness-of-breath/)补充按医嘱用氧、不自行调流量，危急症状不等复测，移除固定复核周期。
+- cp13 pulse-oximeter 对照 [Jakub T. Jankiewicz 原图](https://commons.wikimedia.org/wiki/File:Pulse_oximeter_on_a_finger.jpg)，CC BY-SA 4.0，指夹仪读数非训练目标。复用 cp03/12 lung-auscult 仅为听诊场景。已查两图详情放大，署名和衍生版本条件、供氧操作示范待核。条内未见独立视频。
+- womac 仅转录授权完整五级 Likert 问卷。[官方版本](https://womac.com/womac/index.php)、[验证研究](https://pubmed.ncbi.nlm.nih.gov/3068365/)、[计分资料](https://orthop.washington.edu/sites/default/files/files/POOS-30_WOMAC.pdf)、[置换术研究](https://pubmed.ncbi.nlm.nih.gov/30179956/)、[急性关节警讯](https://www.nhs.uk/conditions/septic-arthritis/)。取消无依据的轻中重分带和跨口径阈值。疼痛、僵硬、功能上限 20、8、68，原始总分 0–96。选填域留空不作零分。原问卷缺项不在本站折算，User Guide XII 缺失规则、电子许可和历史分级可比性待核。
+- 原算法接受总分 96 且疼痛 0，修订后按剩余域最大可能值及整数校验。50948 个合成测试通过。手机拒绝 96/疼痛 0、76/0+8+67，接受 76/0+8+68，隔离测试草稿与合成备注保存重载。
+- 20261231e 隔离手机预览 390×844、缓存重载与结构回归通过。本地仅取相关资产，完整媒体负载测试以[本提交 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)为准。草稿未部署，main 2f5ea4b，#6 f00b3f5。旧未结项、未列明的关联病例、检查、题解、模板、操作、课程及内嵌资料继续待核。
+- 下一正文 52 st01 失语症分类与沟通策略，工具 36 koos。

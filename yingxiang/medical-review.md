@@ -685,3 +685,12 @@
 
 - 20261231d 手机隔离环境 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。未部署，main 2f5ea4b、候选 #6 f00b3f5 未变。先前所有未结项及未列明的病例、题解、检查、模板、课程、内嵌资料和媒体继续保留。
 - 下一正文 79 disease-眶底爆裂骨折。
+
+## 2026-12-31 · 20261231e · 疾病 79
+
+- disease-眶底爆裂骨折。按[眼科专科资料](https://eyewiki.org/Orbital_Floor_Fractures)、[儿童嵌顿研究](https://pubmed.ncbi.nlm.nih.gov/12869915/)和[术中对照](https://pubmed.ncbi.nlm.nih.gov/18440640/)修订薄层 CT、下直肌疝出与临床嵌顿的区别。儿童活板门骨折 CT 可低估嵌顿，补恶心、呕吐、心动过缓急诊提示。撤去肌肉形态预测手术的绝对表述。[眶筋膜室综合征](https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/ophthalmology/orbital-compartment-syndrome/)不等影像确认再急救。同步 q-disease-127 A 干扰项及 q-disease-140 B 正答和解析，已实测。
+- real-874 [Someda 图 1](https://www.mdpi.com/2077-0383/13/13/3682)。冠状 CT，a/b 支柱完整与骨折，c 患侧绿箭头短于健侧黄色，d 眶下沟外侧眶底骨折。未见明确左右标，不据图推断嵌顿或预后。
+- real-875 [Winnand 图 2 及方法](https://link.springer.com/article/10.1007/s00068-024-02585-w)。矢状位定位后转冠状位测量。已改三处图题及说明，右侧遗体标本造模前、骨折后和重建后，红线眶高，黄点勾边，不能推断临床疗效。
+- 两篇均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。已目视出版图、站内缩略与大图，面板标记相符，手机 874 搜索及两图详情、缩放实测，补完整显示。署名、转码说明、许可链接及复用页待核，条内未见独立视频。
+- 20261231e 隔离手机预览 390×844、缓存重载与结构回归通过。本地仅取相关资产，完整媒体负载测试以[本提交 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)为准。草稿未部署，main 2f5ea4b，#6 f00b3f5。旧未结项、未列明的关联病例、检查、题解、模板、操作、课程及内嵌资料继续待核。
+- 下一正文 80 disease-嗅神经母细胞瘤。
