@@ -669,3 +669,10 @@
 - 两图已逐一比对出版图与本站缩略、详情和放大，层面、边界及面板目视吻合，调整适配避免裁边。图边文字脱敏、署名与转码说明仍待复核。无条内视频。
 - 20261231b 隔离手机 390×844、缓存重载和结构回归通过，[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)按提交另核，未上线。main 2f5ea4b，候选 #6 f00b3f5 整体合并受阻。此前所有未结项及未列明的跨页题解、检查、模板、病例、课程和媒体继续保留。
 - 下一正文 77 disease-眼眶淋巴瘤。
+
+## 2026-12-31 · 20261231c · 疾病 77
+- disease-眼眶淋巴瘤。核[部位和随访](https://pubmed.ncbi.nlm.nih.gov/22695946/)、[DWI 综述](https://pubmed.ncbi.nlm.nih.gov/34798654/)、[病理分型](https://pubmed.ncbi.nlm.nih.gov/26972223/)、[眼附属器 TNM](https://pubmed.ncbi.nlm.nih.gov/19653722/)与[边缘区淋巴瘤](https://pmc.ncbi.nlm.nih.gov/articles/PMC9901419/)。修正一概排除 TNM、靠激素反应鉴别及泛用 PET/CT，区分局部解剖范围、全身分期和病理。q-disease-27 D 同步，手机选择该项判错，主病种题解另核。
+- real-932 [Oku 等图 1](https://pubmed.ncbi.nlm.nih.gov/43187085/)。已对照出版原图，本站取下排冠状 MRI，省略 A 结膜照片和 B 眼睑 MRI。纠正 C 泪腺套细胞淋巴瘤与 D 眶内弥漫大 B 细胞淋巴瘤被并作同一双侧病变。无 DWI/ADC 对照，不推断序列和侧别。原文 CC BY-NC，版本、裁分复用及署名条件待核。
+- real-933 [Shah 等图 2](https://pubmed.ncbi.nlm.nih.gov/43144243/)。实看出版图，A 最大强度投影，右臂及右大腿近端为可疑结外灶。B 右视神经旁 4.7、C 左眶后下部 4.1，轴位融合图 R/L、箭头与 SUVmax 对应。CC BY 版本和转码署名待核。两图已看缩略、详情和放大，首图搜索预览实测，调整适配保留面板。无条内视频。
+- 20261231c 手机隔离环境 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。未部署，main 2f5ea4b、候选 #6 f00b3f5 未变。先前所有未结项及未列明的病例、题解、检查、模板、课程、内嵌资料和媒体继续保留。
+- 下一正文 78 disease-真菌性鼻窦炎。

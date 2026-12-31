@@ -575,3 +575,10 @@
 - lefs 标准下肢功能量表。核 [原研究](https://pubmed.ncbi.nlm.nih.gov/10201543/)、[选项](https://www.macptclinic.com/sites/default/files/forms/LEFS.pdf)、[SRALab](https://www.sralab.org/rehabilitation-measures/lower-extremity-functional-scale)、[常模](https://pubmed.ncbi.nlm.nih.gov/28350206/)。补 0 分含极度困难，删自定分档和无常模断言，限定 MDC、MCID 人群。本站仅完整 20 项求和，不插补。[缺失规则教学资料第 14 页](https://www.lhsc.on.ca/media/2232/download?attachment=#page=14)仍需开发者手册印证。译本与电子改编许可待核。81 种总分、120 个异常值和 3 种长度共 204 例通过。手机 19 项不出分、0 和 80 分、合成记录备注与草稿重载通过，未改同步。
 - 20261231b 隔离手机 390×844、缓存重载和结构回归通过，[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)按提交另核，未上线。main 2f5ea4b，候选 #6 f00b3f5 整体合并受阻。此前所有未结项及未列明的跨页题解、检查、模板、病例、课程和媒体继续保留。
 - 下一正文 49 cp11，工具 33 odi。
+
+## 2026-12-31 · 20261231c · 正文 49 和工具 33
+- cp11 胸部术后肺康复与肩活动。核 [ERAS/ESTS](https://doi.org/10.1093/ejcts/ezy301)、[开胸术后肩训练随机试验](https://pubmed.ncbi.nlm.nih.gov/21091414/)、[胸管管理](https://www.stgeorges.nhs.uk/wp-content/uploads/2024/03/CHM_CDI.pdf)、[术后恢复](https://www.leedsth.nhs.uk/patients/resources/enhanced-recovery-after-lung-surgery/)与[呼吸困难急救](https://www.nhs.uk/symptoms/shortness-of-breath/)。以成人肺切除为例，明确早期活动条件，取消强制日增量和统一复评周数，补引流保护与院外急救。改用术后肩功能试验作第二来源。手机重载已核。
+- incentive-spirometer 沿用 cp04 已核[原照](https://commons.wikimedia.org/wiki/File:Exercise_incentive_spirometer_01.jpg)，核 Nizzan Cohen、CC BY 4.0 和本站 cp11 详情放大。仅三球器械，补示范缺口。无该条专属视频，排痰与肩训练实操待核。n24、ex15、cp19 按序核。
+- odi 为标准问卷分值转录。对照[量表](https://www.lni.wa.gov/forms-publications/F252-130-000.pdf)、[计分示例](https://pmc.ncbi.nlm.nih.gov/articles/PMC9342667/)、[缺项研究](https://pubmed.ncbi.nlm.nih.gov/35121153/)及[变化共识](https://pubmed.ncbi.nlm.nih.gov/18165753/)。纠正不测疼痛强度、40% 跨档矛盾，移除臆定通用锚点及自动分级。至少 9 节为本站门槛，显示实答数及分母。完整 51 例、缺一节 460 例、异常和缺项 98 例通过。手机 8 节拒算、18/45 与 20/50 均 40%，合成记录、备注和草稿重载通过，未改同步。[权利方](https://eprovide.mapi-trust.org/instruments/oswestry-disability-index)要求许可，电子转录、译本、版本原手册及历史分值可比性仍待核。
+- 20261231c 手机隔离环境 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。未部署，main 2f5ea4b、候选 #6 f00b3f5 未变。先前所有未结项及未列明的病例、题解、检查、模板、课程、内嵌资料和媒体继续保留。
+- 下一正文 50 cp12，工具 34 ndi。
