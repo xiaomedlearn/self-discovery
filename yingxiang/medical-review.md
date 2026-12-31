@@ -694,3 +694,11 @@
 - 两篇均为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。已目视出版图、站内缩略与大图，面板标记相符，手机 874 搜索及两图详情、缩放实测，补完整显示。署名、转码说明、许可链接及复用页待核，条内未见独立视频。
 - 20261231e 隔离手机预览 390×844、缓存重载与结构回归通过。本地仅取相关资产，完整媒体负载测试以[本提交 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)为准。草稿未部署，main 2f5ea4b，#6 f00b3f5。旧未结项、未列明的关联病例、检查、题解、模板、操作、课程及内嵌资料继续待核。
 - 下一正文 80 disease-嗅神经母细胞瘤。
+
+## 2026-12-31 · 20261231f · 疾病 80
+
+- disease-嗅神经母细胞瘤。按[ESMO–EURACAN](https://pmc.ncbi.nlm.nih.gov/articles/PMC11889493/)、[改良 Kadish 与 Hyams](https://pmc.ncbi.nlm.nih.gov/articles/PMC4746139/)、[界面囊性改变](https://pubmed.ncbi.nlm.nih.gov/19517391/)和[诊疗综述](https://www.mdpi.com/2075-4426/14/4/423)修订。区分 CT 骨质与增强 MRI 软组织评估，明确颈淋巴结或远处转移为改良 D，Hyams 属病理分级。撤去未经限定的并列分期要求及单靠 DWI 区分瘢痕与残留的表述。同步 q-disease-70 C 干扰项并实测，不抵扣冠状动脉瘘独立审核。
+- real-846 [Lerner 等图 2](https://www.mdpi.com/2075-4426/14/4/423)冠状 MRI，原文报告 Kadish B，单层无法独立排除其他层面侵犯。已目视比对出版图、缩略、大图及搜索、详情、放大。CC BY 4.0，未明示具体序列及侧标，署名与转码展示待核。
+- real-847 [Yunoki 等图 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC5009576/)及[病例摘要](https://pubmed.ncbi.nlm.nih.gov/27625887/)。站内大小图、详情与放大已看，上排轴位及矢状位示病灶向颅内延伸，下排术后。明确全切及后续椎管内转移来自病例记录。本次 PMC 图页受验证限制，出版页未返回可读原图，原图像素、序列、侧标、署名与许可条件仍须取原刊图核对。条内未见独立视频。
+- 20261231f 隔离手机 390×844、缓存重载和结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。以下新正文与工具未部署。历史未结项及未列明的病例、检查、题解、模板、操作、课程及内嵌资料继续待核。
+- 下一正文 81 disease-鼻息肉。

@@ -601,3 +601,18 @@
 - 原算法接受总分 96 且疼痛 0，修订后按剩余域最大可能值及整数校验。50948 个合成测试通过。手机拒绝 96/疼痛 0、76/0+8+67，接受 76/0+8+68，隔离测试草稿与合成备注保存重载。
 - 20261231e 隔离手机预览 390×844、缓存重载与结构回归通过。本地仅取相关资产，完整媒体负载测试以[本提交 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)为准。草稿未部署，main 2f5ea4b，#6 f00b3f5。旧未结项、未列明的关联病例、检查、题解、模板、操作、课程及内嵌资料继续待核。
 - 下一正文 52 st01 失语症分类与沟通策略，工具 36 koos。
+
+## 2026-12-31 · cp05 独立安全暂停
+
+- [#7](https://github.com/xiaomedlearn/self-discovery/pull/7) 从 2f5ea4b 单独移除 ecmo-mobilization 两处展示引用，保留 ICU 照片和安全重评告知，未删除分段静态文件。14–19.6 秒提示安全条件不足时直接改做床边活动，依据 [ELSO](https://www.elso.org/ecmo-resources/elso-ecmo-guidelines.aspx)与[重症活动安全共识](https://pmc.ncbi.nlm.nih.gov/articles/PMC4301888/)先暂停。原片比对、音字幕与患者影像复用条件仍未核，不恢复。
+- [预览检查](https://github.com/xiaomedlearn/self-discovery/actions/runs/52974708741)通过，main e8bb48c [检查](https://github.com/xiaomedlearn/self-discovery/actions/runs/52975016816)和[部署](https://github.com/xiaomedlearn/self-discovery/actions/runs/52975014763)通过。隔离手机冷启动与重载实测，公开 Chrome 20261231s1 实测第六章、6.3-2、详情重载、全站清单 38 支均无原视频入口，保留 ICU 图，cp03 可播放。公开真机旧离线缓存仍需专项核查。
+
+## 2026-12-31 · 20261231f · 正文 52 和工具 36
+
+- st01 失语症分类与沟通策略。按[NIDCD](https://www.nidcd.nih.gov/health/aphasia)、[ASHA](https://www.asha.org/practice-portal/clinical-topics/aphasia/)、[沟通伙伴试验](https://pubmed.ncbi.nlm.nih.gov/11407567/)、[ESO](https://pmc.ncbi.nlm.nih.gov/articles/PMC12098336/)和[CDC](https://www.cdc.gov/stroke/signs-symptoms/index.html)补 Broca、Wernicke 特点与共病，剂量限定卒中后，移除固定复评周期，突发失语即使缓解也急救。
+- st01 [aac-communication-book](https://commons.wikimedia.org/wiki/File:Communication_book.jpg) 食物图文册 CC BY-SA 3.0，[speech-test](https://commons.wikimedia.org/wiki/File:Education_and_Developmental_Intervention_Services_(8174549).jpg) 美国空军绘本测试示意，来源标公有领域。原图与详情、放大已比。补场景边界，署名和衍生条件另核。
+- st01 [asl-demo](https://commons.wikimedia.org/wiki/File:American_Sign_Language_demo_-_Travis_Dougherty.ogv) 实播 16.016 秒，每秒取帧，听审 7.30 秒音轨。开头中文声音和字幕概述手形、位置、表情与评估，约 7–8 秒转无声手语至结束。不是逐句翻译。原件链接读取失败，45 秒原片匹配、手语语义、字幕切点及 CC BY-SA 3.0 改编声明仍待核。
+- koos 只转录外部五域，按[开发者 FAQ](https://koos.nu/faq.html)、[手册](https://www.koos.nu/KOOSusersguide2012_RC.pdf)、[原始研究](https://pubmed.ncbi.nlm.nih.gov/9699158/)区分原问卷每域至少半数作答与已算域可选录入。去疼痛必填、固定分带和泛化阈值。独立显示，非总分。兼容数字槽仅以首个已填域占位并标记域名，明细保留各域。旧记录数值仍为疼痛。正式译本、电子授权及跨旧客户端显示待核。
+- 163 个合成用例覆盖填域组合及异常值。手机实测全空拒算，ADL 单域 80、0、100、50 与 50.1、多域、100.1 拒算、备注保存重载及旧记录。未改同步逻辑，未接触个人资料。
+- 20261231f 隔离手机 390×844、缓存重载和结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。以下新正文与工具未部署。历史未结项及未列明的病例、检查、题解、模板、操作、课程及内嵌资料继续待核。
+- 下一正文 53 st02 构音障碍康复训练，工具 37 hoos。
