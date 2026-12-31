@@ -676,3 +676,12 @@
 - real-933 [Shah 等图 2](https://pubmed.ncbi.nlm.nih.gov/43144243/)。实看出版图，A 最大强度投影，右臂及右大腿近端为可疑结外灶。B 右视神经旁 4.7、C 左眶后下部 4.1，轴位融合图 R/L、箭头与 SUVmax 对应。CC BY 版本和转码署名待核。两图已看缩略、详情和放大，首图搜索预览实测，调整适配保留面板。无条内视频。
 - 20261231c 手机隔离环境 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。未部署，main 2f5ea4b、候选 #6 f00b3f5 未变。先前所有未结项及未列明的病例、题解、检查、模板、课程、内嵌资料和媒体继续保留。
 - 下一正文 78 disease-真菌性鼻窦炎。
+
+## 2026-12-31 · 20261231d · 疾病 78
+
+- disease-真菌性鼻窦炎。修订真菌球 T1 信号可变、T2 常低，无钙化不能排除。[CT 系列](https://pubmed.ncbi.nlm.nih.gov/21525111/)和[磁共振研究](https://pubmed.ncbi.nlm.nih.gov/31950777/)与[变应性病例](https://pubmed.ncbi.nlm.nih.gov/9577490/)分开解读。[侵袭性 CT 研究](https://pubmed.ncbi.nlm.nih.gov/25882281/)和[综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC8820107/)提示可在骨壁完整时累及窦周脂肪。高危患者疑侵袭时紧急耳鼻喉科评估，不等黑痂或骨破坏，CT 与增强 MRI 评估范围，结合组织病理。[ACR](https://gravitas.acr.org/ACPortal/TopicNarrativePdf?topicId=160)及[ECMM](https://pubmed.ncbi.nlm.nih.gov/31699664/)。
+- 同步上颌窦炎和上颌窦癌相关鉴别字段，不抵扣独立条目。浏览器复测 q-disease-18 D 正答、q-disease-22 D 解析、q-disease-122 C 干扰项。
+- real-902 对照 [AlGhuneem 等图 1](https://doi.org/10.1093/jscr/rjaf014)及[原图](https://pubmed.ncbi.nlm.nih.gov/40040773/)，冠状 CT，A 左上颌窦混浊伴不规则钙化，B 右蝶窦，同例，左右据原文，未见明确侧标。real-903 为同图 A 裁片，边缘残留邻图窄条，不能据单层判定对侧全窦正常。已修图说与完整显示，目视核缩略及大图、902 搜索、两图详情及放大。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 已查，边缘文字隐私、署名、许可链接及裁切转码说明展示待核。本条未见独立视频。
+
+- 20261231d 手机隔离环境 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。未部署，main 2f5ea4b、候选 #6 f00b3f5 未变。先前所有未结项及未列明的病例、题解、检查、模板、课程、内嵌资料和媒体继续保留。
+- 下一正文 79 disease-眶底爆裂骨折。

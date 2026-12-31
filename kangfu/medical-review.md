@@ -582,3 +582,13 @@
 - odi 为标准问卷分值转录。对照[量表](https://www.lni.wa.gov/forms-publications/F252-130-000.pdf)、[计分示例](https://pmc.ncbi.nlm.nih.gov/articles/PMC9342667/)、[缺项研究](https://pubmed.ncbi.nlm.nih.gov/35121153/)及[变化共识](https://pubmed.ncbi.nlm.nih.gov/18165753/)。纠正不测疼痛强度、40% 跨档矛盾，移除臆定通用锚点及自动分级。至少 9 节为本站门槛，显示实答数及分母。完整 51 例、缺一节 460 例、异常和缺项 98 例通过。手机 8 节拒算、18/45 与 20/50 均 40%，合成记录、备注和草稿重载通过，未改同步。[权利方](https://eprovide.mapi-trust.org/instruments/oswestry-disability-index)要求许可，电子转录、译本、版本原手册及历史分值可比性仍待核。
 - 20261231c 手机隔离环境 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。未部署，main 2f5ea4b、候选 #6 f00b3f5 未变。先前所有未结项及未列明的病例、题解、检查、模板、课程、内嵌资料和媒体继续保留。
 - 下一正文 50 cp12，工具 34 ndi。
+
+## 2026-12-31 · 20261231d · 正文 50 和工具 34
+
+- cp12 长期卧床去适应与渐进活动。更正髋部专属归类、每日固定递增，限定研究人群和出院时效应，见[住院老年人研究](https://pubmed.ncbi.nlm.nih.gov/39982004/)与[交叉依据](https://pubmed.ncbi.nlm.nih.gov/31133474/)。[CDC STEADI](https://www.cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf) 平卧五分钟，安全监护下站立一分钟和三分钟测量，头晕即停。区分[疑深静脉血栓](https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/)与[疑肺栓塞急症](https://www.nhs.uk/conditions/pulmonary-embolism/)，后者呼叫 120，不自行驾车。
+- cp12 lung-auscult 复用 cp03 [Alex Proimos 原图](https://commons.wikimedia.org/wiki/File:Time_for_a_Check-Up_(7015556295).jpg)，CC BY 2.0。仅见佩戴听诊器，补明非离床示范。已看详情与放大，署名展示及操作示范待核，未见独立视频。
+- ndi 颈部功能障碍指数，标准量表分值转录。按[原始研究](https://pubmed.ncbi.nlm.nih.gov/1834753/)和[APTA 表单](https://www.apta.org/contentassets/9c6b196d64d449ca8028deb48f8ef404/ndi.pdf)区分十项 0–5 整数原始分与折算分，避免通用锚点代答及小数分级。缺一项有示例，缺两项准算仅为本站规则，原手册待核。[缺项分析](https://pubmed.ncbi.nlm.nih.gov/36271985/)、[MDC/MCID 约 7.5/50](https://pubmed.ncbi.nlm.nih.gov/38240027/)及[卒中警讯](https://www.nhs.uk/conditions/stroke/symptoms/)。电子许可、译本、历史分数可比性及关联材料待核。
+- NDI 合成回归 3397 例通过，含全部 1024 种缺项位置、合法总分和异常输入。手机 7 项不计，8/9/10 项分别 16/40、18/45、20/50 均折算 20/50。仅隔离环境合成备注、保存及草稿重载。
+
+- 20261231d 手机隔离环境 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核本提交。未部署，main 2f5ea4b、候选 #6 f00b3f5 未变。先前所有未结项及未列明的病例、题解、检查、模板、课程、内嵌资料和媒体继续保留。
+- 下一正文 51 cp13，工具 35 womac。
