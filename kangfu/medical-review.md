@@ -623,3 +623,11 @@
 - hoos 依据[手册](https://www.koos.nu/HOOSGuide2013_RC.pdf)、[2013 计分说明](https://www.spoergeskemaer.dk/wp-content/uploads/HOOSScoring2013.pdf)、[原始研究](https://pubmed.ncbi.nlm.nih.gov/12777182/)。完整版按域最低作答题数 5/3/9/2/2；本站仅转录外部已算域。撤疼痛必填、分带及泛化变化阈值。与 koos 共用分域展示，数字槽标记首域，旧标量仍标疼痛。两工具各 163 合成校验通过，hoos 手机实测全空、ADL 80、0、100、100.1、50/50.1、多域保存、备注重载及旧记录。未改同步，无个人数据。译本及电子许可、旧客户端跨版本显示待核。
 - 20270101a 隔离手机 390×844、缓存重载和结构回归通过。[提交检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。未部署，历次未结项及本轮未列出的病例、模板、课程、操作、检查和内嵌资料仍待核。
 - 下一正文 54 st03 吞咽障碍筛查与饮水试验，工具 38 nihss。
+
+## 2027-01-01 · 正文 54 st03，工具 38 nihss
+- [AHA/ASA 2026 吞咽建议](https://www.guidelinecentral.com/guideline/7080/pocket-guide/5250197/)、[加拿大卒中指南](https://www.strokebestpractices.ca/en/recommendations/acute-stroke-management/emergency-department-evaluation-and-management/)、[筛查综述](https://pubmed.ncbi.nlm.nih.gov/34661279/)。补筛查通过前暂停经口、无法安全筛查时处置，分开工具失败标准与临床警讯。明确出院后 3 个月内全面复评针对吞咽障碍者。关联 kubota 和 swallow 专项另核。
+- water-swallow-test [Sadakane-Sakuramoto 等图 1](https://doi.org/10.3390/nu13072438) A 触诊、B 饮水、C 舌压。补 30 mL 属头颈癌术后研究方法，非通用剂量。已看站内详情及放大，文章 CC BY 4.0，原图直链读取失败，图像一致性、人物复用条件待核。未见独立视频。
+- nihss 按 [NINDS](https://www.ninds.nih.gov/health-information/stroke/assess-and-treat/nih-stroke-scale)、[AHA 施测表](https://www.heart.org/-/media/Files/Affiliates/MWA/Nebraska-ML-Stroke/Hospital-Toolkit/NIHSS-Long.pdf)、[Brott](https://pubmed.ncbi.nlm.nih.gov/2749846/)与[零分卒中病例](https://pubmed.ncbi.nlm.nih.gov/20828876/)复核。改共济失调与无力关系、指令及两处 UN 一律计零说明。本站仅汇总 15 个完整数字子项，UN 留在原表记录原因。未改既往记录或同步。电子许可、旧记录有无误填及各分带适用性未核，不读取个人记录。
+- 181 个合成测试覆盖逐项整数、缺项、UN、非法值、0 与 42，手机验证缺项拦截、零分提示、备注存档重载、满分及撤选。
+- 20270101b 隔离手机 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。未部署。历次未结项、未列病例、操作、模板、题解、课程及内嵌资料仍待核。
+- 下一正文 55 st04 误吸预防与口腔护理，工具 39 mrs。

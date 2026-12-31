@@ -710,3 +710,11 @@
 - 两图站内大小图、首图搜索、详情切换及放大已目视。出版 PDF 截图未取得，待取原图复核侧标、边缘、转码与署名许可。条内未见独立视频。
 - 20270101a 隔离手机 390×844、缓存重载和结构回归通过。[提交检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。未部署，历次未结项及本轮未列出的病例、模板、课程、操作、检查和内嵌资料仍待核。
 - 下一正文 82 disease-鼻咽纤维血管瘤。
+
+## 2027-01-01 · 82 disease-鼻咽纤维血管瘤
+- [Iowa](https://iowaprotocols.medicine.uiowa.edu/protocols/juvenile-nasopharyngeal-angiofibroma)、[影像文献](https://pmc.ncbi.nlm.nih.gov/articles/PMC4437236/)及下列病例。Holman–Miller 征为上颌窦后壁向前弓形膨隆，非翼突移位。与第 81 条统一，鼻息肉也可有骨重塑。保留活检出血警讯，术前栓塞由专科评估。同步实测 q-disease-141 A 和解析、q-disease-18 与 80 的 C 干扰项，不抵扣其余病种。
+- real-792 [Newman 图 2](https://doi.org/10.1186/s40463-023-00687-w) 7 岁个案，A/B 轴及冠状 MRI、C 轴位 CT，鼻腔及翼腭窝。具体 MRI 序列与侧标待核。
+- real-793 [Plzák 图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC5629706/) 补左鼻腔后部、蝶窦 S、蝶腭孔箭头及颞下窝。A CT、B T2、C 术后一年 T2，IIc 及随访结果据原文。
+- 两组站内大小图、首图搜索、详情切换与放大已目视。原文均标 CC BY 4.0，出版图页未返回可看原图，仍需比对原图边界、方向、转码、署名与第三方例外。条内未见独立视频。
+- 20270101b 隔离手机 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。未部署。历次未结项、未列病例、操作、模板、题解、课程及内嵌资料仍待核。
+- 下一正文 83 disease-眼眶蜂窝织炎。
