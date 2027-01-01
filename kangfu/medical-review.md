@@ -350,3 +350,8 @@
 - 分工B：33待拆拆23 verified子条目紧随母条（269→292、已验证192、boundary100、第二来源直接115/部分114/边界63、章节292/292无孤儿、23条媒体缺口明示），不拆10裁决入证据注；107量表续核入license（tinetti/arat/ipaqsf/fourscore升A，135自拟A32/B69/C34，B/C 103缺口明示）。
 - 分工C：FES真人视频入库挂ph05（Chepla等Cureus 2024 PMC10871158 CC BY 4.0 Video 2，640×360、22.9秒、原声+中文硬字幕、黑框原文脱敏，转码改编注明），真实视频38→39、媒体301→302；其余视频缺口仍缺6/7。
 - 版号现行标记升20261227f（index VER/同步版、sw.js），历史日志保留。原版与链接版同批f落版中，公开链接Sync updates待用户，手机实测待确认。不报零错误零争议。
+
+
+### 2027-01-01 · 20270101s1 · st05 图说纠错
+- iddsi-meal-position 为[原病例第 4 页图 2](https://www.mdpi.com/2308-3417/8/1/8/pdf?version=1672977570#page=4)，初诊颈部过伸，调整后为图 3。撤去易误作调整后示范的表述，明确请勿模仿。iddsi-texture-progression 按第 5 页图 4 标出四个时点，不作为进阶处方。[ASHA](https://www.asha.org/Practice-Portal/Clinical-Topics/Adult-Dysphagia/)支持个别评估。
+- 仅改两处文字与缓存版本，未新增或改动图片。原文 CC BY 4.0，患者影像复用条件另核。发布、缓存与交互见持续核验记录。完整顺序和未结项沿用 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4)，本次不重置游标。
