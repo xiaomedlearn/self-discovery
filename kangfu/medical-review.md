@@ -358,3 +358,8 @@
 
 ### 2027-01-01 · 20270101s2 · st07 安全警讯
 仅分离第 58 条突发听损分诊。按 [NICE NG98](https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725#page=5)、[NIDCD](https://www.nidcd.nih.gov/health/sudden-deafness)明确成人时间窗，突发下降不等待辅具排查。正文其余字段、两张辅具场景图、SARA 及历次待核项仍随 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4) 追踪，未改用户数据。候选与线上复测状态见持续核验记录。
+
+### 2027-01-02 · 20270102s1 安全纠错候选
+
+- g03 老年衰弱综合征康复 · 警讯。训练中胸痛、严重气促或跌倒应立即停止，撤除仅降阶的表述，列明呼叫急救与跌倒后伤情评估条件。依据 [NHS 运动安全](https://www.cuh.nhs.uk/patient-information/cardiac-rehabilitation-home-exercise-guidelines/)、[胸痛](https://www.nhs.uk/symptoms/chest-pain/)、[严重气促](https://www.nhs.uk/symptoms/shortness-of-breath/)、[突发意识混乱](https://www.nhs.uk/symptoms/confusion/)及[跌倒](https://www.nhs.uk/conditions/falls/)。
+- 仅本条警讯和匹配缓存版本。正文、海报、量表与历史未核项继续随 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4) 追踪。部署与公开站复查另记。
