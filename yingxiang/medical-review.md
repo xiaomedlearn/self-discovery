@@ -737,3 +737,8 @@
 - 85 disease-成釉细胞瘤。对照[综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC9481193/)、[手术队列](https://pubmed.ncbi.nlm.nih.gov/39495234/)与下述病例，区分影像房数和组织学类型，删除凭强化与囊实比例决定术式、切缘的断语。q-disease-123 干扰项及 q-disease-142 正答与解析同步，实点核对判错及判对。
 - real-51 [Berto1286 原图](https://commons.wikimedia.org/wiki/File:CT_Scan_of_ameloblastoma.jpg)与站内轴位 CT 边界、P71 和膨胀区相符，作者声明公有领域。左侧据来源，单层不确证多房。real-504 [图2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13511094/)全景片图左红线示右下颌，real-505 同文图3 CBCT 三平面及两幅三维图，尺寸及无穿孔改归原文报告。PMC 链接仅返回文字，改查[出版方](https://www.mdpi.com/2304-6767/14/8/524)并目视原图，图2边界和红线相合，图3 A–E 及黄色测量线相合，D 右侧位、E 左后斜位。原文链接指向 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。站内署名、许可链接和转码说明待核。
 - 三组站内大小图已查看，首图搜索、详情轮换、放大、重载和缓存 390×844 隔离测试通过。无绑定视频。病例、模板、课程与历史未核项保留。未部署，[CI 另核](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)。下一正文 86 disease-上颌窦炎。
+
+### 2027-01-01 · 20270101f 草稿
+- 86 disease-上颌窦炎。[ACR](https://acsearch.acr.org/docs/69502/Narrative/)、[欧洲头颈放射建议](https://pmc.ncbi.nlm.nih.gov/articles/PMC12712113/)、[牙源性综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC9126162/)支持区分无并发症与急诊影像、单侧病变查牙源及临床确认。同步 q-disease-128 干扰项并实点判错，q-ana-41 上颌磨牙与前磨牙选项实点判对，未改答案。
+- [real-00](https://commons.wikimedia.org/wiki/File:RtmaxobitinfectteethCT.png) 轴位图左实心箭头指黏膜增厚，空心箭头指面部软组织，未见明确液平。来源称左侧，缺可确认侧标且与常规显示方向有疑点，去确定侧别，待原始方位资料。CC BY-SA 3.0。[real-285](https://commons.wikimedia.org/wiki/File:Left_Maxillary_Sinusitis_on_CT_Slice.jpg) 轴位图右混浊，患者左侧据图源，不能据此断急性。[real-606](https://commons.wikimedia.org/wiki/File:Odontogenic_sinusitis.jpg) 冠状右侧上颌窦及筛窦混浊，红圈位置与原图一致，下缘原图即不完整，不断言传播路径。后二图 CC BY-SA 4.0。
+- 三组均目视原图、站内大小图、手机详情及放大，首图搜索与缓存重载通过，署名链接和转码说明待复核。无绑定视频。其他病例、模板、课程及历史待核项保留。[CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks) 另核，未发布。下一正文 87 disease-颧弓骨折。
