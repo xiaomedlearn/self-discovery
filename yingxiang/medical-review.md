@@ -735,5 +735,5 @@
 
 ### 2027-01-01 · 20270101e（草稿）
 - 85 disease-成釉细胞瘤。对照[综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC9481193/)、[手术队列](https://pubmed.ncbi.nlm.nih.gov/39495234/)与下述病例，区分影像房数和组织学类型，删除凭强化与囊实比例决定术式、切缘的断语。q-disease-123 干扰项及 q-disease-142 正答与解析同步，实点核对判错及判对。
-- real-51 [Berto1286 原图](https://commons.wikimedia.org/wiki/File:CT_Scan_of_ameloblastoma.jpg)与站内轴位 CT 边界、P71 和膨胀区相符，作者声明公有领域。左侧据来源，单层不确证多房。real-504 [图2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13511094/)全景片图左红线示右下颌，real-505 同文图3 CBCT 三平面及两幅三维图，尺寸及无穿孔改归原文报告。后两图原文链接仅返回文字，待逐图比对原像、署名和 CC BY 版本。
+- real-51 [Berto1286 原图](https://commons.wikimedia.org/wiki/File:CT_Scan_of_ameloblastoma.jpg)与站内轴位 CT 边界、P71 和膨胀区相符，作者声明公有领域。左侧据来源，单层不确证多房。real-504 [图2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13511094/)全景片图左红线示右下颌，real-505 同文图3 CBCT 三平面及两幅三维图，尺寸及无穿孔改归原文报告。PMC 链接仅返回文字，改查[出版方](https://www.mdpi.com/2304-6767/14/8/524)并目视原图，图2边界和红线相合，图3 A–E 及黄色测量线相合，D 右侧位、E 左后斜位。原文链接指向 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。站内署名、许可链接和转码说明待核。
 - 三组站内大小图已查看，首图搜索、详情轮换、放大、重载和缓存 390×844 隔离测试通过。无绑定视频。病例、模板、课程与历史未核项保留。未部署，[CI 另核](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)。下一正文 86 disease-上颌窦炎。
