@@ -718,3 +718,9 @@
 - 两组站内大小图、首图搜索、详情切换与放大已目视。原文均标 CC BY 4.0，出版图页未返回可看原图，仍需比对原图边界、方向、转码、署名与第三方例外。条内未见独立视频。
 - 20270101b 隔离手机 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。未部署。历次未结项、未列病例、操作、模板、题解、课程及内嵌资料仍待核。
 - 下一正文 83 disease-眼眶蜂窝织炎。
+
+
+### 2027-01-01 · 20270101c
+- 83 disease-眼眶蜂窝织炎。[儿童急症指南](https://www.rch.org.au/clinicalguide/guideline_index/Periorbital_and_orbital_cellulitis/)、[鼻源性并发症](https://pmc.ncbi.nlm.nih.gov/articles/PMC8172103/)及[儿童骨膜下脓肿研究](https://pubmed.ncbi.nlm.nih.gov/10919887/)交叉核对。改眶隔前后界限、增强 CT 范围、急诊会诊及视功能警讯。眼动受限不能单独判视神经受压，引流需综合临床变化，儿童保守治疗条件不泛化。Chandler 限定鼻源性语境。同步 q-disease-23 首项，实点判错，未据此验收整题。q-disease-137 仅关联提及。
+- Keorochana 等第 3 天 [real-764 图2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6503816/figure/F0002/) 增强 CT 轴/冠状位三角箭头及肌锥内外范围、[real-765 图3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6503816/figure/F0003/) 增强脂抑 T1 A 冠 B 轴、C/D 星号疑右眼上静脉血栓，已修图说。右侧据原文，未见明确左右标记。原图与站内大、小图目视面板及标注相符，首图搜索、两图详情切换、放大、缩放关闭通过。原文 CC BY-NC 3.0，署名、转码说明与非商业适用性待核。未见条内视频。
+- 隔离手机 390×844、缓存重载、结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核，未部署。病例、模板、课程、其他检查及旧未结项保留。下一正文 84 disease-颌骨囊肿。

@@ -631,3 +631,10 @@
 - 181 个合成测试覆盖逐项整数、缺项、UN、非法值、0 与 42，手机验证缺项拦截、零分提示、备注存档重载、满分及撤选。
 - 20270101b 隔离手机 390×844、缓存重载及结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。未部署。历次未结项、未列病例、操作、模板、题解、课程及内嵌资料仍待核。
 - 下一正文 55 st04 误吸预防与口腔护理，工具 39 mrs。
+
+
+### 2027-01-01 · 20270101c
+- 正文 55 st04。对照 [NICE](https://www.nice.org.uk/guidance/ng236/chapter/Recommendations)、[加拿大卒中指南](https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/6-swallowing-nutrition-and-oral-care)、[联合干预研究](https://pubmed.ncbi.nlm.nih.gov/23636069/)及 [Leeds 护理指南](https://leedscommunityhealthcare.nhs.uk/our-services-a-z/adults-speech-and-language-therapy-2/i-need-more-information-on-swallowing-problems/oral-care-guide-for-people-with-dysphagia/)，区分筛查与专业评估，限定肺炎获益，保留至少每日两次刷牙，取消固定餐后时长，补停喂、呼救和不安全含漱处理。
+- oral-care-procedure 对照 [Eguchi 等图4第6页](https://assets.cureus.com/uploads/case_report/pdf/329584/20250108-794884-bcvzs5.pdf#page=6)，原文 CC BY 4.0，A 三格裁切残留 B 标题。改为失用症排序任务，非吞咽护理专用。详情、放大及缩放已测，肖像复用、署名完整性及专用操作图仍待核。
+- 工具 39 mrs。对照 [AHA 随访表](https://www.stroke.org/-/media/files/professional/quality-improvement/get-with-the-guidelines/get-with-the-guidelines-stroke/followup-formcstk--30-dayfeb2020.pdf)、[结构访谈研究](https://pubmed.ncbi.nlm.nih.gov/12215594/)及[一致性综述](https://pubmed.ncbi.nlm.nih.gov/19131664/)，标准有序分级，单选不求和。对齐选项、结果与 std13 首条，撤统一一级变化阈值与固定一致性数值。合成 0–6、空缺、越界、小数、字符串、NaN 验证，手机逐级点选、零级备注重载、死亡结局二次确认取消和保存重载通过。正式访谈及电子许可待核，未改同步或历史数据。
+- 两项均未见绑定视频，mrs 未见配图。隔离手机 390×844、缓存重载、结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核，未部署。旧未结项、关联病例、课程、操作等继续保留。下一正文 56 st05 进食姿势与食物质地调整，工具 40 gcs。
