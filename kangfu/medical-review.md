@@ -355,3 +355,6 @@
 ### 2027-01-01 · 20270101s1 · st05 图说纠错
 - iddsi-meal-position 为[原病例第 4 页图 2](https://www.mdpi.com/2308-3417/8/1/8/pdf?version=1672977570#page=4)，初诊颈部过伸，调整后为图 3。撤去易误作调整后示范的表述，明确请勿模仿。iddsi-texture-progression 按第 5 页图 4 标出四个时点，不作为进阶处方。[ASHA](https://www.asha.org/Practice-Portal/Clinical-Topics/Adult-Dysphagia/)支持个别评估。
 - 仅改两处文字与缓存版本，未新增或改动图片。原文 CC BY 4.0，患者影像复用条件另核。发布、缓存与交互见持续核验记录。完整顺序和未结项沿用 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4)，本次不重置游标。
+
+### 2027-01-01 · 20270101s2 · st07 安全警讯
+仅分离第 58 条突发听损分诊。按 [NICE NG98](https://www.nice.org.uk/guidance/ng98/resources/hearing-loss-in-adults-assessment-and-management-pdf-1837761878725#page=5)、[NIDCD](https://www.nidcd.nih.gov/health/sudden-deafness)明确成人时间窗，突发下降不等待辅具排查。正文其余字段、两张辅具场景图、SARA 及历次待核项仍随 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4) 追踪，未改用户数据。候选与线上复测状态见持续核验记录。
