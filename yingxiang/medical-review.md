@@ -749,3 +749,9 @@
 - [real-52](https://commons.wikimedia.org/wiki/File:CT_brain_bone_window_showing_right_zygomatic_arch_and_anterior_wall_of_right_maxillary_sinus_fracture.jpg) 已见原图，Cerevisae，CC BY-SA 4.0。轴位右颧骨区及上颌窦前壁、窦内积血三处引线相符，此层不能判颧额缝。[real-480](https://commons.wikimedia.org/wiki/File:Tripod_fx_labeled_with_arrows.jpg) I enjoy sandwiches，CC0，原尺寸请求失败，已见来源缩略图及说明，右眶外侧壁、眶底、颧弓标记对应，窦壁骨折原注明不可见。待核原尺寸和投照位。
 - real-649 对照[病例 Fig 1A](https://doi.org/10.5125/jkaoms.2026.52.3.160)，站内仅 A，L 标志侧颧弓向外呈 V 形，两绿箭头。仅核出版图文描述，PMC 验证页、出版 PDF 无法重取原图，待比对完整面板和裁切、核 CC BY-NC 4.0 及复用条件。
 - 三图站内缩略及大图均解码目视，390×844 搜索首图、逐图详情、放大缩放关闭、三题及缓存检查通过。署名链接与转换说明仍待复核。无绑定视频。病例、模板、课程及早批未结项保留。未发布，[检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。下一正文 88 disease-下颌骨骨折。
+
+### 2027-01-01 · 20270101h 草稿
+
+- 88 disease-下颌骨骨折。按 [AO 多发骨折](https://surgeryreference.aofoundation.org/cmf/trauma/mandible/further-reading/multiple-fractures)、[骨折线内牙](https://surgeryreference.aofoundation.org/cmf/trauma/mandible/further-reading/teeth-in-the-line-of-fracture)、[诊疗综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC8604616/)与[髁突手术指征综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC12101279/)，补气道与颈椎优先、全下颌及双髁追踪。咬合须临床核对，拔牙和手术不按单一影像阈值决定。同步 q-disease-143 正答、题解和 q-disease-76 干扰项。
+- [real-53](https://commons.wikimedia.org/wiki/File:3D_CT_mandible_fracture.jpg) 三维白箭头骨折、红箭头移位和前牙间隙。[real-448](https://commons.wikimedia.org/wiki/File:NoDisManFracMark.png) 冠状红箭头在前部近中线，撤体/角定位，连续层面不可得，精确分区待核。James Heilman, MD，CC BY-SA 4.0。[real-580](https://commons.wikimedia.org/wiki/File:3D_CT_of_bilateral_mandible_fracture.jpg) 来源标明右角经阻生智齿、左颏旁，三维不能判实际咬合。53、580 为 Coronation Dental Specialty Group，CC BY 3.0。
+- 三图原尺寸来源与站内大小图均已目视比对。隔离 390×844 搜索首图、详情、逐图放大缩放、两题和缓存通过。未换素材，署名链接、转码与复用条件待核，无绑定视频。病例、模板、课程与既往未结项保留。未上线，[CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。下一正文 89 disease-腮腺肿瘤。
