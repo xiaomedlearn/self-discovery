@@ -677,3 +677,15 @@
 - [grip-strength](https://commons.wikimedia.org/wiki/File:Grip_strength_measurement.jpg) Yu Morita，CC BY-SA 2.0，手与测力计局部。[hand-dynamometer](https://commons.wikimedia.org/wiki/File:Hand_dynamometer.jpg) Ashashyou，CC0，握力计实物。已看来源预览、站内解码、手机卡片及放大，改为场景配图，未示标准全身体位或抗阻操作。原尺寸边界、转码署名和复用条目待核。
 - 44 hoehnyahr。按 [MDS 工作组](https://pubmed.ncbi.nlm.nih.gov/15372591/)、[分期定义](https://cde.nlm.nih.gov/deView?tinyId=gj0jYU8AFkS) 和[改良表](https://www.sralab.org/sites/default/files/2017-07/58977_UPDRS.pdf#page=6)，区分原版与改良版。增 0 期，4 期为无需帮助站立或行走，5 期注明无帮助条件。仅接受八个数值，未选不计，不套早中晚分档。22 组合、手机八期、0/4/5 保存重载和合成旧分档、备注保留通过。中文电子使用条件与旧客户端待核。
 - 两条无绑定视频。390×844 详情及缓存重载通过，未改同步或本机草稿，未读真实记录。其他操作、课程和历次未结项保留。未上线，[CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。下一正文 61 g03 老年衰弱综合征康复，工具 45 edss。
+
+### 2027-01-02 · 20270102s1 安全纠错候选
+
+- g03 老年衰弱综合征康复 · 警讯。训练中胸痛、严重气促或跌倒应立即停止，撤除仅降阶的表述，列明呼叫急救与跌倒后伤情评估条件。依据 [NHS 运动安全](https://www.cuh.nhs.uk/patient-information/cardiac-rehabilitation-home-exercise-guidelines/)、[胸痛](https://www.nhs.uk/symptoms/chest-pain/)、[严重气促](https://www.nhs.uk/symptoms/shortness-of-breath/)、[突发意识混乱](https://www.nhs.uk/symptoms/confusion/)及[跌倒](https://www.nhs.uk/conditions/falls/)。
+- 仅本条警讯和匹配缓存版本。正文、海报、量表与历史未核项继续随 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4) 追踪。部署与公开站复查另记。
+
+### 2027-01-02 · 20270102a 草稿
+
+- 61 g03。警讯已独立合入 [#10](https://github.com/xiaomedlearn/self-discovery/pull/10) 45b6e4b，其余仍为草稿。按 [Fried 原研究](https://pubmed.ncbi.nlm.nih.gov/11253156/)、[ICFSR](https://pubmed.ncbi.nlm.nih.gov/31641726/)及[日本营养指南](https://doi.org/10.1111/ggi.70275)核五项表型与衰弱前期、综合评估、多组分抗阻和摄入不足时的条件性补充。非人人加量，不与临床衰弱量表互换。分项具体阈值与其他工具另核。
+- [frailty-multicomponent-exercise](https://pmc.ncbi.nlm.nih.gov/articles/PMC13711140/) 文章 CC BY 4.0，站内整页海报见热身、力量和平衡，已看卡片及放大。原图定位重取遇验证页，人物复用、各动作细节与小字仍待核。改为参考图，不算完整处方。
+- 45 edss。按 [Kurtzke](https://pubmed.ncbi.nlm.nih.gov/6685237/)、[Neurostatus](https://www.neurostatus.net/media/specimen/Definitions_0410-2_s.pdf) 及[进展示例](https://pmc.ncbi.nlm.nih.gov/articles/PMC9512913/) 更正原版八系统含其他、消除 5.5 重叠与零分误标残疾。仅转录 0 或 1–10 半级，无 0.5，未评不补零，非完整计算。38 组、手机边界及合成保存重载、旧分档停用与备注保留通过。正式工具中文版、电子许可与旧客户端待核。
+- 两项无绑定视频。手机详情、放大和缓存重载通过。未变更同步或草稿设置。其他操作、病例、课程与历史待核项保留。除独立警讯外未上线，[CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks) 另核。下一正文 62 g04 骨质疏松运动与防跌倒，工具 46 alsfrsr。

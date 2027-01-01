@@ -755,3 +755,10 @@
 - 88 disease-下颌骨骨折。按 [AO 多发骨折](https://surgeryreference.aofoundation.org/cmf/trauma/mandible/further-reading/multiple-fractures)、[骨折线内牙](https://surgeryreference.aofoundation.org/cmf/trauma/mandible/further-reading/teeth-in-the-line-of-fracture)、[诊疗综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC8604616/)与[髁突手术指征综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC12101279/)，补气道与颈椎优先、全下颌及双髁追踪。咬合须临床核对，拔牙和手术不按单一影像阈值决定。同步 q-disease-143 正答、题解和 q-disease-76 干扰项。
 - [real-53](https://commons.wikimedia.org/wiki/File:3D_CT_mandible_fracture.jpg) 三维白箭头骨折、红箭头移位和前牙间隙。[real-448](https://commons.wikimedia.org/wiki/File:NoDisManFracMark.png) 冠状红箭头在前部近中线，撤体/角定位，连续层面不可得，精确分区待核。James Heilman, MD，CC BY-SA 4.0。[real-580](https://commons.wikimedia.org/wiki/File:3D_CT_of_bilateral_mandible_fracture.jpg) 来源标明右角经阻生智齿、左颏旁，三维不能判实际咬合。53、580 为 Coronation Dental Specialty Group，CC BY 3.0。
 - 三图原尺寸来源与站内大小图均已目视比对。隔离 390×844 搜索首图、详情、逐图放大缩放、两题和缓存通过。未换素材，署名链接、转码与复用条件待核，无绑定视频。病例、模板、课程与既往未结项保留。未上线，[CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。下一正文 89 disease-腮腺肿瘤。
+
+### 2027-01-02 · 20270102a 草稿
+
+- 89 disease-腮腺肿瘤。对照 [ESMO](https://pmc.ncbi.nlm.nih.gov/articles/PMC9808465/)、[MRI 与病理](https://pmc.ncbi.nlm.nih.gov/articles/PMC8077997/)、[面神经定位](https://pmc.ncbi.nlm.nih.gov/articles/PMC13286805/)及[第九版分期](https://pmc.ncbi.nlm.nih.gov/articles/PMC13499081/)。更正穿刺定性、分叶决定切口等绝对表述，标明隐匿神经、ADC 重叠和病理 pN 与影像的界限。同步 q-disease-19/81 干扰项。32/128 涉其他病种，分期细则、其他病例模板及课程仍待核。
+- [real-69](https://commons.wikimedia.org/wiki/File:Coronal_MRI_showing_right_parotid_adenoid_cystic_carcinoma_with_perineural_spread_of_tumor.jpg) Jto410 CC BY-SA 3.0，已看来源预览及站内图，右腮腺冠状增强脂抑 T1。来源指三叉神经，纠正只引向面神经的图说，不从单层推定全程。原尺寸、转码与署名链待核。
+- [real-500](https://doi.org/10.3389/fonc.2026.1981963) 站内轴位图左腮腺区肿块，光标非病灶标注，病例支持右侧多形性腺瘤癌变。PMC13735616 验证页及出版 PDF 未打开，待比 Fig 2 ii 裁切、平扫和授权。[real-635](https://pubmed.ncbi.nlm.nih.gov/43180901/) 轴位双白箭头对应肿块，病例支持右侧皮脂淋巴腺瘤。PMC13863426 验证页阻断，浅叶、脂肪信号、序列与许可待核，撤除单图推论。
+- 三图大小资产及手机详情、放大均已看。390×844 首图搜索、缩放关闭、两题及缓存检查通过，无绑定视频。保留全部早批未结项。[CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks) 单核，未发布。下一正文 90 disease-上颌窦癌。
