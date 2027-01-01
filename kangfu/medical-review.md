@@ -695,3 +695,19 @@
 - g04：依据加拿大 2023 骨质疏松指南与 UK 2024/25 指南，修正为抗阻/功能/平衡组合；移除“冲击通常不超过快走”及“每组力竭”等过度固定化表述，保留高骨折风险分级、避免快速/反复/负重终末屈曲扭转及跌倒风险评估。
 - ALSFRS-R：按 Cedarbaum 1999 与 2023 结构化 SOP，移除无统一依据的总分分带，明确 12项×0–4=0–48、四域分开、受训评定者访谈、呼吸项不等同肺功能；缺失/正式译本/电子许可继续待核。
 - 状态：草稿已改，需 CI、隔离手机保存/重载/历史与非数值异常回归；下次康复正文 #63、工具 #47。
+
+## 2027-01-02 · 20270102s2 · g05 突发意识混乱警讯
+- 突发意识混乱须立即呼叫急救，陪护并尽快评估，不能按慢性认知下降等待复评。参见 [NHS](https://www.nhs.uk/symptoms/confusion/)、[MedlinePlus](https://medlineplus.gov/ency/article/003205.htm) 和 [NICE CG103 §1.3、1.6](https://www.nice.org.uk/guidance/cg103/chapter/Recommendations)。
+- 本次仅限 g05 警讯和缓存。训练、图像、视频、量表及既有未结项仍按 [#4 清单](https://github.com/xiaomedlearn/self-discovery/pull/4) 跟进。部署与公开页须另验。
+
+## 2027-01-02 · 20270102c · 正文 #63 g05、工具 #47 scim，接续 #62 和 #46
+- 已发布范围仅限 g05 警讯。[#11](https://github.com/xiaomedlearn/self-discovery/pull/11) 合入 51b0fbd，[主线检查](https://github.com/xiaomedlearn/self-discovery/actions/runs/53204552490)、[部署](https://github.com/xiaomedlearn/self-discovery/actions/runs/53204550951)通过。公开页 390×844、1280×850 冷启动及重载、章节十进入 g05、g03 回归和 kangfu-20270102s2 缓存复查通过。下列其余修订仅在 #4。
+- g05 按 [NICE NG97](https://www.nice.org.uk/guidance/ng97/chapter/Recommendations#interventions-to-promote-cognition-independence-and-wellbeing) 与[国内共识](https://www.ddzxhospital.com/library/up_f/file/20250703/202507031535072584.pdf)，区分团体认知刺激、围绕日常目标的认知康复与认知训练。不可将训练当成治疗轻中度阿尔茨海默病的常规手段。风险降低指南不能代替治疗证据。复核评估、照护、活动与警讯，相关病例及课程另核。
+- dementia-balloon-exercise 对照[研究图1](https://www.mdpi.com/2227-9032/9/6/680)和手机图，仰卧、气球与抬腿两面板相符。研究为 26 名 67–84 岁阿尔茨海默病合并肌少症女性，不能据此通用处方。文章 CC BY 4.0，人物再利用和署名仍待核。
+- artful-dementia 约 0–18.7 秒，已看分时画面并听完整站内音轨。提琴演奏者、群体和手部活动，原英语字幕与中文内容有叠压，约 7 秒未见中文字幕，末句音频止于“效果需个体评…”。[来源](https://doi.org/10.5281/zenodo.4455781)原片未取到，[项目资料](https://uit.no/backend/redir?p_document_id=668585)不能替代再利用许可。须逐帧对时、修复尾音并复听。
+- dementia-home 约 0–18 秒，抽帧见主持人、沙发场景和荷兰语叠字。实听站内音轨仅约 7.8 秒，中文图文与口播不完整对应，降低焦虑和走失风险的表述缺少直接依据。[原片条目](https://commons.wikimedia.org/wiki/File:Kruispunt_TV_-_Het_dagelijks_leven_van_jong_dementerenden.webm)未能读取视频，须核原片时段、许可及人物使用条件，再修订口播与字幕。两片未改，未作连续画面验收。
+- g04 补[英国共识](https://doi.org/10.1136/bjsports-2021-104634)，椎体骨折或多次低创伤骨折者冲击通常不超过快走相当水平，范围不可外推。dexa-scan [DXA](https://commons.wikimedia.org/wiki/File:DEXA_scanner_in_use_ALSPAC.jpg) 仰卧检查和 [bosu-balance](https://commons.wikimedia.org/wiki/File:Two_people_in_a_gym_using_BOSU_balls.jpg) 健身房双人非特异示范已对照原图，后者不可据作高风险训练处方。两图 CC BY-SA 3.0，再利用署名、人物条件待核。与 g05 图共三张已实看隔离手机详情、放大、缩放及关闭，等待资源解码后均正常。本地副本部分无关拼图缺失，未据此判线上失败。
+- alsfrsr 按[原表](https://als-opm.org/pdf/frs/ALSFRS-R_original_%28in%20English%29_20260209.pdf)及前轮 SOP，12 项各限整数 0–4，5a/5b 按胃造口情况二选一，缺项拒算。总分 0–48、四域各 0–12，停用旧分档。
+- scim 仅转录已评完整的专业版 SCIM III，非自评、非 IV 版、非原表复刻。按 [Praxis 2026 工具包第 11–16 页](https://scireproject.com/wp-content/uploads/2026/05/SCIM_Toolkit2026_updated.pdf)，72 小时内 19 项，不以未评当零。录入总分必填，0–100 整数。三域可不抄，上限 20/40/40。已填之和不得超过总分，用余域满分仍不足则拒绝，三域完整须相等。撤 40/70 固定档。[住院 MCID 研究](https://pubmed.ncbi.nlm.nih.gov/28084060/)依损伤分组，不能外推统一阈值。原验证文献 PMID 17852230 访问受阻，正式译本和[电子使用条件](https://neuraloutcomes.com/scim-license-application/)待核。
+- 两工具合成测试合计 70,798 项断言，含 35,301 组三域组合及等量不一致输入。390 像素隔离手机复查 SCIM 100、总分 100 配自理 0 拒保存、ALS 30 分四域 3/6/9/12、历史备注、重载与 kangfu-20270102c 缓存。保留旧数值和备注，未读写个人资料，未改同步及本机草稿。旧客户端、正式授权、病例、课程、其他媒体和早批未核项均保留，cp05 不恢复。
+- [#4 检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)与公开站分开跟踪。下一正文 #64 g06「ADL 训练与代偿策略」，工具 #48 wisci「脊髓损伤步行指数 WISCI II」。

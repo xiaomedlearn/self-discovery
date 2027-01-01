@@ -768,3 +768,12 @@
 - 正文/题解：已按 NCI PDQ、ESMO-EURACAN、UICC TNM9 交叉修正骨破坏非必要条件、MRI/CT互补、炎症与潴留分泌物信号不固定及 AJCC8/UICC9 版本；题解 q-disease-22 同步。
 - 图片：real-102/359 站内素材沿用，来源页与许可字段尚需逐张重核页面实际渲染、裁切和署名；不因正文通过而标媒体完成。
 - 状态：草稿已改，待 PR 合并预览与公开页复测；下次影像起点 #91 唾液腺结石。
+
+## 2027-01-02 · 20270102c · #91 disease-唾液腺结石及 #90 复核
+- #91 已核征象、鉴别、检查、处理及题解。[影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC5480791/)、[超声原始研究](https://pubmed.ncbi.nlm.nih.gov/23789681/)和[治疗路径](https://doi.org/10.3390/jcm11010231)支持区分 CT 高密度、超声强回声伴声影及 MR 涎管成像充盈缺损。超声可漏检小于 3 mm 的结石。化脓、脓肿并非必然。按位置和可达性争取保腺，不能单凭大小或狭窄决定切腺。修正第二信源与 q-disease-29 干扰项，正确项索引 0 不变。w-ent-sialolith 词条已对照，real-224 阴性对照不作同例。模板、课程及解剖图谱未发现直接绑定，其他病例另核，无绑定视频。
+- real-57 对照 [Nevit Dilmen 原图](https://commons.wikimedia.org/wiki/File:Wharton_duct_stone_0022_Nevit.jpg)，下颌下腺导管超声白箭头、强回声及后方声影，侧别不推断。CC BY-SA 3.0。
+- real-481 对照 [Dr atilla 原图](https://commons.wikimedia.org/wiki/File:Submandibular_gland_stone_and_fragments.jpg)，彩色三维 CT，原图左侧面板见 1.73、2.70 cm 标尺。患者左侧及第三径依据来源说明，不能由面板位置得出。CC BY-SA 4.0。
+- real-654 对照[原文](https://doi.org/10.3390/reports9030272)及[图 1](https://mdpi-res.com/reports/reports-09-00272/article_deploy/html/images/reports-09-00272-g001-550.jpg)，图注与实际排列不符。A/D 超声，B/E 轴位 CT，C/F 重建。右侧及 11×14×16 mm 取自原文，110 HU 管内物不能另计结石。CC BY 4.0。
+- #90 按 [NCI PDQ](https://www.cancer.gov/types/head-and-neck/hp/adult/paranasal-sinus-treatment-pdq)、[RCPath TNM9](https://www.rcpath.org/static/4df30f23-eed9-43e4-9a9b9b6382584e8c/Nasal-cavitiesTNM9.pdf)明确 T2 排除范围、后壁和眶底/内壁 T3、翼板及前部眶内容物 T4a、眶尖 T4b，修正 q-disease-24 干扰项，正确项索引 1 不变，保留 q-disease-22 修订。
+- real-102 与 real-359 分别对照 [Kuruma 等图 1](https://assets.cureus.com/uploads/case_report/pdf/134601/20230322-2586-1fg76b1.pdf#page=2)（[原文](https://doi.org/10.7759/cureus.36506)，CC BY 4.0），均为该例完整三联图。102 用于右侧病变，A 冠状 CT，B 冠状和 C 矢状 T2，蓝箭头区仅提示可疑。359 并非 B 单图，改为同例穿刺规划复读，30° 与 4 cm 不作肿瘤测量。
+- 五个 ID 均保留。已补来源、许可链接和转码说明，核过缩略/大图、390×844 搜索首图、逐图切换、详情、放大缩放及关闭。修正这五图预览裁切和标牌遮挡，统一 app、入口及服务工作线程版本。署名和复用合规最终复核、线上实测及旧未结项保留。仅 [#4 草稿](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)，未发布。下一正文 #92 disease-鼻腔鼻窦内翻性乳头瘤。
