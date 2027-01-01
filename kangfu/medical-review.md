@@ -638,3 +638,13 @@
 - oral-care-procedure 对照 [Eguchi 等图4第6页](https://assets.cureus.com/uploads/case_report/pdf/329584/20250108-794884-bcvzs5.pdf#page=6)，原文 CC BY 4.0，A 三格裁切残留 B 标题。改为失用症排序任务，非吞咽护理专用。详情、放大及缩放已测，肖像复用、署名完整性及专用操作图仍待核。
 - 工具 39 mrs。对照 [AHA 随访表](https://www.stroke.org/-/media/files/professional/quality-improvement/get-with-the-guidelines/get-with-the-guidelines-stroke/followup-formcstk--30-dayfeb2020.pdf)、[结构访谈研究](https://pubmed.ncbi.nlm.nih.gov/12215594/)及[一致性综述](https://pubmed.ncbi.nlm.nih.gov/19131664/)，标准有序分级，单选不求和。对齐选项、结果与 std13 首条，撤统一一级变化阈值与固定一致性数值。合成 0–6、空缺、越界、小数、字符串、NaN 验证，手机逐级点选、零级备注重载、死亡结局二次确认取消和保存重载通过。正式访谈及电子许可待核，未改同步或历史数据。
 - 两项均未见绑定视频，mrs 未见配图。隔离手机 390×844、缓存重载、结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核，未部署。旧未结项、关联病例、课程、操作等继续保留。下一正文 56 st05 进食姿势与食物质地调整，工具 40 gcs。
+
+
+### 2027-01-01 · 20270101s1 · st05 图说纠错
+- iddsi-meal-position 为[原病例第 4 页图 2](https://www.mdpi.com/2308-3417/8/1/8/pdf?version=1672977570#page=4)，初诊颈部过伸，调整后为图 3。撤去易误作调整后示范的表述，明确请勿模仿。iddsi-texture-progression 按第 5 页图 4 标出四个时点，不作为进阶处方。[ASHA](https://www.asha.org/Practice-Portal/Clinical-Topics/Adult-Dysphagia/)支持个别评估。
+- 仅改两处文字与缓存版本，未新增或改动图片。原文 CC BY 4.0，患者影像复用条件另核。发布、缓存与交互见持续核验记录。完整顺序和未结项沿用 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4)，本次不重置游标。
+
+### 2027-01-01 · 20270101d
+- 正文 56 st05。[ASHA](https://www.asha.org/Practice-Portal/Clinical-Topics/Adult-Dysphagia/)、[IDDSI](https://www.iddsi.org/standards/framework)及[随机研究](https://pubmed.ncbi.nlm.nih.gov/18378947/)支持个体评估和监测。改一律依赖仪器、固定逐档放宽、增稠获益及警讯，收窄证据卡。原推荐等级仍待核。两图安全图说单独合入 [#8](https://github.com/xiaomedlearn/self-discovery/pull/8)，已目视期刊图 2、3、4 与站内两图、详情及放大，放大导航短时覆盖边缘，署名与人物许可待核。
+- 工具 40 gcs。按[开发者评估卡](https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf)、[FAQ](https://www.glasgowcomascale.org/faq/)和 [NICE NG232](https://www.nice.org.uk/guidance/ng232/chapter/Recommendations)改压力睁眼、发声与正常及异常屈曲，明确创伤性脑损伤分层语境。仅完整有效 E1–4、V1–5、M1–6 合计，NT 在原记录标原因，工具留空无总分。合成 120 个有效组合及 28 个无效输入通过，手机 3/15 分分项展示、合成备注保存重载及撤选通过。正式翻译与电子许可待核，不涉及个人资料。
+- 未见两项绑定视频或工具配图。390×844 隔离重载、缓存、结构回归通过。[草稿 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。除两图文字外未发布，病例、其他操作、课程及历史未结项保留。下一正文 57 st06 吞咽康复训练技术，工具 41 fuglmeyer。

@@ -724,3 +724,10 @@
 - 83 disease-眼眶蜂窝织炎。[儿童急症指南](https://www.rch.org.au/clinicalguide/guideline_index/Periorbital_and_orbital_cellulitis/)、[鼻源性并发症](https://pmc.ncbi.nlm.nih.gov/articles/PMC8172103/)及[儿童骨膜下脓肿研究](https://pubmed.ncbi.nlm.nih.gov/10919887/)交叉核对。改眶隔前后界限、增强 CT 范围、急诊会诊及视功能警讯。眼动受限不能单独判视神经受压，引流需综合临床变化，儿童保守治疗条件不泛化。Chandler 限定鼻源性语境。同步 q-disease-23 首项，实点判错，未据此验收整题。q-disease-137 仅关联提及。
 - Keorochana 等第 3 天 [real-764 图2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6503816/figure/F0002/) 增强 CT 轴/冠状位三角箭头及肌锥内外范围、[real-765 图3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6503816/figure/F0003/) 增强脂抑 T1 A 冠 B 轴、C/D 星号疑右眼上静脉血栓，已修图说。右侧据原文，未见明确左右标记。原图与站内大、小图目视面板及标注相符，首图搜索、两图详情切换、放大、缩放关闭通过。原文 CC BY-NC 3.0，署名、转码说明与非商业适用性待核。未见条内视频。
 - 隔离手机 390×844、缓存重载、结构回归通过。[草稿检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核，未部署。病例、模板、课程、其他检查及旧未结项保留。下一正文 84 disease-颌骨囊肿。
+
+
+### 2027-01-01 · 20270101d
+- 84 disease-颌骨囊肿。对照 [WHO 第五版更新](https://pubmed.ncbi.nlm.nih.gov/35312978/)、[第三磨牙影像综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC7658851/)、[根尖病变研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC9944013/)与 [AAE 诊断资料](https://www.aae.org/specialty/wp-content/uploads/sites/2/2017/07/endodonticdiagnosisfall2013.pdf)。改单房硬化边绝对化及按牙根位置定治疗、凭壁厚区分复发与感染等表述，提示冠周病变重叠。同步 q-disease-20 答案与解析、28 干扰项，分别实点正确及判错，未整题验收 28。
+- real-82 [Shibata 图 2a](https://doi.org/10.7759/cureus.113177) 为减压前黄色测量区，仅见站内 a。原 PDF 截图未返回，去除无标记侧别，需再核原图裁切、方向、CC BY 版本及改动标注。
+- real-499 [Commons](https://commons.wikimedia.org/wiki/File:JawCyst_(with_arrows).jpg) 原图两箭头与全景图相符，右侧据图注。Coronation Dental Specialty Group 原图、Jbarta 改编，CC BY 3.0。real-655 [原文图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13286869/) A 轴 B 冠 C 矢 D 三维及右上颌阻生多生牙与原图相符，CC BY 4.0。二者署名、转码说明和许可链接仍待验。
+- 三组均已目视大小图、首图搜索及手机详情切换和放大。条内未见视频。390×844 隔离重载、缓存、结构回归通过。[草稿 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核，未部署。其余题解、病例、模板、课程和历史未结项保留。下一正文 85 disease-成釉细胞瘤。
