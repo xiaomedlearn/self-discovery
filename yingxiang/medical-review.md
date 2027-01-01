@@ -762,3 +762,9 @@
 - [real-69](https://commons.wikimedia.org/wiki/File:Coronal_MRI_showing_right_parotid_adenoid_cystic_carcinoma_with_perineural_spread_of_tumor.jpg) Jto410 CC BY-SA 3.0，已看来源预览及站内图，右腮腺冠状增强脂抑 T1。来源指三叉神经，纠正只引向面神经的图说，不从单层推定全程。原尺寸、转码与署名链待核。
 - [real-500](https://doi.org/10.3389/fonc.2026.1981963) 站内轴位图左腮腺区肿块，光标非病灶标注，病例支持右侧多形性腺瘤癌变。PMC13735616 验证页及出版 PDF 未打开，待比 Fig 2 ii 裁切、平扫和授权。[real-635](https://pubmed.ncbi.nlm.nih.gov/43180901/) 轴位双白箭头对应肿块，病例支持右侧皮脂淋巴腺瘤。PMC13863426 验证页阻断，浅叶、脂肪信号、序列与许可待核，撤除单图推论。
 - 三图大小资产及手机详情、放大均已看。390×844 首图搜索、缩放关闭、两题及缓存检查通过，无绑定视频。保留全部早批未结项。[CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks) 单核，未发布。下一正文 90 disease-上颌窦癌。
+
+
+## 2027-01-02 20270102b｜第90条上颌窦癌
+- 正文/题解：已按 NCI PDQ、ESMO-EURACAN、UICC TNM9 交叉修正骨破坏非必要条件、MRI/CT互补、炎症与潴留分泌物信号不固定及 AJCC8/UICC9 版本；题解 q-disease-22 同步。
+- 图片：real-102/359 站内素材沿用，来源页与许可字段尚需逐张重核页面实际渲染、裁切和署名；不因正文通过而标媒体完成。
+- 状态：草稿已改，待 PR 合并预览与公开页复测；下次影像起点 #91 唾液腺结石。
