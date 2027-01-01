@@ -363,3 +363,7 @@
 
 - g03 老年衰弱综合征康复 · 警讯。训练中胸痛、严重气促或跌倒应立即停止，撤除仅降阶的表述，列明呼叫急救与跌倒后伤情评估条件。依据 [NHS 运动安全](https://www.cuh.nhs.uk/patient-information/cardiac-rehabilitation-home-exercise-guidelines/)、[胸痛](https://www.nhs.uk/symptoms/chest-pain/)、[严重气促](https://www.nhs.uk/symptoms/shortness-of-breath/)、[突发意识混乱](https://www.nhs.uk/symptoms/confusion/)及[跌倒](https://www.nhs.uk/conditions/falls/)。
 - 仅本条警讯和匹配缓存版本。正文、海报、量表与历史未核项继续随 [#4](https://github.com/xiaomedlearn/self-discovery/pull/4) 追踪。部署与公开站复查另记。
+
+## 2027-01-02 · 20270102s2 · g05 突发意识混乱警讯
+- 突发意识混乱须立即呼叫急救，陪护并尽快评估，不能按慢性认知下降等待复评。参见 [NHS](https://www.nhs.uk/symptoms/confusion/)、[MedlinePlus](https://medlineplus.gov/ency/article/003205.htm) 和 [NICE CG103 §1.3、1.6](https://www.nice.org.uk/guidance/cg103/chapter/Recommendations)。
+- 本次仅限 g05 警讯和缓存。训练、图像、视频、量表及既有未结项仍按 [#4 清单](https://github.com/xiaomedlearn/self-discovery/pull/4) 跟进。部署与公开页须另验。
