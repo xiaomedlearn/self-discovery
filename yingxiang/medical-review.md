@@ -731,3 +731,9 @@
 - real-82 [Shibata 图 2a](https://doi.org/10.7759/cureus.113177) 为减压前黄色测量区，仅见站内 a。原 PDF 截图未返回，去除无标记侧别，需再核原图裁切、方向、CC BY 版本及改动标注。
 - real-499 [Commons](https://commons.wikimedia.org/wiki/File:JawCyst_(with_arrows).jpg) 原图两箭头与全景图相符，右侧据图注。Coronation Dental Specialty Group 原图、Jbarta 改编，CC BY 3.0。real-655 [原文图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13286869/) A 轴 B 冠 C 矢 D 三维及右上颌阻生多生牙与原图相符，CC BY 4.0。二者署名、转码说明和许可链接仍待验。
 - 三组均已目视大小图、首图搜索及手机详情切换和放大。条内未见视频。390×844 隔离重载、缓存、结构回归通过。[草稿 CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核，未部署。其余题解、病例、模板、课程和历史未结项保留。下一正文 85 disease-成釉细胞瘤。
+
+
+### 2027-01-01 · 20270101e（草稿）
+- 85 disease-成釉细胞瘤。对照[综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC9481193/)、[手术队列](https://pubmed.ncbi.nlm.nih.gov/39495234/)与下述病例，区分影像房数和组织学类型，删除凭强化与囊实比例决定术式、切缘的断语。q-disease-123 干扰项及 q-disease-142 正答与解析同步，实点核对判错及判对。
+- real-51 [Berto1286 原图](https://commons.wikimedia.org/wiki/File:CT_Scan_of_ameloblastoma.jpg)与站内轴位 CT 边界、P71 和膨胀区相符，作者声明公有领域。左侧据来源，单层不确证多房。real-504 [图2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13511094/)全景片图左红线示右下颌，real-505 同文图3 CBCT 三平面及两幅三维图，尺寸及无穿孔改归原文报告。后两图原文链接仅返回文字，待逐图比对原像、署名和 CC BY 版本。
+- 三组站内大小图已查看，首图搜索、详情轮换、放大、重载和缓存 390×844 隔离测试通过。无绑定视频。病例、模板、课程与历史未核项保留。未部署，[CI 另核](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)。下一正文 86 disease-上颌窦炎。
