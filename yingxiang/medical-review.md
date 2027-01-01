@@ -742,3 +742,10 @@
 - 86 disease-上颌窦炎。[ACR](https://acsearch.acr.org/docs/69502/Narrative/)、[欧洲头颈放射建议](https://pmc.ncbi.nlm.nih.gov/articles/PMC12712113/)、[牙源性综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC9126162/)支持区分无并发症与急诊影像、单侧病变查牙源及临床确认。同步 q-disease-128 干扰项并实点判错，q-ana-41 上颌磨牙与前磨牙选项实点判对，未改答案。
 - [real-00](https://commons.wikimedia.org/wiki/File:RtmaxobitinfectteethCT.png) 轴位图左实心箭头指黏膜增厚，空心箭头指面部软组织，未见明确液平。来源称左侧，缺可确认侧标且与常规显示方向有疑点，去确定侧别，待原始方位资料。CC BY-SA 3.0。[real-285](https://commons.wikimedia.org/wiki/File:Left_Maxillary_Sinusitis_on_CT_Slice.jpg) 轴位图右混浊，患者左侧据图源，不能据此断急性。[real-606](https://commons.wikimedia.org/wiki/File:Odontogenic_sinusitis.jpg) 冠状右侧上颌窦及筛窦混浊，红圈位置与原图一致，下缘原图即不完整，不断言传播路径。后二图 CC BY-SA 4.0。
 - 三组均目视原图、站内大小图、手机详情及放大，首图搜索与缓存重载通过，署名链接和转码说明待复核。无绑定视频。其他病例、模板、课程及历史待核项保留。[CI](https://github.com/xiaomedlearn/self-discovery/pull/4/checks) 另核，未发布。下一正文 87 disease-颧弓骨折。
+
+### 2027-01-01 · 20270101g 草稿
+
+- 87 disease-颧弓骨折。对照 [AO](https://surgeryreference.aofoundation.org/cmf/trauma/midface/zygoma-complex/definition) 和[颧上颌复合体综述](https://pmc.ncbi.nlm.nih.gov/articles/PMC8604623/)，区分孤立颧弓与复合体骨折，补颧上颌支柱、眼部急评、喙突撞击与功能判断。撤除凭间隙决定复位及 CT 暗示直接评估关节盘，限定形态分类。同步 q-disease-21 正答和解析、71/133 相关干扰项，其他疾病不据此验收。
+- [real-52](https://commons.wikimedia.org/wiki/File:CT_brain_bone_window_showing_right_zygomatic_arch_and_anterior_wall_of_right_maxillary_sinus_fracture.jpg) 已见原图，Cerevisae，CC BY-SA 4.0。轴位右颧骨区及上颌窦前壁、窦内积血三处引线相符，此层不能判颧额缝。[real-480](https://commons.wikimedia.org/wiki/File:Tripod_fx_labeled_with_arrows.jpg) I enjoy sandwiches，CC0，原尺寸请求失败，已见来源缩略图及说明，右眶外侧壁、眶底、颧弓标记对应，窦壁骨折原注明不可见。待核原尺寸和投照位。
+- real-649 对照[病例 Fig 1A](https://doi.org/10.5125/jkaoms.2026.52.3.160)，站内仅 A，L 标志侧颧弓向外呈 V 形，两绿箭头。仅核出版图文描述，PMC 验证页、出版 PDF 无法重取原图，待比对完整面板和裁切、核 CC BY-NC 4.0 及复用条件。
+- 三图站内缩略及大图均解码目视，390×844 搜索首图、逐图详情、放大缩放关闭、三题及缓存检查通过。署名链接与转换说明仍待复核。无绑定视频。病例、模板、课程及早批未结项保留。未发布，[检查](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)另核。下一正文 88 disease-下颌骨骨折。
