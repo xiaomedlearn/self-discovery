@@ -367,3 +367,8 @@
 ## 2027-01-02 · 20270102s2 · g05 突发意识混乱警讯
 - 突发意识混乱须立即呼叫急救，陪护并尽快评估，不能按慢性认知下降等待复评。参见 [NHS](https://www.nhs.uk/symptoms/confusion/)、[MedlinePlus](https://medlineplus.gov/ency/article/003205.htm) 和 [NICE CG103 §1.3、1.6](https://www.nice.org.uk/guidance/cg103/chapter/Recommendations)。
 - 本次仅限 g05 警讯和缓存。训练、图像、视频、量表及既有未结项仍按 [#4 清单](https://github.com/xiaomedlearn/self-discovery/pull/4) 跟进。部署与公开页须另验。
+
+## 2027-01-02 · 20270102s3 · g06 急救警讯及 adl-shoelaces 图说
+- g06（日常生活活动训练，第 3 章 3.4）明确疑似心梗、严重呼吸困难及跌倒后不能起身或疑头颈背髋损伤须立即求救，避免强拉。复评按进展与风险安排。依据 [AHA](https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack)、[NHS 胸痛](https://www.nhs.uk/symptoms/chest-pain/)、[气促](https://www.nhs.uk/symptoms/shortness-of-breath/)、[跌倒](https://www.nhs.uk/conditions/falls/)及 [NICE NG74 §1.6.2](https://www.nice.org.uk/guidance/ng74/chapter/Recommendations)。
+- adl-shoelaces 共用图说明由上肢更正为下肢假肢，单帧不推断独立程度。核对 [Disabled And Here 摄影项目](https://affecttheverb.com/gallery/disabledandhere/tyingshoelaces/)、[Commons 原图](https://commons.wikimedia.org/wiki/File:Disabledandhere-034-tyingshoelaces.jpg)和站内实图。Chona Kasinger for Disabled And Here，CC BY 4.0。仅改文字，复用 g06、std05、tr05，不对人物作诊断或扩大授权。
+- 其余正文、媒体与工具仍按 [#4 原清单](https://github.com/xiaomedlearn/self-discovery/pull/4) 跟踪。部署及线上表现另核。
