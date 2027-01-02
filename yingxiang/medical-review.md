@@ -777,3 +777,13 @@
 - #90 按 [NCI PDQ](https://www.cancer.gov/types/head-and-neck/hp/adult/paranasal-sinus-treatment-pdq)、[RCPath TNM9](https://www.rcpath.org/static/4df30f23-eed9-43e4-9a9b9b6382584e8c/Nasal-cavitiesTNM9.pdf)明确 T2 排除范围、后壁和眶底/内壁 T3、翼板及前部眶内容物 T4a、眶尖 T4b，修正 q-disease-24 干扰项，正确项索引 1 不变，保留 q-disease-22 修订。
 - real-102 与 real-359 分别对照 [Kuruma 等图 1](https://assets.cureus.com/uploads/case_report/pdf/134601/20230322-2586-1fg76b1.pdf#page=2)（[原文](https://doi.org/10.7759/cureus.36506)，CC BY 4.0），均为该例完整三联图。102 用于右侧病变，A 冠状 CT，B 冠状和 C 矢状 T2，蓝箭头区仅提示可疑。359 并非 B 单图，改为同例穿刺规划复读，30° 与 4 cm 不作肿瘤测量。
 - 五个 ID 均保留。已补来源、许可链接和转码说明，核过缩略/大图、390×844 搜索首图、逐图切换、详情、放大缩放及关闭。修正这五图预览裁切和标牌遮挡，统一 app、入口及服务工作线程版本。署名和复用合规最终复核、线上实测及旧未结项保留。仅 [#4 草稿](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)，未发布。下一正文 #92 disease-鼻腔鼻窦内翻性乳头瘤。
+
+## 2027-01-02 · 20270102d · #92 disease-鼻腔鼻窦内翻性乳头瘤
+
+- **正文、定位和分期**　区分鼻腔外侧壁和上颌窦外侧壁。[Lee 等手术对照](https://pmc.ncbi.nlm.nih.gov/articles/PMC7977366/)中 55 处局灶骨增生有 49 处对应附着点，不能断言起源或一律磨除，参照[手术综述](https://pubmed.ncbi.nlm.nih.gov/34637363/)。[Krouse 原始摘要](https://pubmed.ncbi.nlm.nih.gov/10852514/)分四期，超出鼻腔鼻窦范围或合并恶性病变均属Ⅳ期，不能代替癌分期。对上颌窦各壁采用原摘要列举范围，未列部位及其他版本差异保留复核。
+- **定性与联动**　[Jeon 等](https://pubmed.ncbi.nlm.nih.gov/18499786/)对照组也有脑回样征，[Kim 等](https://doi.org/10.18787/jr.2025.00062)合并鳞癌可保留此征，骨破坏并非必备。改为综合评估并由病理定性。同步第二信源、q-disease-124 选项 0，答案索引仍为 1。按 [ACR 情景 5](https://acsearch.acr.org/list/TopicNarrativePdf?topicId=160#page=16) 修订 tpl-CT-鼻窦CT 肿块示例、关键测量和鉴别，去除通用中线移位与超声回声等字段，区分 CT 骨壁与 MRI 软组织评估。手机从搜索打开模板复测。题解其余内容、独立检查、术语、课程、病例等仍按原 ID 排队，不整模块结案。
+- **real-515**　[Mahat 等图 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10552979/)为右中鼻道为中心的病变。A 冠状 CT 骨窗黑箭头，B 轴位及 D 矢状位 T2 白箭头，C 冠状 T2。避免把上颌窦潴留分泌物全算作肿瘤，去除本图未展示的增强 T1。CC BY 4.0。
+- **real-516**　[同文图 3](https://doi.org/10.1097/MS9.0000000000001193)同一病例。A 轴位、B 冠状位增强 T1，核对箭头、强化条带与右眼内直肌关系，邻近不足以认定侵入。CC BY 4.0。
+- **real-651**　[Kim 等图 5](https://www.j-rhinology.org/upload/pdf/jr-2025-00062.pdf#page=5)冠状位 A/C T2、B/D 增强 T1。A/B 保留、C/D 消失，两组图注均为内翻性乳头瘤伴鳞癌，不能当作良恶性对照。不推断侧别、患者是否相同或分期。CC BY-NC 4.0，本站复用条件待核。
+- **图版与版本**　三图已逐张目视对照原图、站内 full 和 thumb，未见明显增删面板，不作逐像素声明。补图号、转码说明和许可链接，缩略图完整显示，放大提示移出图面。隔离 390×844 冷启重载、搜索首图、三张缩略、详情切换、署名区许可链接、放大缩放及关闭和 yx-shell / yx-assets 版本 20270102d 复查通过。无绑定视频。未更换原资产，最终复用条件、公开端及旧未结项保留。仅 [#4 草稿](https://github.com/xiaomedlearn/self-discovery/pull/4/checks)，未上线。
+- 下一正文 #93 disease-甲状腺相关眼病。
