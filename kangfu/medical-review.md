@@ -393,3 +393,9 @@
 - **tr02 髋膝关节置换术后康复**　恢复真实 APTA 2026 CPG 引用，但限定适用范围：成人膝骨关节炎初次全膝关节置换；术前运动为中度推荐，术后运动模式训练与早期亚急性阶段渐进力量训练为强推荐；早期股四头肌 NMES 为治疗师按耐受最高强度至少每日一次的中度推荐。该 CPG 不外推髋置换、翻修/部分置换、儿童或其他病因，且不能转写为无条件自用处方。[APTA CPG 页面](https://www.apta.org/patient-care/evidence-based-practice-resources/cpgs/physical-therapist-management-of-total-knee-arthroplasty)；[PTJ 原文](https://academic.oup.com/ptj/article/106/7/pzag058/8742282)。
 - **MoCA**　将工具限定为官方 Standard 30 分总分录入，移除未经版本限定的自动轻/中/重分档；Basic、听力障碍、视力障碍/盲版及 Mini MoCA 不与 30 分字段混录。版本、语言、教育年限、视听辅助和历史备注必须随记录保留；旧记录无版本时标为未知，不重新解释。正式题目和电子许可仍不复制，公开站 UI/历史/重载/各版本最大值仍待实测。[官方版本说明](https://www.mocacognition.com/moca-tools/moca-paper-tests)；[FAQ](https://www.mocacognition.com/faq)。
 - 本轮已修正源码与记录，未发布整体 PR；需等待新 head CI 后再复核 Page。下一起点仍为 #94/#66/#50，#94 的 real-958/959 图像历史原图比对已保留，当前署名、脱敏、复用和页面实测仍待核。
+
+
+## 2027-01-02 · 20270102h · CI 修复记录
+
+- 新 head `94d4d33` 的 workflow `53305537038` 在 `CHECK_VIEWER=1 node scripts/check-learning-sites.cjs` 的量表 JSON 解析阶段失败；原因是上一版替换 MoCA 对象时保留了原对象闭合括号，造成多一个 `}`，不是医学规则失败。
+- 已修复 `kangfu/assets/scales.json` 的 JSON 结构，保留 Standard MoCA 30 分限定、取消自动轻/中/重分档及版本混录。下一步以修复后的新 head 重新跑完整检查，未把失败运行计为通过。
