@@ -372,3 +372,30 @@
 - g06（日常生活活动训练，第 3 章 3.4）明确疑似心梗、严重呼吸困难及跌倒后不能起身或疑头颈背髋损伤须立即求救，避免强拉。复评按进展与风险安排。依据 [AHA](https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack)、[NHS 胸痛](https://www.nhs.uk/symptoms/chest-pain/)、[气促](https://www.nhs.uk/symptoms/shortness-of-breath/)、[跌倒](https://www.nhs.uk/conditions/falls/)及 [NICE NG74 §1.6.2](https://www.nice.org.uk/guidance/ng74/chapter/Recommendations)。
 - adl-shoelaces 共用图说明由上肢更正为下肢假肢，单帧不推断独立程度。核对 [Disabled And Here 摄影项目](https://affecttheverb.com/gallery/disabledandhere/tyingshoelaces/)、[Commons 原图](https://commons.wikimedia.org/wiki/File:Disabledandhere-034-tyingshoelaces.jpg)和站内实图。Chona Kasinger for Disabled And Here，CC BY 4.0。仅改文字，复用 g06、std05、tr05，不对人物作诊断或扩大授权。
 - 其余正文、媒体与工具仍按 [#4 原清单](https://github.com/xiaomedlearn/self-discovery/pull/4) 跟踪。部署及线上表现另核。
+
+## 2027-01-02 · 20270102e · 正文 #65 tr01、工具 #49 mmse
+
+- **tr01 骨折术后康复**　正文保留按骨折类型、固定稳定性、影像愈合和术者医嘱决定负重，不能按统一周数进阶。MGH 骨折护理指南明确负重取决于骨愈合和手术类型，并以 X 线确认愈合状态。现有警讯、评估字段和训练分期与该边界一致。原始病例、不同骨折部位的具体协议及媒体仍待按清单核验。
+- **mmse**　保留“总分录入”模式，不复制正式题目。PAR 说明 MMSE 最高 30 分并受版权管理。当前条目提醒教育、语言、视听、谵妄、抑郁和练习效应，符合筛查工具边界；MDC95 约 3 分仅作所引研究人群的测量误差参考，不能作为通用 MCID。正式中文电子许可、版本和界值仍待核。
+- 本轮未发布。下一正文 #66 tr02「髋膝关节置换术后康复要点」，工具 #50 moca「蒙特利尔认知评估」。
+
+
+## 2027-01-02 · 20270102f · 正文 #66 tr02、工具 #50 moca、影像 #94
+
+- **tr02 髋膝关节置换术后康复要点**　复核时发现原文“美国物理治疗协会全膝关节置换指南 2026 年修订强推荐……”无法由当前官方 APTA Orthopedics 临床实践指南目录与已发表指南页核实，且“每日神经肌肉电刺激以可耐受最高强度”不应作为所有患者固定方案。已改为个体化、由术者和康复团队评估后采用渐进肌力/活动度/步态/平衡训练；NMES 仅在适应证和治疗方案支持时使用。其余术式、入路、负重、伤口/血栓/心肺警讯保持待逐项复核。
+- **moca 蒙特利尔认知评估**　当前代码仅录入外部总分，不复制正式题目；保留版本、语言、教育年限、视听辅助、练习效应和正式授权待核。MoCA 总分上限 30 分，教育校正与界值不可脱离版本和人群解释，不把研究中的 MDC/MCID 当作通用诊断阈值。
+- **影像 #94 鼻窦黏液囊肿**　正文的额窦/筛窦常见、膨胀性骨重塑、CT/MR 信号随蛋白浓度变化、薄环强化及眼眶/颅底并发症警讯与综述一致；real-958/959 图像部位、原始像素、署名许可及站内放大仍待核。下一起点仍为 #94，直至媒体与许可字段完成。
+- 本轮仅修正 tr02 正文并更新记录，未发布站点；PR #4 新 head 的代码检查与公开页面实测另行确认。
+
+
+## 2027-01-02 · 20270102g · 正文 #66 tr02、工具 #50 moca
+
+- **tr02 髋膝关节置换术后康复**　恢复真实 APTA 2026 CPG 引用，但限定适用范围：成人膝骨关节炎初次全膝关节置换；术前运动为中度推荐，术后运动模式训练与早期亚急性阶段渐进力量训练为强推荐；早期股四头肌 NMES 为治疗师按耐受最高强度至少每日一次的中度推荐。该 CPG 不外推髋置换、翻修/部分置换、儿童或其他病因，且不能转写为无条件自用处方。[APTA CPG 页面](https://www.apta.org/patient-care/evidence-based-practice-resources/cpgs/physical-therapist-management-of-total-knee-arthroplasty)；[PTJ 原文](https://academic.oup.com/ptj/article/106/7/pzag058/8742282)。
+- **MoCA**　将工具限定为官方 Standard 30 分总分录入，移除未经版本限定的自动轻/中/重分档；Basic、听力障碍、视力障碍/盲版及 Mini MoCA 不与 30 分字段混录。版本、语言、教育年限、视听辅助和历史备注必须随记录保留；旧记录无版本时标为未知，不重新解释。正式题目和电子许可仍不复制，公开站 UI/历史/重载/各版本最大值仍待实测。[官方版本说明](https://www.mocacognition.com/moca-tools/moca-paper-tests)；[FAQ](https://www.mocacognition.com/faq)。
+- 本轮已修正源码与记录，未发布整体 PR；需等待新 head CI 后再复核 Page。下一起点仍为 #94/#66/#50，#94 的 real-958/959 图像历史原图比对已保留，当前署名、脱敏、复用和页面实测仍待核。
+
+
+## 2027-01-02 · 20270102h · CI 修复记录
+
+- 新 head `94d4d33` 的 workflow `53305537038` 在 `CHECK_VIEWER=1 node scripts/check-learning-sites.cjs` 的量表 JSON 解析阶段失败；原因是上一版替换 MoCA 对象时保留了原对象闭合括号，造成多一个 `}`，不是医学规则失败。
+- 已修复 `kangfu/assets/scales.json` 的 JSON 结构，保留 Standard MoCA 30 分限定、取消自动轻/中/重分档及版本混录。下一步以修复后的新 head 重新跑完整检查，未把失败运行计为通过。
